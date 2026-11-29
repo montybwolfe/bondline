@@ -5,7 +5,7 @@ st = Style()
 S = Scene(st); a = Mol(); a.ring(6,kekule=True); b = a.copy()
 ar = S.arrow(above="1. LiAlH_4, THF, 0 °C → rt, 12 h", below="2. H_3O^+ workup\nthen NaHCO_3")
 S.row([a, ar, b]); print(S.save("arrowtext.png", dpi=300)); S.check()
-g = S._item_geo(ar); print("arrow len pt", st.rxn*st.bond, "text widths", [t["box"][2]-t["box"][0] for t in g["texts"]])
+g = S._item_geo(ar); print("arrow len pt", st.rxn*st.bond, "text widths", [round(float(t["box"][2]-t["box"][0]), 2) for t in g["texts"]])
 # 2 caption shifts centreline
 S = Scene(st); m = Mol(); c = m.atom("C",(0,0)); c2 = m.attach(c,30); m.attach(c2,-30,"O",2); n = m.copy()
 S.caption(m, "ethanal"); arw = S.arrow(); S.row([m, arw, n])

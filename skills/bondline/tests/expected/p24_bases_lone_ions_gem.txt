@@ -2,16 +2,16 @@
 H at 300 deg, Me at 240 deg
 validate: OK
 balance: OK
-(np.float64(183.71637502294152), np.float64(75.92653880119768))
+(183.7, 76.1)
 check: OK
 == lone ions: spare pairs on the axes, a one-unit label's charge after it, a radical by its atom
-(np.float64(271.5386569249842), np.float64(24.73123146066941))
+(271.5, 24.7)
 check: OK
 == a gem pair on a chain vertex, either order; OH then Me on a zigzag
-(np.float64(125.48542244348775), np.float64(31.31217206449592))
+(125.5, 31.3)
 check: OK
 == lithium enolate formation through a cyclic arrangement: O...Li and N...H dotted, no valence complaint
-(np.float64(71.11073494348777), np.float64(58.10422225569357))
+(71.1, 58.1)
 check: OK
 == negative: superscripts under an arrow, spaced from the cap height (the old way), are reported
 check:
@@ -25,5 +25,5 @@ O2N    -> NO2
 PhCH2  -> CH2Ph
 HOCH2  -> CH2OH
 NC     -> CN
-(np.float64(571.009613196057), np.float64(47.897764889957884))
+(571.0, 47.9)
 check: OK

@@ -5,7 +5,7 @@ check: OK
   #2 hook  sweep 170  shaft 1.29 BU  cw   ok=True
 == enolate attacking ethanal: lone pair into C-O (lpadj)
 check: OK
-  #0 lpadj sweep 174  shaft 0.82 BU  cw   ok=True
+  #0 lpadj sweep 180  shaft 0.96 BU  ccw  ok=True
   #1 inter sweep  82  shaft 1.84 BU  ccw  ok=True
   #2 hook  sweep 180  shaft 1.18 BU  cw   ok=True
 == radical abstraction: hook onto an unlabelled carbon stays compact and never wraps round a bond

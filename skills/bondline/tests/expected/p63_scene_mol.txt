@@ -1,0 +1,24 @@
+== a bare carbanion's arrow into its own bond: the charge stays outside the bend, the tail leaves the charge
+CC(=O)[CH-]C at 0 deg: charge outside the bend, tail 0.65 BU from the vertex, 0.11 BU off the charge, 0 check() issues
+CC(=O)[CH-]C at 90 deg: charge outside the bend, tail 0.68 BU from the vertex, 0.11 BU off the charge, 0 check() issues
+CC(=O)[CH-]C turned 0-330 deg in 30 deg steps: tail at the charge 12/12, check() OK 12/12
+[CH2-]C(=O)C at 90 deg onto O=CC: charge at 30 deg, tail 0.36 BU from the vertex
+== a cycle grown for its inside branches: the same radius, built quickly
+four stations, three branches inside: r 4.75 (fit 3.50), save under 2.5 s True, check []
+== protonate() and deprotonate() with D and T: placed as H is
+protonate(D of [2H]O[2H], C): D at 2.00 BU from the C, its O 0 deg off the line
+protonate(T of [3H]Cl, C): T at 2.00 BU from the C, its Cl 0 deg off the line
+protonate([2H]Cl, C): D at 2.00 BU from the C, its Cl 0 deg off the line
+protonate([2H]O[2H] with .key, C): D at 2.00 BU from the C, its O 0 deg off the line
+attack(D of BD4-, C=O carbon): D at 2.00 BU from the C, its B 0 deg off the line
+deprotonate(hydroxide(), D of CD3COCH3): base OH 0 deg off the C-D line
+== the SMILES's E/Z is held for from_smiles()'s drawing, not for a step copied from it
+record kept on: from_smiles True, copy False
+E -> Z drawn from copies, check(): []
+from_smiles's own E alkene drawn Z, check(): E/Z noted
+== the (+)-(camphorsulfonyl)oxaziridine of p49: its wedges read back as an isomer that exists
+Davis oxaziridine: stereo RSS, wedges as the SMILES True, embeds True
+== tidy() folds an H beside a D (HOD), and check() asks for tidy() only where it folds
+HOD: labels ['ODH'] drawn HOD export [2H]O formula DHO
+tidy() notes on O-H, MeO-H+: (1, 0)
+MeOD export: [2H]OC

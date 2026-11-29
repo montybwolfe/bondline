@@ -1,0 +1,60 @@
+== check()'s bend= note follows the arrow as drawn: benzene's Kekule arrows are placed alike, overriding bend=
+bend=150 on one of three: turns 94 94 94 deg, noted True
+bend=100 on one of three: turns 94 94 94 deg, noted False
+== bad arguments are refused when given
+pointer side='up': ValueError: pointer(): side 'up': use 'below', 'above', 'left' or 'right', or an angle in degrees
+pointer side=None: ValueError: pointer(): side None: use 'below', 'above', 'left' or 'right', or an angle in degrees
+wiggle at=1.4: ValueError: wiggle(): at 1.4: give a fraction of the bond from 0 (its first atom) to 1 (its second)
+wiggle at=-0.2: ValueError: wiggle(): at -0.2: give a fraction of the bond from 0 (its first atom) to 1 (its second)
+curly bend=-30: ValueError: curly: bend -30: give the total turn in degrees, 0 to 360 (side='left' or 'right' chooses which way the arrow bulges)
+curly bend=400: ValueError: curly: bend 400: give the total turn in degrees, 0 to 360 (side='left' or 'right' chooses which way the arrow bulges)
+curly bend=inf: ValueError: curly: bend inf: give the total turn in degrees, 0 to 360 (side='left' or 'right' chooses which way the arrow bulges)
+pointer side=nan: ValueError: pointer(): side nan: use 'below', 'above', 'left' or 'right', or an angle in degrees
+join two bonded atoms: ValueError: join: the atoms are already bonded; use bond(a, b, order=, style=) to change that bond
+join two atoms of one molecule (a ring closure): ValueError: join: Atom(C:0) and Atom(C:3) are in one molecule, so this bond closes a ring, which join() cannot lay out: build the ring product (from_smiles(), ring()), then copy() it and break the new bond for the earlier step (unbond(), swing() to open it out); bond() adds it only where the atoms already stand about 1 BU apart
+pointer side=45 bend=-60, side='left', wiggle at=0 and at=1, curly bend=0: accepted
+== validate(): spectators made afresh, arrows with a free end, steps with the same atoms built afresh
+water left out, H3O+ spectator made afresh in both:
+validate: OK
+water left out, H2O spectator made afresh in both:
+validate: OK
+H2O spectator made afresh in both, and the water by-product drawn afresh:
+validate:
+  Atom(OH:B), Atom(H:H) of the arrows are not in the next step, whose H2O is made afresh: split() the by-product off a copy() so it is compared (or leave it out: balance() weighs it)
+only arrows with a free end:
+validate:
+  arrow (0.5, 1) -> Atom(C:0) has a free end (a point): it moves no electrons, so it was not checked
+  arrow (Atom(C:0), Atom(Br:1)) -> (3, 0) has a free end (a point): it moves no electrons, so it was not checked
+pyridine's resonance forms built afresh:
+validate:
+  the steps share no atoms (the next one is not built from this one with copy()): nothing was compared; they have the same atoms: make the next one with copy() of this one and change its bonds and charges
+against an unrelated molecule:
+validate:
+  the steps share no atoms (the next one is not built from this one with copy()): nothing was compared
+== an arrow from a mark with no room facing its target starts on the mark's free side and goes round the outside
+pyridine N's pair, CH3I 170 deg round: mark 65 deg off the free side, check OK
+tBu-, CH3I 160 deg round: mark 105 deg off the free side, check OK
+== E2 into a Newman projection's C-C bond when the anti C-H bond lies across the page: a short arc into the centre
+front_rot=0, back_rot=60: C-H at 180 deg, turns 136 deg, head inside the circle True, check OK
+front_rot=180, back_rot=120: C-H at 0 deg, turns 136 deg, head inside the circle True, check OK
+== attack() keeps a wide nucleophile label off the text line of the C=O's O (it read as 'OiPr2NH')
+di-tert-butyl ketone + iPr2NH: N 35 deg from C, 2.7 BU; check OK
+di-tert-butyl ketone + Et2NH: N 155 deg from C, 2.7 BU; check OK
+di-tert-butyl ketone + Me2NH: N 35 deg from C, 2.7 BU; check OK
+di-tert-butyl ketone + Et3N: N 30 deg from C, 2.2 BU; check OK
+== ... and a narrow label as narrow: SOCl2 on an acid's OH stays beside it, with one Cl on the OH's line
+acid OH + SOCl2: S at (1.73, 1.00) from the O, Cl at (1.73, 0.00) and (0.87, 1.50); check OK
+== validate(): a lone pair given to an acceptor drawn as a dative bond (join(donor, acceptor, style='dative')) moves no
+   charge, and the adduct falling apart neither; a covalent join still asks for + and -
+dative join: Et3N + BF3 -> Et3N->BF3 OK; back OK; plain bond ['charge on Atom(NEt3): arrows give +1, next step shows +0', 'charge on Atom(BF3): arrows give -1, next step shows +0']
+== validate(): a pi bond attacking an atom of its own Mol bonds the end the next step bonds (not the nearer end)
+far end of C=C onto C=O, one Mol: OK
+== check(): a centre left as a T by a proton taken to a partner (transfer(), unbond()+join()) is told the recipe
+   that redraws it (merge(release()) then join()), not release() alone; with no earlier step the release() hint stays
+transfer: [' (its H went to a partner: in that step, m.merge(m.release(H, centre)) then m.join(partner, H) redraws the centre)']
+unbond: [' (its H went to a partner: in that step, m.merge(m.release(H, centre)) then m.join(partner, H) redraws the centre)']
+recipe: no T
+unbond, the step alone: [' (release() redraws a centre it leaves like this)']
+== a lone pair into its own bond, both sides equally near: the side with room at the far atom, else the upper one
+Me2N-CH(Cl)R, N's pair into N-C, turned 0-345 deg in 15 deg steps: pair on the upper side 24/24, check() OK 24/24
+C=C[O-], O's pair into O-C, turned 0-345 deg in 15 deg steps: pair away from the C=C 17/24, else the charge there 7/7, check() OK 24/24

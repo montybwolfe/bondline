@@ -1,5 +1,5 @@
 == cycle with in and out branches, 1200 dpi
-(np.float64(210.75414262895436), np.float64(189.86655795890005))
+(210.8, 189.9)
 check: OK
 == negative: the old construction (shaft running up to the tip, head on a two-sample chord) is caught
 check:

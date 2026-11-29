@@ -1,0 +1,32 @@
+== chain: atoms at the angles given, labels from a list (None: C) or a dict, orders from a list or a dict
+run: C(0.866, 0.500) C(1.732, 0.000) C(2.598, 0.500) O(3.464, 0.000) C(4.330, 0.500)
+branch: C(-0.866, 0.500) NH2(-1.732, 0.000)
+centre of atoms at (0, 0), (1, 0), (5, 3) (their mean): (2.000, 1.000)
+orders along the run: [1, 2, 1, 1, 1]
+automatic angles: at the two C≡C carbons [180.0, 180.0] deg, at the next 120.0
+orders from a dict: [1, 2]
+check: OK
+== move, center, rotate: the whole molecule; rotate turns it about its centroid
+centre: (0.000, 0.000)
+move(2, -1) returns the Mol: True | centre now (2.000, -1.000) | every atom moved (2, -1): True
+rotate(90): centre kept: True | every atom turned 90 about it: True | the lone pair placed at 30: 120
+turned and moved back: True
+== flip: a left-right mirror about the centroid that swaps wedge and hash and keeps the configuration
+mirrored about the centroid (3.000, 2.000) True | styles: ['hash'] -> ['wedge'] | lone pair: 30 -> 150 | depth z: 0.5 -> -0.5
+pinned charge: N 1 30 -> 150
+stereo: Atom(C:4)=S
+stereo: Atom(C:4)=S
+configuration kept: True
+check: OK
+  Atom(C:1)=Atom(C:2): drawn side -1 -> 1
+  Atom(C:6)=Atom(O:7): drawn side 0 -> 0
+  Atom(C:8)=Atom(C:9) (side set by hand): drawn side 1 -> -1
+every double bond's side mirrored: True
+== plus: centred in the gap between two structures, on the row's axis
+check: OK
++ to the left structure 11.6 pt, to the right one 11.6 pt, 0.1 pt off the axis
+== review and zoom: a sheet of close-ups of every molecule and arrow (review) or of every arrow (zoom)
+check: OK
+review.png (1620, 1120) = 4 close-ups, three a row: True
+zoom.png (1620, 560) = 2 close-ups, three a row: True
+zoom with no arrows returns the full render: bare.png

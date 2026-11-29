@@ -1,0 +1,21 @@
+== text: formulas round an unknown ligand name, lone-pair colons, stereodescriptors, suspended hyphens
+ligands: [RuCl_{2}(<i>p</i>-cymene)]_{2} | Rh_{2}(esp)_{2} | Pd(TFA)_{2} | Rh_{2}(S-DOSP)_{4} | compound (IV) | (TFA)
+colons: THF: | then DMF: | in MeOH: | EtOAc: | PhMe: | CDCl_{3}: | DBU: | Et_{3}N[lp] | [lp]NEt_{3} | B[lp] | Nu[lp]^{−} | NHC[lp]
+descriptors: (<i>RS</i>)-ibuprofen | (<i>RS</i>)- and (<i>SR</i>)- | (<i>E</i>/<i>Z</i>)-mixture | (<i>aR</i>)-BINOL | (<i>Rp</i>)- | (<i>P</i>)-helicene | (<i>M</i>)- | (4a<i>R</i>,8a<i>S</i>)- | (<i>R</i>*,<i>S</i>*)- | (2<i>RS</i>,3<i>SR</i>)- | (<i>Ra</i>,<i>S</i>)-
+bare prefixes: <i>E</i>-alkene | <i>Z</i>-enolate | <i>R</i>-enantiomer | R-group | <i>E</i>- and <i>Z</i>-isomers | <i>R</i>- and <i>S</i>-configured | <i>E/Z</i>-isomers
+suspended: <i>C</i>- vs <i>O</i>- attack | <i>N</i>-, <i>O</i>- and <i>S</i>- attack | <i>cis</i>- or <i>trans</i>- isomer | F^{−} or Cl^{−} ions | EtO^{−} vs <i>t</i>-BuO^{−}
+(229.0, 57.6)
+check: OK
+== labels: S and P oxo groups and NC typed leftwards are read, stored anchor-first and exported as their atoms
+PhSO2CH2 CH2SO2Ph CS(=O)(=O)c1ccccc1 | (EtO)2PO P(O)(OEt)2 CCO[PH](=O)OCC | (EtO)2P(O)CH2 CH2P(O)(OEt)2 CCOP(C)(=O)OCC | (EtO)2P(O) P(O)(OEt)2 CCO[PH](=O)OCC | PhS(O)CH2 CH2S(O)Ph CS(=O)c1ccccc1 | Ph2PO P(O)Ph2 O=[PH](c1ccccc1)c1ccccc1 | NCCH2 CH2CN CC#N | MeSO3 MeSO3 * | Me2SO Me2SO * | NCO NCO N=C=O
+== labels: Unicode prefixes (ᵗBu, ⁱPr) are the alkyl prefixes; label_units() and label_mol() read Unicode as the label does
+label: tBu OtBu SiiPr3 CO2nBu | units: ['C', 'O2', 'Me'] ['tBu'] | mol: COC=O CC(C)(C)O CC CC(C)C
+== labels: an isotope label bonded from its superscript's side: check() says to bring the bond in from the right or below
+(81.9, 22.3)
+bond Atom(C)-Atom(^{18}O) shows only 0.0 pt between labels (stub) | advice for isotopes
+== charges: a sideways NH label's charge sits by its N, not in the notch between the bonds behind it
+(222.2, 96.4)
+check: OK
+iminium NH reads right: charge at 75 deg | ring NMe reads right: charge at 75 deg | NH2 reads right: charge at 270 deg | NH3 reads left: charge at 300 deg
+== labels: an S, P or Se oxo typed leftwards reads as an oxo both ways, never as an ester (Ph2PO: P(O)Ph2 / Ph2(O)P)
+Me2PO P(O)Me2 Me2(O)P | Ph2PO P(O)Ph2 Ph2(O)P | (EtO)2PO P(O)(OEt)2 (EtO)2(O)P | (EtO)2P(O) P(O)(OEt)2 (EtO)2(O)P | PhSO S(O)Ph Ph(O)S | MeSeO Se(O)Me Me(O)Se | (CF3CH2O)2P(O) P(O)(OCH2CF3)2 (CF3CH2O)2(O)P | Ph2P(O) P(O)Ph2 Ph2(O)P | MeSO2 SO2Me MeO2S | PhS(O)2 S(O)2Ph Ph(O)2S

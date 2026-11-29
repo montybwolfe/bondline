@@ -24,7 +24,7 @@ n = Mol(); nn = n.atom("N", (0, 0)); [n.attach(nn, t) for t in (90, 210, 330)]; 
 S.row([p, r, n], gap=1.5); S.check()
 S = Scene(Style())
 k = Mol(); c = k.atom("C", (0, 0), show=True); k.attach(c, 150, "H"); k.attach(c, 30, "H"); c.lp()      # :CH2
-d = from_smiles("Cl[C]Cl"); d[1].radical = False; d[1].lp()                                         # singlet :CCl2
+d = from_smiles("Cl[C]Cl")                                                                           # singlet :CCl2 (its pair from the SMILES)
 ts = from_smiles("C1=CCCCC1", align=(0, 1, 90), flip=True)                # Simmons-Smith butterfly transition state
 ta, tb = (ts[0], ts[1]) if ts[0].xy[1] > ts[1].xy[1] else (ts[1], ts[0])
 tc = ts.atom("C", (0, 0), show=True); ts.dock(tc, ta, -20, 1.5)

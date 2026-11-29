@@ -1,0 +1,116 @@
+== E2 on a Newman projection: from the side of the anti C-H bond into its C-C bond, seen end on (the circle's
+   centre), Mid(f, bk) and (f, bk) alike (the bond form looped beside the C-H bond, curling as into a corner)
+into Mid(front, back): turns 136 deg, head inside the circle True, check OK
+into (front, back): turns 136 deg, head inside the circle True, check OK
+== an arrow with no placement: a straight arrow, flagged by check()
+onto an atom with bonds all round: drawn, flagged True, aim reported wrong False
+== an arrow from an atom starts at its mark, which faces the arrow's target with none of the atom's bonds in
+   between (it sat across the vertex, and the arrow started over it); a lone Br* keeps its dot beside it
+tBu* + Br2 (attack): mark 0 deg off its target, a bond in between False, check OK
+tBu* + Br2 docked 30 deg from a C-C bond: mark 30 deg off its target, a bond in between False, check OK
+tBu- + Br2 docked 30 deg from a C-C bond: mark 30 deg off its target, a bond in between False, check OK
+iPr- + Br2 docked where the nearest free place is across a C-C bond: mark 60 deg off its target, a bond in between False, check OK
+Br* + Br2 (attack): mark 60 deg off its target, a bond in between False, check OK
+== bend= wins whenever a clean placement turns within 30 deg of it (it was outweighed by the other costs); check()
+   notes it only when none does (HO- below a ketone C: no clean arc turns 60-120 deg, so bend=90 is noted; bend=120
+   finds a 137 deg arc from the pair moved to the O's side), judging the arrow as drawn (a cyclic array's are placed together)
+HO- onto C=O, bend=60: turns 32 deg, noted False, check OK
+HO- onto C=O, bend=90: turns 28 deg, noted True, check OK
+HO- onto C=O, bend=120: turns 137 deg, noted False, check OK
+HO- onto C=O, no bend=: turns 28 deg, noted False, check OK
+C=O onto its O, bend=90: turns 116 deg, noted False, check OK
+== validate() and continuity(): steps they could not compare are reported (they used to pass as OK)
+built with copy():
+validate: OK
+against an unrelated molecule:
+validate:
+  the steps share no atoms (the next one is not built from this one with copy()): nothing was compared
+against the products made afresh:
+validate:
+  the steps share no atoms (the next one is not built from this one with copy()): nothing was compared; they have the same atoms: make the next one with copy() of this one and change its bonds and charges
+against a copied spectator and the products made afresh:
+validate:
+  no atom the arrows use is in the next step (build it with copy(), and split() a by-product off): the arrows were not checked
+continuity to a structure made afresh:
+continuity:
+  step 1->2: the steps share no atoms (build each step from the last with copy())
+AcOH + HO-, the water split off the copy:
+validate: OK
+AcOH + HO-, the water made afresh as H2O:
+validate:
+  Atom(OH:B), Atom(H:H) of the arrows are not in the next step, whose H2O is made afresh: split() the by-product off a copy() so it is compared (or leave it out: balance() weighs it)
+AcOH + HO-, the water made afresh as H3O+:
+validate:
+  Atom(OH:B), Atom(H:H) of the arrows are not in the next step, whose H3O+ is made afresh: split() the by-product off a copy() so it is compared (or leave it out: balance() weighs it)
+AcOH + HO-, the water left out:
+validate: OK
+== validate(): a Mid(a, b) source is the bond's electrons, as curly() says (propene + HCl)
+validate: OK
+== validate() on mechanisms drawn wrong on purpose: each is reported
+SN2 without the leaving group's arrow:
+validate:
+  bond Atom(C:C)-Atom(Br:Br): arrows give order 1, next step shows 0
+  charge on Atom(C:C): arrows give -1, next step shows +0
+  charge on Atom(Br:Br): arrows give +0, next step shows -1
+SN2 without the nucleophile's arrow:
+validate:
+  bond Atom(C:C)-Atom(OH:O): arrows give order 0, next step shows 1
+  charge on Atom(C:C): arrows give +1, next step shows +0
+  charge on Atom(OH:O): arrows give -1, next step shows +0
+Br-Br homolysis, two fishhooks:
+validate: OK
+Br-Br homolysis with one fishhook of the pair:
+validate:
+  odd number of electrons moved into Atom(Br:x)-Atom(Br:y) (a fishhook is missing its partner)
+  bond Atom(Br:x)-Atom(Br:y): arrows give order 0.5, next step shows 0
+  charge on Atom(Br:x): arrows give +0.5, next step shows +0
+  radical on Atom(Br:x): arrows give none, next step shows a radical
+  charge on Atom(Br:y): arrows give -0.5, next step shows +0
+Br-Br homolysis, the radicals left off the next step:
+validate:
+  radical on Atom(Br:x): arrows give a radical, next step shows none
+  radical on Atom(Br:y): arrows give a radical, next step shows none
+E1 with the base's arrow:
+validate: OK
+E1 drawn without the base's arrow (read as a 1,2-shift):
+validate:
+  bond Atom(C:Ca)-Atom(C:Cb): arrows give order 1, next step shows 2
+  bond Atom(C:Cb)-Atom(H:H): arrows give order 1, next step shows 0
+  bond Atom(H:H)-Atom(O:Ow): arrows give order 0, next step shows 1
+  charge on Atom(C:Ca): arrows give +1, next step shows +0
+  charge on Atom(O:Ow): arrows give +0, next step shows +1
+a full arrow from a radical (methyl + Cl2):
+validate:
+  two-electron arrow from radical Atom(CH3:C): use fish()
+  odd number of electrons moved into Atom(CH3:C)-Atom(Cl:a) (a fishhook is missing its partner)
+  bond Atom(CH3:C)-Atom(Cl:a): arrows give order 1.5, next step shows 1
+  charge on Atom(CH3:C): arrows give +0.5, next step shows +0
+  radical on Atom(CH3:C): arrows give a radical, next step shows none
+  charge on Atom(Cl:a): arrows give -0.5, next step shows +0
+a fishhook from a lone pair:
+validate:
+  fishhook from a lone pair on Atom(OH:1): use a full arrow
+  odd number of electrons moved into Atom(C:0)-Atom(OH:1) (a fishhook is missing its partner)
+  bond Atom(C:0)-Atom(OH:1): arrows give order 1.5, next step shows 1
+  charge on Atom(C:0): arrows give -0.5, next step shows +0
+  charge on Atom(OH:1): arrows give +0.5, next step shows +0
+  radical on Atom(OH:1): arrows give a radical, next step shows none
+an arrow from two atoms with no bond:
+validate:
+  arrow tail on Atom(C:0)-Atom(OH:2) but no bond is drawn there
+  bond Atom(C:0)-Atom(OH:2): arrows give order -1, next step shows 0
+  charge on Atom(C:0): arrows give +1, next step shows +0
+  charge on Atom(OH:2): arrows give -1, next step shows +0
+== curly() and dipole(): unknown options and arrows onto themselves are refused (they were drawn as something else)
+kind='half': ValueError: curly: kind 'half': use 'full' (2 e-) or 'fish' (1 e-)
+side='up': ValueError: curly: side 'up': use 'left' or 'right', or None
+dst=None: ValueError: curly: dst None: give an atom, a bond (a, b), Mid(a, b) or a point (x, y) in BU
+src a Bond object: ValueError: curly: src Bond: give a lone pair (atom.lp()), an atom, a bond (a, b), Mid(a, b) or a point (x, y) in BU
+a lone pair onto its own atom: ValueError: curly: the arrow from LP(Atom(O:1), None) has its atom as its target too; for a free end (an arrow drawn wrong on purpose) give a point (x, y) in BU as dst
+a bond onto itself: ValueError: curly: the arrow from (Atom(C:1), Atom(O:2)) has it as its target too; for a free end (an arrow drawn wrong on purpose) give a point (x, y) in BU as dst
+a bond onto its own middle: ValueError: curly: the arrow from (Atom(C:1), Atom(O:2)) has it as its target too; for a free end (an arrow drawn wrong on purpose) give a point (x, y) in BU as dst
+dipole side='up': ValueError: dipole(): side 'up': use 'left' or 'right', or None
+fish(), side='left', a lone pair into its own bond, Mid source, points as ends: accepted
+a point (x, y) as src, then check(): check OK
+== dead arrow helpers stay gone
+left over: none

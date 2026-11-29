@@ -3,7 +3,7 @@
 ['OLi', 'OMe', 'OSiMe3']
 ['O', 'OH', 'OH', 'OMe']
 ['O', 'OH', 'OMe']
-(np.float64(463.9994455275594), np.float64(157.03994218333162))
+(464.0, 156.0)
 check: OK
 == automatic labels: nitro, silyl, stannyl, boronic acid, sulfonates, CF3; none with abbrev=False
 O=[N+]([O-])c1ccc(C=O)cc1 -> ['NO2', 'O']
@@ -13,5 +13,5 @@ FC(F)(F)S(=O)(=O)Oc1ccccc1 -> ['OTf']
 CC(C)[Si](C(C)C)(C(C)C)OCC=C -> ['OTIPS']
 Cc1ccc(cc1)S(=O)(=O)N1CC=CC1 -> ['N', 'Ts']
 abbrev=False: ['N', 'O', 'O']
-(np.float64(409.7976167354131), np.float64(60.64248009952378))
+(409.8, 60.6)
 check: OK

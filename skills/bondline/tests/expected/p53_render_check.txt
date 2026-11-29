@@ -1,0 +1,39 @@
+== eclipsed Newman: both sets of groups show
+back bonds turned off their front partners (deg): [30, 30, 30]
+check: OK
+eclipsed Br/Me/H, Ph, and Cl by H (no 'H points into'): []
+== E2 on a Newman projection: its C-C bond, seen end on, takes the arrow from the C-H bond anti to Br
+check: OK
+notes (deliberate near reacting centres? confirm):
+  curly #0 ((Atom(C), Atom(H)) -> (Atom(C), Atom(C))): shaft only 0.36 BU, little more than its head (no clean placement reaches 0.8 BU here)
+C-C bond there: True | lines drawn: 0 | neighbours of the front C: 3 | head inside the circle: True | aimed within 30 deg of its centre: True
+E2 into Mid(front C, back C): []
+validate: OK
+butane drawn as a Newman projection: C4H10
+lone pair of a Newman carbanion at (deg): 0
+== an empty scene: save() and check() say so
+save: the scene is empty: nothing to save (put structures in with row(), flow() or add() first)
+check: ['the scene is empty: nothing is drawn']
+== save() returns plain floats; review() and zoom(): no black bands where a close-up reaches past the figure's edge, the names asked for
+save() returns plain floats to 0.1 pt: (43.2, 36.7) float
+corner of a lone structure's close-up (white: no black band): (255, 255, 255)
+zoom('zoom.jpg') returns 'zoom.jpg' and writes ['zoom.jpg', 'zoom_full.png']
+== check() takes the engine's metal list: a tetrahedral ZrCl4 and a cis ScCl2 are metal centres, as on Ti or Pd
+Zr (tet): []
+Sc (sqpl): []
+== s orbitals: the electrons sit inside the sphere (beside a bare atom's nucleus, past a label's letter)
+Atom(C): 2 electrons, reaching 4.2 pt out; sphere 6.0 pt; its bonds start 6.0 pt out
+Atom(O): 2 electrons, reaching 6.4 pt out; sphere 7.9 pt; its bonds start 7.9 pt out
+Atom(OH) at 0: sphere 7.8 pt; its bond shows 6.6 pt
+Atom(NHMe) at 0: sphere 7.5 pt; its bond shows 6.9 pt
+Atom(NHMe) at 90: sphere 8.1 pt; its bond shows 6.3 pt
+check: ["the electrons of the s orbital on Atom(OH) sit on its label's other letters: give the orbital another angle", "the electrons of the s orbital on Atom(NHMe) sit on its label's other letters: give the orbital another angle"]
+== check(): a three-bond centre spread unevenly (a C=O with a group square to it); one structure's vertex on another's bond
+C=O at 90/135/135: ['the three bonds at Atom(C) are spread unevenly (90, 135, 135 deg): draw a three-bond centre with its bonds 120 deg apart']
+a vertex on another structure's bond: ['Atom(C) lies on bond Atom(C)-Atom(C) (0.00 BU from it): move one of them']
+== ligate(): a benzyl's ring turned off the PPh3 it would sit on (Heck); where it cannot turn, check() says so
+COC(=O)C(Cc1ccccc1)[Pd] | nearest carbon to a PPh3 (BU): 1.56 | check: []
+C(Cc1ccccc1)(Cc1ccccc1)[Pd] | nearest carbon to a PPh3 (BU): 0.43 | check: ['a bond ends 2.4 pt from the label of Atom(PPh_3) at Atom(C:7), where it reads as bonded to it (keep 2.9 pt): turn that branch, or move the label']
+cyclododecyl-Pd sites (deg): {'N': 90, 'S': 270, 'W': 180} | check: ['bond Atom(C:2)-Atom(C:3) runs into label Atom(PPh_3)', 'a bond ends 1.8 pt from the label of Atom(PPh_3) at Atom(C:2), where it reads as bonded to it (keep 2.9 pt): turn that branch, or move the label', 'a bond ends 2.7 pt from the label of Atom(PPh_3) at Atom(C:3), where it reads as bonded to it (keep 2.9 pt): turn that branch, or move the label']
+== a PNG is whole pixels, rounded up: no part-pixel row or column cut off its edge
+(200, 170) px for (199.97, 169.86)

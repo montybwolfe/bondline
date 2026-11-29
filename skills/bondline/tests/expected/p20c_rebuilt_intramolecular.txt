@@ -5,9 +5,10 @@ validate: OK
 validate: OK
 validate: OK
 continuity: OK
-(np.float64(426.8298135831655), np.float64(172.2724359951452))
+(426.8, 172.3)
 check: OK
 notes (deliberate near reacting centres? confirm):
+  the three bonds at Atom(C:C2) are spread unevenly (100, 120, 140 deg): draw a three-bond centre with its bonds 120 deg apart
   bond angle at Atom(C:C5) is 130 deg (use 120 or 180)
   arrows: 14, shortest shaft 0.80 BU, smallest sweep 47 deg, all >= 0.8 BU and >= 25 deg: True
   structures off their row's arrow line: at most 0.00 pt

@@ -17,7 +17,7 @@ PtBu3          stored PtBu3              units ['P', 'tBu3']
 SnBu3          stored SnBu3              units ['Sn', 'Bu3']
 PF6            stored PF6                units ['P', 'F6']
 (CH2)11CH3     stored (CH2)11CH3         units ['(CH2)11', 'CH3']
-(np.float64(537.8425394594132), np.float64(51.11285204017794))
+(537.8, 51.1)
 check: OK
 NC on the right: NC | NC on the left: CN
 NC                 ink   2.8 pt left of the atom,  10.5 pt right
@@ -44,10 +44,10 @@ PF_6               ink   2.5 pt left of the atom,  13.0 pt right
   LnPd(0)                L_{n}Pd(0)
   MgSO4.7H2O             MgSO_{4}.7H_{2}O
   colours: [('Ligand', '#E8261A'), (', Base', None)]
-(np.float64(187.6984675187591), np.float64(117.6296590012694))
+(187.7, 117.6)
 check: OK
 == check(): partial bonds of a transition state, H-bonds, oniums, X as a heteroatom, attach(length=), formula ions
-(np.float64(520.6444824173224), np.float64(56.08144086552521))
+(520.6, 56.1)
 check: OK
   C6H13 on the left of its bond: C_6H_13
 check:
@@ -57,7 +57,7 @@ check:
   valence: Atom(OMe) uses 3, expected 2 (charge +0)
   valence: Atom(NH2) uses 4, expected 3 (charge +0)
 == bonds between labels show at least 6 pt (a terminal label slides out); a level bond starts beyond a superscript
-(np.float64(375.9437356111295), np.float64(52.90093750000001))
+(375.9, 52.9)
 check: OK
   H-Cl 6.0 pt; Pd-H 6.0; Ni(III)-Ar 6.0; C-R2 hash 1.28 BU, C-R1 wedge 1.28 BU; Pd-Cl 1.30 BU
   Ni(II)-Br starts 0.4 pt beyond the superscript; locant clear of it: True

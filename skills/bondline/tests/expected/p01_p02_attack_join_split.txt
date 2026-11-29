@@ -1,22 +1,22 @@
 == Mid across 2.2 BU: aimed at the carbonyl carbon
 validate: OK
 continuity: OK
-(np.float64(195.64497833490782), np.float64(42.51221801495788))
+(195.6, 42.5)
 check: OK
 == concerted pair (radical recombination) still meets nose to nose
 validate: OK
-(np.float64(173.92781250000004), np.float64(39.919656628991845))
+(173.9, 39.9)
 check: OK
 == SN2 with join and release: product on standard angles, bromide as its own item
 validate: OK
 continuity: OK
-(np.float64(178.26679340880554), np.float64(43.778125))
+(178.3, 43.8)
 check: OK
 == SN1 with release: the carbocation left as a T is redrawn as a Y (one bond kept, the others turned least)
 cation bonds at [60, 180, 300]
 validate: OK
 continuity: OK
-(np.float64(184.34310515082188), np.float64(43.778125))
+(184.3, 43.8)
 check: OK
 == negative: a leaving group left where it was, a stray by-product, and a head pointing at nothing
 check:

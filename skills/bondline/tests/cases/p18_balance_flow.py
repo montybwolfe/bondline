@@ -35,5 +35,5 @@ for k in range(4):
 its += [from_smiles("CCO"), "+", halide("Br")]
 rows = S.flow(its, width_cm=12)
 arr = [[round(S._ibox(i)[0], 2) for i in r if isinstance(i, RArrow)] for r in rows]
-print("  rows:", [len(r) for r in rows], "first arrow x per row:", [a_[0] if a_ else None for a_ in arr])
+print("  rows:", [len(r) for r in rows], "first arrow x per row:", [round(float(a_[0]), 2) if a_ else None for a_ in arr])
 S.check(); S.save("indent.png")

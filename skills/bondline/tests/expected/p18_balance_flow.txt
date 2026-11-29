@@ -24,5 +24,5 @@ balance: gained H2O (no arrow mentions it)
   without squeeze: [5, 2]
   with squeeze: [7]
 == flow: a continuation that must start with an arrow lines up under the first arrow above
-  rows: [7, 4] first arrow x per row: [np.float64(36.96), np.float64(36.96)]
+  rows: [7, 4] first arrow x per row: [36.96, 36.96]
 check: OK

@@ -1,0 +1,30 @@
+E/Z drawn: {'trans-cyclooctene': 'E', 'TCO-OH': 'E', 'humulene': 'EEE'}
+check:
+  Atom(C:0) and Atom(C:11) are not bonded but drawn 0.50 BU apart, where they read as touching: turn one of their groups away
+check:
+  mol0: double bond Atom(C:3)=Atom(C:4) is drawn Z, but the SMILES has it E: pin its atoms with xy= so that Atom(C:2) and Atom(C:5) stand trans
+enol OH relieved beside a label: E
+bornanes: {'camphor': (5, 'RR', 'front'), "camphor'": (5, 'RR', 'front'), "camphor''": (5, 'RR', 'front'), 'borneol': (5, 'RRS', 'front'), 'isoborneol': (5, 'RRR', 'front'), 'CSA': (5, 'SR', 'front')}
+check: OK
+bornanes with a ring through C10 / a group on C6, longest bond: {'Davis oxaziridine': 1.56, '5-exo-hydroxycamphor': 1.33}
+check: OK
+yohimbine fusion H's on [9, 25] closest 1.56 BU apart; stereo RSRSR
+check: OK
+aspartame NH(12) to O(19): 3.61 BU
+check: OK
+Heck substrate bonds: 1.0 BU shortest
+its benzyl analogue's bonds: 1.0 BU shortest
+glutathione's Glu end left of its Gly end: True
+like= cages (cage atoms, shortest bond off the cage, room at a cage atom with a group in deg): {'codeine': (8, 0.9, 237), 'adamantanol': (10, 1.0, 218), 'cubane acid': (8, 1.0, 228), 'methylcubane': (8, 1.0, 228), 'borneol': (5, 1.0, 275)}
+check: OK
+like= fallback, cage atoms: 0 free bonds: 0
+like= swaps, the swapped group's carbon moved by (BU): {'PhB(OH)2': 0.0, '2-aminopyridine': 0.0, 'cyclohexylamine': 0.0, 'camphor oxime': 0.23}
+check: OK
+steroids (fusion H's, angular groups): {'cholesterol': (3, [(90, 'wedge'), (90, 'wedge')]), 'dexamethasone': (2, [(90, 'wedge'), (90, 'wedge'), (270, 'hash')]), 'ethinylestradiol': (3, [(90, 'wedge')]), 'finasteride': (4, [(90, 'wedge'), (90, 'wedge')])}
+check: OK
+steroid groups clear: {'levonorgestrel': 0.59, 'budesonide': 0.56, 'TA': 0.55, 'spironolactone': 0.6}
+steroid atoms off double bonds: {'levonorgestrel': 1.0, 'budesonide': 0.58, 'TA': 0.55, 'spironolactone': 1.0}
+check: OK
+THG like= testosterone: closest non-bonded atoms 0.8 BU; 13-ethyl CH3 over C12: True
+stereo: Atom(C:2)=S, Atom(C:15)=S, Atom(C:16)=S, Atom(C:19)=R
+check: OK

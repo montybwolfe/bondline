@@ -1,0 +1,37 @@
+== ring(kekule=True): a 6-ring keeps the benzenoid pattern whatever its labels (NMe+ pyridinium, O+ pyrylium)
+6-ring {0: 'NMe'}: double bonds at the heteroatom: 1
+6-ring {0: 'O'}: double bonds at the heteroatom: 1
+== atom(), attach() and a bond() restyle refuse a misspelt keyword, and a refused attach() changes nothing
+atom() got an unexpected keyword argument 'chrage'. Did you mean 'charge'? (atoms added: 0)
+attach() got an unexpected keyword argument 'chrage'. Did you mean 'charge'? (atoms added: 0)
+attach() got an unexpected keyword argument 'lable'. Did you mean 'label'? (atoms added: 0)
+bond() got an unexpected keyword argument 'sdie'. Did you mean 'side'? (atoms added: 0)
+the chain vertex kept its three bonds where they were: True
+documented keywords pass: True True
+== bond(a, b, side=) on a bond stored b->a puts the second line on a->b's side
+side='right' seen along a->b, stored a->b and b->a: [-1, -1]
+a refused wedge restyle leaves the bond as it was: True plain
+== rotate() and flip() turn where protonate() last put its acid (the tie-break for the next step)
+acid first at 30 deg; again after rotate(90), flip(), flip(vertical=True): [120, 150, 330]
+== an exactly eclipsed Newman projection is drawn at the staggered size: only back bonds lengthen, as far as labels need; a near-eclipsed one (the caller's turn kept) lengthens its front bonds where that turn leaves labels crowded
+['Me', 'H', 'H']: front [1.15, 1.15, 1.15], back [1.55, 1.4, 1.55]
+['Br', 'Me', 'H']: front [1.15, 1.15, 1.15], back [1.7, 1.35, 1.15]
+[None, None, None]: front [1.15, 1.15, 1.15], back [1.15, 1.15, 1.15]
+staggered partner: front [1.15, 1.15, 1.15] back [1.15, 1.15, 1.15]
+15 deg off eclipsed takes the eclipsed path (back labels clear): front 1.9 back [2.65, 2.25, 2.35]
+Br/Me/H +20 deg off eclipsed: front 1.75 back [2.2, 2.0, 2.15] check() []
+Br/Me/H -20 deg off eclipsed: front 1.75 back [2.2, 2.65, 2.0] check() []
+[]
+['Br', 'Me', 'H'] by ['Br', 'Me', 'H']: back bonds turned [35, 35, 35] deg
+['CO2Me', 'Me', 'H'] by ['Me', 'H', 'OH']: back bonds turned [30, 30, 30] deg
+labelled eclipsed projections, check(): []
+== check(): a substituent inside its own ring, two double bonds at one ring atom, medium-ring corners
+fusion H drawn into its ring: ['Atom(H) on Atom(C) is drawn inside its own 6-membered ring: put it outside']
+the same H on a hash (the steroid convention): []
+benzene with a slipped double bond: ['Atom(C) has two double bonds in a 6-membered ring: a cumulated diene (C=C=C) cannot bend into a ring this small; check the bond orders (deliberate=True on the atom for a strained cyclic allene)']
+cyclic allene marked deliberate: []
+9- to 14- and 18-membered rings, no 'use 120 or 180': [[], [], [], [], [], [], []]
+== the stub check: a bond an s orbital covers, labelled end or not
+s orbital size 2.6 on C-OH: ["bond Atom(C)-Atom(OH) shows only 0.0 pt between labels (stub); the label's other characters stand in its way: write the label to read away from the bond", "bond Atom(C)-Atom(C) shows only 0.0 pt: something drawn at its end (an s orbital's sphere, a crossing gap) cuts it back"]
+s orbital size 3.0 on C-C: ["bond Atom(C)-Atom(C) shows only 0.0 pt: something drawn at its end (an s orbital's sphere, a crossing gap) cuts it back"]
+s orbital size 1.0 on C-C: []

@@ -1,0 +1,61 @@
+(179.1, 145.9)
+check: OK
+scene-build-2: arcs clear (pt) of 'ester 2': 4.5 | of 'tetrahedral intermediate': 4.5
+(169.9, 138.4)
+check: OK
+scene-build-2: arcs clear (pt) of the brackets: 4.4 | of the pointer's note: 4.6
+(156.5, 129.4)
+check: OK
+scene-build-2: arcs clear (pt) of the charges: 4.5
+check: OK
+scene-build-2: arcs clear (pt) of the lone pairs: 4.7 | of the station's own curly arrow: 7.7
+(166.9, 142.6)
+check: OK
+scene-build-2: the branch clear (pt) of its structure's caption: 3.6
+(234.9, 53.4)
+check: OK
+scene-build-8: branch clear (pt) of the text on its side: out 4.6 | out at=0.9 4.6 | in 4.6 | long text 4.6 | two lines (label level with them) 12.0
+(282.3, 53.4)
+check: OK
+scene-build-8: branch clear (pt) of a no-reaction arrow's cross (off the shaft): out 14.9 | in 6.1
+(350.5, 311.6)
+check: OK
+scene-build-8/15: H2SO4/Δ arrows with branches, length and junctions off the ink (pt): -> 76 pt, 0.0 off | ->> 93 pt, 0.0 off | ->> 93 pt, 0.0 off | <<=> 126 pt, 0.0 off | <<=> 238 pt, 0.0 off
+scene-build-15: six long by-products that cannot fit on '->': junctions off the ink (pt): 0.0 | check() reports problems: True
+scene-build-15: six long reagents that cannot fit on '->': junctions off the ink (pt): 0.0 | check() reports problems: True
+(401.6, 68.3)
+check: OK
+scene-build-9: white (pt) between neighbouring labels of one kind: two out 14.4 | two in 14.4 | three out 14.4
+(152.7, 71.2)
+check: OK
+scene-build-15: junctions' offsets from the centre line (pt): [-1.3, -1.3, 1.3] | the reagent below clear (pt) of the reverse half: 1.9
+(215.1, 207.3)
+check: OK
+(310.5, 177.9)
+check: OK
+scene-build-10: lines through the step name: beside a crowded arc 0 | every place beside its arc crossed 0
+(264.8, 138.1)
+check: OK
+(390.6, 154.8)
+check: OK
+scene-build-14: white (pt) between a feed's note and the station label: 5.5 | a long note over a level feed and the labels at its ends: 5.5 6.3
+(163.0, 113.3)
+check: OK
+scene-build-13: circles on the vertical arrow: 1 | the ring clear (pt) of the shaft 5.9 and of 'KMnO4' 3.0
+(308.5, 42.1)
+check: OK
+scene-build-16: room (pt) across between the number and its ring: '1' 2.2 | '10' 2.0 | '2a' 2.0 | a short arrow's shaft longer than its ring by 2.7
+(262.8, 176.4)
+check: OK
+scene-build-17: kinds with dashed shafts, horizontal: 11 of 11 | vertical: 11 of 11
+scene-build-19: row(via=) without under= -> ValueError: row(): via= needs under= (the items of the row it turns down from)
+scene-build-19: row(via='KMnO4') -> ValueError: row(): via= takes S.arrow(vertical=True) | via= a horizontal arrow -> ValueError: row(): via= takes S.arrow(vertical=True)
+scene-build-20: row(align='centre') -> ValueError: row(): align 'centre': use 'center', 'left' or 'right'
+scene-build-20: row(under=[]) -> ValueError: row(): under= holds no items: give what row() returned for the row above
+scene-build-20: flow([]) -> no error
+scene-build-20: frame(['text']) -> ValueError: frame(): a string is not a laid-out item: frame what row() returned, or an S.text()
+scene-build-20: branch(cycle, 5) -> ValueError: branch(): no arc 5 in a cycle of 2 stations: use 0 to 1
+scene-build-20: save() of an empty scene -> ValueError: the scene is empty: nothing to save (put structures in with row(), flow() or add() first)
+scene-build-20: caption() and brackets() given row items -> no error | the caption and the brackets drawn: True
+scene-build-20: caption(<the whole row>) -> ValueError: caption(): give a structure, a list of them or row items (what row() returned holds arrows too: pick its structures) | brackets([]) -> ValueError: brackets(): give a structure, a list of them or row items (what row() returned holds arrows too: pick its structures)
+scene-build-20: caption([]) -> ValueError: caption(): give a structure, a list of them or row items (what row() returned holds arrows too: pick its structures) | brackets(<the whole row>) -> ValueError: brackets(): give a structure, a list of them or row items (what row() returned holds arrows too: pick its structures)

@@ -23,8 +23,6 @@ S = Scene(Style())
 mols = []
 for name, smi, kw in NP:
     m = from_smiles(smi, **kw)
-    if name == "cholesterol":                      # C17: wedge the side chain (beta), not the ring bond C16-C17
-        m.find(m[8], m[9]).style = "plain"; m.stereo(m[8], m[1], "wedge")
     rep = stereo_report(m, quiet=True)
     got = {int(a.name): v for a, v in rep["atoms"].items()}
     ref_atoms, ref_bonds = cip(smi)

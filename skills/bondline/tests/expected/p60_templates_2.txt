@@ -1,0 +1,40 @@
+Wieland-Miescher ketone like= its Michael adduct: tightest angle at C1 60 deg; ring kept in place: True
+check: OK
+_layout_bad on bonds 45 deg apart: True (at the old 40 deg limit: False )
+eplerenone: epoxide O to ring C's centre 0.0 BU, to C19 1.73 BU
+check: OK
+notes (deliberate near reacting centres? confirm):
+  hash Atom(C:10)-Atom(C:9) joins two stereocentres (IUPAC prefers wedges on exocyclic bonds)
+budesonide, six writings: tightest angle at C17 [61, 61, 61, 61, 61, 61]
+check: OK
+bornanes, C1 side and back-bridge marks: {'(+)-camphor': ('left', 'hash', 'hash', 'RR'), '(-)-camphor': ('right', 'hash', 'hash', 'SS'), '(-)-borneol': ('right', 'hash', 'hash', 'SSR')}
+check: OK
+borneol like= pinned camphor, marks: [(9, 10, 'hash')] reference's: []
+check: OK
+cholesterol C17 marks: [(8, 1, 'wedge')] stereo RRSRSSRS
+check: OK
+oleanolic acid: shortest bond 1.0 stereo RSRRRSSS
+check: OK
+glycyrrhetinic acid (PubChem): C3 lower left [-3.7 -2. ]
+check: OK
+camphorsultam: cage atoms 5 longest bond off the cage 1.01 stereo RSS
+check: OK
+ouabain (writing PubChem): shortest bond 1.0 closest O-O 1.0
+ouabain (writing 3): shortest bond 1.0 closest O-O 1.0
+check:
+  substituent Atom(OH:33) on ring atom Atom(C:32) is 60 deg off the exterior bisector
+bondline: a 3D molfile, laid out afresh as from_smiles('C(=O)(OC)C1=CC=C(O[Si](C)(C)C(C)(C)C)C=C1') lays it out
+bondline: a 0D molfile, laid out afresh as from_smiles('C(=O)(OC)C1=CC=C(O[Si](C)(C)C(C)(C)C)C=C1') lays it out
+bondline: a 3D molfile, laid out afresh as from_smiles('*C1=CC=C(*)C=C1') lays it out
+bondline: a 0D molfile, laid out afresh as from_smiles('*C1=CC=C(*)C=C1') lays it out
+3D/0D molfiles, labels: {('SUP', '3D'): ['CO2Me', 'OTBS'], ('SUP', '0D'): ['CO2Me', 'OTBS'], ('alias', '3D'): ['CO2Me', 'OTBS'], ('alias', '0D'): ['CO2Me', 'OTBS']}
+bondline: a 3D molfile, laid out afresh as from_smiles('C1=CC=CC=C1.O[S@SP3](=O)(=O)C(F)(F)F') lays it out
+3D molfile, TfOH label from the benzene centre: 2.85 BU
+endo-MA: RSRS, wedges as the SMILES True, marks ['hash', 'hash', 'hash', 'hash'], check OK
+exo-MA: RSSR, wedges as the SMILES True, marks ['hash', 'hash', 'wedge', 'wedge'], check OK
+endo-NPM: RSRS, wedges as the SMILES True, marks ['hash', 'hash', 'hash', 'hash'], check OK
+endo-BQ: RSRS, wedges as the SMILES True, marks ['hash', 'hash', 'hash', 'hash'], check OK
+endo-ester: RSS, wedges as the SMILES True, marks ['wedge', 'wedge', 'wedge'], check OK
+check: OK
+amino alcohol like= its CHO aldehyde: C-C-C-O zigzag (anti): True ; O to the phenyl's nearest atom 2.65 BU
+check: OK

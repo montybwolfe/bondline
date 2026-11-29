@@ -1,0 +1,59 @@
+== dative and wedge bonds keep the caller's direction
+join(N, B, dative): Atom(NH3) -> Atom(B) | join(P, Pd, dative): Atom(PPh3) -> Atom(Pd)
+restyled, on a bond stored the other way: bond(C, O, wedge) narrow end Atom(C) | bond(C, O, hash) Atom(C) | bond(C, Br, wavy) Atom(C) | bond(N, B, dative) donor Atom(NMe3)
+(194.3, 59.3)
+check: OK
+== deloc(), persp_ring() and newman() drawings follow their atoms through merge(), split() and remove()
+merged Cp-: Br1C6H8 -1 | merged ferrocene rings, ellipses: 2 2 | merged Newman circles: 1 | split Cp-: C5H5 -1 and Na1 +1 | Cp- removed: Br1C1H3 +0
+(173.0, 73.4)
+check: OK
+== merge() gives a merged copy of a molecule already here new uids (a self-aldol)
+uids unique: True | s3[E] is Atom(C:1') | atoms in the aldolate: 6
+validate: OK
+== deloc() on a Kekulé ring: the circle replaces its double bonds
+Kekulé ring + deloc: C6H6 +0 orders [1, 1, 1, 1, 1, 1] | SMILES benzene + deloc: C6H6 +0
+(67.6, 38.1)
+check: OK
+== rotate() turns pinned marks, lone pairs and perspective-ring frames with the atoms
+C-O at 150 charge_at 210 lone pair 90 | ferrocene ring tilts [90, 90] COMe at 298 | bent Cl at [45, 135]
+(178.8, 55.0)
+check: OK
+== flip() mirrors bond sides and label sides, and keeps a perspective ring's depth wedges
+allyl partial sides [-1, -1] -> [1, 1] | ldir left -> right | flipped ring edges: ['bold', 'plain', 'plain', 'wedge', 'wedge']
+C=C side 'right' -> left | vertical flip: ldir up -> down | a lone NEt3 facing left -> right
+ferrocene turned 30 deg, flipped: tilts [330, 330] COMe at 302 | flipped bent metallocene: open 180 Cl at [135, 225]
+(360.7, 73.5)
+check: OK
+== swing() and release() refuse a ring through the pivot or bond (unbond() it first); a macrocycle is not turned
+swing on a ring: ValueError (swing: the branch is part of a ring through the pivot (unbond() a ring bond first)) | atoms moved: 0 | opened ring swings: True
+swing of an atom two bonds from the pivot (opened ring, chain): ['ok', 'ok'] [0.   0.73] [2.19 1.61]
+join() at a cyclononanone C=O draws a cross: False | attach() at a bridged ring vertex moves 0 atoms | unbond() there moves 0
+release() of a ring bond: release: the bond is in a ring; use unbond() (and swing()) to open it | bonds 5 -> 5
+== transfer() and dock() record their moves, so continuity() does not report them
+transfer(): OK | dock(): OK
+== a salt's counter-ion comes with the ion a helper places; partners in one molecule are refused
+Atom(Na:3') nearest atom 2.0 BU | Atom(Li:7) nearest atom 1.73 BU
+merge() then deprotonate(): Atom(Na:3') nearest atom 2.0 BU, ethoxide O 2.0 BU from the H at 30 deg | attack(NaCN): Atom(Na:2') 1.65 BU, CN- at 270 deg
+protonate(pyH+ Cl-): Atom(Cl:6) 2.0 BU | dock(KOtBu): Atom(K:5) 1.88 BU | attack(NaCp): Atom(Na) 1.71 BU
+(305.2, 206.6)
+check: OK
+merged, then placed in the next step's copy: Atom(Na:3') nearest atom 2.0 BU
+placed once, a counter-ion docked afterwards moves alone: after deprotonate() 1 atom, after dock() 1 atom
+intramolecular attack(), dock(), deprotonate(): ['ValueError', 'ValueError', 'ValueError'] | atoms moved: 0
+against its own counter-ion an ion moves alone: attack() moves 1 (Br- at 270 deg), dock() moves 1
+an ethoxide removed and merged back (same uids) is placed without the Na+ of the old record: True
+ethoxide joined, then its Na+ docked: longest bond 1.0 BU | CaCl2, both Cl- docked: Ca-Cl 2.0 and 5.62 BU
+CaCl2, attack(Cl1) then dock(Cl2): Ca moved 0.0 BU, Ca-Cl1 2.0 BU
+CaCl2, dock(Cl1) then dock(Cl2): Ca moved 0.0 BU, Ca-Cl1 2.6 BU
+== a stock reagent goes into one molecule: passing it to a second one is refused
+second attack() with one hydroxide(): ValueError | atoms in the second ketone: 4 | second protonate() with one acid('Cl'): ValueError
+one water() twice in one molecule gives its O again: True | then in the next step's copy: ValueError, which says to pass that step's own atom
+== bridge() without away= bulges to the side with more room, not through a chelate's metal
+dppe backbone atoms from Pd: [1.89, 1.89]
+(70.2, 54.6)
+check: OK
+== a.partial and a.charge are checked as set; a bond style that cannot be drawn is refused
+partial 'δ+' -> '+' | -1 -> '-' | 0 -> None | charge '+', partial '+1': ['ValueError', 'ValueError']
+stereo 'hashed', stereo 'dash', bond 'Wedge', new bond 'dashed': ['ValueError', 'ValueError', 'ValueError', 'ValueError'] | styles ['plain']
+(37.1, 41.2)
+check: OK

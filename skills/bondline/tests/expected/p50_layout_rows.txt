@@ -1,0 +1,45 @@
+scene-build-1: after a build, moved structure drawn higher: True | relabel drawn: True | lone-pair dots 0 -> 4 | row again with gap=4, width (pt): 72.1 -> 121.1
+scene-build-1: a lone species relabelled after a build is drawn as written: OH -> HO | deloc() after a build, prims: 15 -> 13 | on a ring of single bonds: 12 -> 13
+(98.3, 48.0)
+check: OK
+lead-1: structures in the figure after merge(): 1 | the emptied Mol left out: True
+frame round a mechanism: arrows after the build are the ones drawn: True
+(154.1, 218.5)
+check: OK
+(140.4, 122.4)
+check: OK
+scene-build-3: white under a dropped caption stack (row_gap 18.7 pt): under= 18.7 | flow() 18.7 | above a via= arrow (0.3 BU = 4.3 pt): 4.3 | the same, a row-mate's curly arrow setting the line: 5.4
+(222.2, 73.2)
+check: OK
+scene-build-4: flow() white under a joint caption (pt): 18.7 | frame pad below the joint captions (pt): 5.8 | left of them: 5.8
+(241.7, 96.9)
+check: OK
+scene-build-11: joint heading's white above its members' headings (pt): 5.0
+(234.9, 89.1)
+check: OK
+check: OK
+scene-build-12: joint caption under the acid between its structures, white below the acid's caption (pt): 4.0 | heading over the ends, white above the tall middle (pt): 5.0
+(208.0, 44.2)
+check: OK
+scene-build-12: white between a joint caption and the conditions between its members (pt): below 3.0 | above 5.0 | under the curly arrow of the structure between them: 3.0
+(297.5, 49.6)
+scene-build-21: a late '1' on the row's line (tops apart, pt): 0.0 | check() OK before the long one: True | late captions named once crowded: 2
+scene-build-21: a late caption on a taller structure, white between the row's own captions and the row below (pt): 27.6 | check() OK: True
+scene-build-21: a late heading over a taller structure, white between the row's own headings and the row above (pt): 25.5 | check() OK: True
+(269.0, 60.5)
+check: OK
+scene-build-22: '+' signs in the scene after laying [a, '+', b] out three times: 1 | a frame round a row laid out again narrower, white right of the row (pad 5.8 pt): 5.8
+scene-build-22: a frame round only a '+' of a row laid out again: frames left 0
+scene-build-22: a size= answer box declared before the row is laid out again: frames left 1
+(247.3, 96.6)
+check: OK
+scene-build-18: arrow beyond its reagent's caption, left and right (pt): 5.8 5.8
+check: OK
+scene-build-7: flow() rows at 6 cm (s structure, a arrow): s | as | as
+(323.8, 59.1)
+check: OK
+scene-build-5: white arrow -> bracket, bracket's dagger -> arrow (pt): 8.6 8.6 | frame below the brackets (pt): 5.8
+scene-build-5: flow() with brackets round several items, 10.0 cm: rows [7, 2], within: True | 10.5 cm: rows [9], within: True
+(167.0, 123.8)
+check: OK
+scene-build-6: white between stacked frames declared before their rows (pt): 19.8 | frame B declared after its row: 1.5 pt, named by check(): 1 | frames side by side in one row named: 1 | flow() rows framed: named 1 then, flow() again: 19.8 pt

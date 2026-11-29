@@ -2,6 +2,8 @@
 # Part of the bondline engine (see __init__.py): the package's modules share one namespace, so names
 # defined in any of them are visible here at call time, as in a single module.
 from ._core import *  # noqa: F401,F403
+from types import SimpleNamespace
+import matplotlib.path as _mpath
 
 
 class _SceneFinish:
@@ -330,7 +332,7 @@ class _SceneFinish:
         st = self.st; a, kind, angle, size = ex[1], ex[2], ex[3], ex[6]; A = self.P(a); u = dirv(angle)
         lab = a.drawn and not a.hidden and a._g
         off = self._lobe_tip(a, u, A, size) if (lab and kind != "s") else 0.0
-        reach = 0.42 * st.bond * size if kind == "s" else off + self.LOBE_L * st.bond * size
+        reach = self._s_sphere(ex)[0] if kind == "s" else off + self.LOBE_L * st.bond * size
         q = A + u * (reach + 0.5 * st.size)
         ha = "left" if u[0] > 0.3 else "right" if u[0] < -0.3 else "center"
         va = "bottom" if u[1] > 0.3 else "top" if u[1] < -0.3 else "center"
@@ -392,7 +394,7 @@ class _SceneFinish:
             loc = np.vstack([H, (H * [1, -1])[::-1][1:]])
             return A + u * o + loc[:, :1] * u + loc[:, 1:] * v, full
         if kind == "s":                                    # a sphere, shaded for phase "up" and white for "down" (s + s in
-            R = 0.42 * st.bond * size                      # and out of phase look different), its nucleus a dot on a bare
+            R, c0, v = self._s_sphere(ex)                  # and out of phase look different), its nucleus a dot on a bare
             P = A + R * np.array([dirv(t) for t in np.arange(0.0, 360.0, 5.0)])   # atom (not a bond's dash read as a minus)
             out.append(("orb", P, grey if shade == "up" else "white", col))
             if not lab: out.append(("dot", A, 1.2 * st.lp_r, st.ink, "top"))
@@ -405,8 +407,8 @@ class _SceneFinish:
                 P, full = lobe(t, k, q)
                 hulls = [h for x in a._g for h in x["hulls"]] if lab else None
                 out.append(("orb", P, grey if filled else "white", col) + (("open", full, hulls) if lab else ()))
-        re_ = 0.8 * st.lp_r; c0, v = self._lobe_pair(A, dirv(angle), self._lobe_tip(a, dirv(angle), A, size), size, re_,
-                                                     self._lobe_form(a, angle))
+        re_ = 0.8 * st.lp_r
+        if kind != "s": c0, v = self._lobe_pair(A, dirv(angle), self._lobe_tip(a, dirv(angle), A, size), size, re_, self._lobe_form(a, angle))
         for k in range(ne):                                # (an orbital's electrons: a little smaller than a lone pair's, so
             out.append(("dot", c0 + (0 if ne == 1 else (2 * k - 1)) * v, re_, st.ink))   # two sit apart)
         return out
@@ -418,6 +420,16 @@ class _SceneFinish:
         H = self._lobe_half(L, form=form); half = float(np.interp(f * L, H[:, 0], H[:, 1]))   # its half-width there
         h = max(r + 0.3, min(st.lp_sep / 2, half - st.lw / 2 - r - 0.6))
         return A + u * (off + f * L), perp(u) * h
+    def _s_sphere(self, ex):
+        """An s orbital's radius (pt) and where its electrons sit (centre, half-spacing vector): inside the sphere along
+        angle, beside a bare atom's nucleus, or just past the element's own letters (the O of OH, not its H), the sphere
+        growing to hold them there."""
+        st = self.st; a, angle, ne, size = ex[1], ex[3], ex[5], ex[6]; A = self.P(a); u = dirv(angle)
+        R = 0.42 * st.bond * size; r = 0.8 * st.lp_r; v = perp(u) * (min(st.lp_sep / 2, 0.35 * R) if ne == 2 else 0.0)
+        if not (ne and a.drawn and not a.hidden and a._g): return R, A + u * 0.5 * R, v
+        one = SimpleNamespace(_g=a._g[:1])                                  # (its anchor unit alone: the O of OH, Cl, O⁻; as far off
+        c0 = A + u * (max(self._exit_hull(one, u, A + s * v, st.lp_gap, whole=True) for s in (1, -1)) + r)   # as a lone pair;
+        return max(R, norm(c0 + v - A) + r + 1.0 + st.lw / 2), c0, v                    # 1 pt inside)
     def _highlight(self, g, col):
         """A fill behind a block of text (pt): its ink with 1.5 pt to spare across and 1 pt up and down."""
         ext = [self.F.path(t, x, y, sz, i, bd).get_extents() for t, x, y, sz, i, bd in g["runs"] if t.strip() and not self.F.missing(t)]
@@ -427,9 +439,11 @@ class _SceneFinish:
     def _frame_prims(self, ex, texts):
         """A frame's rectangle (pt) round its items, or an empty box; its label in the top left corner."""
         st = self.st; B = st.bond; _, its, pad, label, size, at = ex
-        if its:
-            bs = np.array([self._ibox(Group(i) if isinstance(i, Mol) else i) for i in its if not isinstance(i, str)])
-            x0, y0, x1, y1 = bs[:, 0].min() - pad * B, bs[:, 1].min() - pad * B, bs[:, 2].max() + pad * B, bs[:, 3].max() + pad * B
+        if its:                                           # (their captions as drawn, one under several of them too)
+            fr = self.__dict__.setdefault("_framing", set()); fr.add(id(ex))
+            try: x0, y0, x1, y1 = self._span_box([Group(i) if isinstance(i, Mol) else i for i in its if not isinstance(i, str)])
+            finally: fr.discard(id(ex))
+            x0, y0, x1, y1 = x0 - pad * B, y0 - pad * B, x1 + pad * B, y1 + pad * B
             if label: y1 += 1.2 * st.tsize                 # (room for its label above what it frames)
         else:
             cx, cy = at[0] * B, at[1] * B; w, h = size[0] * B, size[1] * B; x0, y0, x1, y1 = cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2
@@ -467,6 +481,63 @@ class _SceneFinish:
         out = {}
         for b in it.branches: out.setdefault(b[3] or ("below" if busy_a and not busy_b else "above"), []).append(b)
         return out
+    def _arrow_junctions(self, it, L, blocks):
+        """Where the branches of a horizontal reaction arrow of shaft length L (pt) join it, and whether they fit: ({side:
+        [(distance along the shaft from its tail, offset from its centre line)]}, in _arrow_branch_sides order; ok).
+        blocks: {side: (half-width, far edge from the centre line)} of what the arrow carries there, centred on it. On a
+        side the reagents ('in') come before the by-products ('out'): both kinds start from the ends, one kind alone is
+        centred (at= to choose), and the labels of a kind stand side by side CAP_SEP apart. Reagents join before what the
+        arrow carries on their side and by-products leave after it (labels level with it CAP_SEP from it). A branch joins
+        the line of its side (one half of an equilibrium arrow), a reagent clear of a head at that line's start; where that
+        line is short and they don't fit on it, the other line past its end (on ->> a reagent joins the first arrow and a
+        by-product leaves the second). Junctions stay on the line they join even when ok is False."""
+        st = self.st; B = st.bond; hl = st.head_len; cs = self.CAP_SEP * B; k = it.kind; out, ok = {}, True
+        yoff = {"<=>": 0.09, "<=>>": 0.09, "<<=>": 0.09, "=>": 0.11, "<=": 0.11, "->>": 0.3}.get(k, 0.0) * B
+        wc = it.__dict__.setdefault("_bw", {})          # (label widths, measured once while _item_geo fits the arrow)
+        wd = lambda lab: wc[id(lab)] if id(lab) in wc else wc.setdefault(id(lab), (lambda b: b[2] - b[0])(
+            self._reagent_ext(lab)[1] if isinstance(lab, Mol) else self._rich_geo(lab, 0, 0, st.tsize)["box"]))
+        def lines(sd, kind):                            # the lines a branch may join, its side's own first: (start, end,
+            own = ((0.0, 0.58 * L) if sd == "above" else (0.42 * L, L)) + (False, yoff, None) if k == "->>" else \
+                (0.25 * L, 0.75 * L, k == "<=>>", yoff, None) if (k, sd) in (("<=>>", "below"), ("<<=>", "above")) else \
+                (0.0, L, k == "<->" or (k in ("<=>", "<<=>") and sd == "below"), yoff, None)   # a head at its start, offset,
+            if k == "->>" and (sd == "above") != (kind == "in"):   # an edge it must stay past); then, when its side's line
+                return [own, ((0.42 * L, L) if kind == "out" else (0.0, 0.58 * L)) + (False, -yoff, 0.58 * L if kind == "out" else 0.42 * L)]
+            if (k, sd) in (("<=>>", "below"), ("<<=>", "above")):  # is short, the other line beyond it: on ->> a reagent
+                return [own, (0.0, L, k == "<<=>", -yoff, 0.25 * L if kind == "in" else 0.75 * L)]   # joins the first arrow and a
+            return [own]                                           # by-product leaves the second; beside an equilibrium's
+        for sd, bs in self._arrow_branch_sides(it).items():
+            Lr = [b[4] * B for b in bs]; w = [wd(b[0]) for b in bs]; h, far = blocks.get(sd, (None, 0.0)); u = [0.0] * len(bs); A = {}
+            yo = [yoff] * len(bs); both = len({b[1] for b in bs}) == 2
+            for kind, sg in (("in", -1), ("out", 1)):
+              g = [n for n, b in enumerate(bs) if b[1] == kind]; o = [0.0]
+              if not g: continue
+              for a, b in zip(g, g[1:]): o.append(o[-1] + max(0.3 * B, (w[a] + w[b]) / 2 + cs - sg * 0.9 * (Lr[b] - Lr[a])))
+              for ua, ub, hs, yk, xp in lines(sd, kind):
+                lvl = {n: h is not None and yk + Lr[n] + 0.25 * B < far + 0.1 * B for n in g}   # label level with them
+                if kind == "in":                           # its end within the line, past a head at its start; joining
+                    lo = max(ua + (hl if hs else 0.0) + 0.9 * Lr[n] + 0.15 * B - o[j] for j, n in enumerate(g))   # before the
+                    hi = min(min(ub - hl - 0.2 * B, L / 2 - h if h is not None else 1e18,                         # head
+                                 xp - 0.2 * B if xp is not None else 1e18,
+                                 L / 2 - h - cs - w[n] / 2 + 0.9 * Lr[n] if lvl[n] else 1e18) - o[j] for j, n in enumerate(g))
+                else:                                      # leaving after a head at the line's start and before the head
+                    hb = 0.1 * B if k in ("<=>", "<=>>", "<<=>") and yk > 0 and sd == "above" else 0.0   # (a half head's taller barb)
+                    hi = min(ub - hl - hb - 0.55 * Lr[n] - 0.2 * B - o[j] for j, n in enumerate(g))
+                    lo = max(max(ua + (hl if hs else 0.0) + 0.3 * B, L / 2 + h if h is not None else -1e18,
+                                 xp + 0.2 * B if xp is not None else -1e18,
+                                 L / 2 + h + cs + w[n] / 2 - 0.9 * Lr[n] if lvl[n] else -1e18) - o[j] for j, n in enumerate(g))
+                ats = [bs[n][2] * L - o[j] for j, n in enumerate(g) if bs[n][2] is not None]
+                pref = ats[0] if ats else (lo if kind == "in" else hi) if both else (ua + ub) / 2 - o[-1] / 2
+                a = min(max(pref, lo), hi) if kind == "in" else max(min(pref, hi), lo)
+                for j, n in enumerate(g): u[n] = min(max(a + o[j], ua), ub); yo[n] = yk   # (on its line even when they don't fit)
+                if lo <= hi + 1e-6: break
+              else: ok = False
+              A[kind] = g
+            if both:                                       # the last reagent's label clear of the first by-product's
+                i_, o_ = A["in"][-1], A["out"][0]
+                ok = ok and u[o_] - u[i_] >= 0.3 * B - 1e-6 and \
+                    u[o_] + 0.9 * Lr[o_] - (u[i_] - 0.9 * Lr[i_]) >= (w[i_] + w[o_]) / 2 + cs - 1e-6
+            out[sd] = [(v, yo[n]) for n, v in enumerate(u)]
+        return out, ok
     def _curve_arrow(self, pts, scale=1.0, log=True):
         """Shaft and head of a curved black arrow drawn along the polyline pts (tail -> tip). The shaft is cut where its
         chord to the tip equals the head's notch depth, then runs straight along that chord a little way into the head
@@ -498,7 +569,18 @@ class _SceneFinish:
             P = [q for m in ms for at in m.atoms for x in (at._g or []) for q in ((x["box"][0], x["box"][1]),   # corners)
                  (x["box"][2], x["box"][1]), (x["box"][2], x["box"][3]), (x["box"][0], x["box"][3]))]          # but not
             P += [tuple(self.P(at)) for m in ms for at in m.atoms if not at.hidden and not at.drawn]          # into the
-            hulls.append(_hull(np.array(P, float)) if len(P) >= 3 else None)                                 # gaps
+            ids = {id(m) for m in ms}; own = [c for c in self.curlies if self._owners(c) and self._owners(c) <= ids]   # gaps;
+            caps = [cp for cp in self.captions if ms and all(id(m) in ids for m in self._cmem(cp))]   # its marks, captions (as
+            G = self._caps_geo(caps, self._sbox, lambda cp: [np.vstack([c._pts, c._head]) for c in own if {id(m) for m in   # drawn),
+                                                              self._cmem(cp)} & self._owners(c)], align=True) if caps else {}  # brackets,
+            for b in [self._mark_box(at, k) for m in ms for at in m.atoms for k in ("_chg", "_rad", "_pc", "_num", "_site", "_amb")] + \
+                    [G[id(cp)]["box"] for cp in caps] + self._own_brackets(ms) + [self._ptr_geo(p)["box"] for p in self.pointers
+                                                                                  if ms and p.mols() and all(id(m) in ids for m in p.mols())]:
+                if b: P += [(b[0], b[1]), (b[2], b[1]), (b[2], b[3]), (b[0], b[3])]   # pointers, curly arrows and lone pairs too
+            P += [tuple(q) for c in own for q in np.vstack([c._pts, c._head])]
+            P += [tuple(d + (s * st.lp_r, t * st.lp_r)) for m in ms for at in m.atoms for _, _, d1, d2 in at._lp for d in (d1, d2)
+                  for s, t in ((-1, -1), (1, 1))]
+            hulls.append(_hull(np.array(P, float)) if len(P) >= 3 else None)
         def outside(t, k):
             p = C + dirv(t) * R
             if hulls[k] is None or len(hulls[k]) < 3: return box_dist(p, boxes[k]) > g
@@ -523,7 +605,12 @@ class _SceneFinish:
                 if kind == "in": pts = bezier([end, end - r * 0.55 * L, P0 - T * 0.55 * L, P0], 60)
                 else: pts = bezier([P0, P0 + T * 0.55 * L, end - r * 0.55 * L, end], 60)   # the mirror of an incoming branch
                 return P0, r, end, pts
-            def clear_of_head(pts): return min(_hull_dist(p, Hh) for p in pts) >= st.lw / 2 + 2.5
+            def clear_of_head(pts):                  # all points at once (as _hull_dist, vectorised)
+                P = np.asarray(pts, float); e = np.roll(Hh, -1, axis=0) - Hh; w = P[:, None, :] - Hh[None]
+                ins = (e[None, :, 0] * w[..., 1] - e[None, :, 1] * w[..., 0] >= 0).all(1)
+                t = np.clip((w * e[None]).sum(2) / np.maximum((e * e).sum(1), 1e-12), 0, 1)
+                d = np.hypot(*(Hh[None] + t[..., None] * e[None] - P[:, None]).transpose(2, 0, 1)).min(1)
+                return not ins.any() and d.min() >= st.lw / 2 + 2.5
             return ts, shape, clear_of_head
         mb = {}
         def lab_geo(label, end, r):
@@ -531,7 +618,7 @@ class _SceneFinish:
             va = "bottom" if r[1] > 0.3 else "top" if r[1] < -0.3 else "center"
             q = end + r * 0.25 * st.bond
             if isinstance(label, Mol):                       # a structure: its box set where a text block would go
-                if id(label) not in mb: mb[id(label)] = self._mol_box(label, curlies=False)
+                if id(label) not in mb: mb[id(label)] = self._reagent_ext(label)[1]   # (its captions hang under it)
                 b0 = mb[id(label)]; w, h = b0[2] - b0[0], b0[3] - b0[1]
                 x0 = {"left": q[0], "right": q[0] - w, "center": q[0] - w / 2}[ha]; y0 = {"bottom": q[1], "top": q[1] - h, "center": q[1] - h / 2}[va]
                 bx = (x0, y0, x0 + w, y0 + h); return {"runs": [], "box": bx, "mol": (label, x0 - b0[0], y0 - b0[1])}, bx
@@ -575,6 +662,15 @@ class _SceneFinish:
                 for b2 in brs:
                     if b2[0] == i and b2[5] == side and b2[2] == "in" and b2[6] and abs(b2[3] - (1 - at)) < 1e-9: b2[3] = 1 - a2
         placed_lbl, placed_paths, placed_junc = [], [], []
+        words = [b for (it, _), b in zip(cy["its"], boxes) if isinstance(it, Text)]   # text set so far (stations, labels)
+        def busy(gb, more=(), level=0.0):                     # what a label set here would run into: 1 for each label or
+            pad = 0.3 * st.bond; n = sum(1 if sep(gb, b) > 0 else 10 for b in [*boxes, *placed_lbl, *more] if sep(gb, b) < pad)
+            n += sum(1 for b in words if min(gb[3], b[3]) - max(gb[1], b[1]) > 0 and pad <= sep(gb, b) < level)
+            for Pq in placed_paths + [C + np.array([dirv(t) for t in ts_]) * R for ts_ in arcs] + \
+                    [np.asarray(p_[1], float) for p_ in out if p_[0] == "poly"]:
+                if (((Pq >= (gb[0] - 2, gb[1] - 2)) & (Pq <= (gb[2] + 2, gb[3] + 2))).all(1)).any(): n += 10
+            return n          # station within 0.3 BU, 10 for one whose box it overlaps or a line or arrowhead within 2 pt of
+        cy["crowded"] = False # its box; 1 for text level with it closer than level (they would read as one line)
         for i, label, kind, at, reach, side, auto in brs:
             ts, shape, coh = geom(i, kind, side)
             def attempt(a_req):
@@ -595,6 +691,8 @@ class _SceneFinish:
                     if (((pts >= (b[0] - pad, b[1] - pad)) & (pts <= (b[2] + pad, b[3] + pad))).all(1)).any(): return 2
                 for Pq in placed_paths:
                     if (((Pq >= (gb[0] - pad, gb[1] - pad)) & (Pq <= (gb[2] + pad, gb[3] + pad))).all(1)).any(): return 2
+                if any(min(_hull_dist(p, H) if H is not None and len(H) >= 3 else box_dist(p, b) for p in pts) < pad
+                       for H, b in zip(hulls, boxes)): return 2      # (or through a station)
                 return 1 if any(j == i and norm(P0 - Pj) < 0.8 * st.bond for j, Pj in placed_junc) else 0
             best = None                               # the requested place, or the nearest one that crosses nothing (failing
             for a_try in [at] + [at + sg * 0.05 * k for k in range(1, 12) for sg in (1, -1)]:   # that, shares a junction at worst)
@@ -603,41 +701,44 @@ class _SceneFinish:
                 if best is None or sev < best[0]: best = (sev, res)
                 if sev == 0: break
             pts, g2, gb, P0 = best[1]
+            if side == "in" and (best[0] or busy(gb, level=1.5 * st.bond)): cy["crowded"] = True    # no clean place inside: a larger cycle
             placed_paths.append(np.asarray(pts)); placed_junc.append((i, P0))
             if kind == "in": out.append(("line", list(pts), st.lw, st.ink, None, "butt"))
             else: out += self._curve_arrow(pts)
             placed_lbl.append(gb); put(g2)
-        def busy(gb):                                         # what a label set here would run into
-            pad = 0.3 * st.bond; n = sum(1 for b in boxes + placed_lbl if sep(gb, b) < pad)
-            for Pq in placed_paths + [C + np.array([dirv(t) for t in ts_]) * R for ts_ in arcs]:
-                if (((Pq >= (gb[0] - 2, gb[1] - 2)) & (Pq <= (gb[2] + 2, gb[3] + 2))).all(1)).any(): n += 1
-            return n
+            if not isinstance(label, Mol): words.append(gb)
         for i, label, at, side in cy.get("steps", []):      # step names beside their arcs, where nothing else stands
-            ts = arcs[i]; best = None                         # (outside first, then inside, unless a side is given)
-            for sd in ([side] if side else ["out", "in"]):
-                for a_ in ([at] if at is not None else [0.5, 0.35, 0.65, 0.25, 0.75, 0.15, 0.85]):
-                    t = ts[int(min(max(a_, 0.0), 1.0) * (len(ts) - 1))]; r = dirv(t) * (1 if sd == "out" else -1)
-                    g2, gb = lab_geo(label, C + dirv(t) * R + r * st.lw / 2, r); n = busy(gb)
-                    if best is None or n < best[0]: best = (n, g2, gb)
-                    if n == 0: break
-                if best[0] == 0: break
-            put(best[1]); placed_lbl.append(best[2])
+            ts = arcs[i]; best = None                         # (outside first, then inside, unless a side is given; farther
+            for d in (0.0, 0.5, 1.0):                         # from the arc only where every place beside it is crossed)
+                for sd in ([side] if side else ["out", "in"]):
+                    for a_ in ([at] if at is not None else [0.5, 0.35, 0.65, 0.25, 0.75, 0.15, 0.85]):
+                        t = ts[int(min(max(a_, 0.0), 1.0) * (len(ts) - 1))]; r = dirv(t) * (1 if sd == "out" else -1)
+                        g2, gb = lab_geo(label, C + dirv(t) * R + r * (st.lw / 2 + d * st.bond), r); n = busy(gb, level=1.5 * st.bond)
+                        if best is None or n < best[0]: best = (n, g2, gb)
+                        if n == 0: break
+                    if best[0] == 0: break
+                if best[0] < 10: break
+            put(best[1]); placed_lbl.append(best[2]); words.append(best[2]); cy["crowded"] |= best[0] > 0 and at is None   # (no clean place: a larger cycle, unless put with at=)
         for i, label, reach, note in cy.get("feeds", []):    # straight arrows into stations from outside
             b = boxes[i]; c = np.array([(b[0] + b[2]) / 2, (b[1] + b[3]) / 2]); u = unit(c - C) if norm(c - C) > 1e-6 else dirv(angs[i])
             ex_ = min((b[2] - b[0]) / 2 / abs(u[0]) if abs(u[0]) > 1e-9 else 1e9, (b[3] - b[1]) / 2 / abs(u[1]) if abs(u[1]) > 1e-9 else 1e9)
-            tip = c + u * (ex_ + 0.2 * st.bond); tail = tip + u * (reach or 1.4) * st.bond
-            out += self._curve_arrow([tail, tip]); put(lab_geo(label, tail, u)[0])
-            gl = lab_geo(label, tail, u)[1]; placed_lbl.append(gl)
-            if note:                                          # its note beside it, on the right (or above) unless that
-                n0 = perp(u); n0 = n0 if (n0[0] > 1e-9 or (abs(n0[0]) <= 1e-9 and n0[1] > 0)) else -n0; best = None   # side
-                for n in (n0, -n0):                                                                                 # is taken
-                    q = (tail + tip) / 2 + n * 0.35 * st.bond
+            tip = c + u * (ex_ + 0.2 * st.bond); L = (reach or 1.4) * st.bond; best = None
+            n0 = perp(u); n0 = n0 if (n0[0] > 1e-9 or (abs(n0[0]) <= 1e-9 and n0[1] > 0)) else -n0
+            for _ in range((100 if reach in (None, 1.4) else 1) if note else 0):   # its note beside it, on the right (or
+                tail = tip + u * L; gl = lab_geo(label, tail, u)[1]   # above) unless that side is taken, the arrow longer
+                for n in (n0, -n0):                                    # while neither side is clear (unless reach= is
+                    q = (tail + tip) / 2 + n * 0.35 * st.bond          # given)
                     g3 = self._rich_geo(note, q[0], q[1], st.tsize, "left" if n[0] > 0.3 else "right" if n[0] < -0.3 else "center",
                                         "bottom" if n[1] > 0.3 else "top" if n[1] < -0.3 else "center")
-                    k = busy(g3["box"])
-                    if best is None or k < best[0]: best = (k, g3)
+                    k = busy(g3["box"], [gl])
+                    if best is None or k < best[0]: best = (k, g3, L)
                     if k == 0: break
-                texts.append({"runs": best[1]["runs"], "color": st.ink, "box": best[1]["box"]}); placed_lbl.append(best[1]["box"])
+                if best[0] == 0: break
+                L += 0.2 * st.bond
+            tail = tip + u * (best[2] if best else L)
+            out += self._curve_arrow([tail, tip]); put(lab_geo(label, tail, u)[0])
+            gl = lab_geo(label, tail, u)[1]; placed_lbl.append(gl)
+            if note: texts.append({"runs": best[1]["runs"], "color": st.ink, "box": best[1]["box"]}); placed_lbl.append(best[1]["box"])
         return out
     def _draw(self, ax, prims, texts, grid=None):
         """grid=(x0, y0, px per pt across, px per pt up) for a bitmap: each run of text starts on a whole pixel, so
@@ -687,6 +788,7 @@ class _SceneFinish:
             for s, x, y, sz, it, bd in t["runs"]:
                 if s.strip():
                     e = self.F.path(s, x, y, sz, it, bd).get_extents(); pts += [np.array([e.x0, e.y0]), np.array([e.x1, e.y1])]
+        if not pts: raise ValueError("the scene is empty: nothing to save (put structures in with row(), flow() or add() first)")
         P = np.array(pts); return (*P.min(0), *P.max(0)), prims, texts
     PAGES = {"A4": (595.276, 841.89), "letter": (612.0, 792.0), "A3": (841.89, 1190.551)}
     def save_pdf(self, path, page="A4", margin_cm=2.0, landscape=False, numbers=True):
@@ -725,9 +827,9 @@ class _SceneFinish:
             if cur and (cur[1] - lo) * s <= ph - 2 * m: cur[0] = lo
             else: cur = [lo, hi]; pages.append(cur)
         n = len(pages); xm = (x0 + x1) / 2
-        with PdfPages(path, metadata={"CreationDate": None, "Producer": "bondline", "Creator": "bondline"}) as pdf:
+        with matplotlib.rc_context(_RC), PdfPages(path, metadata={"CreationDate": None, "Producer": "bondline", "Creator": "bondline"}) as pdf:
             for i, (lo, hi) in enumerate(pages):
-                fig = plt.figure(figsize=(pw / 72, ph / 72)); ax = fig.add_axes([0, 0, 1, 1]); ax.axis("off")
+                fig = _Figure(figsize=(pw / 72, ph / 72)); ax = fig.add_axes([0, 0, 1, 1]); ax.axis("off")
                 top = hi + m / s if n > 1 else (lo + hi) / 2 + ph / (2 * s)    # one page: centred; several: from the top
                 ax.set_xlim(xm - pw / (2 * s), xm + pw / (2 * s)); ax.set_ylim(top - ph / s, top)
                 keep = [o for o in objs if o[1] >= lo - 0.5 and o[0] <= hi + 0.5]
@@ -735,38 +837,49 @@ class _SceneFinish:
                 if numbers and n > 1:
                     g = self._rich_geo(f"{i + 1} / {n}", xm, top - (ph - foot) / s, 8.0 / s)
                     self._draw(ax, [], [{"runs": g["runs"], "color": self.st.ink}])
-                pdf.savefig(fig); plt.close(fig)
+                pdf.savefig(fig)
         return n
     DPI = 1200                    # default PNG resolution at the figure's true size: the line-art standard of ACS
     MAX_PX = 12000                # journals (the strictest major publisher); a huge figure is capped at this long edge
     def save(self, path, dpi=None, pad=4.0, debug=False, px=None):
-        """Render at the fixed scale (1 data unit = 1 pt). Returns (width_pt, height_pt). Never rescale afterwards.
-        A PNG comes out at DPI (1200) pixels per inch of its true size, sharp in print as well as on screen, with the
-        long edge capped at MAX_PX; dpi= sets another resolution, px= an exact long edge in pixels. SVG and PDF are
-        vector and ignore both."""
+        """Render at the fixed scale (1 data unit = 1 pt). Returns (width_pt, height_pt), plain floats to 0.1 pt. Never
+        rescale afterwards.
+        A PNG comes out at DPI (1200) pixels per inch of its true size, rounded up to whole pixels, sharp in print as
+        well as on screen, with the long edge capped at MAX_PX; dpi= sets another resolution, px= an exact long edge in
+        pixels. SVG and PDF are vector and ignore both."""
         (x0, y0, x1, y1), prims, texts = self.bbox()
         x0 -= pad; y0 -= pad; x1 += pad; y1 += pad; w, h = x1 - x0, y1 - y0
         if px is not None: dpi = px * 72.0 / max(w, h) * (1 + 1e-9)        # a hair over, so the edge is exactly px
         elif dpi is None: dpi = min(self.DPI, self.MAX_PX * 72.0 / max(w, h))
-        fig = plt.figure(figsize=(w / 72, h / 72), dpi=dpi); ax = fig.add_axes([0, 0, 1, 1])
-        ax.set_xlim(x0, x1); ax.set_ylim(y0, y1); ax.axis("off")
-        ext = os.path.splitext(str(path))[1].lower()
-        self._draw(ax, prims, texts, grid=(x0, y0, dpi / 72.0, dpi / 72.0) if ext not in (".svg", ".pdf") else None)
-        if debug:
-            for mi, m in enumerate(self.mols):
-                for i, a in enumerate(m.atoms):
-                    p = self.P(a); ax.text(p[0] + 2, p[1] + 2, f"{mi}.{a.name if a.name is not None else i}", fontsize=4.5, color="#1565C0")
-                                                                # vector files carry no date and fixed ids: re-saves are identical
-        kw = {".svg": {"metadata": {"Date": None}}, ".pdf": {"metadata": {"CreationDate": None}}}.get(ext, {})
-        with matplotlib.rc_context({"svg.hashsalt": "bondline"}): fig.savefig(path, dpi=dpi, **kw)
-        plt.close(fig); self._last = (path, dpi, x0, y1)
-        return w, h
+        ext = os.path.splitext(str(path))[1].lower(); W, H = w, h
+        if ext not in (".svg", ".pdf"):                    # a bitmap is whole pixels: the canvas rounded up, the part-pixel
+            W, H = ((math.ceil(v * dpi / 72 - 1e-3) + 1e-6) * 72 / dpi for v in (w, h)); x1, y1 = x0 + W, y0 + H   # white
+        with matplotlib.rc_context(_RC):                  # dashes and svg ids as the engine needs, for this render only
+            fig = _Figure(figsize=(W / 72, H / 72), dpi=dpi); ax = fig.add_axes([0, 0, 1, 1])
+            ax.set_xlim(x0, x1); ax.set_ylim(y0, y1); ax.axis("off")
+            self._draw(ax, prims, texts, grid=(x0, y0, dpi / 72.0, dpi / 72.0) if ext not in (".svg", ".pdf") else None)
+            if debug:
+                for mi, m in enumerate(self.mols):
+                    for i, a in enumerate(m.atoms):
+                        p = self.P(a); ax.text(p[0] + 2, p[1] + 2, f"{mi}.{a.name if a.name is not None else i}", fontsize=4.5, color="#1565C0")
+                                                                    # vector files carry no date and fixed ids: re-saves are identical
+            kw = {".svg": {"metadata": {"Date": None}}, ".pdf": {"metadata": {"CreationDate": None}}}.get(ext, {})
+            fig.savefig(path, dpi=dpi, **kw)
+        self._last = (path, dpi, x0, y1)
+        return round(float(w), 1), round(float(h), 1)      # (not numpy's: the same text on every stack)
 
     # ---------- QA
     def check(self, quiet=False):
         """List drawing problems: bond lengths and angles, clashes and crossings, curly-arrow placement, label and lone-pair
         consistency, stereo depiction and valences. Returns the issues (notes for deliberate geometry are printed apart)."""
         st = self.st; prims_all, texts_all = self._build(); issues = []; notes = []
+        if not prims_all and not any(r[0].strip() for t in texts_all for r in t["runs"]): issues.append("the scene is empty: nothing is drawn")
+        for e in getattr(self, "extras", []):              # an s orbital's electrons on its label's other letters (the H
+            a = e[1]; hs = [h for g in a._g[1:] for h in g["hulls"]] if e[0] == "orbital" and e[2] == "s" and a._g else []   # of OH)
+            D = [p[1] for p in self._orbital_prims(e) if p[0] == "dot" and len(p) == 4] if hs else []
+            if D and _polys_dist(np.array(D, float), np.vstack([np.hstack([h, np.roll(h, -1, axis=0)]) for h in hs]),
+                                 np.cumsum([0] + [len(h) for h in hs[:-1]]).astype(int)).min() < st.lp_r + 0.5:
+                issues.append(f"the electrons of the s orbital on {a} sit on its label's other letters: give the orbital another angle")
         react = set()
         for c in self.curlies:
             for x in (c.src, c.dst):
@@ -788,28 +901,45 @@ class _SceneFinish:
                     if getattr(b, "_smiles", False) and hint:       # (from_smiles's own layout: join() does not apply)
                         hint = ": RDKit's layout of a crowded centre stretched it; pin the atoms round it with xy="
                     issues.append(f"mol{mi}: bond {b.a}-{b.b} length {L:.2f} BU{hint} (flag free=True if intended)")
+                ez = getattr(b, "_ez", None)                       # from_smiles: the SMILES's E/Z (its two atoms trans for E)
+                if ez and b.order == 2 and all(x in m.nbrs(b.a) + m.nbrs(b.b) for x in ez[:2]):
+                    c0, c1 = (cross(b.b.xy - b.a.xy, x.xy - b.a.xy) for x in ez[:2]); tr = ez[2] in ("E", "trans")
+                    if abs(c0) > 1e-6 and abs(c1) > 1e-6 and ((c0 > 0) != (c1 > 0)) != tr:
+                        issues.append(f"mol{mi}: double bond {b.a}={b.b} is drawn {dict(E='Z', Z='E', trans='cis', cis='trans')[ez[2]]}, "
+                                      f"but the SMILES has it {ez[2]}: pin its atoms with xy= so that {ez[0]} and {ez[1]} stand "
+                                      f"{'trans' if tr else 'cis'}")
         allb = [(m, b) for m in self.mols for b in m.bonds]
         vis = []
         for m, b in allb:
             if b.style != "plain" or b.order != 1 or b.free or (b.a.drawn == b.b.drawn): continue
             p, q = b._prims[0][1]; U, L = (b.b, b.a) if b.a.drawn else (b.a, b.b)
-            vis.append((norm(q - p) + self._centred_trim(U, b, unit(self.P(L) - self.P(U))), b))   # (a C=O's near line: not a stub)
+            vis.append((max(0.0, float((q - p) @ unit(self.P(b.b) - self.P(b.a)))) + self._centred_trim(U, b, unit(self.P(L) - self.P(U))), b))
+            # (a C=O's near line: not a stub; a bond cut back past its other end, by an s orbital's sphere, shows none)
         for v, b in vis:
             if v < 0.40 * st.bond:
                 L = b.a if b.a.drawn else b.b
-                sup_only = b._limited and all(s for x in (L._g or []) for h, s in zip(x["hulls"], x["sup"])
-                                              if h is not getattr(L, "_anchor_hull", None))
-                if sup_only:                                   # R² with its bond leaving at 0-57 deg: starts past the ²
+                hs = [(h, s) for x in (L._g or []) for h, s in zip(x["hulls"], x["sup"]) if h is not getattr(L, "_anchor_hull", None)]
+                q = min(map(np.asarray, b._prims[0][1]), key=lambda z: norm(z - self.P(L)))     # the bond's end at the label
+                near = min(hs, key=lambda e: _polys_dist(q[None], np.hstack([e[0], np.roll(e[0], -1, 0)]), [0])[0, 0]) if hs else (0, 1)
+                if b._limited and (all(s for _, s in hs) and label_units(L.label)[0][:2] != "^{" or near[1] and v >= 0.28 * st.bond):   # the letter in its way is a
                     notes.append(f"bond {b.a}-{b.b} shows {v:.1f} pt: it leaves {L} past the superscript, as ChemDraw draws it; "
-                                 "for a longer bond put the numbered group where its bond leaves sideways, up or down")
-                    continue
+                                 "for a longer bond let it meet the label away from the superscript, or up or down")   # superscript: R²
+                    continue                                   # at 0-57 deg; in a label with other letters (¹³CH₃, Pd^II) under 4 pt, a stub
                 issues.append(f"bond {b.a}-{b.b} shows only {v:.1f} pt between labels (stub)" + (
+                    "; its mass number stands up and to the left of the element, in the bond's way: let the bond meet the "
+                    "label from the right or from below (mirror the drawing; from_smiles without align= turns isotope labels clear itself)"
+                    if b._limited and label_units(L.label)[0][:2] == "^{" else
                     "; the label's other characters stand in its way: write the label to read away from the bond" if b._limited else ""))
-        from matplotlib.path import Path as _Pth          # nothing may run through a black arrowhead (cycle arcs, branches)
-        for A in getattr(self, "_arrow_log", []):
+        for m, b in allb:                                  # a bond between bare vertices cut back to a stub (an s orbital's
+            if b.style != "plain" or b.order != 1 or b.a.drawn or b.b.drawn or b.a.hidden or b.b.hidden or not getattr(b, "_prims", None):
+                continue                                   # sphere stops the bonds of its atom)
+            p, q = map(np.asarray, b._prims[0][1][:2]); v = float((q - p) @ unit(self.P(b.b) - self.P(b.a)))
+            if len(b._prims) == 1 and v < 0.40 * st.bond:
+                issues.append(f"bond {b.a}-{b.b} shows only {max(v, 0.0):.1f} pt: something drawn at its end (an s orbital's sphere, a crossing gap) cuts it back")
+        for A in getattr(self, "_arrow_log", []):         # nothing may run through a black arrowhead (cycle arcs, branches)
             if "tip" not in A: continue
             tip, d, h, w, kk = A["tip"], A["d"], A["h"], A["w"], A["k"]; n = perp(d)
-            H = _Pth(np.array([tip, tip - d * h + n * w, tip - d * kk * h, tip - d * h - n * w]))
+            H = _mpath.Path(np.array([tip, tip - d * h + n * w, tip - d * kk * h, tip - d * h - n * w]))
             own = np.asarray(A["shaft"], float)
             for pr in prims_all:
                 if pr[0] != "line": continue
@@ -819,6 +949,24 @@ class _SceneFinish:
                 Q = np.vstack([P[k] + seg[k] * t for k in range(len(seg)) for t in np.linspace(0, 1, max(2, int(Lg[k] / 0.3) + 1))] or [P])
                 if H.contains_points(Q, radius=-(pr[2] / 2 + 0.6)).any() or H.contains_points(Q, radius=(pr[2] / 2 + 0.6)).any():
                     issues.append(f"a line runs into the arrowhead at ({tip[0]:.0f}, {tip[1]:.0f}) pt"); break
+        heads = [np.array([A["tip"], A["tip"] - A["d"] * A["h"] + perp(A["d"]) * A["w"], A["tip"] - A["d"] * A["k"] * A["h"],
+                           A["tip"] - A["d"] * A["h"] - perp(A["d"]) * A["w"]]) for A in getattr(self, "_arrow_log", []) if "tip" in A]
+        for t in texts_all if heads else []:              # nor does text touch one (a step name, a branch label)
+            if t.get("atom") or not t["runs"]: continue
+            hs = []
+            for s_, x, y, sz, it, bd in t["runs"]:
+                for ch in s_:
+                    H = self.F.hull(ch, it, bd)
+                    if H is not None and len(H) >= 3: hs.append(H * sz + (x, y))
+                    x += self.F.adv(ch, sz, it, bd)
+            if not hs: continue
+            allh = np.vstack(hs); E = np.vstack([np.hstack([h, np.roll(h, -1, axis=0)]) for h in hs])
+            s0 = np.cumsum([0] + [len(h) for h in hs[:-1]]).astype(int)
+            for Hd in heads:
+                if (Hd.min(0) > allh.max(0) + 1).any() or (Hd.max(0) < allh.min(0) - 1).any(): continue
+                Q = np.vstack([Hd[k] + (Hd[(k + 1) % 4] - Hd[k]) * u for k in range(4) for u in np.linspace(0, 1, 12)])
+                if _polys_dist(Q, E, s0).min() < 1.0 or _mpath.Path(Hd).contains_points(allh).any():
+                    issues.append(f"the text '{''.join(r[0] for r in t['runs'])}' touches the arrowhead at ({Hd[0][0]:.0f}, {Hd[0][1]:.0f}) pt"); break
         bond_prims = {id(pr) for m, b in allb for pr in b._prims}      # arrows and cycle branches never run through text
         tlines = [pr for pr in prims_all if pr[0] == "line" and id(pr) not in bond_prims]
         if tlines:
@@ -972,8 +1120,6 @@ class _SceneFinish:
                     whole = "".join(x[0] for x in t["runs"])
                     issues.append(f"text '{whole}' has characters the house font cannot draw: " + ", ".join(f"'{c}' (U+{ord(c):04X})" for c in dict.fromkeys(miss))); break
         def ov(b1, b2, pad=0.6): return b1[0] < b2[2] + pad and b2[0] < b1[2] + pad and b1[1] < b2[3] + pad and b2[1] < b1[3] + pad
-        for t1, t2 in itertools.combinations(texts_only, 2):
-            if ov(t1, t2): issues.append(f"texts overlap: '{t1[4]}' / '{t2[4]}'")
         def hulls_of(runs):                                # glyph outlines of laid-out runs (pt)
             out = []
             for s_, x, y, sz, it, bd in runs:
@@ -987,6 +1133,10 @@ class _SceneFinish:
             EA = np.vstack([np.hstack([h, np.roll(h, -1, axis=0)]) for h in A]); sA = np.cumsum([0] + [len(h) for h in A[:-1]]).astype(int)
             EB = np.vstack([np.hstack([h, np.roll(h, -1, axis=0)]) for h in B]); sB = np.cumsum([0] + [len(h) for h in B[:-1]]).astype(int)
             return float(min(_polys_dist(np.vstack(A), EB, sB).min(), _polys_dist(np.vstack(B), EA, sA).min()))
+        inkb = [(lambda H: (*H.min(0), *H.max(0)) if len(H) else t[:4])(np.vstack(hulls_of(t[5]["runs"]) or [np.zeros((0, 2))]))
+                for t in texts_only]                       # texts by their ink, as lines are spaced (a caption under one
+        for (t1, b1), (t2, b2) in itertools.combinations(zip(texts_only, inkb), 2):     # without descenders may carry a
+            if ov(b1, b2): issues.append(f"texts overlap: '{t1[4]}' / '{t2[4]}'")      # superscript 0.2 em below it)
         for it in self.items:                              # a reaction arrow (placed by row() or by hand) runs through no
             if not isinstance(it, RArrow): continue        # atom label, and its outline (an equilibrium arrow's halves)
             g = self._item_geo(it); own = [t_["runs"] for t_ in g["texts"]]; QL, QP = [], []   # through no other text
@@ -1020,34 +1170,58 @@ class _SceneFinish:
                     dmin = float(_segs_dist(np.vstack(H), E).min()) - (st.lw / 2 if kind == "line" else 0.0)
                     if dmin < lim * st.bond / 14.4:
                         issues.append(f"arrow text '{''.join(r[0] for r in t['runs'])}' comes within {dmin:.1f} pt of its arrow")
-        for t in texts_only:
+        for t, ib in zip(texts_only, inkb):
             for bx, a in boxes:
                 if not ov(t, bx): continue                  # boxes are only a first sieve: a minus or a dot is far smaller
                 tg = hulls_of(t[5]["runs"]); lg = [h for g in (a._g or []) for h in g["hulls"]]
                 if gap(tg, lg) < 0.6 * st.bond / 14.4: issues.append(f"text '{t[4]}' overlaps the label of {a}")
-            for m, b in allb:
-                for p0, p1, ex in self._bond_lines(b):
-                    if any(box_dist(p, t[:4]) < 0.6 + ex for p in np.linspace(p0, p1, 14)):
+            H = hulls_of(t[5]["runs"]); EH = np.vstack([np.hstack([h, np.roll(h, -1, axis=0)]) for h in H]) if H else None
+            sH = np.cumsum([0] + [len(h) for h in H[:-1]]).astype(int); ls = []   # the word gaps, line by line: runs
+            em = max((r[3] for r in t[5]["runs"]), default=0)                       # within half an em of the run below
+            for r in sorted(t[5]["runs"], key=lambda r: r[2]):                      # share its line (a script rides there)
+                if ls and r[2] - ls[-1][-1][2] < 0.5 * em: ls[-1].append(r)
+                else: ls.append([r])
+            LB = [(*G.min(0), *G.max(0)) for G in (np.vstack(hulls_of(l) or [np.zeros((0, 2))]) for l in ls) if len(G)]
+            for m, b in allb:                               # (0.6 pt of white from its glyphs' ink: the line box's leading
+                for p0, p1, ex in self._bond_lines(b):      # is white, and so is the corner of a box over Ar^1's A)
+                    if any(box_dist(p, ib) < st.lw / 2 + 0.6 + ex for p in np.linspace(p0, p1, 14)) and \
+                            (EH is None or any(box_dist(p, lb) == 0 for p in np.linspace(p0, p1, 30) for lb in LB) or   # (a word gap)
+                             min(float(_segs_dist(np.vstack(H), np.array([[*p0, *p1]])).min()),
+                                 float(_polys_dist(np.linspace(p0, p1, 30), EH, sH).min())) < st.lw / 2 + 0.6 + ex):
                         issues.append(f"text '{t[4]}' runs into bond {b.a}-{b.b}"); break
         for m in self.mols:
             for a in m.atoms:
                 for nm, t in [("charge", a._chg[2] if a._chg else None), ("radical", a._rad[2] if a._rad else None)] + \
                              [("lone pair", l.angle) for l in a.lps]:
                     if t is not None and self._in_ring(a, t): issues.append(f"{nm} on {a} is drawn inside a ring")
+        onb = set()                                        # (pairs named below: an atom on a bond, and that bond's ends)
         for m in self.mols:                                # a bare vertex drawn on a bond it is not part of (a ring
             if getattr(m, "_newman", None): continue       # swung onto another): it reads as a junction of that bond
             V = [a for a in m.atoms if not a.drawn and not a.hidden and getattr(a, "_tmpl", None) != "chair"]
             if not V: continue
             P = np.array([self.P(a) for a in V]); hit = set()
-            for b in m.bonds:                              # (its lines as drawn: a gap where it passes behind clears it)
-                if b.a.hidden or b.b.hidden: continue
+            for _, b in allb:                              # (its lines as drawn: a gap where it passes behind clears it;
+                if b.a.hidden or b.b.hidden: continue      # any structure's bond: a partner's end on it reads as a branch)
                 for p0, p1, ex in self._bond_lines(b):
                     d_ = p1 - p0; L2 = float(d_ @ d_)
                     if L2 < 1e-9: continue
                     tt = np.clip(((P - p0) @ d_) / L2, 0, 1); D = np.hypot(*(P - (p0 + tt[:, None] * d_)).T) / st.bond
                     for k in np.nonzero(D < 0.15)[0]:
                         if V[k] in (b.a, b.b) or V[k].uid in hit: continue
-                        hit.add(V[k].uid); issues.append(f"{V[k]} lies on bond {b.a}-{b.b} ({D[k]:.2f} BU from it): move one of them")
+                        hit.add(V[k].uid); onb |= {(V[k].uid, b.a.uid), (V[k].uid, b.b.uid)}
+                        issues.append(f"{V[k]} lies on bond {b.a}-{b.b} ({D[k]:.2f} BU from it): move one of them")
+        for m in self.mols:                                # a bond's bare end nearly touching an atom it is not bonded to,
+            if getattr(m, "_newman", None): continue       # nor bonded to one atom with, reads as bonded to it (humulene's
+            A = [a for a in m.atoms if not a.hidden and not getattr(a, "_tmpl", None)]   # methyls in its ring; two ring
+            PA = [self.P(a) for a in A]                    # corners read apart, and a chair, cage or Newman drawn in
+            for (a, pa), (c, pc) in itertools.combinations(zip(A, PA), 2):   # perspective sets atoms close by design;
+                d = norm(pa - pc) / st.bond                # one already named on the other's bond is not named again)
+                if d >= TOUCH or (a.uid, c.uid) in onb or (c.uid, a.uid) in onb: continue
+                na, nc = m.nbrs(a), m.nbrs(c)
+                if not any(len(n) == 1 and not x.drawn for x, n in ((a, na), (c, nc))): continue
+                if c not in na and not any(x in nc for x in na):
+                    issues.append(f"{a} and {c} are not bonded but drawn {d:.2f} BU apart, where they read as touching: "
+                                  f"turn one of their groups away")
         for m, b in allb:
             for bx, a in boxes:
                 if a in (b.a, b.b): continue
@@ -1057,6 +1231,18 @@ class _SceneFinish:
                     hs = [h for g in (a._g or []) for h in g["hulls"]]   # themselves, at least a bond end's own margin
                     if d < 1.0 + ex or (hs and min(_hull_dist(p, h) for p in pts for h in hs) - st.lw / 2 - ex < st.margin):
                         issues.append(f"bond {b.a}-{b.b} runs into label {a}"); break   # (less reads as touching: OTBS|)
+        VV = [V for mv in self.mols for V in mv.atoms if not V.drawn and not V.hidden and mv.nbrs(V)]   # a bare vertex less
+        VP = np.array([self.P(V) for V in VV]).reshape(-1, 2)  # than 1.8 margins from a label it is not bonded to stands
+        for bx, L in boxes:                                    # where a bond to that label would end, and reads as bonded
+            if L.hidden or not len(VP): continue               # to it (a ring's corner over the P of a PPh3; 3 pt is clear)
+            near = np.hypot(np.maximum(np.maximum(bx[0] - VP[:, 0], VP[:, 0] - bx[2]), 0),
+                            np.maximum(np.maximum(bx[1] - VP[:, 1], VP[:, 1] - bx[3]), 0)) < 2 * st.margin + st.lw
+            for k in np.nonzero(near)[0]:
+                if VV[k] in L.mol.nbrs(L): continue
+                d = min(_hull_dist(VP[k], h) for g in L._g for h in g["hulls"]) - st.lw / 2
+                if st.margin <= d < 1.8 * st.margin:
+                    issues.append(f"a bond ends {math.floor(d * 10) / 10:.1f} pt from the label of {L} at {VV[k]}, where it reads as bonded to it "
+                                  f"(keep {1.8 * st.margin:.1f} pt): turn that branch, or move the label")
         for m, b in allb:                                  # a dashed or dotted bond ends where a solid one would at its
             if b.style not in ("dash", "dot"): continue    # own atoms' labels (no dot touching the H of N-H...Cl)
             for a, o in ((b.a, b.b), (b.b, b.a)):
@@ -1079,6 +1265,9 @@ class _SceneFinish:
                                 issues.append(f"mark on {a} touches bond {b.a}-{b.b}")
                     for bx, a2 in boxes:
                         if box_dist(c, bx) < r + 0.3 and a2 is not a: issues.append(f"mark on {a} touches label {a2}")
+                own = [h for g in (a._g or [])[1:] for h in g["hulls"]]    # a charge or radical on its own label's other
+                for c, r in marks[len(a._lp):]:                            # letters (the H of OH2, a stacked Me)
+                    if own and min(_hull_dist(c, h) for h in own) < r + 0.3: issues.append(f"mark on {a} touches its own label's letters")
         for pt in self.pointers:                           # a pointer's arrows run clear of bonds and labels to their target
             g = self._ptr_geo(pt); Q = []
             for pr in g["prims"]:
@@ -1123,7 +1312,7 @@ class _SceneFinish:
                         issues.append(f"the note '{note}' stands over a reaction arrow, where it reads as a condition: declare the "
                                       "pointer before the row() that places its structure, or give it another side")
                 for m in self.mols:
-                    if id(m) not in own and box_gap(nb, self._mol_box(m, curlies=False)) < 0.15 * st.bond:
+                    if id(m) not in own and box_gap(nb, self._mol_box(m, curlies=False, prep=False)) < 0.15 * st.bond:
                         issues.append(f"the note '{note}' runs into another structure ({m.atoms[0]}...): give it another side")
         clear = self.TEXT_CLEAR * st.bond / 14.4           # free text keeps a third of a bond from structures it is not
         def mol_ink(m):                                    # part of (a note under the F of a neighbour's aryl reads as
@@ -1154,10 +1343,32 @@ class _SceneFinish:
                                     "caption", cp[1])                                              # it is not under; free
             elif t.get("free") is not None and t["free"].strip() not in ("+", "⊕", "⊖"):            # text (not a + between
                 near(t["runs"], set(), "text", t["free"])                                          # structures): of all
+        for cp in self.captions:                           # a caption declared after the row() that places its structures
+            if cp[4] is None or cp[4] != cp[3]: continue   # stands on the row's line unspaced: named where it comes closer
+            own = {id(m) for m in self._cmem(cp)}; mine = [t for t in texts_only if t[5].get("cap") is cp]   # than the row
+            if any(min(t[3], u[3]) > max(t[1], u[1]) and max(u[0] - t[2], t[0] - u[2]) < self.CAP_SEP * st.bond   # keeps
+                   for t in mine for u in texts_only if u[5].get("cap") is not cp) or \
+                    any(box_gap(t[:4], mbox[id(m)]) < 0.4 * st.bond for t in mine for m in self.mols if id(m) not in own):
+                issues.append(f"the caption '{mine[0][4]}' is declared after the row() that places its structure, so the row "
+                              "did not space it: declare captions before row()")
+        self._drawn = True                                 # frames round items (measured as drawn): apart, as a row laid
+        try: frs = [(ex, np.array(self._frame_prims(ex, [])[0][1])) for ex in self.extras if ex[0] == "frame" and ex[1]]
+        finally: self._drawn = False                       # out under a framed one keeps them when they are declared by
+        nm = lambda e: f"frame {e[3]}" if e[3] else "a frame"                                   # then, or nested
+        rw = lambda e: {getattr(self, "_inrow", {}).get(id(o)) for i in e[1] if not isinstance(i, str)
+                        for o in (i.mols if isinstance(i, Group) else [i])} - {None}
+        for (e1, P1), (e2, P2) in itertools.combinations(frs, 2):
+            b1, b2 = (*P1.min(0), *P1.max(0)), (*P2.min(0), *P2.max(0))
+            if any(o[0] <= i[0] and o[1] <= i[1] and i[2] <= o[2] and i[3] <= o[3] for o, i in ((b1, b2), (b2, b1))): continue
+            if box_gap(b1, b2) < 0.4 * st.bond:
+                issues.append(f"{nm(e1)} and {nm(e2)} come within {max(box_gap(b1, b2), 0):.1f} pt of each other: " + (
+                    "side by side in one row, they need a wider gap=" if rw(e1) & rw(e2) else
+                    "declare a frame before the row() that lays out its items (frame(items), then row(items, under=...); "
+                    "for flow() rows, frame the rows it returned, then call flow() again on the same list)"))
         issues += self._arrow_issues(); notes += self._arrow_notes
         issues += self._head_issues()
         issues += self._fragment_issues()
-        metals = set("Li Na K Mg Ca B Al Ti V Cr Mn Fe Co Ni Cu Zn Ru Rh Pd Ag Ir Pt Au Hg Tc Re Os Mo W Sn M L".split())
+        metals = METALS | {"Tc", "L"}                     # (the one metal list: a ZrCl4 or a cis-ScCl2 is a metal centre too)
         for m in self.mols:
             for a in m.atoms:
                 el = re.sub(r"[^A-Za-z].*", "", label_units(a.label)[0]) if a.drawn else "C"
@@ -1178,18 +1389,32 @@ class _SceneFinish:
                 close = [g for i, g in enumerate(gaps) if g < (30 if tsb[i] and tsb[(i + 1) % len(ds)] else 55)]   # bonds
                 # at one atom: the rings' polygons set the gaps, 36 deg in an angular triquinane)
                 if close: issues.append(f"bonds at {a} only {min(close):.0f} deg apart")   # a 3- or 4-ring: 30 deg will do
-                inring = any(m.ring_of(b) for b in m.bonds if a in (b.a, b.b))
-                if m._lopsided(a):
-                    gs = sorted(gaps); shape = "make a T" if gs[0] >= 80 and gs[2] <= 190 else "are spread unevenly"
-                    issues.append(f"the three bonds at {a} {shape} ({', '.join(f'{g:.0f}' for g in gs)} deg): draw a three-bond "
-                                  f"centre with its bonds 120 deg apart (release() redraws a centre it leaves like this)")
+                inring = any(m.ring_of(b, 12) for b in m.bonds if a in (b.a, b.b))     # (a medium ring's too: humulene)
+                lop = m._lopsided(a)                       # a T; or any three plain bonds off 120 by more than 15 deg (a C=O
+                uneven = not (lop or inring or a.lps) and len(nb) == 3 and m._elem(a) in m.TRIG and not all(   # at 90/135/
+                    105 <= g <= 135 for g in gaps) and all(m.find(a, n).style == "plain" for n in nb) and not any(   # 135; not
+                    e[0] == "orbital" and e[1] is a for e in self.extras) and not any(   # a centre drawn with its lone pair,
+                    m.ring_of(m.find(a, n), len(m.atoms)) for n in nb)     # four ways round, nor a macrocycle's corner)
+                if lop or uneven:
+                    gs = sorted(gaps); shape = "make a T" if lop and gs[0] >= 80 and gs[2] <= 190 else "are spread unevenly"
+                    hint = ""
+                    if lop:                                # (an H it had in another step of this Scene bonded to a
+                        hs = {h.uid for m2 in self.mols if m2 is not m for a2 in m2.atoms if a2.uid == a.uid   # partner
+                              for h in m2.nbrs(a2) if m2._elem(h) == "H"} - {n.uid for n in nb}   # there: unbond()+
+                        gone = any(x.uid in hs and any(n.uid != a.uid for n in m2.nbrs(x))       # join() and transfer()
+                                   for m2 in self.mols for x in m2.atoms)                        # leave the centre as drawn)
+                        hint = (" (its H went to a partner: in that step, m.merge(m.release(H, centre)) then m.join(partner, "
+                                "H) redraws the centre)" if gone else " (release() redraws a centre it leaves like this)")
+                    (notes if uneven and gs[0] >= 95 and gs[2] <= 145 and (near_react(a) or getattr(a, "deliberate", False))
+                     else issues).append(f"the three bonds at {a} {shape} ({', '.join(f'{g:.0f}' for g in gs)} deg): draw a "
+                                         f"three-bond centre with its bonds 120 deg apart" + hint)
                 if len(nb) == 2 and not inring and not any(e[0] == "orbital" and e[1] is a for e in self.extras):
                     # (an orbital picture's frame is in perspective: R2C: as 60 deg)
                     th = min(gaps); bs_ = [m.find(a, n) for n in nbs]; bo_ = sorted(b_.order for b_ in bs_)
                     if all(b_.style in ("plain", "bold") for b_ in bs_) and (bo_ == [2, 2] or bo_[-1] == 3) and th < 172:
                         issues.append(f"{a} has {'a triple bond' if bo_[-1] == 3 else 'two double bonds'}: an sp centre is "
                                       f"straight (180 deg), drawn at {th:.0f} deg; turn one side through to 180 (swing())")
-                    elif not (110 <= th <= 130 or th >= 172):
+                    elif not (110 <= th <= 130 or th >= 172 or any(m.ring_of(b_, len(m.atoms)) for b_ in bs_)):   # (or a macrocycle's)
                         (notes if (100 <= th <= 140 and near_react(a)) else issues).append(f"bond angle at {a} is {th:.0f} deg (use 120 or 180)")
         for m in self.mols:
             for a in m.atoms:
@@ -1227,6 +1452,8 @@ class _SceneFinish:
                         issues.append(f"stereo at {a}: two {sb[0].style}s drawn opposite each other")
                 for b in sb:
                     if getattr(b.a, "_tmpl", None) == "cage" and getattr(b.b, "_tmpl", None) == "cage": continue
+                    if not m.ring_of(b) and all(m.ring_of(x) for x in m.bonds if b.a in (x.a, x.b) and x is not b): continue
+                                                    # (a ring atom's one bond out: a steroid's C17 side chain)
                     if len(m.nbrs(b.b)) >= 3 and any(x.a is b.b and x.style in ("wedge", "hash") for x in m.bonds):
                         notes.append(f"{b.style} {b.a}-{b.b} joins two stereocentres (IUPAC prefers wedges on exocyclic bonds)")
             orb = {id(e[1]) for e in getattr(self, "extras", []) if e[0] == "orbital"}
@@ -1237,10 +1464,27 @@ class _SceneFinish:
                                                                                # cage's front edge, drawn as a wedge: depth
                 if b.style in ("wedge", "hash") and len(m.nbrs(b.a)) < 3 and not (b.a.drawn and re.sub(r"[^A-Za-z].*", "", label_units(b.a.label)[0]) in metals):
                     issues.append(f"{b.style} {b.a}-{b.b} starts at {b.a}, which is not a stereocentre (narrow end goes on the stereocentre)")
+        for m in self.mols:                                # a substituent inside its own ring; a cumulated C=C=C in a small one
+            if getattr(m, "_newman", None): continue
+            for a in m.atoms:
+                if a.hidden or getattr(a, "_tmpl", None): continue
+                rs = [r for r in (m.ring_of(m.find(a, n)) for n in m.nbrs(a)) if r]
+                for x in m.nbrs(a):
+                    if x.hidden or getattr(x, "_tmpl", None) or m.find(a, x).style != "plain" or m.ring_of(m.find(a, x), 12):
+                        continue                           # (a steroid's fusion H on a short wedge or hash stands in a ring)
+                    r = next((r for r in rs if x not in r and _mpath.Path([y.xy for y in r]).contains_point(x.xy)), None)
+                    if r: issues.append(f"{x} on {a} is drawn inside its own {len(r)}-membered ring: put it outside")
+                db = [b for b in m.bonds if a in (b.a, b.b) and b.order == 2 and b.style in ("plain", "bold") and m.ring_of(b)]
+                if len(db) >= 2:
+                    n_ = min(len(m.ring_of(b)) for b in db)
+                    (notes if getattr(a, "deliberate", False) else issues).append(
+                        f"{a} has two double bonds in a {n_}-membered ring: a cumulated diene (C=C=C) cannot bend into a "
+                        f"ring this small; check the bond orders (deliberate=True on the atom for a strained cyclic allene)")
         for m in self.mols:
             for h in m.atoms:
                 if h.label != "H" or len(m.nbrs(h)) != 1: continue
-                x = m.nbrs(h)[0]; others = [n for n in m.nbrs(x) if n is not h]
+                x = m.nbrs(h)[0]; others = [n for n in m.nbrs(x) + m.nbrs(getattr(x, "_newman_pair", x)) if n is not h]   # (a
+                # Newman projection's other carbon too: its groups stand beside these by design, eclipsed)
                 near = [y for y in m.atoms if y is not h and y is not x and y not in m.nbrs(h) and not y.hidden   # (its own structure:
                         and y not in others and norm(y.xy - h.xy) < 0.85              # a neighbour in the row is spacing)
                         and not (isinstance(y, Atom) and y.label == "H")]
@@ -1251,13 +1495,15 @@ class _SceneFinish:
             here = {id(y) for c in self.curlies for x in (c.src, c.dst) for y in self._xatoms(x)}
             anywhere = {y.uid for c in self.curlies for x in (c.src, c.dst) for y in self._xatoms(x)}
             for m in self.mols:
-                stepm = any(id(a) in here for a in m.atoms)
+                stepm = any(id(a) in here for a in m.atoms); tid = None
                 for X in m.atoms:
                     if not X.drawn or X.hidden or re.search(r"[_^<]", X.label): continue
-                    if re.sub(r"\d+'*$", "", label_units(X.label)[0]) not in ("O", "N", "S", "P", "Se"): continue
+                    if label_units(X.label)[0] not in ("O", "N", "S", "P", "Se"): continue   # (N3 is no single atom)
                     hs = [h for h in m.nbrs(X) if h.label == "H" and len(m.nbrs(h)) == 1]
                     if not hs or any(id(h) in here for h in hs) or getattr(X, "deliberate", False) or any(getattr(h, "deliberate", False) for h in hs): continue
                     if stepm and any(h.uid in anywhere for h in hs): continue        # the H is used in another step
+                    if tid is None: c = m.copy(keep_lps=True).tidy(); tid = {a.uid: len(c.nbrs(a)) for a in c.atoms}
+                    if tid.get(X.uid) == len(m.nbrs(X)): continue          # only where tidy() folds it (not HO-H+ ...)
                     notes.append(f"explicit H on {X!r} with no arrow on it: fold it into the label (Mol.tidy()) unless it is shown on purpose")
         val = {"C": 4, "N": 3, "O": 2, "S": 2, "B": 3, "Al": 3, "F": 1, "Cl": 1, "Br": 1, "I": 1, "H": 1, "P": 3}
         VE = {"C": 4, "N": 5, "O": 6, "S": 6, "B": 3, "Al": 3, "F": 7, "Cl": 7, "Br": 7, "I": 7, "P": 5}   # valence electrons
@@ -1269,7 +1515,7 @@ class _SceneFinish:
             n = 0
             for k, x in enumerate(units):
                 if k == 0: continue
-                mm = re.fullmatch(r"(H|(?:tert|sec|iso|t|i|n|s|c)?(?:%s)|R|R'|X|F|Cl|Br|I)(\d*)" % "|".join(ABBR), x)
+                mm = re.fullmatch(r"(H|(?:tert|sec|iso|t|i|n|s|c)?(?:%s)|R|R'|X|F|Cl|Br|I)(\d*)" % _ABBR_RE, x)
                 if not mm: return None
                 n += 1 if r_ident(units, k, bo, onium) else int(mm.group(2) or 1)
             return n
@@ -1308,6 +1554,8 @@ class _SceneFinish:
                                else -abs(a.charge)) - (1 if a.radical else 0)   # R2Cl+ two bonds, BH4- and AlCl4- four
                 if el == "C": v -= 2 * max(0, len(a.lps) + bool(getattr(a, "ambi", False)) - (1 if a.charge < 0 else 0))   # a
                                                                        # carbene's pair (:CH2, :CCl2, or its + -)
+                xn = 2 * max(0, len(a.lps) - 1 + a.charge) if el in ("N", "P") else 0   # a nitrene's pair (R-N with two;
+                if xn and bo + hs == v - xn: v -= xn                                   # a stray pair is the pair check's)
                 plain = not any(b.style in ("dative", "dash", "dot", "partial") for b in m.bonds if a in (b.a, b.b)) and id(a) not in orb
                 if a.drawn and a.lps and el in VE and plain:   # the drawn pairs fit the electrons left by bonds and charge
                     room = VE[el] - a.charge - (1 if a.radical else 0) - (bo + hs)
@@ -1345,7 +1593,6 @@ class _SceneFinish:
         if not quiet:
             print("check: OK" if not issues else "check:\n  " + "\n  ".join(dict.fromkeys(issues)))
             if notes: print("notes (deliberate near reacting centres? confirm):\n  " + "\n  ".join(dict.fromkeys(notes)))
-        self._notes = list(dict.fromkeys(notes))
         return list(dict.fromkeys(issues))
     def balance(self, before, after, quiet=False):
         """Mass balance between two steps (each a Mol or list of Mols): the atoms gained and lost as Hill formulas, and
@@ -1377,6 +1624,11 @@ class _SceneFinish:
             return False
         arrows = [c for c in self.curlies if inb(c.src) and inb(c.dst)]
         dN, dE, issues = {}, {}, []
+        free = lambda x: not (isinstance(x, (LP, Atom, Mid)) or isinstance(x, (tuple, list)) and any(isinstance(y, Atom) for y in x))
+        end = lambda x: f"({float(x[0]):g}, {float(x[1]):g})" if free(x) else repr(x)
+        for c in self.curlies:                     # an arrow with a free end (a point) moves no electrons: say it went unchecked
+            if (free(c.src) and inb(c.dst)) or (inb(c.src) and free(c.dst)):
+                issues.append(f"arrow {end(c.src)} -> {end(c.dst)} has a free end (a point): it moves no electrons, so it was not checked")
         key = lambda x, y: frozenset((x.uid, y.uid))
         def addN(a, v): dN[a.uid] = dN.get(a.uid, 0) + v
         def addE(x, y, v): dE[key(x, y)] = dE.get(key(x, y), 0) + v
@@ -1384,6 +1636,7 @@ class _SceneFinish:
         for c in arrows: hit[id(c)] = {y.uid for y in self._hit(c)}
         for c in arrows:
             n = 2 if c.kind == "full" else 1; s, d = c.src, c.dst; srcatoms = []
+            if isinstance(s, Mid): s = (s.a, s.b)              # a bond's electrons, the arrow drawn from its middle
             if isinstance(s, LP):
                 if c.kind == "fish": issues.append(f"fishhook from a lone pair on {s.atom}: use a full arrow")
                 addN(s.atom, -n); srcatoms = [s.atom]
@@ -1399,20 +1652,44 @@ class _SceneFinish:
                 elif isinstance(s, (tuple, list)):
                     # a bond's electrons onto an atom bonded to one of its ends: a 1,2-shift, the group at the other end moving
                     # with them (C2-R onto C1+ makes R-C1); if another arrow takes that group (a base removing the H), they
-                    # stay behind and make the double bond instead (E1). Otherwise the nearer atom bonds to d (a pi bond
-                    # attacking an electrophile).
+                    # stay behind and make the double bond instead (E1). Otherwise the end the next step bonds to d (a pi
+                    # bond attacking an electrophile), or if that does not tell, the nearer one (distances mean nothing
+                    # across items, and can mislead inside one: the Breslow C2=Ca onto PhCHO).
                     others = set().union(*[hit[id(x)] for x in arrows if x is not c])
                     e = self._shift_end(s, d); w = self._migrant(s, d, others) or (e[0] if e else None)
-                    if w is None and d.mol is not s[0].mol:  # an atom in another item: distances mean nothing across
+                    if w is None:
                         X = [z for z in s if z.uid in aatoms and d.uid in aatoms and aatoms[z.uid].mol is aatoms[d.uid].mol
-                             and aatoms[z.uid].mol.find(aatoms[z.uid], aatoms[d.uid]) is not None]   # items, so the end the
-                        w = X[0] if len(X) == 1 else None                                        # next step bonds to it
+                             and aatoms[z.uid].mol.find(aatoms[z.uid], aatoms[d.uid]) is not None]
+                        w = X[0] if len(X) == 1 else None
                     w = w or min(s, key=lambda z: norm(z.xy - d.xy)); addE(w, d, n)
                 else: addE(srcatoms[0], d, n)
             elif isinstance(d, Mid): addE(d.a, d.b, n)
             elif isinstance(d, (tuple, list)): addE(d[0], d[1], n)
         bo = lambda m, x, y: (lambda b: 0 if b is None or b.style in ("dot",) else (0.5 if b.style == "dash" else b.order))(m.find(x, y))
         common = [u for u in batoms if u in aatoms]
+        used = {a.uid: a for c in arrows for x in (c.src, c.dst) for a in self._xatoms(x)}
+        gone = [a for u, a in used.items() if u not in aatoms]          # (a by-product left out is balance()'s to weigh)
+        fq = lambda m: (sorted(formula(m)[0].items()), formula(m)[1])
+        spare = [fq(b) for b in B if b.atoms and not any(a.uid in aatoms for a in b.atoms)]   # (a spectator made afresh in
+        fresh = []                                                                            # both steps is not the
+        for m in A:                                                                           # by-product: one for one)
+            if not m.atoms or any(a.uid in batoms for a in m.atoms): continue
+            if fq(m) in spare: spare.remove(fq(m))
+            else: fresh.append(m)
+        if not common:
+            same = sorted(formula(B)[0].items()) == sorted(formula(A)[0].items()) and formula(B)[1] == formula(A)[1]
+            issues.append("the steps share no atoms (the next one is not built from this one with copy()): nothing was compared"
+                          + ("; they have the same atoms: make the next one with copy() of this one and change "
+                             "its bonds and charges" if same else ""))
+        elif used and len(gone) == len(used):
+            issues.append("no atom the arrows use is in the next step (build it with copy(), and split() a by-product off): "
+                          "the arrows were not checked")
+        elif gone and fresh and all(formula(fresh)[0].get(Mol._elem(a), 0) for a in gone):   # a by-product drawn afresh
+            fq = [formula(m) for m in fresh]
+            issues.append(f"{', '.join(map(repr, gone))} of the arrows {'is' if len(gone) == 1 else 'are'} not in the next step, "
+                          f"whose {', '.join(hill(f) + ('+' * q if q > 0 else '-' * -q) for f, q in fq)} "
+                          f"{'is' if len(fq) == 1 else 'are'} made afresh: split() "
+                          "the by-product off a copy() so it is compared (or leave it out: balance() weighs it)")
         for u, v in itertools.combinations(common, 2):
             x, y = batoms[u], batoms[v]
             if x.mol is not y.mol and (x.mol.find(x, y) is None): before_o = 0
@@ -1423,10 +1700,18 @@ class _SceneFinish:
             after_o = bo(X.mol, X, Y) if X.mol is Y.mol else 0
             if abs(pred - after_o) > 1e-6 and not (before_o % 1 or after_o % 1):
                 issues.append(f"bond {x}-{y}: arrows give order {pred:g}, next step shows {after_o:g}")
+        def share(u, k, v):           # u's share of the v electrons arrows moved into bond k: half, but a dative bond's
+            w = next(iter(k - {u}), u)    # (in either step) are all its donor's, so lp -> acceptor drawn as a dative bond
+            def part(x, y, e):            # changes no charge (join(donor, acceptor, style="dative"): Et3N->BF3)
+                b = x.mol.find(x, y) if y is not None and x.mol is y.mol else None
+                return e / 2 if b is None or b.style != "dative" else (e if b.a is x else 0)
+            x, y, X, Y = batoms[u], batoms.get(w), aatoms[u], aatoms.get(w)
+            e0 = 2 * bo(x.mol, x, y) if y is not None and x.mol is y.mol else 0
+            return part(X, Y, e0 + v) - part(x, y, e0)
         for u in common:
             x, X = batoms[u], aatoms[u]
-            eb = sum(v for k, v in dE.items() if u in k)
-            dfc = -dN.get(u, 0) - eb / 2
+            eb = sum(share(u, k, v) for k, v in dE.items() if u in k)
+            dfc = -dN.get(u, 0) - eb
             if abs(x.charge + dfc - X.charge) > 1e-6:
                 issues.append(f"charge on {x}: arrows give {x.charge + dfc:+g}, next step shows {X.charge:+d}")
             rad = bool(x.radical) ^ bool(dN.get(u, 0) % 2)
@@ -1444,6 +1729,7 @@ class _SceneFinish:
         def mols(s): return s if isinstance(s, (list, tuple)) else [s]
         for i in range(len(steps) - 1):
             A, B = atoms(steps[i]), atoms(steps[i + 1]); common = [u for u in A if u in B]
+            if not common: out.append(f"step {i + 1}->{i + 2}: the steps share no atoms (build each step from the last with copy())")
             if len(common) < 2: continue
             by = {}; moved = set().union(*[getattr(m, "_moved", set()) for m in mols(steps[i]) + mols(steps[i + 1])])
             for u in common:
@@ -1459,10 +1745,12 @@ class _SceneFinish:
         """Close-up sheet of every molecule and every curly arrow, for the mandatory visual check."""
         return self.zoom(out, dpi, mols=True)
     def zoom(self, out="zoom.png", dpi=900, pad=10.0, mols=False):
-        """Contact sheet of close-ups of every curly arrow (and with mols=True every molecule) for visual QA."""
+        """Contact sheet of close-ups of every curly arrow (and with mols=True every molecule) for visual QA; the whole
+        figure, saved beside it as <name>_full.png, is the sheet when there is nothing to zoom into. Returns out."""
         from PIL import Image, ImageDraw
-        tmp = out.replace(".png", "_full.png"); self.save(tmp, dpi=dpi); _, _, X0, Y1 = self._last
-        im = Image.open(tmp); s = dpi / 72; tiles = []
+        root, ext = os.path.splitext(out); tmp = root + "_full.png"; self.save(tmp, dpi=dpi); _, _, X0, Y1 = self._last
+        im = Image.open(tmp).convert("RGBA"); s = dpi / 72; tiles = []    # (a close-up reaching past the figure's edge:
+                                                                          # transparent there, so the sheet stays white)
         if mols:
             for mi, m in enumerate(self.mols):
                 x0, y0, x1, y1 = self._mol_box(m, curlies=False, prep=False); x0 -= pad; y0 -= pad; x1 += pad; y1 += pad
@@ -1472,12 +1760,13 @@ class _SceneFinish:
             P = np.vstack([c._pts, c._head, c._ctrl]); x0, y0 = P.min(0) - pad; x1, y1 = P.max(0) + pad
             t = im.crop((int((x0 - X0) * s), int((Y1 - y1) * s), int((x1 - X0) * s), int((Y1 - y0) * s)))
             t.thumbnail((520, 520)); tiles.append((f"#{i}", t))
-        if not tiles: return tmp
-        W = 540; cols = 3; rows = (len(tiles) + cols - 1) // cols
-        sheet = Image.new("RGB", (W * cols, 560 * rows), "white"); d = ImageDraw.Draw(sheet)
-        for k, (lab, t) in enumerate(tiles):
-            x, y = (k % cols) * W + 10, (k // cols) * 560 + 30; sheet.paste(t, (x, y)); d.text((x, y - 22), lab, fill="blue")
-        sheet.save(out); return out
+        if not tiles: sheet = Image.new("RGB", im.size, "white"); sheet.paste(im, (0, 0), im)
+        else:
+            W = 540; cols = 3; rows = (len(tiles) + cols - 1) // cols
+            sheet = Image.new("RGB", (W * cols, 560 * rows), "white"); d = ImageDraw.Draw(sheet)
+            for k, (lab, t) in enumerate(tiles):
+                x, y = (k % cols) * W + 10, (k // cols) * 560 + 30; sheet.paste(t, (x, y), t); d.text((x, y - 22), lab, fill="blue")
+        sheet.save(out, None if ext else "PNG"); return out
 
 
 def side_by_side(original, drawn, out="compare.png", crop=None, height=1000, gap=40):

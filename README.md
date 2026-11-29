@@ -46,7 +46,7 @@ Once it's installed, just ask:
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/montybwolfe/bondline/main/docs/images/synthesis-dark.png">
-    <img src="https://raw.githubusercontent.com/montybwolfe/bondline/main/docs/images/synthesis.png" alt="Takasago synthesis of (−)-menthol" width="78%">
+    <img src="https://raw.githubusercontent.com/montybwolfe/bondline/main/docs/images/synthesis.png" alt="Takasago synthesis of (−)-menthol" width="81%">
   </picture>
 </p>
 
@@ -64,7 +64,7 @@ Once it's installed, just ask:
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/montybwolfe/bondline/main/docs/images/cycle-dark.png">
-    <img src="https://raw.githubusercontent.com/montybwolfe/bondline/main/docs/images/cycle.png" alt="Suzuki coupling of 4-bromoanisole and phenylboronic acid, catalysed by Pd(PPh3)2, each PPh3 drawn in full" width="68%">
+    <img src="https://raw.githubusercontent.com/montybwolfe/bondline/main/docs/images/cycle.png" alt="Suzuki coupling of 4-bromoanisole and phenylboronic acid, catalysed by Pd(PPh3)2, each PPh3 drawn in full" width="69%">
   </picture>
 </p>
 
@@ -83,7 +83,9 @@ Each of these is a short Python script, and they're all in [docs/showcase](https
 
 ### claude.ai and the desktop app
 
-Download `bondline-<version>.zip` from [Releases](https://github.com/montybwolfe/bondline/releases). Then open the Plugins page (claude.ai/customize/plugins), choose Add › Upload plugin and pick the zip. Uploading a newer zip replaces the version you have.
+On the Plugins page (claude.ai/plugins), choose Add › Add marketplace, enter `montybwolfe/bondline` and add bondline. With Sync automatically turned on, you'll get new releases as they come out. It works in Cowork too, and in Claude Code when you're signed in with the same account.
+
+If your organisation doesn't let you add marketplaces, or you'd rather stay on one version, download `bondline-<version>.zip` from [Releases](https://github.com/montybwolfe/bondline/releases) and use Add › Upload plugin instead. Uploaded copies don't update, so you'll need to upload each new zip yourself.
 
 ### Claude Code
 

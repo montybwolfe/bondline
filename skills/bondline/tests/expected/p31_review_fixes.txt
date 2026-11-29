@@ -1,4 +1,4 @@
-(np.float64(151.61373192865764), np.float64(88.5590605423595))
+(151.6, 88.6)
 check: OK
 terminal dot: off the vertex by 1.0 x half the line spacing, at 90 deg to the bond
 ring/chain vertex dot stays on the vertex: True

@@ -1,0 +1,86 @@
+== attach() at a fusion atom points outside both rings (24 orientations, both fusion atoms)
+6/6: fusion H outside both rings: True
+7/5: fusion H outside both rings: True
+8/6: fusion H outside both rings: True
+9/4: fusion H outside both rings: True
+10/6: fusion H outside both rings: True
+12/6: fusion H outside both rings: True
+== join() at a ring carbonyl carbon: a gem pair about the exterior bisector, outside the ring
+rot 0: O and CN off the bisector [-30, 30], CN outside the ring: True
+rot 30: O and CN off the bisector [-30, 30], CN outside the ring: True
+rot 90: O and CN off the bisector [-30, 30], CN outside the ring: True
+the ring ketone moving (its partner is bigger): O and aryl off the bisector [-30, 30]
+acetone moving onto naphthyl: a cross at its carbon as when it stays, gaps [90, 90, 90, 90]
+transfer() of H to a ring ketone carbon, rot 0: O and H off the bisector [-30, 30]
+transfer() of H to a ring ketone carbon, rot 90: O and H off the bisector [-30, 30]
+transfer() of H to acetone's carbon: a cross, gaps [90, 90, 90, 90]
+(475.8, 65.8)
+check: OK
+== losing one of a chain gem pair puts the other back on the bisector (120 deg apart)
+tBu cation after release(): [120, 120, 120]
+chain gem pair after unbond(): [120, 120, 120]
+chain gem pair after tidy(carbon=True): [120, 120, 120]
+ring gem pair after tidy(carbon=True): Me off the bisector 0
+from_smiles() ring gem pair (3-, 6-, 8-ring) after release(): Me off the bisector [0, 0, 0]
+the same with an atom in the way on the bisector: Me stays off it 42
+a floating R on an aryl that attach() swings into a gem pair, or unbond() onto the bisector, stays on its ring: [1.77, 1.77]
+(127.3, 80.7)
+check: OK
+ring N-H folded by tidy(): NH Me off the bisector 0
+Et3N-H drawn as a cross by join(), folded by tidy(): NH [120, 120, 120]
+a wedge moved within a chain gem pair (from_smiles like=) leaves the pair: [60, 120, 210, 330]
+from_smiles(like=) of a hand-built cyclopropane gem pair, its marks re-pointed, keeps the pair: [60, 120, 240, 300] ['hash', 'plain', 'plain', 'wedge']
+== sp centres from attach(), chain() and join() are straight
+nitrile: angles at sp centres [180]
+alkyne: angles at sp centres [180, 180]
+allene: angles at sp centres [180]
+chain() alkyne: angles at sp centres [180, 180]
+join() of cyanide: angles at sp centres [180]
+join(order=3): angles at sp centres [180, 180]
+O=S=O stays bent: 120
+join() onto N#O+ and ArN#N+ (the step makes them N=O, N=N) stays bent at that N: 120 120
+still straight: isocyanide C- joined, I+-C#C, Cu+-N#C, Ritter N: 180 180 180 180 | benzene joined to H-C#O+ bends at the C: 120
+(505.9, 63.5)
+check: OK
+== ring_fuse() on a ring bond whose atoms both carry a substituent goes outside that ring
+3-ring: new atoms outside the old ring: True
+4-ring: new atoms outside the old ring: True
+5-ring: new atoms outside the old ring: True
+6-ring: new atoms outside the old ring: True
+epoxide on a 9-, 10- and 12-ring: outside the ring: [True, True, True]
+(56.3, 55.3)
+check: OK
+== kekule=True: an odd ring leaves one atom (its heteroatom) without a double bond; no atom gets two
+ring(3), ring(5), ring(7): most double bonds at one atom: [1, 1, 1]
+ring(5) with O at i = 0..4: double bonds on it [0, 0, 0, 0, 0]
+ring(5) with NH at i = 0..4: double bonds on it [0, 0, 0, 0, 0]
+ring(5) with S at i = 0..4: double bonds on it [0, 0, 0, 0, 0]
+imidazole: N=C-NH-C=C-
+ring_fuse tetralin: new ring C-C=C-C=C-C=, most double bonds at one atom 1
+ring_fuse indene: new ring C-C=C-C-C=, most double bonds at one atom 1
+ring_fuse indole: new ring C-NH-C=C-C=, most double bonds at one atom 1
+ring_fuse benzofuran: new ring C-C=C-O-C=, most double bonds at one atom 1
+ring_fuse tetrahydrobenzofuran: new ring C-O-C=C-C=, most double bonds at one atom 1
+ring_out(5) N-linked: N-C=C-C=C-  ring_at(5) spiro: C-C=C-C=C-
+(427.8, 60.1)
+check: OK
+ring_at(6) at a cyclohexane carbon (no room at the spiro centre): C-C-C=C-C=C- bonds at the spiro C 4
+ring_out(5) N-linked with O at 2 (its outside bond counted): N-C-O-C=C- bonds at N 3
+ring(5) with N at 2, then N-Me (the N left out of the double bonds): C=C-N-C=C- bonds at N 3
+ring_fuse(5) with N on cyclohexane (an odd ring keeps a single shared bond single): C-N=C-C=C-
+ring_fuse(6) on cyclohexane, then the shared bond made double by hand (1.1.0's way): most double bonds at one atom 1
+(258.1, 66.9)
+check: OK
+== numbered(): hidden atoms (a floating bond's anchor, an eta centroid, the Newman back carbon) get no number
+floating R1: numbers [1, 2, 3, 4, 5, 6, 7, 8], on hidden atoms [None]
+eta6-arene: numbers [1, 2, 3, 4, 5, 6, 7], on hidden atoms [None]
+Newman: numbers [1, 2, 3, 4, 5, 6, 7], on hidden atoms [None]
+num(8) of the floating case: Atom(R1)
+numbered again after an atom is hidden: numbers [1, None, 2] num(2) is the O: True
+(114.7, 81.6)
+check: OK
+== chain(): labels and orders as lists or dicts, short ones filled with C and 1
+chain({'orders': {1: 2}}): labels ['C', 'C', 'C'], orders [1, 2, 1]
+chain({'orders': [1, 2]}): labels ['C', 'C', 'C'], orders [1, 2, 1]
+chain({'labels': ['C', 'O']}): labels ['C', 'O', 'C'], orders [1, 1, 1]
+chain({'labels': {2: 'OH'}, 'orders': [2]}): labels ['C', 'C', 'OH'], orders [2, 1, 1]

@@ -1,0 +1,32 @@
+== a carbon with no bonds is drawn as CH4, CH3 (charge, radical), CH2 (carbene)
+release() labels the methyl it lets go, before any drawing: ['CH3']
+labels: [['CH4'], ['CH3'], ['CH3'], ['CH3'], ['CH2'], ['CH4', 'OH2'], ['CH3'], ['CH3']] | drawn: True
+check: OK
+methane alone saves: True
+== carbenes and nitrenes from SMILES: a pair of dots, not a one-electron radical
+[[('C', 1, False, False)], [('C', 1, False, False)], [('N', 2, False, True)], [('C', 0, True, False)], [('CH', 2, False, True)], [('C', 2, False, True)]]
+check: OK
+to_rdkit(): ['C[C]C', '[CH2]', '[N]c1ccccc1', '[CH-]', '[C]=C(Cl)Cl'] | a nitrenium N+ has one pair: 1 C[N+]C
+== tidy() folds the H of a conjugate acid into its label (EtOH, Et3NH+), and never into a counted anchor (N3)
+tidy: [['EtOH'], ['tBuOH'], ['Et3NH'], ['iPr2NHEt'], ['N3', 'H']]
+unfold N3H keeps the azide: N3
+check() on an N3-H (no note asking to fold it): check: OK
+== stereo_report() lists a stereocentre drawn with no wedge as unspecified
+stereo: Atom(C:1)=unspecified
+stereo: Atom(C:1)=S, Atom(C:3)=unspecified
+stereo: no stereocentres
+unspecified: [Atom(C:3)] | a bridgehead N is not: None
+an aziridine N is not, an R4N+ is: [[Atom(C:3)], [Atom(N:1)], None]
+== check() judges a plain charge on a bare carbon by its ink, not its box
+charge 1 at None : []
+charge -1 at None : []
+charge 1 at 90 : ["text '+' runs into bond Atom(C)-Atom(C)"]
+== isotope H written ^{2}H / ^{3}H counts as D / T in formula()
+{'^{2}H': 'D', '^{3}H': 'T', 'O^{2}H': 'DO', '^{2}H2O': 'D2O', 'CH2^{13}CH3': 'C2H5'}
+to_rdkit(): {'13CH3': 'C[13CH3]', '18OH': 'C[18OH]', '15NH2': 'C[15NH2]', '^{13}CH3': 'C[13CH3]'}
+== GROUPS: formula() counts the abbreviations labels draw (Cp*, NHCs, Ns, Nf, Phth, Dec, Mes ...)
+{'Cp': 'C5H5', 'Cp*': 'C10H15', 'IMes': 'C21H24N2', 'SIMes': 'C21H26N2', 'IPr': 'C27H36N2', 'SIPr': 'C27H38N2', 'Ns': 'C6H4NO4S', 'Nf': 'C4F9O2S', 'PhthN': 'C8H4NO2', 'Dec': 'C10H21', 'Mes': 'C9H11', 'Tol': 'C7H7', 'Tr': 'C19H15', 'Ad': 'C10H15', 'Fmoc': 'C15H11O2', 'SEM': 'C6H15OSi'}
+Phth(NH2)2: []
+== from_smiles abbrev=: CHO, COOH and a ring N-Boc (drawn leftwards as OHC, HOOC, BocN)
+[['CHO'], ['COOH'], ['NBoc']] ['C8H8O', 'C3H6O2', 'C10H19NO2']
+check: OK

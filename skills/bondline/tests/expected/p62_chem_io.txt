@@ -1,0 +1,44 @@
+== a carbene's or nitrene's pairs: to_molfile(expand=False) writes them, RDKit reads the file back as written
+   ['[CH2]', '[C]=C(Cl)Cl', '[N]c1ccccc1', 'CN1[C]N(C)C=C1', '[CH-]']
+== from_molfile (2D) reads them as from_smiles does: drawn pairs, formula and export unchanged by the round trip
+   [('CH2', '[CH2]', 1), ('C2Cl2', '[C]=C(Cl)Cl', 1), ('C6H5N', '[N]c1ccccc1', 2), ('C5H8N2', 'CN1[C]N(C)C=C1', 1), ('CH', '[CH-]', 2)]
+   a 13C carbene too: Cl[13C]Cl 1
+== copy() keeps a carbene's own pairs (the next step's carbene is still one); a pair drawn with lp() is the step's
+   copies: [('CH2', '[CH2]'), ('C2Cl2', '[C]=C(Cl)Cl'), ('C6H5N', '[N]c1ccccc1'), ('C5H8N2', 'CN1[C]N(C)C=C1'), ('CH', '[CH-]')] | acetate's drawn pairs after copy(): 0
+== bond() trims them when a bond uses them: cyclopropanation, aziridination, an NHC adding to C=O
+   [('Cl[C]Cl', 0, 'ClC1(Cl)CC1'), ('c1ccccc1[N]', 1, 'c1ccc(N2CC2)cc1'), ('CN1C=CN(C)[C]1', 0, 'CN1C=CN(C)C1C=O'), ('C[CH]', 0, 'CC1CC1')]
+== add() of a Mol another Scene holds advises a copy that keeps its pairs: True
+== deloc() rings export their pi system (a Kekule form; the charge on an atom without a double bond)
+   to_rdkit: ['c1ccccc1', 'c1cc[cH-]c1', 'c1ccc[cH+]cc1', 'c1ccc2ccccc2c1', 'COc1ccccc1'] | to_molfile: c1ccc2ccccc2c1 | expand=False: c1cc[cH-]c1
+   stereo_report, (R)-alcohol before and after its phenyl gets the circle: ['R'] ['R']
+   charged rings (charge sites chosen with the Kekule form, after every ring): indenyl-, 6-ring first c1ccc2[cH-]ccc2c1 c1ccc2[cH-]ccc2c1 | 5-ring first c1ccc2[cH-]ccc2c1 c1ccc2[cH-]ccc2c1 | pyrylium from O c1cc[o+]cc1 c1cc[o+]cc1 | from C4 c1cc[o+]cc1 c1cc[o+]cc1 | imidazolium Cn1cc[n+](C)c1 Cn1cc[n+](C)c1 | pyrrolide from C3 c1cc[n-]c1 c1cc[n-]c1 | COT2- c1cc[cH-]cc[cH-]c1 c1cc[cH-]cc[cH-]c1
+== typed isotope and ion labels: formula() and to_rdkit() read what the label draws
+   2H, 3H: [{'D': 1}, {'T': 1}] | arrow text 2H2O: [Counter({'H': 2, 'O': 1})] | Ca2+, SO42-: [{'Ca': 1}, {'S': 1, 'O': 4}]
+   lone radicals: ['[O]', '[S]', '[N]'] | ions typed with their sign: ['[OH-]', '[SH-]', '[NH2-]', '[BH4-]', 'C[O-]', '[Cl-]']
+   a sign typed in markup with an ASCII hyphen: ['[OH-]', '[Cl-]']
+== group labels exported, not *: t-Bu, Ot-Bu, i-Pr, SiH3, SiH2, (CF3CH2O)2P(O), Me2PO (stored P(O)Me2)
+   t-Bu CC(C)(C)C CC(C)(C)C | Ot-Bu COC(C)(C)C COC(C)(C)C | i-Pr CC(C)C CC(C)C | SiH3 C[SiH3] C[SiH3] | SiH2 C[SiH2]C C[SiH2]C | P(O)(OCH2CF3)2 CP(=O)(OCC(F)(F)F)OCC(F)(F)F CP(=O)(OCC(F)(F)F)OCC(F)(F)F | P(O)Me2 CP(C)(C)=O CP(C)(C)=O
+== a 2D molfile's crossed double bond: the wavy bond made in place, the file's layout kept (gem pair not swung)
+   bonds at the ring carbon: [80, 80, 80, 120] deg apart | wavy: [(7, 5)]
+   bonds at the ring carbon: [80, 80, 80, 120] deg apart | wavy: [(8, 5)]
+check: OK
+== a 3D or 0D molfile: an unbonded SUP group (TfOH) set beside the structure, not 4 BU out
+   TfOH label from the benzene centre (BU): [2.85, 2.85]
+check: OK
+== an isotope-labelled nitrene keeps both its pairs when its bond is made; a ring charge from SMILES (on an atom)
+   is kept by the Kekule form; an N+ is chosen before S+ or O+, from any start atom
+   c1ccccc1[15N]: [(2, '[15N]c1ccccc1')]
+   from SMILES, then deloc(): ['C[n+]1ccsc1', 'c1ccc[cH+]cc1', 'c1cc[n-]c1']
+   thiazolium, deloc(ring, +1) from each start: ['C[n+]1ccsc1']
+== a carbene's pair given to a dative bond (join(donor, acceptor, style='dative')): drawn as the arrow, not beside it
+   NHC->PdCl3- dative: pairs on C2 0 CN1C=CN(C)[C]1->[Pd-]([Cl])([Cl])[Cl] C5H8Cl3N2Pd
+   NHC->PdCl3- plain: pairs on C2 0 CN1C=CN(C)[CH]1[Pd-]([Cl])([Cl])[Cl] C5H9Cl3N2Pd
+   a plain bond restyled dative: CN1C=CN(C)[C]1->[Pd-]([Cl])([Cl])[Cl] C5H8Cl3N2Pd
+   nitrene->Rh: 1 C[N]->[Rh]
+== hypervalent P and S labels and a label's own charge exported, not *: P and S take valence 5 and 4 or 6 where the
+   bonds fill it exactly; a negative charge on an end O (CO2, SO3) or on B (BF3); P(OEt)2=O (its H unwritten) stays *
+   PPh3 O=P(c1ccccc1)(c1ccccc1)c1ccccc1 | Ph3P O=P(c1ccccc1)(c1ccccc1)c1ccccc1 | SMe2 CS(C)=O | SF5 CS(F)(F)(F)(F)F | P(OEt)2 *=O | SMe2 *C | CO2- CC(=O)[O-] CC(=O)[O-] | SO3- CS(=O)(=O)[O-] CS(=O)(=O)[O-] | BF3- C[B-](F)(F)F C[B-](F)(F)F | B(OH)3- C[B-](O)(O)O C[B-](O)(O)O | oxaphosphetane: c1ccc(C2CP(c3ccccc3)(c3ccccc3)(c3ccccc3)O2)cc1 C26H23OP
+== a neutral odd deloc() ring's left-out carbon exports as a radical: a sandwich's Cp is C5H5, as formula() counts
+   ferrocene: C10H10Fe [CH]1C=CC=C1.[CH]1C=CC=C1.[Fe] C10H10Fe [CH]1C=CC=C1.[CH]1C=CC=C1.[Fe] | MeCp: C6H7 C[C]1C=CC=C1 | indenyl- unchanged: c1ccc2[cH-]ccc2c1
+== a 2D molfile's crossed exocyclic double bond: the wavy bond on the chain side, not on a ring bond
+   C1CCC(=CC)CC1C wavy: [(4, 5)]

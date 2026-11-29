@@ -13,7 +13,7 @@ TBSO   -> OTBS
 check: OK
 check: OK
 == lone species: charges, lone pairs and radicals on the heteroatom or carbon
-(np.float64(165.44609191738667), np.float64(24.586906238502053))
+(165.4, 24.6)
 check: OK
 Atom(OH) anchor O
 Atom(OEt) anchor O

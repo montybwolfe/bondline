@@ -1,0 +1,33 @@
+== check(): captions stacked by the engine are measured by their ink, as the layout spaces them
+(173.0, 58.7)
+stacked captions reported as overlapping: False
+two texts placed touching still reported: True
+== text: suspended hyphens, descriptor and locant lists, prefixes in names, hapticity
+suspended: <i>C</i>- vs <i>O</i>-alkylation | <i>N</i>-, <i>O</i>- and <i>S</i>-alkylation | <i>N</i>- and <i>N</i>,<i>N</i>-dimethylation | <i>cis</i>- and <i>trans</i>-isomers | <i>o</i>- and <i>p</i>-substituted | Pd- and Ni-catalysed | Boc- and Cbz-protected | F- and Cl-substituted | Cl^{−} and Br^{−} salts | F^{−}, <i>N</i>-alkylation
+charges before another kind of prefix: EtO^{−} vs <i>t</i>-BuO^{−} | F^{−} or <i>n</i>-BuLi | Br^{−} or <i>N</i>-bromosuccinimide | I^{−} and <i>N</i>-iodosuccinimide | OH^{−} or (<i>S</i>)-proline | F^{−} or N-F reagents
+lists: (<i>R</i>,<i>R</i>)-Jacobsen | (1<i>R</i>,2<i>S</i>)-ephedrine | (4a<i>R</i>,8a<i>S</i>)- | <i>N</i>,<i>N</i>-dimethylformamide | <i>N</i>,<i>N</i>′-dicyclohexylcarbodiimide | 4-<i>N</i>,<i>N</i>-dimethylaminopyridine | <i>p</i>-<i>N</i>,<i>N</i>-dimethylaminobenzaldehyde | the (<i>R</i>,<i>R</i>)- and (<i>S</i>,<i>S</i>)-isomers
+names: <i>n</i>-butyllithium | <i>sec</i>-butyllithium | di-<i>tert</i>-butyl dicarbonate | (η^{5}-C_{5}H_{5})Fe | κ^{2}-<i>N</i>,<i>O</i>-chelate | μ_{3}-O | η^{3}/η^{1} | κ^{2}/κ^{1}
+(228.1, 86.1)
+check: OK
+== text reads tokens as labels do
+labels' rules: Pd^{II}/Pd^{IV} | Mn^{VII} | Pd(P<i>^{t}</i>Bu_{3})_{2} | LiN<i>^{i}</i>Pr_{2} | Al(O<i>^{s}</i>Bu)_{3} | CuI | NiCl_{2} | SnBu_{3}
+Roman numerals, not vanadium: VII | (VII) | (XVII) | Group VIIB
+== formulas in text
+dihalogens: X_{2}, FeX_{3} | Hal_{2}
+numbered groups: R^{1}, Ar^{2} | X^{1} = Cl, X^{2} = Br | X^{2} = Cl | R^{1} = Me, X^{2} = Br | Y^{2}, Z^{2} | 3a (X^{2} = Cl) | (R^{2} = Me) | (E2 elimination) | [R^{3} = H] | (Ar^{2} = Ph) | (X^{2}' = Br) | (Hal^{2} = Cl)
+coefficients: CeCl_{3}·7H_{2}O | CuSO_{4}·5H_{2}O | −2H_{2}O | 2OH^{−} | 18O-labelled | 1H NMR | 13CO2 | 1O2
+lone pairs: Nu[lone pair]^{−} | B[lone pair]^{−} | B[lone pair]^{−} | [lone pair]Nu^{−} | B[lone pair] + H-A | [lone pair]NEt_{3} | R: Me | H_{2}O: 5 mL
+punctuation, states, salts: then H_{2}O. | CO_{2}(g) | 'H_{2}O' | BH_{3}.THF | Me_{3}S^{+}I^{−} | Ph_{3}P^{+}CH_{3} Br^{−} | Ph_{3}P^{+}Me Br^{−} | Ph3P+CH3 | catalyst(s). | NO!!
+stacked: CO2tBu False, Et2iPrN False, H2^{18}O False, PR2tBu False, NMe3+ True, SO42- True, NH4+Cl- True, E_{1/2}^{red} = 0.1 V True, Fe_2^{III}O_3 True, R_2^{1}N True
+(265.6, 93.2)
+check: OK
+== labels: a bracketed oxidation state is drawn as typed
+labels: Pd (0) | L _2 Pd (0) | Ni (0) | Pd ( I I ) | Pd ^0 | ( C H _2 ) _2
+(85.3, 31.5)
+check: OK
+== Greek look-alikes typed from a keyboard (∆ U+2206, µ U+00B5) are drawn as the Greek Δ and μ
+∆ as Δ, µL as μL, Ω (ohm) as Ω: True True True | outlines alike: True True
+== Style: a font named as a string is one family; unknown option values are refused
+font='Liberation Sans' is one family: True | a lone missing family is reported: True
+refused: Style(charge='circled'): 'circle' or 'plain' | Style(preset='ACS'): 'default' or 'acs' | Style(greek='Times'): 'serif' or 'sans'
+warning: bondline: none of the fonts No Such Font is installed; using DejaVu Sans (metrics differ, so figures will not match ones made elsewhere)

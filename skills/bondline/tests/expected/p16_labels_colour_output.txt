@@ -19,8 +19,8 @@ check: OK
 check: OK
   ink colours used: ['#000000', '#1F4FD1', '#D01C1C'] ['#000000', '#1F4FD1', '#D01C1C']
 == output: PNG at 1200 ppi of its true size; print-ready PDF pages, split between rows
-  34.0 x 55.4 pt -> 567 x 922 px at 1200 ppi
-  px=1000 -> (614, 1000)
+  34.0 x 55.4 pt -> 568 x 923 px at 1200 ppi
+  px=1000 -> (615, 1000)
   2 pages; second save identical: True
 == a reagent and a by-product on one arc: the reagent joins before the by-product leaves, never crossing
 check: OK

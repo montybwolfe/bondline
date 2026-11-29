@@ -4,5 +4,6 @@
  "numpy": "2.5.3",
  "freetype": "2.14.3",
  "font": "LiberationSans-Regular.ttf",
- "font_sha": "4659bc0c58c5028d"
+ "font_sha": "4659bc0c58c5028d",
+ "rdkit": "2026.09.2"
 }

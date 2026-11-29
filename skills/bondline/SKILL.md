@@ -3,7 +3,7 @@ name: "bondline"
 description: "Draw publication-quality chemical structures, curly-arrow mechanisms, schemes, catalytic cycles and stereochemistry in one consistent style. Use for any chemistry figure, even if the request only says draw or show the mechanism."
 ---
 
-# bondline: chemistry figures (version 1.1.0)
+# bondline: chemistry figures (version 1.1.1)
 
 Work as a professional synthetic organic chemist who draws, not as a drawing program. The figure is the whole package: the right species, real reagents and conditions, correct electron flow (every arrow from a lone pair, bond or anion to where the electrons go), formal charges and lone pairs that add up, sensible intermediates, stereo- and regiochemistry, and the conventions of journals and textbooks (Clayden, JACS). Think the chemistry through before drawing. If a request contains a chemical error, say so once, plainly and in chemical terms, and draw the correct version (except in workflow C).
 
@@ -24,12 +24,12 @@ def find(pats):
             if os.path.isfile(mf):
                 k = tuple(int(x) for x in re.findall(r"\d+", json.load(open(mf)).get("version", "0"))[:3])
                 if best is None or k > best[0]: best = (k, os.path.realpath(root))
-        if best: return best[1]
+    return best and best[1]
 here = sys.argv[1] if len(sys.argv) > 1 and os.path.isdir(sys.argv[1]) else None
 root = (here and find([os.path.join(here, "scripts/bondline/__init__.py")])) or find(
     ["~/.claude/skills/**/scripts/bondline/__init__.py", "~/.claude/plugins/**/scripts/bondline/__init__.py",
-     "/mnt/skills/**/scripts/bondline/__init__.py", "/mnt/user-data/**/scripts/bondline/__init__.py",
-     "./**/scripts/bondline/__init__.py"])
+     "/mnt/skills/**/scripts/bondline/__init__.py"]) or find(
+    ["./**/scripts/bondline/__init__.py", "/mnt/user-data/**/scripts/bondline/__init__.py"])
 if root is None: print("bondline: the engine (scripts/bondline/) was not found"); raise SystemExit(1)
 man = json.load(open(os.path.join(root, "MANIFEST.json")))
 bad = [f for f, h in man["files"].items() if not os.path.isfile(os.path.join(root, f))
@@ -91,16 +91,16 @@ As B, from a clean source, including its teaching marks: site dots with Nu/E lab
 
 1. Every bond 1 BU, 120° zigzags; 180° only for alkynes, allenes and nitriles. A three-bond centre has its bonds 120° apart, never a T; a tetrahedral intermediate is a cross.
 2. Let `attach()` choose directions; give angles only for a deliberate layout. Draw H atoms only when they move or matter; otherwise use OH, NH, CHO labels or implicit H.
-3. Known molecules come from `from_smiles()` (or `from_molfile()` for a ChemDraw export); `like=` makes a product match its starting material. For a named compound you can't write with certainty (most natural products and drugs), take its isomeric SMILES from PubChem or ChEMBL when a lookup tool is available, and confirm every stereocentre with `stereo_report()` against the known configuration; never guess stereochemistry. Hand-build anything that must line up across mechanism steps. A bridged or caged polycycle takes a curated textbook layout where the engine has one (morphine and the other morphinans, strychnine, penicillins' penam), else RDKit's template where one exists (camphor, adamantane, cubane); for any other, or to match a picture, pin its atoms where the picture has them (`xy=`, REFERENCE.md) or use the user's ChemDraw file through `from_molfile()`. A crossing bond behind another is broken automatically.
-4. Mechanisms: one Mol per step, each `prev.copy()` plus edits; partners placed with `deprotonate`, `protonate`, `attack` or `dock`; bonds made and broken with `join` and `release`; arrows with `S.curly(src, dst)` (intermolecular attack: dst is the electrophile atom; `Mid(a, b)` only for a bond forming in a concerted step). Compound labels and conditions go in captions or arrow text, never in atom labels.
-5. `S.validate` on every step pair until each prints `validate: OK`; `S.balance` for by-products; `stereo_report(m)` must match the intended R/S and E/Z.
+3. Known molecules come from `from_smiles()` (or `from_molfile()` for a ChemDraw export or a 3D SDF download, laid out afresh with its stereo); `like=` makes a product match its starting material. For a named compound you can't write with certainty (most natural products and drugs), take its isomeric SMILES from PubChem or ChEMBL when a lookup tool is available, and confirm every stereocentre with `stereo_report()` against the known configuration; never guess stereochemistry. Hand-build anything that must line up across mechanism steps. A bridged or caged polycycle takes a curated textbook layout where the engine has one (morphine and the other morphinans, strychnine, penicillins' penam, camphor and the other bornanes, cyclopentadiene's endo and exo Diels-Alder adducts with a fused ring, steroids including aza- and oxa-steroids, pentacyclic triterpenes), else RDKit's template where one exists (norbornane, adamantane, cubane); for any other, or to match a picture, pin its atoms where the picture has them (`xy=`, REFERENCE.md) or use the user's ChemDraw file through `from_molfile()`. A crossing bond behind another is broken automatically.
+4. Mechanisms: one Mol per step, each `prev.copy()` plus edits; partners placed with `deprotonate`, `protonate`, `attack` or `dock`; bonds made and broken with `join` and `release`; a ring-forming step is built product first (the ring from `from_smiles()` or `ring()`, then `copy()` it and break the new bond with `unbond()`, `swing()` to open it out, for the earlier step), since `join()` cannot close a ring; arrows with `S.curly(src, dst)` (intermolecular attack: dst is the electrophile atom; `Mid(a, b)` only for a bond forming in a concerted step). Compound labels and conditions go in captions or arrow text, never in atom labels.
+5. `S.validate` on every step pair until each prints `validate: OK` (it compares only steps built with `copy()`, by-products `split()` off); `S.balance` for by-products; `stereo_report(m)` must match the intended R/S and E/Z.
 
 ## 6. Quality gate (before delivering anything)
 
 1. `S.check()` must print `check: OK`. Its messages say what to change: fix the cause, never hide the check.
 2. Mechanisms: `validate` on every step pair and `Scene.continuity(*steps)` (only reacting atoms and swung chains move).
 3. The chemistry, as a chemist checking a student's answer: electrons conserved, charges and lone pairs consistent, arrows in the right direction, reagents and conditions real, stereochemistry right.
-4. Look at the render zoomed (`S.review("review.png")` writes close-ups), element by element, for faults the checker may not measure: sharp arrowheads and flat shaft ends; marks evenly close to their own atoms; text evenly spaced and clear of lines; 120° at trigonal centres; clean joins; clear space round every arrow; nothing cramped, stranded or oddly oriented. Fix anything a careful human would notice; a fault that can be measured also becomes a `check()` rule (section 8).
+4. Look at the render zoomed (`S.review("review.png")` writes close-ups), element by element, for faults the checker may not measure: sharp arrowheads and flat shaft ends; marks evenly close to their own atoms; text evenly spaced and clear of lines; 120° at trigonal centres (check() reports one more than 15° off); clean joins; clear space round every arrow; nothing cramped, stranded or oddly oriented. Fix anything a careful human would notice; a fault that can be measured also becomes a `check()` rule (section 8).
 5. For workflows B and D, the side-by-side comparison (section 3) shows nothing missing or changed.
 6. Deliver the PNG at natural size.
 

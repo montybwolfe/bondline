@@ -1,0 +1,31 @@
+== an NH label on a C=O's O calls for the second opinion in a one-ring molecule (Ac-Phe-NHMe's HN wrote over
+   its acetyl O in CoordGen's layout; an NH2's box is as wide as NH2 is drawn, so M4's chloronicotinate keeps
+   CoordGen's way round, and a terminal NH2 or OH is left to _relieve_labels, so oseltamivir keeps it too)
+Ac-Phe-NHMe O(2) to N(14): 2.65 BU; check: OK
+oseltamivir's acetamide C=O above its ring: True
+chloronicotinate adduct C=O O(6) to NH2(14): 1.11 BU
+== a label slid out along a bond between two labels keeps its distance from other labels (ATP's P=O O slid
+   onto the next P's OH, and that OH towards it: the labels overlapped and the P=O bond ran into the OH)
+ATP O(17) to OH(22): 1.11 BU; check: OK
+== a bond's bare end closer than 0.55 BU to an atom neither bonded to it nor to its neighbour: quality() counts
+   it, so another layout is tried and taken when it is as even (a propyl silicate's methyl lay 0.12 BU from a
+   catechol ring atom), and check() names it (humulene's methyls stand 0.50 BU apart inside its ring in every
+   layout RDKit gives); di-tert-butyl ketone's methyls, 0.73 BU apart, and two ring corners are left alone
+silicate: closest bare end to another atom 1.21 BU
+humulene: 0.5 BU; Atom(C:0) and Atom(C:11) are not bonded but drawn 0.50 BU apart, where they read as touching: turn one of their groups away
+di-tert-butyl ketone: 0.73 BU; no contact named
+== check() measures a text running into a bond by its ink, 0.6 pt clear of the line, as texts overlapping are
+   (the padded line box called caps 2.4 pt above a bond touching it)
+caps 0.3 BU over a bond: runs into bond
+caps 0.45 BU over a bond: clear
+== ... and by its glyphs, not their box: Ar^1 in a benzene ring left 4.7 pt from the ring's bond, but its box's
+   empty corner over the A came within 0.8 pt of it
+Ar^1 in a ring: clear
+== ... a bond through a word gap runs into the text, though no glyph's ink comes near it, and an atom named
+   lying on a bond is not named again as touching that bond's ends
+'A    B' across a bond: runs into bond
+methyl on a ring bond: 1 on-bond, 0 contact
+== ... the word gaps are taken line by line: a bond end in the blank corner of a two-line text, beside its short
+   first line, is clear (the 5 pt rule still speaks when it comes that close); a bond through a gap on line 2 is not
+bond end beside 'ab' over 'longer line': clear
+'A    B' on line 2 across a bond: runs into bond
