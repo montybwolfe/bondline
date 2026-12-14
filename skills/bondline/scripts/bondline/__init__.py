@@ -3,7 +3,7 @@
 Molecule coordinates are in bond lengths (BU). Everything renders at one fixed physical
 scale set by Style.bond (pt per bond), so every figure drawn with the same Style matches.
 """
-__version__ = "1.2.5"
+__version__ = "1.2.6"
 from ._core import *  # noqa: F401,F403
 from ._text import *  # noqa: F401,F403
 from ._mol import *  # noqa: F401,F403

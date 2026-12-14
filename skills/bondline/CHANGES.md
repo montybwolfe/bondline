@@ -1,5 +1,11 @@
 # bondline changes
 
+## 1.2.6 (2026-12-15)
+
+- claude.ai shows shared files after the reply text, so replies no longer point to the figure as "above" or "below".
+- When the chemistry asked for is wrong, the note now starts by saying so plainly ("Just so you know, this reaction
+  doesn't work as drawn"). Partly right outcomes keep the softer "worth noting".
+
 ## 1.2.5 (2026-12-15)
 
 - Claude could still write a plan before the figure, because that text comes before the skill is read. The skill's
