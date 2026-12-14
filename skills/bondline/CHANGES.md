@@ -5,6 +5,8 @@
 - claude.ai shows shared files after the reply text, so replies no longer point to the figure as "above" or "below".
 - When the chemistry asked for is wrong, the note now starts by saying so plainly ("Just so you know, this reaction
   doesn't work as drawn"). Partly right outcomes keep the softer "worth noting".
+- With Claude Science on, a 3D model is only written in a later run than the drawing: `sdf()` now refuses to write into
+  `results/` from the figure's own run, so the drawing is always shared first.
 
 ## 1.2.5 (2026-12-15)
 
