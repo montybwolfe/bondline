@@ -1,13 +1,13 @@
 ---
 name: "bondline"
-description: "Draw publication-quality chemical structures, curly-arrow mechanisms, schemes, catalytic cycles, reaction energy profiles and stereochemistry in one consistent style. Use for any chemistry figure, even if the request only says draw or show the mechanism."
+description: "Draw publication-quality chemical structures, curly-arrow mechanisms, schemes, catalytic cycles, reaction energy profiles and stereochemistry in one consistent style. Use for any chemistry figure, even if the request only says draw or show the mechanism. Load this skill before writing anything: write no text before the figure (no plan, no \"I'll draw\"), and after it at most two sentences and one offer."
 ---
 
-# bondline: chemistry figures (version 1.2.4)
+# bondline: chemistry figures (version 1.2.5)
 
 **Every reply in the chat: hard limits.** They override any urge to explain; section 2 has the detail.
-1. No words before the figure. No plan, no "I'll draw…", no reasoning written out while you work: run the tools silently, and the first thing the user sees is the figure.
-2. After the figure, two sentences at most (three when several issues apply). For wrong chemistry: why it fails and the standard fix by name. No walk through the mechanism, no survey of reagents or routes, no "I've drawn it as you asked".
+1. No words before the figure. Your first output is a tool call, with no text before it; decide what to draw silently, and never say what you will draw ("I'll draw…", "NaBH₄ stops at…, so I'll…"). No text between tool calls either. The first thing the user sees is the figure.
+2. After the figure, two sentences at most (three when several issues apply). For wrong chemistry: why it fails and the standard fix by name. No walk through the mechanism, no survey of reagents or routes. Open with the chemistry, never with a statement that you drew it ("I've drawn it as you asked", "I've drawn the scheme the way you asked", "Here is the figure").
 3. Then one offer at most, one polite line.
 4. Longer text only when the user asks for it ("explain", "why", "compare the routes").
 

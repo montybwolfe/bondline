@@ -1,5 +1,11 @@
 # bondline changes
 
+## 1.2.5 (2026-12-15)
+
+- Claude could still write a plan before the figure, because that text comes before the skill is read. The skill's
+  description, which Claude always sees, now says to draw first and write nothing beforehand. Replies no longer open
+  with "I've drawn it as you asked" or anything like it.
+
 ## 1.2.4 (2026-12-15)
 
 - Replies are short again. In a live chat, 1.2.3 still wrote a plan before the figure and a long paragraph after it.
