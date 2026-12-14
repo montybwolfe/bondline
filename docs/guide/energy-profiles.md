@@ -64,7 +64,7 @@ This example is the Gaussian 09 run from [autodE](https://github.com/duartegroup
  Normal termination of Gaussian 09 at Wed Jan 27 17:14:41 2021.
 ```
 
-<h3 align="center">↓</h3>
+<p align="center"><img src="https://raw.githubusercontent.com/montybwolfe/bondline/main/docs/images/guide/down-arrow.svg" alt="" width="36"></p>
 
 <p align="center">
   <picture>
@@ -97,7 +97,7 @@ Script: [gaussian.py](../showcase/gaussian.py)
 
 ## What gets checked
 
-For computed profiles, bondline reads the files before drawing and tells you about:
+For computed profiles, Claude reads the files before drawing and tells you about:
 
 - a job that didn't terminate normally, or an ORCA optimisation that didn't converge;
 - a transition state without exactly one imaginary frequency, or a minimum with any (modes smaller than 50i cm⁻¹ are treated as noise and listed separately);

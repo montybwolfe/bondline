@@ -1,6 +1,6 @@
 # Asking for figures
 
-You don't call bondline yourself. You ask Claude for a chemistry figure in plain words, and the skill does the drawing. Here's how to ask so you get what you want first time, and what to do when you don't.
+You don't need to call bondline yourself. Ask Claude for a chemistry figure in plain words and it does the drawing. Here's how to ask so you get what you want first time, and what to do when you don't.
 
 - [Describing what you want](#describing-what-you-want)
 - [Redrawing a sketch, photo or slide](#redrawing-a-sketch-photo-or-slide)
@@ -10,7 +10,7 @@ You don't call bondline yourself. You ask Claude for a chemistry figure in plain
 
 ## Describing what you want
 
-You don't need to spell out the steps. Ask for the reaction or the compound by name and Claude works out the species, arrows and conditions itself. All of these work as they are:
+For most requests you don't need to spell out the steps, especially for simple or well-known reactions. Ask for the reaction or the compound by name and Claude works out the species, arrows and conditions itself. For a less familiar reaction, or one you want drawn a particular way, give the steps (see [Giving your own mechanism step by step](#giving-your-own-mechanism-step-by-step)). All of these work as they are:
 
 > Draw morphine.
 
@@ -60,7 +60,7 @@ Then write the arrows using the numbers:
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/montybwolfe/bondline/main/docs/images/guide/numbered-steps-dark.png">
-    <img src="https://raw.githubusercontent.com/montybwolfe/bondline/main/docs/images/guide/numbered-steps.png" alt="Enolate formation drawn from the step list: the base takes H6, the C1–H6 bond becomes the C1=C2 bond and the C=O electrons go onto O3" width="36%">
+    <img src="https://raw.githubusercontent.com/montybwolfe/bondline/main/docs/images/guide/numbered-steps.png" alt="Enolate formation drawn from the step list: the base takes H6, the C1–H6 bond becomes the C1=C2 bond and the C=O electrons go onto O3" width="39%">
   </picture>
 </p>
 

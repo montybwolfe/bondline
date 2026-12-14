@@ -30,6 +30,12 @@ You get a `.cdxml` file alongside the PNG: the whole figure as an editable ChemD
 > [!NOTE]
 > The CDXML export hasn't been checked in ChemDraw itself yet. Every test figure exports, validates against the CDXML specification, and reads back correctly in RDKit's and Indigo's ChemDraw readers. A few details may look slightly different when ChemDraw opens the file: a charge might show twice, and some half-arrowheads or the side a double bond is drawn on could be flipped. If you see anything like that, please [open an issue](https://github.com/montybwolfe/bondline/issues).
 
+### Reading ChemDraw files
+
+> Here's my ChemDraw file. Draw the second structure with its ester highlighted.
+
+Claude can read the molecules in a `.cdxml` file you give it. Each structure keeps the layout, wedges, charges and abbreviations (CO2Me, NHAc) you drew. For now only molecules are read: reaction arrows, curly arrows, text and the layout of a whole scheme aren't. Reading whole reactions is planned. Metal complexes drawn with η bonds may need tidying after import.
+
 ## Molfiles
 
 Molfiles work both ways, one structure at a time:

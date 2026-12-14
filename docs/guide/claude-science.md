@@ -1,6 +1,6 @@
 # Claude Science
 
-bondline works best with Claude Science turned on, but can be used fine without it (Claude Science requires a paid plan). Claude Science adds two things. You can comment on part of a figure by drawing a box on it, and structures come with 3D models you can rotate in the chat.
+bondline works best with Claude Science turned on, and everything except these extras works without it. Claude Science needs a paid plan. Claude Science adds two things. You can comment on part of a figure by drawing a box on it, and structures come with 3D models you can rotate in the chat.
 
 - [Commenting on part of a figure](#commenting-on-part-of-a-figure)
 - [3D models](#3d-models)
@@ -9,13 +9,13 @@ bondline works best with Claude Science turned on, but can be used fine without 
 
 ## Commenting on part of a figure
 
-With Claude Science on, finished figures are saved to your Claude Science project, where each one gets a Details panel and a comment box. Drag a box over the part you mean and say what's wrong:
+With Claude Science on, Claude renders the final figure through Claude Science, so it shows up in the chat as a Claude Science result with a Details panel and a comment box. Drag a box over the part you mean and say what's wrong:
 
 > This arrow should start on the C=C.
 
 > Too cramped here.
 
-Claude gets the box's position along with your comment. bondline keeps a map of where every atom, bond, charge, curly arrow, reaction arrow and caption sits in the image, and that tells Claude exactly what's inside your box. Before changing anything, it says what it found ("the arrow from the C3–C4 bond into the C=O").
+Claude gets the box's position along with your comment. Claude keeps a map of where every atom, bond, charge, curly arrow, reaction arrow and caption sits in the image, and that tells Claude exactly what's inside your box. Before changing anything, it says what it found ("the arrow from the C3–C4 bond into the C=O").
 
 A plain click on the figure comments on the whole thing.
 
@@ -29,7 +29,7 @@ A plain click on the figure comments on the whole thing.
 
 With Claude Science on, a single structure also gets a 3D model, and so does the final product of a scheme or mechanism. Intermediates, transition states and charged fragments don't. The model opens in claude.ai's 3D viewer as ball and stick, where you can rotate it, change the style and compare structures.
 
-The model is an SDF file with hydrogens, and every stereocentre and double-bond geometry as drawn. bondline generates several conformers, optimises them with MMFF94 and keeps the lowest in energy (its energy goes in the file). The same structure always gives the same file. Metal complexes, salts, hydrates and anything MMFF94 can't handle don't get a model.
+The model is an SDF file with hydrogens, and every stereocentre and double-bond geometry as drawn. Claude generates several conformers, optimises them with MMFF94 and keeps the lowest in energy (its energy goes in the file). The same structure always gives the same file. Metal complexes, salts, hydrates and anything MMFF94 can't handle don't get a model.
 
 Ask for "no hydrogens" for a cleaner model of something large.
 

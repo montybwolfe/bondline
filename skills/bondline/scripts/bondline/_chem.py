@@ -909,6 +909,40 @@ def from_molfile(src, labels=None, rotate=0.0, flip=False, align=None, at=(0, 0)
     if rotate: m.rotate(rotate)
     if flip: m.flip()
     return m.move(*(np.array(at, float) - m.center()))
+def from_cdxml(src, **kw):
+    """The structures in a ChemDraw document (a .cdxml path, or the text itself), each as a Mol, in the document's order:
+    read by RDKit and passed through from_molfile (its keyword arguments apply to each), so the drawing's own layout,
+    wedges, charges and labels are kept as from_molfile keeps them. A ChemDraw abbreviation (CO2Me, Boc) stays one label
+    (RDKit would expand it with its atoms piled on the others). Molecules only: arrows, text, brackets and the rest of a
+    figure are not read (whole reactions are planned). ValueError if the document holds no structure RDKit can read."""
+    import xml.etree.ElementTree as ET
+    from rdkit import Chem
+    text = str(src)
+    if "<" not in text and os.path.exists(text): text = open(text, encoding="utf-8", errors="replace").read()
+    labs = {}
+    try:
+        root = ET.fromstring(text)
+        for n in root.iter("n"):                            # each abbreviation node: a plain carbon tagged by isotope,
+            if n.get("NodeType") not in ("Fragment", "Nickname"): continue   # relabelled from its text after reading
+            t = n.find("t"); lab = "".join(x.text or "" for x in t.iter("s")).strip() if t is not None else ""
+            if not lab: continue
+            for f in n.findall("fragment"): n.remove(f)
+            k = 900 + len(labs); labs[k] = lab; del n.attrib["NodeType"]
+            n.set("Element", "6"); n.set("Isotope", str(k)); n.set("NumHydrogens", "0")
+        text = ET.tostring(root, encoding="unicode")
+    except ET.ParseError: pass
+    try: rms = [x for x in Chem.MolsFromCDXML(text, sanitize=False, removeHs=False) if x is not None and x.GetNumAtoms()]
+    except Exception as e: raise ValueError(f"from_cdxml: not a ChemDraw document RDKit can read ({e})") from None
+    if not rms: raise ValueError("from_cdxml: no structures found in the document")
+    out = []
+    for rm in rms:
+        for a in rm.GetAtoms():
+            if a.GetIsotope() in labs: a.SetProp("molFileAlias", labs[a.GetIsotope()]); a.SetIsotope(0); a.SetAtomicNum(0); a.SetNumRadicalElectrons(0)
+        rm.UpdatePropertyCache(strict=False)
+        out.append(from_molfile(Chem.MolToMolBlock(rm, kekulize=False), **kw))
+    return out
+
+
 def to_molfile(m, path=None, expand=True):
     """The drawing as an MDL molfile (V2000; returns the text, and writes it to `path` if given), for ChemDraw or any
     other program: the layout as drawn (1 BU = 1.5 molfile units, RDKit's bond length), wedges and hashes, charges and

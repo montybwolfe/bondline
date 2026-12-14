@@ -167,7 +167,7 @@
   "sweep_struct.png": "a4c53302815b5733a0fa0cff01122ff56f36421c8e773ae5bd7c8a797ff3380e"
  },
  "p116_sweep_mech": {
-  "allylic_h.png": "46d65aaecb79cc5928a78b6f30e432ce8692ba5426a3972000f521e974d0c0a5",
+  "allylic_h.png": "6a847b83138ba9c7848cd07d0aac03672f2578c26a93053ec8bf772772f0c8a4",
   "friedel_crafts.png": "ee71a3fd920f8b3ab0f95314b4be4bb358921fc6814cd7f633d10c09fa45f28a"
  },
  "p117_sweep_scheme": {
@@ -268,6 +268,10 @@
  "p13_p15_reagents_and_tidy": {
   "acid.png": "fdbf7aec1c7e6f72e4a6ae4d058847dded49a74ded9d62293ef6cea6952f0739"
  },
+ "p140_update_check": {},
+ "p141_cdxml_import": {
+  "imported.png": "574e911378bc0efa7e5421a8729e602983270d8d69a2782975ae0aa21201e469"
+ },
  "p14_row_centring": {
   "captions.png": "9ca81c3deeb7b31c3d2fb0cd08d18c0a16cba427f5327b7df9f618d69dfa553d",
   "docked.png": "d0facd26cd8af7dd19b765893cd3933cfae5ad4f781a1fa413a83535231803e2"
@@ -332,7 +336,7 @@
  },
  "p24_bases_lone_ions_gem": {
   "cyclic.png": "5542e04f3008c797879410c6851d737f500a36129a297ba73045759d34ec5dee",
-  "enolisation.png": "575e539388c68651a4a2187a329b89d89c8e31581ac5c1b06a19f6cd0d704c09",
+  "enolisation.png": "acab6f08ae8736ff4b5b2b380c0f7a169ddf0d16cc6927e583ca82b851c527e8",
   "gem.png": "823d80e3bccf288c3815f51509f97583d6855d801fdbca43fc03d61da50e858c",
   "ions.png": "e7d0ca7735077722a1505e76dde4b1baeb6a61236a96e204891c7559e6abbcdc",
   "reversed.png": "2cde1f857e33b9ba186169e39a0468fa73918565684aaeb57fa1527ad7af41a5"
@@ -347,11 +351,11 @@
   "two_rows.png": "7a6142cd018a414b62237ebcdcab490b0780703c90a32da76d15cfb2802fb540"
  },
  "p27_numbered_steps": {
-  "compare.png": "10913919416b7e548b91a8bf80eb01b463c2f2c33cbb09015c9e56681fa7a7e9",
-  "compare_crop.png": "2fa7f5894afe495cbc0d0daa6983f17cf3194221933721c2902eda50369bc369",
+  "compare.png": "4404fa46fba3a6e6688db58b8455ee26a7eb6384ef747daebf0ca628b3581b09",
+  "compare_crop.png": "8fbc08b937c748214e4e506f610de1fa00e53b84b12e6d8c83cf01fc33c4451a",
   "numbered.png": "f7fcfc2b13b9316bd840b9fa61812ae1b7fe149e6278f3c402057f45fb98b892",
   "numbered_smiles.png": "9f901eb10875414a3a2960bb142a7e5e29cb8f88ab9fd291de53c42327c52f12",
-  "steps.png": "327522f6cca2749570616b132703d2f968f799b7eae5e8c18c37877a6fa3938e"
+  "steps.png": "d97965a55aa1276862008ea057240cef1a97c638ed292f113d4732bc8e7910c8"
  },
  "p28_sketch_chloromethylation": {
   "chloromethylation.png": "a34af264969721a76ea40dad84d99ec226be8df703a5e496d594dc037b48c9a2"

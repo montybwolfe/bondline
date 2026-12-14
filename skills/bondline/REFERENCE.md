@@ -118,6 +118,11 @@ bond), angles in degrees counter-clockwise from east. Every script starts `from 
   A Newman projection's back carbon is an atom in every export (butane, not ethane + methane).
   Drawn, a lone ion's charge goes after the formula (MeO⊖, NMe4⊕, BF4⊖, MgBr⊕, Base⊖), but one typed with its C, N, O,
   S or P first and a group after it sits by that atom, as the slides write it (⊖OMe, ⊖OR, ⊖CN).
+- `from_cdxml(path_or_text, **kw)` → a list of Mols, one per structure in a ChemDraw document, in its order (1.2.1):
+  RDKit reads it, each passes through from_molfile (kw: labels=, align=, contract=...), so layout, wedges, charges and
+  labels are kept; a ChemDraw abbreviation node (CO2Me, NHAc) is kept as one label. Molecules only: arrows, text,
+  brackets and scheme layout are not read (whole reactions: roadmap). η-bonded metal complexes come through as their
+  atoms and may need tidying. ValueError for no readable structure.
 - Labels: write them as read (OMe, CO2Me, NHBoc, tBu, t-Bu or Bu-t, R1, Ar); anchoring, flipping (MeO/OMe), subscripts and italic
   prefixes are automatic. Rich text anywhere: `<i>`, `<b>`, `<c=#E8261A>..</c>` (a colour: one word of the
   conditions, the first line of a caption), `_{}`, `^{}`. Abbreviations are single atoms. A metal
@@ -465,3 +470,15 @@ bond), angles in degrees counter-clockwise from east. Every script starts `from 
 - `Style(preset="acs")` strict ACS 0.6 pt lines; `Style(charge="plain")`; `Style(chemtext=False)` turns text
   typography off; `Style(font="Arial")` one font family (a tuple lists fallbacks); an unknown `charge=`, `preset=` or
   `greek=` raises ValueError.
+
+## Update check (1.2.1, opt-in)
+
+- `check_update(timeout=3.0)` → the notice string (also printed) when the public repo has a release tag vX.Y.Z newer
+  than `__version__`, else None. One GET of `github.com/montybwolfe/bondline.git/info/refs?service=git-upload-pack`
+  (the request `git clone` starts with, so it passes where cloning from github.com is allowed; no API rate limit),
+  answer cached a day in `$XDG_CACHE_HOME` or `~/.cache`, `bondline/update-check.json`, keyed by the installed version;
+  a failed request (offline, proxy refusal, timeout, odd reply) is None, silent, and cached too. Never raises.
+  Standard library only and outside drawing: renders don't depend on it. Off by default: SKILL.md setup runs it only
+  with `BONDLINE_UPDATE_CHECK` set to 1/true/yes/on (`_update.enabled()`), and Claude runs it only when the user has
+  asked for update checks in words. The notice lists the update step for the marketplace, the uploaded zip and Claude
+  Code.

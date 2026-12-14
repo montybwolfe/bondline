@@ -1,6 +1,6 @@
 # Chemistry checks
 
-Before you see a figure, bondline checks the chemistry as well as the drawing. Anything it finds is a suggestion. Claude tells you about it in chemical terms and proposes a fix, but it never blocks a figure or changes it behind your back. If you want it drawn your way, say so and it will be.
+Before you see a figure, Claude checks the chemistry as well as the drawing. Anything it finds is a suggestion. Claude tells you about it in chemical terms and proposes a fix, but it never blocks a figure or changes it behind your back. If you want it drawn your way, say so and it will be.
 
 - [An example](#an-example)
 - [What's checked](#whats-checked)
@@ -24,7 +24,7 @@ Script: [check.py](../showcase/check.py)
 
 ## What's checked
 
-In a mechanism, bondline replays each step's arrows and compares the result with the next step. It reads cycles and schemes too. These count as errors:
+In a mechanism, Claude replays each step's arrows and compares the result with the next step. It reads cycles and schemes too. These count as errors:
 
 - An arrow starting from something with no electrons to give, such as a bare H⁺ or a carbocation.
 - An atom that ends up over its octet, or an H with more than two electrons, once the arrows have moved.

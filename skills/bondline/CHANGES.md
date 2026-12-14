@@ -1,6 +1,24 @@
 # bondline changes
 
-## 1.2.0 (unreleased)
+## 1.2.1 (2026-12-14)
+
+bondline can now tell you when a new release is out, and it reads molecules from ChemDraw files.
+
+- Update check, off by default. `check_update()` looks up the newest release on GitHub and, if there is one, says how
+  to update for each way of installing bondline: the marketplace on claude.ai and the desktop app, an uploaded zip,
+  and Claude Code. It asks GitHub at most once a day per machine, says nothing when offline and never changes a
+  figure. In Claude Code, set `BONDLINE_UPDATE_CHECK=1` to turn it on. On claude.ai, ask Claude in a chat to check.
+- `from_cdxml()` reads the structures in a ChemDraw `.cdxml` file and returns them as molecules in document order,
+  with their layout, wedges, charges and labels such as CO2Me or NHAc. It reads molecules only. Arrows, text and the
+  layout of a whole scheme are skipped; reading whole reactions is planned.
+- A two-atom by-product split off in a mechanism (H–B, H–Cl, H–Br) is drawn left to right with the H first. It used to
+  keep the angle the H had during the proton transfer, so it often stood on end.
+- README and guide: how to update for each install route, how to turn update notices on, what happens if you change
+  bondline yourself, uninstalling and reporting problems. The requirements now say what claude.ai and Claude Code each
+  need, and "Claude Science" is written in full.
+- The 1.2.0 entry below now has its release date.
+
+## 1.2.0 (2026-12-14)
 
 Curly arrows now start and end where textbooks put them. There are new helpers for building mechanisms, and bondline
 now draws reaction energy profiles and substrate-scope tables, saves ChemDraw files and checks that a mechanism makes
@@ -63,7 +81,7 @@ engine for this release fixed the faults listed below.
 - Claude Science support. When Science's code tool is available, the finished figure is saved to the Science project,
   where you can draw a box on part of it and comment. bondline looks the box up in the figure's layout map and fixes
   the atoms or arrows inside it. Single structures, and the final products of a scheme, also get a 3D model you can
-  turn round in claude.ai's viewer. Everything works as before with Science off.
+  turn round in claude.ai's viewer. Everything works as before with Claude Science off.
 - `S.save(..., layout="fig.layout.json")` writes that layout map: the box of everything drawn, as fractions of the
   saved image. That covers atoms, bonds, charges, lone pairs, curly and reaction arrows, conditions, captions and
   text, and also site dots, pointers, dipoles, orbitals, brackets, frames, aromatic circles, atom numbers, highlights,

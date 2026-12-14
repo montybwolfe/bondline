@@ -7,7 +7,7 @@ check: OK
 atoms 1-7 found in the second step: True B H
 validate: OK
 balance: OK
-(192.0, 79.8)
+(208.3, 79.8)
 check: OK
 num(42): 'no atom numbered 42 here (numbered() first; merged reagents keep their own numbers)'
 == side_by_side: an original beside the redraw, one height, optional crop

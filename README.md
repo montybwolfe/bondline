@@ -9,15 +9,17 @@ A natural-language chemistry engine for Claude.
   </picture>
 </p>
 
-Ask Claude for a molecule, a mechanism or a whole synthesis and bondline draws it in one consistent style, much like ChemDraw with its ACS 1996 settings. Every figure is checked before you see it: valences and charges, stereocentres against their CIP labels, and whether each curly arrow moves electrons from somewhere sensible to somewhere else sensible.
+Ask Claude for a molecule, a mechanism or a whole synthesis, and it draws it with bondline in one consistent style, much like ChemDraw with its ACS 1996 settings. Every figure is checked before you see it: valences and charges, stereocentres against their CIP labels, and whether each curly arrow moves electrons from somewhere sensible to somewhere else sensible.
 
-It works best with Claude Science turned on, but can be used fine without it (Claude Science requires a paid plan).
+It works best with Claude Science turned on, and everything except the Claude Science extras works without it. Claude Science needs a paid plan.
 
 ## Installation
 
 ### claude.ai and the desktop app
 
-On the Plugins page (claude.ai/plugins), choose Add › Add marketplace, enter `montybwolfe/bondline` and add bondline. With Sync automatically turned on, you'll get new releases as they come out. It works in Cowork too, and in Claude Code when you're signed in with the same account.
+On the Plugins page (claude.ai/plugins), choose Add › Add marketplace, enter `montybwolfe/bondline` and add bondline. With Sync automatically turned on, new releases reach you on their own, though it can take a few hours (see [Updates](#updates)). It works in Cowork too, and in Claude Code when you're signed in with the same account.
+
+bondline runs code, so Claude needs code execution. It's on by default. If Claude says it can't run code, turn on Code execution and file creation (Create and edit files in newer settings) under Settings › Capabilities.
 
 If your organisation doesn't let you add marketplaces, or you'd rather stay on one version, download `bondline-<version>.zip` from [Releases](https://github.com/montybwolfe/bondline/releases) and use Add › Upload plugin instead. Uploaded copies don't update. You'll need to upload each new zip yourself.
 
@@ -35,6 +37,44 @@ On older versions of Claude Code:
 ```
 
 Or clone the repo and run `claude --plugin-dir path/to/bondline`.
+
+### Updates
+
+Sync automatically can take a few hours to pick up a new release. To update straight away:
+
+- claude.ai and the desktop app: on the Plugins page, update (sync) the bondline marketplace.
+- Uploaded zip: download the new zip from [Releases](https://github.com/montybwolfe/bondline/releases) and upload it again.
+- Claude Code: run `claude plugin marketplace update bondline`, then `claude plugin update bondline@bondline`, then `/reload-plugins`.
+
+To see which version you have, ask Claude which version of bondline it's using. In Claude Code, `claude plugin list` shows it too. If a new release breaks something for you, every earlier version is on [Releases](https://github.com/montybwolfe/bondline/releases) as a zip you can upload instead.
+
+#### Update notices
+
+bondline can tell you when a new release is out. This is off by default.
+
+- claude.ai and the desktop app: ask Claude to check for bondline updates. It checks once in that chat and tells you if there's a newer version. Settings can't be stored for a plugin here, so ask again in a later chat when you want to know.
+- Claude Code: set `BONDLINE_UPDATE_CHECK=1` and Claude checks at the start of every session. Put it in `~/.claude/settings.json`:
+
+  ```json
+  { "env": { "BONDLINE_UPDATE_CHECK": "1" } }
+  ```
+
+  or add `export BONDLINE_UPDATE_CHECK=1` to your shell profile (`~/.zshrc` or `~/.bashrc`).
+
+The check asks GitHub for bondline's list of releases, at most once a day on the same machine. Nothing about you or your figures is sent.
+
+#### If you change bondline yourself
+
+When Claude fixes a drawing fault for you, it makes a new copy of bondline with a higher version number and gives it to you as a zip. Only keep one copy installed, or Claude will see two bondline skills:
+
+- claude.ai and the desktop app: upload the zip under Plugins, then turn off or remove the marketplace copy. Your copy stops getting updates. When a later release comes out, switch back to the marketplace copy (and check your fix made it in).
+- Claude Code: an update replaces the installed files, so edits made inside the plugin folder are lost. Keep your copy in its own folder and run `claude --plugin-dir path/to/bondline`, or fork the repo and add your fork as the marketplace.
+
+Fixes that would help everyone are welcome as an [issue or pull request](https://github.com/montybwolfe/bondline/issues), so they end up in the next release.
+
+#### Uninstalling
+
+Remove bondline on the Plugins page, or with `claude plugin uninstall bondline@bondline` in Claude Code. In Claude Code, also delete the `bondline.pth` file it left in your Python's site-packages (`python3 -c "import site; print(site.getsitepackages()[0])"` prints where that is).
 
 ## Quick start
 
@@ -264,7 +304,15 @@ More in [Conformations, orbitals and teaching marks](docs/guide/teaching.md) and
 
 > Export that mechanism to ChemDraw so I can tweak it.
 
-Any figure can be saved as a ChemDraw file you can edit. The structures are real structures, the arrows stay attached to their atoms, and the text and conditions can be changed. It hasn't been tested in ChemDraw itself yet. If something comes out wrong, please [open an issue](https://github.com/montybwolfe/bondline/issues). More in [Exporting to ChemDraw and other formats](docs/guide/export.md).
+Any figure can be saved as a ChemDraw file you can edit. The structures are real structures, the arrows stay attached to their atoms, and the text and conditions can be changed. It hasn't been tested in ChemDraw itself yet.
+
+It works the other way too, for molecules: give Claude a ChemDraw file and it reads each structure in it, keeping your layout, wedges and abbreviations. Only the molecules are read for now. Arrows, text and whole reaction schemes aren't, and are planned for a later release. If something comes out wrong, please [open an issue](https://github.com/montybwolfe/bondline/issues). More in [Exporting to ChemDraw and other formats](docs/guide/export.md).
+
+## New in 1.2.1
+
+- Molecules read from ChemDraw files ([Reading ChemDraw files](docs/guide/export.md#reading-chemdraw-files)).
+- Optional update notices ([Update notices](#update-notices)).
+- Small by-products such as H–B are drawn left to right.
 
 ## New in 1.2.0
 
@@ -282,7 +330,11 @@ The full list is in [CHANGES.md](https://github.com/montybwolfe/bondline/blob/ma
 
 ## Requirements
 
-Python 3 with matplotlib and RDKit. If either is missing, the plugin installs it with pip the first time it runs. It also puts a `bondline.pth` file in site-packages, and after that `import bondline` works from any script. Everything is drawn offline. The only network use is Claude looking a compound up on PubChem or ChEMBL to check its structure.
+On claude.ai and in the desktop app there's nothing to set up: Claude installs what bondline needs in its own sandbox the first time you ask for a figure.
+
+In Claude Code, bondline runs on your machine. It needs Python 3 with matplotlib and RDKit, and installs them with pip the first time if they're missing. It also puts a `bondline.pth` file in site-packages so `import bondline` works from your own scripts too.
+
+Drawing happens offline. Claude goes online only to look a compound up on PubChem or ChEMBL when it wants to confirm a structure, and for the update check if you've turned it on. See [PRIVACY.md](PRIVACY.md).
 
 ## Tests
 
@@ -292,6 +344,10 @@ python3 skills/bondline/tests/run.py
 
 This redraws about 200 reference figures and compares them with the stored output.
 
+## Reporting problems
+
+Open an [issue](https://github.com/montybwolfe/bondline/issues) with what you asked Claude for and the figure you got. The script helps too: ask Claude for it ([Getting the script](docs/guide/asking.md#getting-the-script)).
+
 ## Licence
 
-MIT
+The code is MIT licensed. Figures you make with bondline are yours to use however you like.

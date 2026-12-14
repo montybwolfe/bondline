@@ -2,7 +2,7 @@
 H at 300 deg, Me at 240 deg
 validate: OK
 balance: OK
-(183.7, 76.1)
+(191.9, 76.1)
 check: OK
 == lone ions: spare pairs on the axes, a one-unit label's charge after it, a radical by its atom
 (271.5, 24.7)

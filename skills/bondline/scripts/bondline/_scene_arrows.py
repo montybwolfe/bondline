@@ -386,7 +386,7 @@ class _SceneArrows:
                 vs += (np.minimum(sl, 0) ** 2).sum(1); ms = np.minimum(ms, sl.min(1))
                 sl = dist(Qh) - rh[None, :]; vh += (np.minimum(sl, 0) ** 2).sum(1); mh = np.minimum(mh, sl.min(1))
             V[i0:i0 + n] = vs.reshape(n, ns).sum(1) + 2.0 * vh.reshape(n, nh).sum(1) + 4.0 * self._crossings(SH[i0:i0 + n], O["HS"])
-            CS[i0:i0 + n] = (np.maximum(0, 2.0 - ms) ** 2).reshape(n, ns).mean(1)
+            CS[i0:i0 + n] = (np.maximum(0, self.ARROW_CLEAR - ms) ** 2).reshape(n, ns).mean(1)
             CH[i0:i0 + n] = (np.maximum(0, 1.5 - mh) ** 2).reshape(n, nh).mean(1)
         ring = np.zeros(N)
         lp = getattr(self, "_loopinfo", {}).get(id(c))       # (a 6-centre or larger array's side is _loop_pen's call: there
@@ -407,7 +407,7 @@ class _SceneArrows:
         ac = self.ARROW_CENTRE if lp is None or len(lp[1]) >= 6 else 2.0   # at a middle: the old, weaker pull)
         cost = CS + 1.5 * CH + wshape * ((g("sw") - pref) / 40.0) ** 2 + 0.25 * g("L") / st.bond + 0.6 * (g("aim") / 12.0) ** 2 \
             + 0.6 * (g("dep") / 15.0) ** 2 + 0.5 * (lpd / 30.0) ** 2 + ac * tdev + ring \
-            + 3.0 * np.maximum(0, 0.22 - R) / 0.07 + 2.0 * (1.0 - g("even")) \
+            + self.ARROW_RW * np.maximum(0, self.ARROW_RMIN - R) / 0.07 + 2.0 * (1.0 - g("even")) \
             + (0.0 if c.bend is not None else self.LOOP_COST) * (np.maximum(0, g("sw") - self.LOOP_TURN + 15) / 10.0) ** 2
         return V, cost              # (a bend that tightens part-way reads as a kink; a turn past LOOP_TURN, unasked, as a loop)
     @staticmethod
@@ -455,6 +455,7 @@ class _SceneArrows:
                 if ok2 and k2["sw"] <= 180 and k2["L"] <= 2.0 * k["L"]: k, ok, v = k2, ok2, v2   # (never a loop round a
                                                                # neighbouring group: a touch reads better than a detour)
         self._finish(c, k); c._class = cls; c._ok = ok
+    ARROW_CLEAR, ARROW_RMIN, ARROW_RW = 2.0, 0.22, 3.0
     ARROW_CENTRE = 12.0     # cost per unit of a bond end's distance from the middle of the line (REFERENCE: where curly arrows
                             # start and end); a head off-centre towards the far atom counts half as much again (_tips)
     FREE_DEP = {"lp": (0, 8, -8, 15, -15),    "bond": (0, 25, -25, 50, -50), "atom": (0, 30, -30, 60, -60, 90, -90)}

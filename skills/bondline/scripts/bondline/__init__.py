@@ -3,7 +3,7 @@
 Molecule coordinates are in bond lengths (BU). Everything renders at one fixed physical
 scale set by Style.bond (pt per bond), so every figure drawn with the same Style matches.
 """
-__version__ = "1.2.0"
+__version__ = "1.2.1"
 from ._core import *  # noqa: F401,F403
 from ._text import *  # noqa: F401,F403
 from ._mol import *  # noqa: F401,F403
@@ -16,6 +16,7 @@ from ._cdxml import _SceneCDXML
 from ._scene_profile import _SceneProfile
 from ._calc import *  # noqa: F401,F403
 from ._calc import _SceneCalc
+from ._update import check_update  # noqa: F401 (opt-in release check; SKILL.md section 1)
 
 
 class Scene(_SceneBuild, _SceneArrows, _SceneFinish, _SceneCDXML, _SceneProfile, _SceneCalc):

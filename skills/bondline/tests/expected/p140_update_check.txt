@@ -1,0 +1,39 @@
+reads the installed version: True
+exported: True
+enabled(None): False
+enabled(''): False
+enabled('0'): False
+enabled('off'): False
+enabled('1'): True
+enabled('true'): True
+enabled('ON'): True
+enabled(' yes '): True
+-- a newer release
+bondline 1.2.2 is available (this is 1.2.1). To update: on claude.ai or in the Claude app with the bondline marketplace added, open the Plugins page (Customize > Plugins) and update, or sync, the bondline marketplace; if you uploaded the zip, download bondline-1.2.2.zip from https://github.com/montybwolfe/bondline/releases/latest and upload it again; in Claude Code, run `claude plugin marketplace update bondline` and then `claude plugin update bondline@bondline`, then /reload-plugins.
+notice names the versions: (True, True)
+marketplace, zip and Claude Code steps: (True, True, True)
+one request, to the repo's tag list, short timeout: (1, True, 3.0)
+cache written: ('1.2.2', True)
+-- cached for a day
+bondline 1.2.2 is available (this is 1.2.1). To update: on claude.ai or in the Claude app with the bondline marketplace added, open the Plugins page (Customize > Plugins) and update, or sync, the bondline marketplace; if you uploaded the zip, download bondline-1.2.2.zip from https://github.com/montybwolfe/bondline/releases/latest and upload it again; in Claude Code, run `claude plugin marketplace update bondline` and then `claude plugin update bondline@bondline`, then /reload-plugins.
+second check is the same notice: True
+and asks nothing: 0
+a day later it asks again: (None, 1)
+a cache from another installed version is ignored: (None, 1)
+a broken cache file is replaced: (None, 1, '1.2.1')
+-- nothing to say
+same version: None
+only older tags: None
+no tags: None
+offline: None
+timed out: None
+refused by a proxy: None
+not a tag list: None
+offline is cached too: (None, 0)
+-- versions compare as numbers
+1.10.0 after 1.9.0: True
+bondline 1.10.0 is available (this is 1.2.1). To update: on claude.ai or in the Claude app with the bondline marketplace added, open the Plugins page (Customize > Plugins) and update, or sync, the bondline marketplace; if you uploaded the zip, download bondline-1.10.0.zip from https://github.com/montybwolfe/bondline/releases/latest and upload it again; in Claude Code, run `claude plugin marketplace update bondline` and then `claude plugin update bondline@bondline`, then /reload-plugins.
+newest of several: bondline 1.10.0
+-- an unwritable cache folder
+bondline 1.2.2 is available (this is 1.2.1). To update: on claude.ai or in the Claude app with the bondline marketplace added, open the Plugins page (Customize > Plugins) and update, or sync, the bondline marketplace; if you uploaded the zip, download bondline-1.2.2.zip from https://github.com/montybwolfe/bondline/releases/latest and upload it again; in Claude Code, run `claude plugin marketplace update bondline` and then `claude plugin update bondline@bondline`, then /reload-plugins.
+still answers: (True, 1)

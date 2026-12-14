@@ -1339,6 +1339,8 @@ class Mol:
         if len(fr) == 2:                                     # a lone diatomic shows its carbon (C≡N-, C≡O), never a bare
             for x in fr:                                     # line end; with its H (H3C-O-, H3C-Cl), not a bare C
                 if x.label == "C": x.label = _lone_c(x, _bsum(new, x)); x.show = True
+            p, q = sorted(fr, key=lambda x: (self._elem(x) != "H", x.xy[0]))   # and lies flat, H first, as a by-product is
+            if abs(adiff(ang(q.xy - p.xy), 0)) > 1e-6: new.rotate(-ang(q.xy - p.xy), about=(p.xy + q.xy) / 2)   # written (H-B, H-Cl)
         return new
     TRIG = ("C", "N", "O", "B", "Si", "P", "S", "Se", "Ge", "As")
     @staticmethod
