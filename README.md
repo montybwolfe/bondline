@@ -289,17 +289,6 @@ With Claude Science on, single structures and the final products of a scheme als
 
 More in [Conformations, orbitals and teaching marks](docs/guide/teaching.md) and [Structures and stereochemistry](docs/guide/structures.md#organometallics).
 
-### Teaching marks
-
-> Mark the nucleophilic carbon of cyclohexanone's enolate and the electrophilic sites of methyl vinyl ketone, and point out where the enolate adds in a Michael addition.
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/montybwolfe/bondline/main/docs/images/guide/teaching-dark.png">
-    <img src="https://raw.githubusercontent.com/montybwolfe/bondline/main/docs/images/guide/teaching.png" alt="Cyclohexanone enolate with a red Nu dot and methyl vinyl ketone with blue E dots and a pointer to the beta carbon" width="44%">
-  </picture>
-</p>
-
 ### ChemDraw export
 
 > Export that mechanism to ChemDraw so I can tweak it.
