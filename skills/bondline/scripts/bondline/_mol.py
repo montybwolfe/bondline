@@ -230,7 +230,7 @@ class Mol:
         from rdkit.Chem import AllChem
         from ._chem import to_rdkit, _stereo_2d
         d = os.path.dirname(os.path.abspath(str(path)))   # (Claude Science shows results/ files as they appear)
-        if os.path.basename(d) == "results" and (d in _FIGURE_DIRS or not any(f.lower().endswith(".png") for f in os.listdir(d))):
+        if os.path.basename(d) == "results" and (d in _FIGURE_DIRS or not os.path.isdir(d) or not any(f.lower().endswith(".png") for f in os.listdir(d))):
             print("bondline: sdf: not written. In Claude Science the 2D figure comes first: render and share it in one "
                   "code run, then write the 3D model in a separate, later run")
             return None

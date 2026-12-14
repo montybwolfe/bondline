@@ -1,9 +1,9 @@
 {
  "files": {
-  "CHANGES.md": "b5fc7036de00834fc70b93412816bb55d22268fc6b12d38b9db475bf035633e1",
+  "CHANGES.md": "bbaf4a96c34e3b312cff41a131d0d34a66aa9621ab4db75cfa61a5b9129fca4a",
   "LICENSE.txt": "25d46091afc894579440590035f6431c4bd836d80c1fa9a9f7eaf2f8ec903f6b",
   "REFERENCE.md": "8db0b03e860d204c63b2843b886102474e57379518fc76dc180db5a27e5b54fb",
-  "SKILL.md": "d4ab51e127b3a18d9eed56fc5d92f576cf493fc413f0c8ac3888a5ce48f44ab4",
+  "SKILL.md": "c0783e8b73da772053997cbff9fb24c4696bffbc99596d5221ef939d09943cc2",
   "examples/01_scheme.py": "d555f674101ceca17a088ce50214e26ef4b36b53ebb79e6a97c684723fe66e79",
   "examples/02_polar_mechanism.py": "31053d105d26ad916fd21927a3a46c5a89658bbab85f66a0c6ed29325538f952",
   "examples/03_pericyclic.py": "d3dab601438caec1361b26ece988260558d790d281e4070563afd526c646d0a8",
@@ -14,15 +14,15 @@
   "examples/08_catalytic_cycle.py": "428532f0e27be540bf217ec0bb65c496a291c764f78fe369bc4f7fa26687ca81",
   "examples/09_organometallic.py": "025448a328f560b24d3c5da487679380819139f78b4b45a2ab7df55d2be4a4bd",
   "examples/10_molfile.py": "5f19088d56674b2090dacd22b58f96adc4e99d837147cce0fa19165801861a36",
-  "scripts/bondline/__init__.py": "a93d8c3e56c3ff5f1a474de19689820ce66ad5e6e49adff84e7193128f32e935",
+  "scripts/bondline/__init__.py": "2b29d7590b4562bafabde3773ecde8deb6dce6c8c55a0413c2b872f471ed736a",
   "scripts/bondline/_calc.py": "5ed1504b68ade094fa9488ccbaf659e84fd01fda28a9bc7437eddcc18c2bb7d6",
   "scripts/bondline/_cdxml.py": "e4cf3fdd5ce602dd977af79fca691ea555739bf2a35cc27f7430850dbb254030",
   "scripts/bondline/_chem.py": "d13c28abfd1e3449f3042ae894dbb4c6f9356e4e6a4fc81117586ed582dd0ce9",
   "scripts/bondline/_core.py": "cbb7ca9f6466a9678b8a89a0d9075e8bbdf4be850a79d8b7aa781917726dd209",
-  "scripts/bondline/_mol.py": "e5cf27a59f0edfb4570804d4e0bc5405e0db3d53870b12dd0da4e17c9c980a77",
+  "scripts/bondline/_mol.py": "cbc0c102b2decb3122efa24301181f195e791111863d398b5846a222d2375239",
   "scripts/bondline/_scene_arrows.py": "0c2699bf81c12d493e96d9379d2221176db29b24c46cb2b47bc6d55d68d49a05",
   "scripts/bondline/_scene_build.py": "908cf91c0fbe3c1bf949e81aaaf333904f906aefe986c8660093640d1bec8361",
-  "scripts/bondline/_scene_finish.py": "c95ba28692efc65ef1ddebe91004f2ce3ae1cb6fef76bc7bf9c36f6e6acebe39",
+  "scripts/bondline/_scene_finish.py": "eab770d0939fb1d1a791ccb7954bc840e5db0aec5c2ee4ff73142fd168a69ebc",
   "scripts/bondline/_scene_profile.py": "a6ab84512530e8836da5a9eaf15bf46a144d6b078e7b1a261046a45dbbbbeb0b",
   "scripts/bondline/_smiles.py": "a2783eeb0060e68cd762a2187348cddbd264a172bae8f3ed9cbf78c277d830d3",
   "scripts/bondline/_text.py": "37396c3461ef619a47a337a897607c5bcb06b9c0247d4c96812112a78273374a",
@@ -368,5 +368,5 @@
   "tests/run.py": "948b3b446245b1cc2bcbdf6a13355c58fe7e1d636ae2bbc2449780a0d0042420"
  },
  "name": "bondline",
- "version": "1.2.7"
+ "version": "1.2.10"
 }

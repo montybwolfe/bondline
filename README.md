@@ -317,46 +317,21 @@ It works the other way too, for molecules: give Claude a ChemDraw file and it re
 
 I haven't been able to test these files in ChemDraw itself yet, since my licence expired. They're checked with RDKit and Indigo instead. If you use ChemDraw, I'd like to hear how they open: please [open an issue](https://github.com/montybwolfe/bondline/issues). More in [Importing and exporting](docs/guide/import-export.md).
 
-## ✨ New in 1.2.3
+## ✨ New in 1.2.10
 
-- Every reply has the same shape: the figure, a short note when one is needed, and one offer at most ([What Claude says back](docs/guide/asking.md#what-claude-says-back)).
+- Every reply has the same shape: the figure, a sentence or two on the chemistry that matters, and one offer at most ([What Claude says back](docs/guide/asking.md#what-claude-says-back)).
 - A chemically wrong request is drawn as asked, with a short note and an offer of the corrected version.
-- A change to a figure is just redrawn. Fixes to bondline itself are offered once, and come with a zip and install steps.
-- With Claude Science, the drawing comes first and a single structure's 3D model follows. For schemes, Claude offers a model of the product.
-
-<details>
-<summary>1.2.2</summary>
-
-- Methanol and other by-products with hydrogens are drawn left to right, as H–B already was.
-- Each guide page links to the pages before and after it.
-- The geometry check in the tests flags a by-product left standing on end.
-
-</details>
-<details>
-<summary>1.2.1</summary>
-
-- Molecules read from ChemDraw files ([Reading ChemDraw files](docs/guide/import-export.md#reading-chemdraw-files)).
-- Optional update notices ([Update notices](#update-notices)).
-- Long curly arrows keep clear of the groups they pass over.
-- Small by-products such as H–B are drawn left to right.
-- A shorter README: collapsible contents, and updating and uninstalling moved to the end.
-
-</details>
-
-<details>
-<summary>1.2.0</summary>
-
+- A change to a figure is just redrawn. Claude offers to change bondline itself only when a drawing was actually wrong, or when you keep making the same tweak.
 - Curly arrows start and end where textbooks put them ([Mechanisms](docs/guide/mechanisms.md#where-arrows-start-and-end)).
 - Chemistry checks on every mechanism, as suggestions you can override ([Chemistry checks](docs/guide/checks.md)).
 - Energy profiles, as textbook curves or computed levels, and straight from Gaussian or ORCA output ([Energy profiles](docs/guide/energy-profiles.md)).
 - Substrate-scope tables from a CSV or a list ([Substrate-scope tables](docs/guide/scope-tables.md)).
-- ChemDraw (CDXML) export of whole figures ([Exporting](docs/guide/import-export.md#chemdraw-documents-cdxml)).
-- Claude Science: comment on part of a figure, and 3D models with a choice of conformation ([Claude Science](docs/guide/claude-science.md)).
+- ChemDraw (CDXML) export of whole figures, and molecules read from ChemDraw files ([Importing and exporting](docs/guide/import-export.md)).
+- Claude Science: comment on part of a figure, and 3D models with a choice of conformation. The drawing always comes first ([Claude Science](docs/guide/claude-science.md)).
 - Atom-map numbers as atom handles, and highlighting by SMARTS pattern ([Highlighting and atom maps](docs/guide/highlighting.md)).
 - Textbook drawings for more bridged skeletons: taxanes, tropanes, cephems and carbapenems, orvinols, ergolines, pinanes, lupanes, epibatidine and the tetracyclines ([Structures](docs/guide/structures.md#bridged-and-caged-skeletons)).
-- SN2 steps drawn with the inversion, and homolysis fishhooks as mirror-image arches.
-
-</details>
+- SN2 steps drawn with the inversion, homolysis fishhooks as mirror-image arches, and small by-products such as H–B drawn flat.
+- Optional update notices ([Update notices](#update-notices)).
 
 <details>
 <summary>1.1.1</summary>

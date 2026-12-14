@@ -932,6 +932,8 @@ class _SceneFinish:
         if ext not in self.SAVE_EXT:                       # would fail deep in it or be saved under another name)
             raise ValueError(f"save({str(path)!r}): name the file .png (the figure to deliver), .svg, .pdf or .cdxml (ChemDraw)")
         if layout is not None and not isinstance(layout, (str, os.PathLike)): raise TypeError(f"save(): layout= is a file path ('fig.layout.json'), not {layout!r}")
+        for f in (path, layout):                           # (a results/ folder that doesn't exist yet: Claude Science)
+            if f is not None and os.path.dirname(str(f)): os.makedirs(os.path.dirname(str(f)), exist_ok=True)
         if str(path).lower().endswith(".cdxml"):
             txt, w, h = self._cdxml(pad)
             with open(path, "w", encoding="utf-8", newline="\n") as fh: fh.write(txt)

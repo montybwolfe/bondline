@@ -1,104 +1,38 @@
 # bondline changes
 
-## 1.2.7 (2026-12-15)
+## 1.2.10 (2026-12-15)
 
-- Claude offers to change bondline itself much less often: only when a drawing was actually wrong in a way no setting
-  fixes, or when you've made the same tweak a few times and it could become the default. Style tweaks such as bigger
-  reagent text are just made, with no offer.
-- When an offer is made, it says what you'd see and what saying yes involves ("Would you like larger reagent text to be
-  the default from now on? I'd update your copy of bondline and give you a file to install."), not what changes in the
-  code.
-- A wrong request is drawn as one step from the start to the product you named, with no intermediate added.
-  Mechanisms and step-by-step schemes are unchanged.
-- A correct single structure comes with no commentary, or one sentence when a drawing choice needs explaining. No
-  offers of variants unrelated to that, and no mention of the 3D model in the reply (its card is enough).
-
-## 1.2.6 (2026-12-15)
-
-- claude.ai shows shared files after the reply text, so replies no longer point to the figure as "above" or "below".
-- When the chemistry asked for is wrong, the note now starts by saying so plainly ("Just so you know, this reaction
-  doesn't work as drawn"). Partly right outcomes keep the softer "worth noting".
-- With Claude Science on, a 3D model is only written in a later run than the drawing: `sdf()` now refuses to write into
-  `results/` from the figure's own run, so the drawing is always shared first.
-
-## 1.2.5 (2026-12-15)
-
-- Claude could still write a plan before the figure, because that text comes before the skill is read. The skill's
-  description, which Claude always sees, now says to draw first and write nothing beforehand. Replies no longer open
-  with "I've drawn it as you asked" or anything like it.
-
-## 1.2.4 (2026-12-15)
-
-- Replies are short again. In a live chat, 1.2.3 still wrote a plan before the figure and a long paragraph after it.
-  The reply limits now sit at the top of SKILL.md as hard rules, with a good and a bad example: nothing before the
-  figure, two sentences after it (three when there are several issues), then one offer.
-
-## 1.2.3 (2026-12-15)
-
-Changes to how Claude behaves in a chat once the first figure is out.
-
-- A request for a reaction that's chemically wrong is handled the same way every time. Claude draws what you asked,
-  says in a sentence or two what's wrong and what happens instead, and offers to draw the corrected version. It no
-  longer asks first or draws the correction unasked, and it doesn't raise the point again in that chat.
-- Asking for a change to a figure ("move the base closer to the arrow") redraws that figure and nothing else. Claude
-  used to patch bondline itself, run the whole test suite and bump the version, which could take several minutes. If
-  the fault was bondline's and would come back in other figures, Claude now offers once to fix it. Say yes and it
-  makes a small fix, checks it on your figure and a few examples, and gives you an updated plugin zip. The full test
-  suite only runs if you ask for it.
-- With Claude Science on, the drawing comes first. A single structure's 3D model is made in a separate step after the
-  figure, so it can't appear before the drawing any more. Schemes and mechanisms no longer get a model automatically;
-  Claude offers one for the product and makes it if you say yes. `sdf()` prints a reminder if a model is written into
-  `results/` before the figure.
-- Every reply with a figure has the same shape: the figure first, then a short note, then one offer at most. Claude
-  doesn't announce what it's about to do, mentions a caveat once, and after a change says only what changed.
-- Claude's replies are polite and conversational, and an updated zip from an engine fix comes with short install
-  steps.
-- When the first figure in a new chat has to install RDKit or matplotlib, Claude says so in one line.
-- Figures are named for what they show (`aldol-mechanism.png`), and Claude doesn't paste the drawing script unless you
-  ask for it.
-- SKILL.md no longer carries instructions meant for developing bondline.
-
-## 1.2.2 (2026-12-14)
-
-A small fix release.
-
-- A by-product of two atoms plus hydrogens, such as the methanol lost in an ester hydrolysis, is now drawn flat, as
-  H–B has been since 1.2.1. It used to keep the angle it left at: in the saponification example the methanol sat at
-  60°.
-- `tests/geomcheck.py` has a new rule for a small by-product left on end. It finds the H–B fault fixed in 1.2.1 as well
-  as the methanol one.
-- Guide pages link to the previous and next page with arrows.
-
-## 1.2.1 (2026-12-14)
-
-bondline can now tell you when a new release is out, and it reads molecules from ChemDraw files.
-
-- Update check, off by default. `check_update()` looks up the newest release on GitHub and, if there is one, says how
-  to update for each way of installing bondline: the marketplace on claude.ai and the desktop app, an uploaded zip,
-  and Claude Code. It asks GitHub at most once a day per machine, says nothing when offline and never changes a
-  figure. In Claude Code, set `BONDLINE_UPDATE_CHECK=1` to turn it on. On claude.ai, ask Claude in a chat to check.
-- `from_cdxml()` reads the structures in a ChemDraw `.cdxml` file and returns them as molecules in document order,
-  with their layout, wedges, charges and labels such as CO2Me or NHAc. It reads molecules only. Arrows, text and the
-  layout of a whole scheme are skipped; reading whole reactions is planned.
-- A two-atom by-product split off in a mechanism (H–B, H–Cl, H–Br) is drawn left to right with the H first. It used to
-  keep the angle the H had during the proton transfer, so it often stood on end.
-- A curly arrow that jumps from one group to another keeps a clear gap from the bonds it passes over. In the README's
-  Robinson mechanism the Michael arrow used to come within about 1 pt of the ring's methyl. Hooks and fishhooks are
-  unchanged.
-- README and guide: how to update for each install route, how to turn update notices on, what happens if you change
-  bondline yourself, uninstalling and reporting problems. The requirements now say what claude.ai and Claude Code each
-  need, and "Claude Science" is written in full. The README's contents and its list of earlier releases fold away,
-  updating and uninstalling moved below the gallery, and a short "Planned" section lists what's coming.
-- The 1.2.0 entry below now has its release date.
-
-## 1.2.0 (2026-12-14)
+The 1.2 release. It replaces the 1.2.0 to 1.2.6 releases made earlier the same week, which have been withdrawn, and
+everything they added is listed here.
 
 Curly arrows now start and end where textbooks put them. There are new helpers for building mechanisms, and bondline
 now draws reaction energy profiles and substrate-scope tables, saves ChemDraw files and checks that a mechanism makes
 chemical sense. Taxanes, tropanes, morphinans with a 14-OH or a 6,14-bridge, cephalosporins, carbapenems, ergolines, pinanes and lupanes
 get their textbook drawings.
 Figures made with Claude Science can be commented on part by part and come with 3D models. An audit of the whole
-engine for this release fixed the faults listed below.
+engine for this release fixed the faults listed below. Claude's replies in a chat have been reworked too, and bondline can now tell you when a
+new release is out and read molecules from ChemDraw files.
+
+### How Claude replies in a chat
+
+- Every reply with a figure has the same shape: the figure, then a sentence or two on the chemistry that matters, then
+  one offer at most. Claude doesn't write a plan before the figure or open with "I've drawn…", and it doesn't repeat an
+  offer you passed on. Ask for an explanation ("explain this step by step") and you get it in full.
+- A correct single structure comes with no commentary, or one sentence when a drawing choice needs explaining.
+- A chemically wrong request is drawn as you asked, as one step from the starting material to the product you named.
+  The note says plainly that it doesn't work as drawn, gives the reason and the standard fix, and Claude offers to draw
+  the corrected version. A deliberate error, such as a spot-the-error question, gets no note, and a partly right
+  outcome gets a gentle "worth noting". Mechanisms and step-by-step schemes keep their intermediates.
+- A change to a figure redraws that figure and nothing else. Style tweaks such as bigger reagent text are simply made.
+  Claude offers to change bondline itself only when a drawing was actually wrong in a way no setting fixes, or when
+  you've made the same tweak a few times. The offer says what you'd see and that you'd get a file to install; say yes
+  and you get an updated plugin zip with short install steps.
+- With Claude Science on, the 2D figure always comes first. A single structure's 3D model follows in a separate step,
+  and schemes and mechanisms get a one-line offer of a model of the product. `sdf()` won't write into `results/` from
+  the figure's own run. Claude checks that Science has RDKit and matplotlib before the first figure, so no step fails
+  on a missing module.
+- Figures are named for what they show, and the drawing script isn't pasted unless you ask. When a new chat has to
+  install RDKit or matplotlib first, Claude says so in one line.
 
 ### Scripts that may need a change
 
@@ -142,6 +76,13 @@ engine for this release fixed the faults listed below.
 
 ### New
 
+- Update check, off by default. `check_update()` looks up the newest release on GitHub and, if there is one, says how
+  to update for each way of installing bondline: the marketplace on claude.ai and the desktop app, an uploaded zip,
+  and Claude Code. It asks GitHub at most once a day per machine, says nothing when offline and never changes a
+  figure. In Claude Code, set `BONDLINE_UPDATE_CHECK=1` to turn it on. On claude.ai, ask Claude in a chat to check.
+- `from_cdxml()` reads the structures in a ChemDraw `.cdxml` file and returns them as molecules in document order,
+  with their layout, wedges, charges and labels such as CO2Me or NHAc. It reads molecules only. Arrows, text and the
+  layout of a whole scheme are skipped.
 - Atom-map numbers in SMILES are atom handles. In `from_smiles("[OH-:1].[CH3:2]Br")`, `m.map(1)` is the O and
   `m.map(2)` the C, in that molecule and in every step copied or merged from it, so arrows can be written without a
   numbered reference drawing. The numbers aren't drawn and don't change the layout. A group label never takes in a
@@ -293,6 +234,8 @@ engine for this release fixed the faults listed below.
 
 ### Fixes
 
+- `save()` creates the folder it saves into, and the layout map's, if they don't exist yet.
+
 #### Curly arrows
 
 - The two fishhooks of a homolysis are placed together, as mirror-image arches on one side of the bond, as Clayden
@@ -324,6 +267,9 @@ engine for this release fixed the faults listed below.
   both fit, and the radical's fishhook curls in from its dot instead of looping round it.
 - Two fishhooks from one bond that have no clean mirror pair on either side (an aryl C–X) are placed one each side,
   instead of a pair with one arrow looping across the ring.
+
+- A curly arrow that jumps from one group to another keeps a clear gap from the bonds it passes over. In the README's
+  Robinson mechanism the Michael arrow used to come within about 1 pt of the ring's methyl.
 
 #### Mechanism helpers
 
@@ -490,6 +436,11 @@ engine for this release fixed the faults listed below.
   labels. A locant after a bracket is italic ((p-cymene), (o-tolyl), (m-CPBA), RuCl[(S,S)-TsDPEN](p-cymene)), and so
   is the i of Ti(OiPr)4 in a label. (DHQ)2PHAL lowers its 2, and a hydrate's figure stays on the line in a label
   (CeCl3·7H2O).
+
+#### By-products
+
+- A small by-product split off in a mechanism (H–B, H–Cl, H–Br, the methanol lost in an ester hydrolysis) is drawn
+  flat, left to right with the H first. It used to keep the angle it left at, so it often stood on end.
 
 #### Schemes and checks
 
