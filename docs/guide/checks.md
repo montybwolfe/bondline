@@ -68,4 +68,4 @@ That finding is switched off for the step (or the whole figure) and you get exac
 
 ---
 
-Previous: [Claude Science](claude-science.md) · [Contents](../../README.md#contents) · Next: [Limits and troubleshooting](limits.md)
+← [Claude Science](claude-science.md) · [Contents](../../README.md#contents) · [Limits and troubleshooting](limits.md) →

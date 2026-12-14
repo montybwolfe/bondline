@@ -54,4 +54,4 @@ You get an SDF file with hydrogens and full stereochemistry, optimised with MMFF
 
 ---
 
-Previous: [Highlighting and atom maps](highlighting.md) · [Contents](../../README.md#contents) · Next: [Claude Science](claude-science.md)
+← [Highlighting and atom maps](highlighting.md) · [Contents](../../README.md#contents) · [Claude Science](claude-science.md) →

@@ -110,4 +110,4 @@ You still get the figure, with anything like this listed for you to look at. A p
 
 ---
 
-Previous: [Substrate-scope tables](scope-tables.md) · [Contents](../../README.md#contents) · Next: [Conformations, orbitals and teaching marks](teaching.md)
+← [Substrate-scope tables](scope-tables.md) · [Contents](../../README.md#contents) · [Conformations and orbitals](teaching.md) →

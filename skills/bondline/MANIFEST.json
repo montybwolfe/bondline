@@ -1,9 +1,9 @@
 {
  "files": {
-  "CHANGES.md": "7e5be368b08d2f752b1d4678861d1c99ca911e4367714121612d331673bf7a05",
+  "CHANGES.md": "89f18e69f12526cdef54ac6575907f8093314227843d784b5fd937d7b2a87f52",
   "LICENSE.txt": "25d46091afc894579440590035f6431c4bd836d80c1fa9a9f7eaf2f8ec903f6b",
   "REFERENCE.md": "8db0b03e860d204c63b2843b886102474e57379518fc76dc180db5a27e5b54fb",
-  "SKILL.md": "ff266880b8842e34d40e06d07ce4779ccb9b0fdc867101984b8b9e156bd216c6",
+  "SKILL.md": "d477ae26865ee20abc6fe6e30411879c7e09a019a971f145ca766f14dcb25b83",
   "examples/01_scheme.py": "d555f674101ceca17a088ce50214e26ef4b36b53ebb79e6a97c684723fe66e79",
   "examples/02_polar_mechanism.py": "31053d105d26ad916fd21927a3a46c5a89658bbab85f66a0c6ed29325538f952",
   "examples/03_pericyclic.py": "d3dab601438caec1361b26ece988260558d790d281e4070563afd526c646d0a8",
@@ -14,12 +14,12 @@
   "examples/08_catalytic_cycle.py": "428532f0e27be540bf217ec0bb65c496a291c764f78fe369bc4f7fa26687ca81",
   "examples/09_organometallic.py": "025448a328f560b24d3c5da487679380819139f78b4b45a2ab7df55d2be4a4bd",
   "examples/10_molfile.py": "5f19088d56674b2090dacd22b58f96adc4e99d837147cce0fa19165801861a36",
-  "scripts/bondline/__init__.py": "7a62942f3f5dd679c9dc69d422d4cc9e050b0ea2215e055fa1756c16612b3186",
+  "scripts/bondline/__init__.py": "17cde78969e121aa5e9a47755455f67364cab24cc78be76cd3889fe466e2e128",
   "scripts/bondline/_calc.py": "5ed1504b68ade094fa9488ccbaf659e84fd01fda28a9bc7437eddcc18c2bb7d6",
   "scripts/bondline/_cdxml.py": "e4cf3fdd5ce602dd977af79fca691ea555739bf2a35cc27f7430850dbb254030",
   "scripts/bondline/_chem.py": "d13c28abfd1e3449f3042ae894dbb4c6f9356e4e6a4fc81117586ed582dd0ce9",
   "scripts/bondline/_core.py": "dc5c65e91d47a7547c06d9f48639651e78a8cdf4b11fee9f33d832f935e8f5c2",
-  "scripts/bondline/_mol.py": "3a03a00496a9560100e47de94675eac4e2775665cb3d71bfecbc0c97296f78e7",
+  "scripts/bondline/_mol.py": "1fb8c4848059e36942f0db5d0130d322cb7d228f989265f5968cb81222b0528a",
   "scripts/bondline/_scene_arrows.py": "0c2699bf81c12d493e96d9379d2221176db29b24c46cb2b47bc6d55d68d49a05",
   "scripts/bondline/_scene_build.py": "908cf91c0fbe3c1bf949e81aaaf333904f906aefe986c8660093640d1bec8361",
   "scripts/bondline/_scene_finish.py": "6645be337cb1ab45ba08cada375304da949259697074b89e8bc63e8ee6f41837",
@@ -95,6 +95,7 @@
   "tests/cases/p140_update_check.py": "9c1f79cf294b166b448345e5df151f33220dea2f5cfe5dd716b3fd2287628e22",
   "tests/cases/p141_cdxml_import.py": "c8112e900e07013722e87765f720dae8de3231b54642faaa53181b1eafb2db89",
   "tests/cases/p142_arrow_clearance.py": "318f705ef788fb50fa9df695624d3bb1b4707ecc224bc5b876dfc9da84790c8e",
+  "tests/cases/p143_upright_byproduct.py": "205b9f2041d78afd9267d0db26830e3fe32e55e2a0951730c39a36c759e6dfc3",
   "tests/cases/p14_row_centring.py": "88fdfffcbeb451f445f702483a56c5c7e3bad87fc6e11abc8a57361fa2a9daf0",
   "tests/cases/p16_labels_colour_output.py": "63acd26ae368acb11b9b0b82a7b3d5d3e54eed7702332d518213fc3c4833867e",
   "tests/cases/p17_rings_hybrids.py": "eee080c22eed05eac63a7973af891e906006e150ab34a0d9be84a1d8fb76707e",
@@ -228,7 +229,7 @@
   "tests/expected/base_repro_3_metrics.txt": "5abca58f36dddb4bbfc275c620b85ed97441ecb5545402447061de8a7cfbc074",
   "tests/expected/base_skill_examples.txt": "dea63b87999a1592b1cbca888053eacd2c855c5c8518f8f1e77dec4a95a1f67a",
   "tests/expected/envfp.json": "40076227acbbae91a7114c6840493cc299586849b9f45a746f256cac2b31d3c5",
-  "tests/expected/hashes.json": "a3d7e5777a971f39a545ff39de9d76f849def7ea8d144d9ba0c185a6814aeb5a",
+  "tests/expected/hashes.json": "866ccef714b98e4f951831bb094282695b46fef2fd107c63abe1de185b24086e",
   "tests/expected/p01_p02_attack_join_split.txt": "bb0c07b4a262229bb806e6c6b6c72c50202c219ef3698e67a344930a55df9b0e",
   "tests/expected/p03_reversed_labels.txt": "97951d4c3644368305ed73ee649e69dd99c3ae385bb1fb3af1023c252afea130",
   "tests/expected/p04_arrow_text.txt": "0c691dc851eb99336eb8f79ab7102548be01bb1806ea18e56e13e792546929b1",
@@ -278,6 +279,7 @@
   "tests/expected/p140_update_check.txt": "db6bf18f50805f18dc4fd2a2e5d0fa8e3e2b2e9df16ea42b0986d6baccf86fca",
   "tests/expected/p141_cdxml_import.txt": "2f44b2c374005f3356db7546620b904e6519d466ddd01cf28f1d0d445722e797",
   "tests/expected/p142_arrow_clearance.txt": "9ac189e6440f1497e7047c45b280bcf6a13fd154a72fdaba95e0b3db185e6f82",
+  "tests/expected/p143_upright_byproduct.txt": "08d614a0cdd65d6f756eec26134cefef040d421608e30bac0195665f0f219052",
   "tests/expected/p14_row_centring.txt": "3ac8b53d5c9358461a4deb0a02fc271cf18fa489fcb32466d3e09b4320358988",
   "tests/expected/p16_labels_colour_output.txt": "ad2b1c536289b503e320eebd1ac70c321c3efe92d3eaa36178da87320c735167",
   "tests/expected/p17_rings_hybrids.txt": "4c21c72e2825442c6a48ff1736f8a009483580742e310154299bc456ca60834f",
@@ -362,9 +364,9 @@
   "tests/expected/p97_tpl_tropanes.txt": "606790593a3150ec7c72e729bfeee4055579a0126bebf08d1543ee32258a6269",
   "tests/expected/p98_tpl_hmorph.txt": "8ecb50f3ae79ee9534d732f72e2226fd3defd507c6873f96c638d779a992e0c8",
   "tests/expected/p99_tpl_cephems.txt": "dfe3e21e062936c14be3139e2fdc09a64a560c0e4f75d60e462e20a1a0d2a1e0",
-  "tests/geomcheck.py": "63e0cf7a9f709d8f26429672331a2bcb46fa51a3f785482840487e9146878a14",
+  "tests/geomcheck.py": "9164f5a70edfa7b74929af14a53c895683c992225d1c7d4a2150077de9a54d6e",
   "tests/run.py": "948b3b446245b1cc2bcbdf6a13355c58fe7e1d636ae2bbc2449780a0d0042420"
  },
  "name": "bondline",
- "version": "1.2.1"
+ "version": "1.2.2"
 }

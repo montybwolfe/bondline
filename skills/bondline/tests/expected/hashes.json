@@ -275,6 +275,7 @@
  "p142_arrow_clearance": {
   "mechanism.png": "1baf9a677da37df008c7e364dec3595edce50336a79c45595f248e4ff3d16778"
  },
+ "p143_upright_byproduct": {},
  "p14_row_centring": {
   "captions.png": "9ca81c3deeb7b31c3d2fb0cd08d18c0a16cba427f5327b7df9f618d69dfa553d",
   "docked.png": "d0facd26cd8af7dd19b765893cd3933cfae5ad4f781a1fa413a83535231803e2"
@@ -318,7 +319,7 @@
   "molfile.png": "ddbfb173002ba94d85c652fca7b4dd9ecf7bb824ffc60451a90f27a65edd1873",
   "organometallics.png": "a66108735e4499064a01e623e4243c0abcdde2a32a59a0156f9600d164aae16f",
   "radical_chain.png": "cbaa5971a2af8fc404d93ed937a3e0f69ddc0cb6a63bc10dea1efc5ba98f0166",
-  "saponification.png": "df66a505255f71717fcb394e69e7c1239edc75b1d0abc2b17ad5cde5b8eba78a",
+  "saponification.png": "bb46889900b852d30fd470f4ef46a549144853a056759d7e37449bb0d5e43ce0",
   "scheme.png": "4fddb592f77278a94ad2361ad72057496cfcfaf070dabe3ab01d18d02581074b",
   "stereo.png": "6ab7833c44c5f74556da52b08c7bbfe1ed8f4e353035cc86113fc0e38f535fe5",
   "suzuki_cycle.png": "d35b36b099c503e71360f4aa85f178c9d2e8ad738bdb33f296ca76e611731399"

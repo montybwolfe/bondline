@@ -109,4 +109,4 @@ Before you see a mechanism, Claude replays its arrows and compares the result wi
 
 ---
 
-Previous: [Structures and stereochemistry](structures.md) · [Contents](../../README.md#contents) · Next: [Schemes and syntheses](schemes.md)
+← [Structures and stereochemistry](structures.md) · [Contents](../../README.md#contents) · [Schemes and syntheses](schemes.md) →

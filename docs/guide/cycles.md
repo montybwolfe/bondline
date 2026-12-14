@@ -32,4 +32,4 @@ If you name the steps, Claude checks the oxidation states on the metal against t
 
 ---
 
-Previous: [Schemes and syntheses](schemes.md) · [Contents](../../README.md#contents) · Next: [Substrate-scope tables](scope-tables.md)
+← [Schemes and syntheses](schemes.md) · [Contents](../../README.md#contents) · [Substrate-scope tables](scope-tables.md) →

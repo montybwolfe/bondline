@@ -125,11 +125,10 @@ Once it's installed, ask Claude in plain words. For example:
 
 </details>
 <details>
-<summary><a href="docs/guide/teaching.md">Conformations, orbitals and teaching marks</a></summary>
+<summary><a href="docs/guide/teaching.md">Conformations and orbitals</a></summary>
 
 - [Chairs and Newman projections](docs/guide/teaching.md#chairs-and-newman-projections)
 - [Orbitals](docs/guide/teaching.md#orbitals)
-- [Teaching marks](docs/guide/teaching.md#teaching-marks)
 
 </details>
 <details>
@@ -303,7 +302,7 @@ With Claude Science on, single structures and the final products of a scheme als
   </picture>
 </p>
 
-More in [Conformations, orbitals and teaching marks](docs/guide/teaching.md) and [Structures and stereochemistry](docs/guide/structures.md#organometallics).
+More in [Conformations and orbitals](docs/guide/teaching.md) and [Structures and stereochemistry](docs/guide/structures.md#organometallics).
 
 ### ChemDraw export
 
@@ -315,13 +314,22 @@ It works the other way too, for molecules: give Claude a ChemDraw file and it re
 
 I haven't been able to test these files in ChemDraw itself yet, since my licence expired. They're checked with RDKit and Indigo instead. If you use ChemDraw, I'd like to hear how they open: please [open an issue](https://github.com/montybwolfe/bondline/issues). More in [Exporting to ChemDraw and other formats](docs/guide/export.md).
 
-## ✨ New in 1.2.1
+## ✨ New in 1.2.2
+
+- Methanol and other by-products with hydrogens are drawn left to right, as H–B already was.
+- Each guide page links to the pages before and after it.
+- The geometry check in the tests flags a by-product left standing on end.
+
+<details>
+<summary>1.2.1</summary>
 
 - Molecules read from ChemDraw files ([Reading ChemDraw files](docs/guide/export.md#reading-chemdraw-files)).
 - Optional update notices ([Update notices](#update-notices)).
 - Long curly arrows keep clear of the groups they pass over.
 - Small by-products such as H–B are drawn left to right.
 - A shorter README: collapsible contents, and updating and uninstalling moved to the end.
+
+</details>
 
 <details>
 <summary>1.2.0</summary>

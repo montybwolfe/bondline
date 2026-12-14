@@ -71,4 +71,4 @@ Script: [retro.py](../showcase/guide/retro.py)
 
 ---
 
-Previous: [Mechanisms](mechanisms.md) · [Contents](../../README.md#contents) · Next: [Catalytic cycles](cycles.md)
+← [Mechanisms](mechanisms.md) · [Contents](../../README.md#contents) · [Catalytic cycles](cycles.md) →

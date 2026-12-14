@@ -133,4 +133,4 @@ Script: [organometallics.py](../showcase/guide/organometallics.py)
 
 ---
 
-Previous: [Asking for figures](asking.md) · [Contents](../../README.md#contents) · Next: [Mechanisms](mechanisms.md)
+← [Asking for figures](asking.md) · [Contents](../../README.md#contents) · [Mechanisms](mechanisms.md) →

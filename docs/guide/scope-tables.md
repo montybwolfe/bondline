@@ -69,4 +69,4 @@ Quote a CSV field that contains commas: `"3,5-(CF3)2C6H3"`. A ring position on i
 
 ---
 
-Previous: [Catalytic cycles](cycles.md) · [Contents](../../README.md#contents) · Next: [Energy profiles](energy-profiles.md)
+← [Catalytic cycles](cycles.md) · [Contents](../../README.md#contents) · [Energy profiles](energy-profiles.md) →

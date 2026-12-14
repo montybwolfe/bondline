@@ -31,6 +31,12 @@ mol.name-or-index), "xy" (BU), "msg"}. Rules (lw is the bond line width, BU the 
                    of full ink in some pixel: a piece snapped to the pixel grid beside lines that are not (a step at a
                    square ring's corner), or two pieces anti-aliased on their own (a pale seam). Pixels within reach of
                    any other ink (dots, wavy and round-ended lines, orbitals, arrows) are not looked at.
+  upright species  a lone species of two atoms, or three in a line, every atom labelled, no metal (a complex keeps its
+                   ligands' geometry), no curly arrow on it, and carried over from another structure in the figure (its
+                   atoms' uids: a by-product or a piece left behind, laid out by split() or release(): H-B, HO-Me), whose
+                   ends lie more than TILT from level: it is written left to right. A reagent an arrow starts or ends on is
+                   drawn at the angle its arrows need, a bent triatomic has its own shape, and a species built on its own
+                   (N#O+ standing alone) is the script's layout: all are left alone.
   template         from_smiles molecules only: the TEMPLATES entry the skeleton matches, and whether the drawing uses it
                    (reported as info, never a fault, unless expect= names another outcome)
 
@@ -44,7 +50,7 @@ CLI:  python3 bondline/tests/geomcheck.py [--engine DIR] SCRIPT [SCRIPT ...]
       (the image's top-left corner and width in pt, pt per BU) to find a finding's xy in its PNG. Exit status 1 if
       anything was found.
 """
-import sys, os, math, json, subprocess, tempfile
+import sys, os, re, math, json, subprocess, tempfile
 
 DPI = 300            # the join test renders at this resolution (a step is up to a pixel at any)
 PHASES = (0.0, 0.5)  # the figure drawn twice, half a pixel apart (an edge snapped to the grid moves 1/4 px or more in one)
@@ -54,6 +60,7 @@ COLLINEAR = 15.0     # deg from 180
 CLOSE = 0.5          # BU
 BEVEL = 40.0         # deg: below this the engine bevels a join (its mitre would run past 3 half-widths)
 CROSS = 75.0         # deg: a stereobond in line with one bond and this far from both others stands in a cross
+TILT = 30.0          # deg: a lone by-product's ends steeper than a zigzag bond read as stood on end
 AXIS = 15.0          # deg: a cross this near level and upright reads as a Fischer projection (one turned further, as every
                      # gem-disubstituted five-ring centre is drawn, 168/84/84 deg, e.g. a 17-ethynyl steroid's C17, reads as an X)
 
@@ -240,6 +247,42 @@ def template_use(m, smiles=None):
     return t[2], bool(ok)                                               # oxetane's, a perspective methyl's)
 
 
+_METAL = re.compile(r"(?<![a-z])(Sc|Ti|V|Cr|Mn|Fe|Co|Ni|Cu|Zn|Y|Zr|Nb|Mo|Ru|Rh|Pd|Ag|Cd|Hf|Ta|W|Re|Os|Ir|Pt|Au|Hg|Sn|Pb|Bi|La|Ce|Sm|Yb|M)(?![a-z])|\[")
+
+
+def upright(S):
+    """Rule "upright species" alone (see the module docstring): findings for lone by-products stood on end. split() keeping
+    a proton transfer's angle drew H-B upright in 1.2.1's first build."""
+    np = _np(); aid = _aid(S); out = []; hit_ = set()
+    nm = lambda a: f"{aid[id(a)]} ({a.label if a.drawn else 'C'})"
+    def touch(o):
+        if isinstance(o, (tuple, list)):
+            for x in o: touch(x)
+        elif hasattr(o, "atom"): hit_.add(id(o.atom))
+        elif hasattr(o, "a") and hasattr(o, "b"): hit_.add(id(o.a)); hit_.add(id(o.b))
+        else: hit_.add(id(o))
+    for c in S.curlies: touch(c.src); touch(c.dst)
+    for m in S.mols:
+        A = [a for a in m.atoms if not a.hidden]
+        if not 2 <= len(A) <= 3 or len(A) != len(m.atoms) or any(id(a) in hit_ for a in A): continue
+        if not any(a.uid in {x.uid for m2 in S.mols if m2 is not m for x in m2.atoms} for a in A): continue
+                                                              # (carried over from a structure before it, as split() and
+                                                              # release() leave it: one drawn alone is the script's layout)
+        if not all(a.drawn for a in A) or any(_METAL.search(a.label) for a in A): continue
+        if len(m.bonds) < len(A) - 1 or len(m.frag(A[0])) != len(A): continue
+        X = np.array([S.P(a) for a in A]); i, j = max(((i, j) for i in range(len(A)) for j in range(i + 1, len(A))),
+                                                     key=lambda k: float(np.hypot(*(X[k[0]] - X[k[1]]))))
+        if len(A) == 3:                                       # a bent triatomic (water, a carbene) has its own shape
+            k = 3 - i - j; u, w = X[i] - X[k], X[j] - X[k]
+            if float(u @ w) / float(np.hypot(*u) * np.hypot(*w)) > math.cos(math.radians(170)): continue
+        v = X[j] - X[i]; t = math.degrees(math.atan2(abs(v[1]), abs(v[0])))
+        if t > TILT + 0.5:
+            out.append({"rule": "upright species", "where": aid[id(A[0])], "xy": [round(float(x), 2) for x in A[0].xy],
+                        "msg": f"{'-'.join(nm(a) for a in A)}: a lone {len(A)}-atom species with no arrow on it, its ends "
+                               f"{t:.0f} deg from level: a by-product is written left to right"})
+    return out
+
+
 def check(S, smiles=None, templates=False):
     """Findings for the figure Scene S draws now (see the module docstring). smiles: {mol index: SMILES} for template_use;
     templates=True also reports the template each from_smiles molecule matched (rule "template", info)."""
@@ -375,6 +418,7 @@ def check(S, smiles=None, templates=False):
                 except Exception as e: name, used = f"error {e!r}", False
                 if name: add("template", f"{mi}", (0, 0), f"structure {mi}: template {name} {'used' if used else 'matched, NOT used (fallback)'}")
                 elif templates: add("template", f"{mi}", (0, 0), f"structure {mi}: no template")
+    for f in upright(S): add(f["rule"], f["where"], f["xy"], f["msg"])
     # labels on bonds, labels on labels
     from matplotlib.path import Path
     labs = []                                     # (atom, [hull Paths], box)

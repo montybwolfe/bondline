@@ -1,0 +1,22 @@
+enolisation, H-B from split(): OK
+the same H-B stood on end (as 1.2.1's first build drew it): 
+  upright species | 2.0 | 2.0 (B)-2.h (H): a lone 2-atom species with no arrow on it, its ends 90 deg from level: a by-product is written left to right
+H-Cl flat: OK
+H-Cl at 25 deg: OK
+H-Cl at 30 deg: OK
+H-Cl at 40 deg: 
+  upright species | 1.0 | 1.0 (H)-1.1 (Cl): a lone 2-atom species with no arrow on it, its ends 40 deg from level: a by-product is written left to right
+H-Br upright: 
+  upright species | 1.0 | 1.0 (H)-1.1 (Br): a lone 2-atom species with no arrow on it, its ends 90 deg from level: a by-product is written left to right
+O=N=O flat: OK
+O=N=O upright: 
+  upright species | 1.0 | 1.0 (O)-1.1 (N)-1.2 (O): a lone 3-atom species with no arrow on it, its ends 90 deg from level: a by-product is written left to right
+H2O bent, on end: OK
+Pd(PPh3)2 upright: OK
+O=C=O upright, C bare: OK
+N#O upright, built on its own: OK
+H-Br upright, arrows on it: OK
+ethene upright, skeletal: OK
+HCl as one label: OK
+methanol O-Me at 0 deg, O labelled OH
+methanol split off: OK

@@ -1,5 +1,16 @@
 # bondline changes
 
+## 1.2.2 (2026-12-14)
+
+A small fix release.
+
+- A by-product of two atoms plus hydrogens, such as the methanol lost in an ester hydrolysis, is now drawn flat, as
+  H–B has been since 1.2.1. It used to keep the angle it left at: in the saponification example the methanol sat at
+  60°.
+- `tests/geomcheck.py` has a new rule for a small by-product left on end. It finds the H–B fault fixed in 1.2.1 as well
+  as the methanol one.
+- Guide pages link to the previous and next page with arrows.
+
 ## 1.2.1 (2026-12-14)
 
 bondline can now tell you when a new release is out, and it reads molecules from ChemDraw files.

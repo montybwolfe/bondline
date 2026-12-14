@@ -38,7 +38,7 @@ Claude reads the image region by region and writes down every species, arrow, ch
 
 Then it puts the redraw beside the original at the same height and goes through them piece by piece to make sure nothing has quietly gone missing.
 
-The same works for a textbook page, a journal figure or a lecture slide, including teaching marks such as nucleophile and electrophile dots, dashed pointer arrows with notes, and coloured bonds. See [Teaching figures](teaching.md).
+The same works for a textbook page, a journal figure or a lecture slide.
 
 ## Giving your own mechanism step by step
 
@@ -94,4 +94,4 @@ The same script always gives the same image. The scripts behind every figure in 
 
 ---
 
-[Contents](../../README.md#contents) · Next: [Structures and stereochemistry](structures.md)
+[Contents](../../README.md#contents) · [Structures and stereochemistry](structures.md) →

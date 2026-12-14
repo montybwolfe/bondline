@@ -54,4 +54,4 @@ Bug reports and suggestions are welcome as [issues](https://github.com/montybwol
 
 ---
 
-Previous: [Chemistry checks](checks.md) · [Contents](../../README.md#contents)
+← [Chemistry checks](checks.md) · [Contents](../../README.md#contents)

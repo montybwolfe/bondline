@@ -73,4 +73,4 @@ Everything else in this guide works the same with Claude Science off. You can st
 
 ---
 
-Previous: [Exporting to ChemDraw and other formats](export.md) · [Contents](../../README.md#contents) · Next: [Chemistry checks](checks.md)
+← [Exporting to ChemDraw and other formats](export.md) · [Contents](../../README.md#contents) · [Chemistry checks](checks.md) →
