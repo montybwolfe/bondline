@@ -3,6 +3,7 @@ check() and the layouts share) and the scene item classes (Item, Text, RArrow, G
 # Part of the bondline engine (see __init__.py): every module sees the names of _core ... _chem, Scene and its
 # mixins at call time (_share()), as in a single module; other top-level names of a Scene-mixin module are its own.
 import math, re, os, copy as _copy, itertools, warnings, functools
+_FIGURE_DIRS = set()   # folders a PNG was saved into by this process (sdf(): the 3D model comes after the figure)
 import numpy as np
 import matplotlib
 from matplotlib.figure import Figure as _Figure   # no pyplot: the caller's backend and rcParams stay as they were

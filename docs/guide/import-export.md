@@ -1,7 +1,8 @@
-# Exporting to ChemDraw and other formats
+# Importing and exporting
 
 - [Image formats](#image-formats)
 - [ChemDraw documents (CDXML)](#chemdraw-documents-cdxml)
+  - [Reading ChemDraw files](#reading-chemdraw-files)
 - [Molfiles](#molfiles)
 - [3D models](#3d-models)
 

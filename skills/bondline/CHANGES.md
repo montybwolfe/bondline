@@ -1,5 +1,30 @@
 # bondline changes
 
+## 1.2.3 (2026-12-15)
+
+Changes to how Claude behaves in a chat once the first figure is out.
+
+- A request for a reaction that's chemically wrong is handled the same way every time. Claude draws what you asked,
+  says in a sentence or two what's wrong and what happens instead, and offers to draw the corrected version. It no
+  longer asks first or draws the correction unasked, and it doesn't raise the point again in that chat.
+- Asking for a change to a figure ("move the base closer to the arrow") redraws that figure and nothing else. Claude
+  used to patch bondline itself, run the whole test suite and bump the version, which could take several minutes. If
+  the fault was bondline's and would come back in other figures, Claude now offers once to fix it. Say yes and it
+  makes a small fix, checks it on your figure and a few examples, and gives you an updated plugin zip. The full test
+  suite only runs if you ask for it.
+- With Claude Science on, the drawing comes first. A single structure's 3D model is made in a separate step after the
+  figure, so it can't appear before the drawing any more. Schemes and mechanisms no longer get a model automatically;
+  Claude offers one for the product and makes it if you say yes. `sdf()` prints a reminder if a model is written into
+  `results/` before the figure.
+- Every reply with a figure has the same shape: the figure first, then a short note, then one offer at most. Claude
+  doesn't announce what it's about to do, mentions a caveat once, and after a change says only what changed.
+- Claude's replies are polite and conversational, and an updated zip from an engine fix comes with short install
+  steps.
+- When the first figure in a new chat has to install RDKit or matplotlib, Claude says so in one line.
+- Figures are named for what they show (`aldol-mechanism.png`), and Claude doesn't paste the drawing script unless you
+  ask for it.
+- SKILL.md no longer carries instructions meant for developing bondline.
+
 ## 1.2.2 (2026-12-14)
 
 A small fix release.

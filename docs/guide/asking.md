@@ -3,6 +3,7 @@
 You don't need to call bondline yourself. Ask Claude for a chemistry figure in plain words and it does the drawing. Here's how to ask so you get what you want first time, and what to do when you don't.
 
 - [Describing what you want](#describing-what-you-want)
+- [What Claude says back](#what-claude-says-back)
 - [Redrawing a sketch, photo or slide](#redrawing-a-sketch-photo-or-slide)
 - [Giving your own mechanism step by step](#giving-your-own-mechanism-step-by-step)
 - [Fixing a figure](#fixing-a-figure)
@@ -27,6 +28,18 @@ If there's something you care about, mention it. Otherwise Claude makes a sensib
 - What it's for: a lecture slide, a thesis or a journal. For a journal, ask for strict ACS line weights (0.6 pt).
 
 For named compounds, Claude looks the structure up on PubChem or ChEMBL where it can, then checks every stereocentre against the known configuration before drawing. If you already have a SMILES or a molfile, give it that and it'll skip the lookup.
+
+## What Claude says back
+
+Each reply starts with the figure. After it comes a sentence or two on the chemistry that matters, such as the product and the step that decides the outcome, rather than a walk through every step you can see. If something needs your attention, such as a reaction that wouldn't go the way you drew it or an assumption Claude made, you get one short note. A reply ends with one offer at most, and Claude doesn't repeat an offer you passed on.
+
+The short replies only cover what Claude adds unprompted. Ask for more and you get it:
+
+> Explain this mechanism step by step.
+
+> Why does it eliminate instead of substituting?
+
+If you ask for something that's chemically wrong, Claude still draws exactly what you asked. It says what's wrong and what happens instead, and offers to draw the corrected version. It doesn't refuse or quietly fix your chemistry.
 
 ## Redrawing a sketch, photo or slide
 
@@ -80,7 +93,7 @@ If something is wrong, say so in a sentence:
 
 > That's the wrong diastereomer: the two Me groups should be *cis*.
 
-If the chemistry is wrong, Claude fixes that figure. If it's a drawing problem (a clash, an odd angle, an arrow ending in the wrong place), the fix goes into bondline itself, and later figures of the same kind come out right as well. Claude adds a test for it, runs the whole test suite and gives you an updated plugin zip to upload.
+Claude redraws the figure with the change and tells you what it changed. If the fault was bondline's own (a clash, an arrow ending in the wrong place) and would turn up in other figures too, it offers once to fix bondline itself. Say yes and you get an updated plugin zip with the steps to install it, so later figures of the same kind come out right as well. A change bondline has no option for, such as one label in a bigger font, gets a one-line explanation instead of a half-done figure.
 
 With [Claude Science](claude-science.md) turned on you can draw a box on the part of the figure you mean instead of describing where it is.
 

@@ -27,7 +27,7 @@ A plain click on the figure comments on the whole thing.
   <img src="https://raw.githubusercontent.com/montybwolfe/bondline/main/docs/images/guide/strychnine-3d.png" alt="Ball-and-stick 3D model of strychnine with hydrogens, from the SDF file bondline writes" width="50%">
 </p>
 
-With Claude Science on, a single structure also gets a 3D model, and so does the final product of a scheme or mechanism. Intermediates, transition states and charged fragments don't. The model opens in claude.ai's 3D viewer as ball and stick, where you can rotate it, change the style and compare structures.
+With Claude Science on, a single structure also gets a 3D model, shown after the drawing. For a scheme or mechanism, Claude offers a model of the final product once you have the figure, and makes it if you say yes. Intermediates, transition states and charged fragments don't get one. The model opens in claude.ai's 3D viewer as ball and stick, where you can rotate it, change the style and compare structures.
 
 The model is an SDF file with hydrogens, and every stereocentre and double-bond geometry as drawn. Claude generates several conformers, optimises them with MMFF94 and keeps the lowest in energy (its energy goes in the file). The same structure always gives the same file. Metal complexes, salts, hydrates and anything MMFF94 can't handle don't get a model.
 
@@ -73,4 +73,4 @@ Everything else in this guide works the same with Claude Science off. You can st
 
 ---
 
-← [Exporting to ChemDraw and other formats](export.md) · [Contents](../../README.md#contents) · [Chemistry checks](checks.md) →
+← [Importing and exporting](import-export.md) · [Contents](../../README.md#contents) · [Chemistry checks](checks.md) →

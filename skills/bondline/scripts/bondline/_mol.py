@@ -229,6 +229,10 @@ class Mol:
         from rdkit import Chem, rdBase
         from rdkit.Chem import AllChem
         from ._chem import to_rdkit, _stereo_2d
+        d = os.path.dirname(os.path.abspath(str(path)))   # (Claude Science shows results/ files as they appear)
+        if os.path.basename(d) == "results" and (d in _FIGURE_DIRS or not any(f.lower().endswith(".png") for f in os.listdir(d))):
+            print("bondline: sdf: in Claude Science the 2D figure comes first: render and share it in one code run, "
+                  "then write the 3D model in a separate, later run")
         quiet = rdBase.BlockLogs()
         rd, idx = to_rdkit(self); rd = Chem.Mol(rd)
         if any(x.HasProp("unread") or x.GetAtomicNum() == 0 or x.GetSymbol() in METALS - {"B"} for x in rd.GetAtoms()): return None

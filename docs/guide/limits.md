@@ -8,7 +8,7 @@
 
 - Bridged skeletons without a hand-made drawing come out flat. [The list of ones that have it](structures.md#bridged-and-caged-skeletons) keeps growing, and in the meantime you can give Claude a picture or a ChemDraw file to match.
 - Macrocycles get RDKit's layout. It's correct, but large ones (bryostatin, avermectin) can have long or crowded bonds. Hexahelicene and [2.2]paracyclophane need stacked rings, which bondline can't draw yet. Claude can pin any of these to a picture you give it.
-- ChemDraw export hasn't been checked in ChemDraw itself yet. ChemDraw files can be read for their molecules only, not yet for arrows, text or whole schemes. Molfiles work both ways. See [ChemDraw documents](export.md#chemdraw-documents-cdxml).
+- ChemDraw export hasn't been checked in ChemDraw itself yet. ChemDraw files can be read for their molecules only, not yet for arrows, text or whole schemes. Molfiles work both ways. See [ChemDraw documents](import-export.md#chemdraw-documents-cdxml).
 - Mechanism checks skip steps where an arrow touches a metal. See [What isn't checked](checks.md#what-isnt-checked).
 - 3D models can't be made for metal complexes, salts, hydrates or anything else in more than one piece, or for anything MMFF94 has no parameters for. For the models it does make, the energy in the file is an MMFF94 force-field value in the gas phase.
 - Computed energy profiles read Gaussian and ORCA output only. Free energies are used as the program reports them, without a quasi-harmonic correction.
@@ -46,7 +46,7 @@ Insert each one at its natural size instead of stretching it to fit. Every figur
 
 ### Something in a figure is wrong
 
-Tell Claude what's wrong and where it is. If it's a drawing fault, the fix goes into bondline itself and it won't happen again. See [Fixing a figure](asking.md#fixing-a-figure).
+Tell Claude what's wrong and where it is, and it redraws the figure. If the fault would turn up in other figures too, it offers to fix bondline itself. See [Fixing a figure](asking.md#fixing-a-figure).
 
 ## Reporting a problem
 

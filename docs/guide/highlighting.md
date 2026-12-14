@@ -39,4 +39,4 @@ Script: [sn2.py](../showcase/guide/sn2.py)
 
 ---
 
-← [Conformations and orbitals](teaching.md) · [Contents](../../README.md#contents) · [Exporting to ChemDraw and other formats](export.md) →
+← [Conformations and orbitals](conformations.md) · [Contents](../../README.md#contents) · [Importing and exporting](import-export.md) →

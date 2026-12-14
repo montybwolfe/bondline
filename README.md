@@ -9,7 +9,7 @@ A natural-language chemistry engine for Claude.
   </picture>
 </p>
 
-Ask Claude for a molecule, a mechanism or a whole synthesis, and it draws it with bondline in one consistent style, much like ChemDraw with its ACS 1996 settings. Every figure is checked before you see it: valences and charges, stereocentres against their CIP labels, and whether each curly arrow moves electrons from somewhere sensible to somewhere else sensible.
+Ask Claude for a molecule, a mechanism or a whole synthesis, and it draws it with bondline in one consistent style, much like ChemDraw with its ACS 1996 settings. It also does catalytic cycles, substrate-scope tables and reaction energy profiles, which it can build straight from Gaussian or ORCA output, and it reads and writes ChemDraw files. Every figure is checked before you see it: valences and charges, stereocentres against their CIP labels, and whether each curly arrow moves electrons from somewhere sensible to somewhere else sensible.
 
 It works best with Claude Science turned on, and everything except the Claude Science extras works without it. Claude Science needs a paid plan.
 
@@ -50,6 +50,8 @@ Once it's installed, ask Claude in plain words. For example:
 - "Make a scope table from this CSV"
 - "Plot the free-energy profile from these Gaussian logs"
 - "Export that to ChemDraw"
+
+You get the figure first, then a sentence or two on the chemistry that matters, and at most one offer. Ask Claude to explain a mechanism step by step and it will, in as much detail as you want. If you ask for something that's chemically wrong, Claude draws it your way, says briefly what's wrong and offers the corrected version. Small changes to a figure ("move the base closer") are just redrawn.
 
 [Asking for figures](docs/guide/asking.md) has tips on getting what you want first time, giving your own mechanism step by step, and fixing a figure you don't like.
 
@@ -125,10 +127,10 @@ Once it's installed, ask Claude in plain words. For example:
 
 </details>
 <details>
-<summary><a href="docs/guide/teaching.md">Conformations and orbitals</a></summary>
+<summary><a href="docs/guide/conformations.md">Conformations and orbitals</a></summary>
 
-- [Chairs and Newman projections](docs/guide/teaching.md#chairs-and-newman-projections)
-- [Orbitals](docs/guide/teaching.md#orbitals)
+- [Chairs and Newman projections](docs/guide/conformations.md#chairs-and-newman-projections)
+- [Orbitals](docs/guide/conformations.md#orbitals)
 
 </details>
 <details>
@@ -139,12 +141,13 @@ Once it's installed, ask Claude in plain words. For example:
 
 </details>
 <details>
-<summary><a href="docs/guide/export.md">Exporting to ChemDraw and other formats</a></summary>
+<summary><a href="docs/guide/import-export.md">Importing and exporting</a></summary>
 
-- [Image formats](docs/guide/export.md#image-formats)
-- [ChemDraw documents (CDXML)](docs/guide/export.md#chemdraw-documents-cdxml)
-- [Molfiles](docs/guide/export.md#molfiles)
-- [3D models](docs/guide/export.md#3d-models)
+- [Image formats](docs/guide/import-export.md#image-formats)
+- [ChemDraw documents (CDXML)](docs/guide/import-export.md#chemdraw-documents-cdxml)
+  - [Reading ChemDraw files](docs/guide/import-export.md#reading-chemdraw-files)
+- [Molfiles](docs/guide/import-export.md#molfiles)
+- [3D models](docs/guide/import-export.md#3d-models)
 
 </details>
 <details>
@@ -289,7 +292,7 @@ You can describe what to highlight in words or give a SMARTS pattern. Put atom-m
   <img src="https://raw.githubusercontent.com/montybwolfe/bondline/main/docs/images/guide/butane-3d.png" alt="Butane viewed down the C2–C3 bond in the anti, gauche, eclipsed and fully eclipsed conformations" width="66%">
 </p>
 
-With Claude Science on, single structures and the final products of a scheme also come as 3D models you can turn round in the chat. You can comment on part of a figure by drawing a box round it, too. More in [Claude Science](docs/guide/claude-science.md).
+With Claude Science on, single structures also come as 3D models you can turn round in the chat, and for a scheme Claude offers a model of the product. You can comment on part of a figure by drawing a box round it, too. More in [Claude Science](docs/guide/claude-science.md).
 
 ### Orbitals, conformations and organometallics
 
@@ -302,7 +305,7 @@ With Claude Science on, single structures and the final products of a scheme als
   </picture>
 </p>
 
-More in [Conformations and orbitals](docs/guide/teaching.md) and [Structures and stereochemistry](docs/guide/structures.md#organometallics).
+More in [Conformations and orbitals](docs/guide/conformations.md) and [Structures and stereochemistry](docs/guide/structures.md#organometallics).
 
 ### ChemDraw export
 
@@ -312,18 +315,27 @@ Any figure can be saved as a ChemDraw file you can edit. The structures are real
 
 It works the other way too, for molecules: give Claude a ChemDraw file and it reads each structure in it, keeping your layout, wedges and abbreviations. Only the molecules are read for now. Arrows, text and whole reaction schemes aren't, and are planned for a later release.
 
-I haven't been able to test these files in ChemDraw itself yet, since my licence expired. They're checked with RDKit and Indigo instead. If you use ChemDraw, I'd like to hear how they open: please [open an issue](https://github.com/montybwolfe/bondline/issues). More in [Exporting to ChemDraw and other formats](docs/guide/export.md).
+I haven't been able to test these files in ChemDraw itself yet, since my licence expired. They're checked with RDKit and Indigo instead. If you use ChemDraw, I'd like to hear how they open: please [open an issue](https://github.com/montybwolfe/bondline/issues). More in [Importing and exporting](docs/guide/import-export.md).
 
-## ✨ New in 1.2.2
+## ✨ New in 1.2.3
+
+- Every reply has the same shape: the figure, a short note when one is needed, and one offer at most ([What Claude says back](docs/guide/asking.md#what-claude-says-back)).
+- A chemically wrong request is drawn as asked, with a short note and an offer of the corrected version.
+- A change to a figure is just redrawn. Fixes to bondline itself are offered once, and come with a zip and install steps.
+- With Claude Science, the drawing comes first and a single structure's 3D model follows. For schemes, Claude offers a model of the product.
+
+<details>
+<summary>1.2.2</summary>
 
 - Methanol and other by-products with hydrogens are drawn left to right, as H–B already was.
 - Each guide page links to the pages before and after it.
 - The geometry check in the tests flags a by-product left standing on end.
 
+</details>
 <details>
 <summary>1.2.1</summary>
 
-- Molecules read from ChemDraw files ([Reading ChemDraw files](docs/guide/export.md#reading-chemdraw-files)).
+- Molecules read from ChemDraw files ([Reading ChemDraw files](docs/guide/import-export.md#reading-chemdraw-files)).
 - Optional update notices ([Update notices](#update-notices)).
 - Long curly arrows keep clear of the groups they pass over.
 - Small by-products such as H–B are drawn left to right.
@@ -338,7 +350,7 @@ I haven't been able to test these files in ChemDraw itself yet, since my licence
 - Chemistry checks on every mechanism, as suggestions you can override ([Chemistry checks](docs/guide/checks.md)).
 - Energy profiles, as textbook curves or computed levels, and straight from Gaussian or ORCA output ([Energy profiles](docs/guide/energy-profiles.md)).
 - Substrate-scope tables from a CSV or a list ([Substrate-scope tables](docs/guide/scope-tables.md)).
-- ChemDraw (CDXML) export of whole figures ([Exporting](docs/guide/export.md#chemdraw-documents-cdxml)).
+- ChemDraw (CDXML) export of whole figures ([Exporting](docs/guide/import-export.md#chemdraw-documents-cdxml)).
 - Claude Science: comment on part of a figure, and 3D models with a choice of conformation ([Claude Science](docs/guide/claude-science.md)).
 - Atom-map numbers as atom handles, and highlighting by SMARTS pattern ([Highlighting and atom maps](docs/guide/highlighting.md)).
 - Textbook drawings for more bridged skeletons: taxanes, tropanes, cephems and carbapenems, orvinols, ergolines, pinanes, lupanes, epibatidine and the tetracyclines ([Structures](docs/guide/structures.md#bridged-and-caged-skeletons)).
@@ -409,7 +421,7 @@ The check asks GitHub for bondline's list of releases, at most once a day on the
 
 ### If you change bondline yourself
 
-When Claude fixes a drawing fault for you, it makes a new copy of bondline with a higher version number and gives it to you as a zip. Only keep one copy installed, or Claude will see two bondline skills:
+Claude fixes a figure you're unhappy with by redrawing it. If the fault would come back in other figures, it offers once to fix bondline itself, and if you say yes it makes a new copy with a higher version number and gives it to you as a zip. Only keep one copy installed, or Claude will see two bondline skills:
 
 - claude.ai and the desktop app: upload the zip under Plugins, then turn off or remove the marketplace copy. Your copy stops getting updates. When a later release comes out, switch back to the marketplace copy (and check your fix made it in).
 - Claude Code: an update replaces the installed files, so edits made inside the plugin folder are lost. Keep your copy in its own folder and run `claude --plugin-dir path/to/bondline`, or fork the repo and add your fork as the marketplace.

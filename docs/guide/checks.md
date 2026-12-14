@@ -1,6 +1,6 @@
 # Chemistry checks
 
-Before you see a figure, Claude checks the chemistry as well as the drawing. Anything it finds is a suggestion. Claude tells you about it in chemical terms and proposes a fix, but it never blocks a figure or changes it behind your back. If you want it drawn your way, say so and it will be.
+Before you see a figure, Claude checks the chemistry as well as the drawing. Anything it finds is a suggestion. If you ask for something that's chemically wrong, Claude draws it the way you asked, tells you once in a sentence what's wrong, and offers to draw the corrected version. It never blocks a figure or changes it behind your back.
 
 - [An example](#an-example)
 - [What's checked](#whats-checked)
@@ -18,7 +18,7 @@ Before you see a figure, Claude checks the chemistry as well as the drawing. Any
   </picture>
 </p>
 
-The top row is what was asked for. The arrow and the atom in question are shown in blue, with the checker's message beside them: H⁺ has no electrons, so the arrow has to run from the oxygen's lone pair to the proton. The bottom row is the fix Claude would suggest.
+The top row is what was asked for. The arrow and the atom in question are shown in blue, with the checker's message beside them: H⁺ has no electrons, so the arrow has to run from the oxygen's lone pair to the proton. The bottom row is the corrected version Claude offers, drawn only if you ask for it.
 
 Script: [check.py](../showcase/check.py)
 
@@ -51,13 +51,11 @@ The drawing is checked too: clashes, crowded labels, arrows that loop or touch s
 
 ## Drawing it your way
 
-Mechanisms in papers and lecture notes are sometimes drawn in shorthand on purpose. If a finding doesn't apply, tell Claude:
-
-> I know, draw it that way anyway.
+Mechanisms in papers and lecture notes are sometimes drawn in shorthand on purpose. You still get exactly what you asked for, with the one-line note. If the note doesn't apply, ignore it or say so:
 
 > That step is deliberately abbreviated. Leave it.
 
-That finding is switched off for the step (or the whole figure) and you get exactly what you asked for. Nothing is ever corrected unless you ask.
+Claude won't bring it up again in that chat. Nothing is ever corrected unless you ask.
 
 ## What isn't checked
 

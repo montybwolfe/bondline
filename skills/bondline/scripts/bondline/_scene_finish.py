@@ -955,6 +955,7 @@ class _SceneFinish:
             kw = {".svg": {"metadata": {"Date": None}}, ".pdf": {"metadata": {"CreationDate": None}}}.get(ext, {})
             fig.savefig(path, dpi=dpi, **kw)
         self._last = (path, dpi, x0, y1)
+        if ext == ".png": _FIGURE_DIRS.add(os.path.dirname(os.path.abspath(str(path))))
         if layout is not None:
             with open(layout, "w") as f: json.dump(self._layout(path, x0, y1, W, H, dpi, ext), f, indent=1, sort_keys=True)
         return round(float(w), 1), round(float(h), 1)      # (not numpy's: the same text on every stack)
