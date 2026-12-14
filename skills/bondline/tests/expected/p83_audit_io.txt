@@ -1,0 +1,26 @@
+== sdf(): E/Z kept (dihedral of the double bond's carbon substituents, read-back SMILES)
+  C/C=C\C                cis (0 deg), read back as drawn
+  C/C=C/C                trans (180 deg), read back as drawn
+  OC(=O)/C=C\C(=O)O      cis (5 deg), read back as drawn
+  OC(=O)/C=C/C(=O)O      trans (180 deg), read back as drawn
+  C/C=N/O                trans (180 deg), read back as drawn
+  C1=C\CCCCCC/1          cis (1 deg), read back as drawn
+== save_cdxml(): Ar, Pr, Y; to_rdkit() of a lone Y
+  Ar: GenericNickname, to_molfile CC(=O)c1ccccc1
+  Pr: Fragment, to_molfile CCCC(C)=O
+  Y: GenericNickname, to_molfile *C(C)=O
+  R: GenericNickname, to_molfile *C(C)=O
+  lone Y to_rdkit: * formula: Y
+== V3000 (a dative bond): an unread label keeps its text
+  V3000: True ['M  V30 1 SUP 0 ATOMS=(1 8) XBONDS=(1 7) LABEL=PdCl2'] ['NH2', 'O', 'O', 'PdCl2'] ['wedge', 'dative']
+== check(): the hint on a bond of the wrong length
+  hand-placed OH: [': to connect two fragments use join(), which lays the new bond out at 1 BU (flag free=True if intended)']
+  two fragments: [': to connect two fragments use join(), which lays the new bond out at 1 BU (flag free=True if intended)']
+  molfile: [': the molfile draws it so; move the atom (flag free=True if intended)']
+== orbital(): refused arguments
+   orbital electrons=3: give one of 0, 1, 2
+   orbital electrons=-1: give one of 0, 1, 2
+   orbital kind='d': give one of 'p', 's', 'lobe'
+   orbital shade='yes': give one of None, 'up', 'down'
+(29.1, 30.5)
+check: OK

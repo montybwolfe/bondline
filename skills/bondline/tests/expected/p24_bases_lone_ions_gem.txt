@@ -11,7 +11,7 @@ check: OK
 (125.5, 31.3)
 check: OK
 == lithium enolate formation through a cyclic arrangement: O...Li and N...H dotted, no valence complaint
-(71.1, 58.1)
+(71.1, 53.9)
 check: OK
 == negative: superscripts under an arrow, spaced from the cap height (the old way), are reported
 check:

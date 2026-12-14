@@ -8,17 +8,14 @@
   CH2^{13}CH3  units ['C', 'H2', '^{13}C', 'H3']
   Pd^{0}L2     units ['Pd^{0}', 'L2']
   R^{1}O       units ['R^{1}', 'O']
-  2-Py         units ['2', '-', 'Py']
+  2-Py         units ['2-Py']
   2NaCl        units ['2', 'Na', 'Cl']
   2LiCl        units ['2', 'Li', 'Cl']
   2Na+         units ['2', 'Na', '+']
   3HCl         units ['^{3}H', 'Cl']
-(324.0, 27.7)
+(334.3, 30.6)
 check:
-  bond Atom(C)-Atom(13CH3) shows only 0.1 pt between labels (stub); its mass number stands up and to the left of the element, in the bond's way: let the bond meet the label from the right or from below (mirror the drawing; from_smiles without align= turns isotope labels clear itself)
-  bond Atom(C)-Atom(18OH) shows only 0.0 pt between labels (stub); its mass number stands up and to the left of the element, in the bond's way: let the bond meet the label from the right or from below (mirror the drawing; from_smiles without align= turns isotope labels clear itself)
-  bond Atom(C)-Atom(C) runs into label Atom(13CH3)
-  bond Atom(C)-Atom(C) runs into label Atom(18OH)
+  Atom(C) is a bare vertex between two bonds in a straight line, so it reads as one bond (as in a transition state's C): label it or draw its other groups
 notes (deliberate near reacting centres? confirm):
   bond Atom(C)-Atom(2H) shows 5.1 pt: it leaves Atom(2H) past the superscript, as ChemDraw draws it; for a longer bond let it meet the label away from the superscript, or up or down
   13CH3  left end: H _3 ^13 C     right end: ^13 C H _3
@@ -82,15 +79,15 @@ check: OK
   MeOOC      left end Me O O C                   meets C    right end C O O Me
   MeCO       left end Me O C                     meets C    right end C O Me
   lone: R1R2N 'R ^1 R ^2 N', BnMeN 'Bn Me N', (MeO)2P '( Me O ) _2 P', tBuMe2SiO '`t Bu Me _2 Si O', PhCH2O 'Ph C H _2 O', MeOCH2 'Me O C H _2', H2NOC 'H _2 N O C', MeOOC 'Me O O C', MeCO 'Me C O', H3^{13}C 'H _3 ^13 C', H2^{18}O 'H _2 ^18 O'
-  a C mid-chain with bonds to give is not read (to_rdkit *): MeCN *, PhCHO *, Me2CO *, PhCH2CN *
-  nor an N mid-chain, or a bare C after N, S or an OH (isocyanide, isocyanate): tBuNC *, MeNC *, TsCH2NC *, PhNCO *, TMSNCO *, MeSC *, HOC [H]OC ; bonded MeNCO *C HOC *C | HO2C still reads: CC(=O)O
+  a C mid-chain with bonds to give: lone, read as the molecule (sweep 2): MeCN CC#N, PhCHO O=Cc1ccccc1, Me2CO CC(C)=O, PhCH2CN N#CCc1ccccc1
+  nor an N mid-chain, or a bare C after N, S or an OH (isocyanide, isocyanate): tBuNC [C-]#[N+]C(C)(C)C, MeNC [C-]#[N+]C, TsCH2NC *, PhNCO O=C=Nc1ccccc1, TMSNCO C[Si](C)(C)N=C=O, MeSC *, HOC * ; bonded MeNCO *C HOC *C | HO2C still reads: CC(=O)O
   read ones export as drawn: MeOCH2 CCOC, MeCOCH2 CCC(C)=O, BrMgO C[O][Mg][Br], IZnCH2 C[CH2][Zn][I]
 == a numbered group with a prime is a number, a superscript (R1' R^1'); the count of R' stays a count (NR'2)
 check: OK
-  OR1'     right end O R ^1 '               left end R ^1 ' O
-  CO2R2'   right end C O _2 R ^2 '          left end R ^2 ' O _2 C
-  NR1'R2   right end N R ^1 ' R ^2          left end R ^1 ' R ^2 N
-  NR'2     right end N R ' _2               left end R ' _2 N
+  OR1'     right end O R ^1 ′               left end R ^1 ′ O
+  CO2R2'   right end C O _2 R ^2 ′          left end R ^2 ′ O _2 C
+  NR1'R2   right end N R ^1 ′ R ^2          left end R ^1 ′ R ^2 N
+  NR'2     right end N R ′ _2               left end R ′ _2 N
   a Unicode prime is a prime: OR′ OR' ['O', "R'"], NR′2 NR'2 ['N', "R'2"], R¹′O OR^{1}' ['O', "R^{1}'"]
 == Unicode scripts in a label read as typed plainly: a subscript figure is a count, a superscript is markup
 check: OK
@@ -114,8 +111,8 @@ check: OK
 check:
   charge written into the label 'NMe3^{+}' of Atom(NMe3^{+}): set Atom(NMe3^{+}).charge instead (it is placed clear of bonds and arrows and counted by validate())
   charge written into the label 'CO2^{−}' of Atom(CO2^{−}): set Atom(CO2^{−}).charge instead (it is placed clear of bonds and arrows and counted by validate())
-  NMe3+  stored NMe3^{+}  right end N Me ^+ _3     left end Me ^+ _3 N
-  CO2-   stored CO2^{−}   right end C O ^− _2      left end O ^− _2 C
+  NMe3+  stored NMe3^{+}  right end N Me ^+ _3     left end Me _3 N ^+
+  CO2-   stored CO2^{−}   right end C O ^− _2      left end ^− O _2 C
   a lone Na+: Na ^+
   an ion's charge of more than one keeps its figure (not a count): Ca2+ Ca^{2+}, Fe3+ Fe^{3+}, O2- O^{2−}, SO42- SO4^{2−}, CO32- CO3^{2−}, NH4+ NH4^{+}, N3- N3^{−}
 == a label stacked upwards keeps its upper line's subscripts clear of the anchor letter (pt above its cap)
@@ -150,20 +147,20 @@ check: OK
 == a label typed round its atom reads away from a bond from one side; alone or on a bond up or down, as typed
 check: OK
   BocNH       left end Boc H N                right end N H Boc
-  (EtO)2P(O)  left end ( Et O ) _2 ( O ) P    right end P ( O ) ( O Et ) _2
+  (EtO)2P(O)  left end ( Et O ) _2 P ( O )    right end P ( O ) ( O Et ) _2
   Cp2ZrCl     left end Cp _2 Cl Zr            right end Zr Cl Cp _2
   MeNH        left end Me H N                 right end N H Me
   lone EtOH 'Et O H', BocNH on a bond down 'Boc N H'
 == from_smiles: a lone methyl left by a contraction goes into the label
 check: OK
-  C[Mg]Br: ['MgBrMe'] 0 bonds; C[N+](=O)[O-]: ['C', 'NO2'] 1 bonds; CC[Mg]Br: ['C', 'C', 'MgBr'] 2 bonds
+  C[Mg]Br: ['MgBrMe'] 0 bonds; C[N+](=O)[O-]: ['MeNO2'] 0 bonds; CC[Mg]Br: ['C', 'C', 'MgBr'] 2 bonds
   a methyl the user labels stays: ['CD3', 'MgBr']
   only where the label reads back as the molecule (to_rdkit round trip):
     C[Mg]Br              ['MgBrMe'] 0 bonds, same: True
     COS(=O)(=O)C(F)(F)F  ['OTfMe'] 0 bonds, same: True
     C[Si](C)(C)C         ['SiMe3', 'C'] 1 bonds, same: True
-    C[N+](=O)[O-]        ['C', 'NO2'] 1 bonds, same: True
-    CC#N                 ['C', 'CN'] 1 bonds, same: True
+    C[N+](=O)[O-]        ['MeNO2'] 0 bonds, same: True
+    CC#N                 ['MeCN'] 0 bonds, same: True
     CC(=O)OC             ['C', 'CO2Me'] 1 bonds, same: True
     CN(C)C               ['NMe2', 'C'] 1 bonds, same: True
     C[Sn](C)(C)C         ['SnMe3', 'C'] 1 bonds, same: True

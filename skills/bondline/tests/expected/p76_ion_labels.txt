@@ -1,0 +1,33 @@
+== lone labels: to_rdkit SMILES, charge, formula; agreement with RDKit (smiles/charge/formula, formula(), molfile)
+  NO3-      O=[N+]([O-])[O-]             -1 NO3-      yyyyy
+  HSO4-     O=S(=O)([O-])O               -1 HO4S-     yyyyy
+  HCO3-     O=C([O-])O                   -1 CHO3-     yyyyy
+  H3O+      [OH3+]                       +1 H3O+      yyyyy
+  BF4-      F[B-](F)(F)F                 -1 BF4-      yyyyy
+  PF6-      F[P-](F)(F)(F)(F)F           -1 F6P-      yyyyy
+  ClO4-     [O-][Cl+3]([O-])([O-])[O-]   -1 ClO4-     yyyyy
+  SO42-     O=S(=O)([O-])[O-]            -2 O4S-2     yyyyy
+  CO3^{2-}  O=C([O-])[O-]                -2 CO3-2     yyyyy
+  TfO-      O=S(=O)([O-])C(F)(F)F        -1 CF3O3S-   yyyyy
+  AcO-      CC(=O)[O-]                   -1 C2H3O2-   yyyyy
+  Et3NH+    CC[NH+](CC)CC                +1 C6H16N+   yyyyy
+  H2PO4-    O=P([O-])(O)O                -1 H2O4P-    yyyyy
+  PO4^{3-}  O=P([O-])([O-])[O-]          -3 O4P-3     yyyyy
+  NO2+      O=[N+]=O                     +1 NO2+      yyyyy
+  NO2-      O=N[O-]                      -1 NO2-      yyyyy
+  MeO-      C[O-]                        -1 CH3O-     yyyyy
+  Me4N+     C[N+](C)(C)C                 +1 C4H12N+   yyyyy
+  HNO3      O=[N+]([O-])O                +0 HNO3      yyyyy
+  SO3       O=S(=O)=O                    +0 O3S       yyyyy
+  CO2       O=C=O                        +0 CO2       yyyyy
+  HCO2-     O=C[O-]                      -1 CHO2-     yyyyy
+== bonded labels keep their reading: peracid, percarboxylate, sulfonate, borate
+  Me-CO3H     CC(=O)OO               formula C2H4O3 +0
+  Me-CO3^{-}  CC(=O)O[O-]            formula C2H3O3 -1
+  Me-SO3-     CS(=O)(=O)[O-]         formula CH3O3S -1
+  Me-BF3-     C[B-](F)(F)F           formula CH3BF3 -1
+  Me-NO2      C[N+](=O)[O-]          formula CH3NO2 +0
+== a mid-label sign: formula(), to_rdkit() and save_cdxml() agree
+(278.1, 20.5)
+check: OK
+  stored NH^{+}Et3 formula 1 to_rdkit 1 cdxml node charges ['-1', '-1', '-1', '-2', '-1', '1', '1']

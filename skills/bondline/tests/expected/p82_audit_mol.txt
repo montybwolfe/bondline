@@ -1,0 +1,21 @@
+== SN2, the wedge on the leaving group
+sn2_chain: R -> S; C-O wedge, narrow end on C True; C-O at 90 deg, C-Br was at 270 deg
+check: OK
+validate: OK
+sn2_ring: s -> r; C-O hash, narrow end on C True; C-O at 30 deg, C-Br was at 30 deg
+check: OK
+validate: OK
+sn2_plain_lg: R -> S; C-O plain, narrow end on C False; C-O at 30 deg, C-Br was at 210 deg
+check: OK
+validate: OK
+asked style kept: wedge | an SN1's next step: plain
+== four-coordinate metals
+[NH3][Pt]([NH3])(Cl)Cl: bonds at [0, 90, 180, 270], Cl-M-Cl 90 deg
+Cl[Pt@SP1](Cl)([NH3])[NH3]: bonds at [0, 90, 180, 270], Cl-M-Cl 90 deg
+Cl[Pt@SP2](Cl)([NH3])[NH3]: bonds at [0, 90, 180, 270], Cl-M-Cl 180 deg
+Cl[Au-](Cl)(Cl)Cl: bonds at [0, 90, 180, 270]
+c1ccc(cc1)[Pd](Br)(<-P(C)(C)C)<-P(C)(C)C: bonds at [0, 90, 180, 270]
+CC1=CC(C)=O[Cu]2(O1)OC(C)=CC(C)=O2: a chelate, left to the layout
+Wilkinson's, left as laid out (squared, its PPh3s would cross): bonds at [90, 194, 270, 346]
+check: OK
+stderr from a dative SMILES: ''

@@ -39,6 +39,6 @@ branch labels below the arrow: True | apart (BU): 2.04 | CO2 drawn above arrow 1
 (208.5, 166.4)
 check: OK
 headings above, on one line: True True | fills: 2 | frames: 2
-(240.0, 39.4)
+(236.7, 36.9)
 check: OK
-halves (BU), forward then reverse: 2.6 1.3 | 1.3 2.6
+halves (BU), forward then reverse: 2.49 1.18 | 1.18 2.48

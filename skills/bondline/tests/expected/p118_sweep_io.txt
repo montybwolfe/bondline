@@ -1,0 +1,46 @@
+== bonded labels (Me-label, then label-Me typed leftwards): rdkit/molfile/cdxml/formula() agree with the SMILES
+  NO2        C[N+](=O)[O-]                    yyyy
+  SiMe3      C[Si](C)(C)C                     yyyy
+  TBS        CC(C)(C)[Si](C)(C)C              yyyy
+  NC         [C-]#[N+]C                       yyyy
+  18OH       C[18OH]                          yyyy
+  15NH2      C[15NH2]                         yyyy
+  CH=CH2     C=CC                             yyyy
+  C≡CH       C#CC                             yyyy
+  CH2CH=CH2  C=CCC                            yyyy
+  CH2N3      CCN=[N+]=[N-]                    yyyy
+  OPO3H2     COP(=O)(O)O                      yyyy
+  p-Tol      Cc1ccc(C)cc1                     yyyy
+  H2C=CH     C=CC                             yyyy
+    stored CH=CH2
+  HC≡C       C#CC                             yyyy
+    stored C≡CH
+  NaO        C[O][Na]                         yyyy
+    stored ONa
+  NaO3S      CS(=O)(=O)[O][Na]                yyyy
+    stored SO3Na
+  Ph3P+      C[P+](c1ccccc1)(c1ccccc1)c1ccccc1 yyyy
+    stored PPh3^{+}
+  Me3N+      C[N+](C)(C)C                     yyyy
+    stored NMe3^{+}
+== lone labels
+  OH-        [OH-]                            yyyy
+  HS-        [SH-]                            yyyy
+  NH2-       [NH2-]                           yyyy
+  CO2-       O=[C][O-]                        yyyy
+  Br2        BrBr                             yyyy
+  O2         O=O                              yyyy
+  N2         N#N                              yyyy
+  MeI        CI                               yyyy
+  TsCl       Cc1ccc(S(=O)(=O)Cl)cc1           yyyy
+  TMSCl      C[Si](C)(C)Cl                    yyyy
+  HCHO (formaldehyde, not methanol): C=O
+== drawn: onium signs typed at the end on either side, chain multiple bonds, HCl of a salt
+(362.9, 126.2)
+check:
+  charge written into the label 'PPh3^{+}' of Atom(PPh3^{+}): set Atom(PPh3^{+}).charge instead (it is placed clear of bonds and arrows and counted by validate())
+  charge written into the label 'NMe3^{+}' of Atom(NMe3^{+}): set Atom(NMe3^{+}).charge instead (it is placed clear of bonds and arrows and counted by validate())
+  charge written into the label 'CO2^{−}' of Atom(CO2^{−}): set Atom(CO2^{−}).charge instead (it is placed clear of bonds and arrows and counted by validate())
+  ephedrine.HCl labels ['HCl', 'NH', 'OH']
+(124.3, 55.5)
+check: OK

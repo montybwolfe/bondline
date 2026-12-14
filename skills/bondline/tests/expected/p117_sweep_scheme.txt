@@ -1,0 +1,20 @@
+== lone hydrides read H first; hydroxide and a molecule's own neighbour keep the typed side
+check: OK
+reading directions: ['left', 'left', 'left', 'left', 'right', 'right', 'right']
+capitals on the arrow line (pt): [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+== text with subscripts and radicals in a row: full-size letters on the arrow line
+check: OK
+letters - arrow line (pt): [0.0, 0.0]
+check: OK
+H+, Na+ letters and Br- capitals - arrow line (pt): 0.0 0.0 0.0
+== hypervalent iodine passes check(); a two-bond neutral iodine does not
+check: OK
+check:
+  valence: Atom(I) uses 2, expected 1 (charge +0)
+== a cycle's step names against structure stations' oxidation states
+oxidative addition first:
+check: OK
+reductive elimination first:
+check:
+  cycle: the step 'reductive elimination' goes from Pd(0) to Pd(II), but a reductive elimination lowers the metal's oxidation state by two: the step's name or a station's oxidation state is wrong
+  cycle: the step 'oxidative addition' goes from Pd(II) to Pd(0), but an oxidative addition raises the metal's oxidation state (by two; by one for a radical one): the step's name or a station's oxidation state is wrong

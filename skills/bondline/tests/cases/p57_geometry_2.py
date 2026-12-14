@@ -48,6 +48,10 @@ S = Scene(Style()); ms = []
 for fl, bl in ((["Me", "H", "H"],) * 2, (["Br", "Me", "H"],) * 2, ([None] * 3,) * 2):
     m = Mol(); f, bk, fs, bs = m.newman(fl, bl, back_rot=90); ms.append(m)
     print(f"{fl}: front {[round(norm(a.xy - f.xy), 2) for a in fs]}, back {[round(norm(b.xy - bk.xy), 2) for b in bs]}")
+# (a bare back bond is kept clear of the front labels along its whole length: trimmed as a labelled one is, it turned 30)
+m = Mol(); f, bk, fs, bs = m.newman(["Br", "Me", "H"], [None] * 3, back_rot=90)
+print("Br/Me/H by bare back bonds: turned", [round(abs(adiff(ang(b.xy - bk.xy), ang(a.xy - f.xy)))) for a, b in zip(fs, bs)],
+      "deg, back", [round(norm(b.xy - bk.xy), 2) for b in bs])
 m = Mol(); f, bk, fs, bs = m.newman(["Me", "H", "H"], ["Me", "H", "H"], front_rot=90, back_rot=30); ms.insert(1, m)
 print("staggered partner: front", [round(norm(a.xy - f.xy), 2) for a in fs], "back", [round(norm(b.xy - bk.xy), 2) for b in bs])
 m = Mol(); f, bk, fs, bs = m.newman(["Me", "H", "H"], ["Me", "H", "H"], front_rot=90, back_rot=105)

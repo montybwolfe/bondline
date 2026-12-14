@@ -1,0 +1,43 @@
+cid	name	smiles
+10115	Hopane	CC(C)[C@H]1CC[C@]2([C@H]1CC[C@@]3([C@@H]2CC[C@H]4[C@]3(CC[C@@H]5[C@@]4(CCCC5(C)C)C)C)C)C
+64971	Betulinic Acid	CC(=C)[C@@H]1CC[C@]2([C@H]1[C@H]3CC[C@@H]4[C@]5(CC[C@@H](C([C@@H]5CC[C@]4([C@@]3(CC2)C)C)(C)C)O)C)C(=O)O
+64980	Platanic Acid	CC(=O)[C@@H]1CC[C@]2([C@H]1[C@H]3CC[C@@H]4[C@]5(CC[C@@H](C([C@@H]5CC[C@]4([C@@]3(CC2)C)C)(C)C)O)C)C(=O)O
+65319	Dihydrobetulinic Acid	CC(C)[C@@H]1CC[C@]2([C@H]1[C@H]3CC[C@@H]4[C@]5(CC[C@@H](C([C@@H]5CC[C@]4([C@@]3(CC2)C)C)(C)C)O)C)C(=O)O
+72326	Betulin	CC(=C)[C@@H]1CC[C@]2([C@H]1[C@H]3CC[C@@H]4[C@]5(CC[C@@H](C([C@@H]5CC[C@]4([C@@]3(CC2)C)C)(C)C)O)C)CO
+72411	Rpr 103611	CC(C)C[C@@H]([C@H](CC(=O)O)O)NC(=O)CCCCCCCNC(=O)[C@]12CC[C@H]([C@@H]1[C@H]3CC[C@@H]4[C@]5(CC[C@@H](C([C@@H]5CC[C@]4([C@@]3(CC2)C)C)(C)C)O)C)C(=C)C
+73040	Lup-20(29)-en-3-ol, (3beta)-	CC(=C)[C@@H]1CC[C@]2([C@H]1[C@H]3CC[C@@H]4[C@]5(CC[C@@H](C([C@@H]5CC[C@]4(C3(CC2)C)C)(C)C)O)C)C
+73493	Methyl Betulinate	CC(=C)[C@@H]1CC[C@]2([C@H]1[C@H]3CC[C@@H]4[C@]5(CC[C@@H](C([C@@H]5CC[C@]4([C@@]3(CC2)C)C)(C)C)O)C)C(=O)OC
+92155	Diploptene	CC(=C)[C@H]1CC[C@]2([C@H]1CC[C@@]3([C@@H]2CC[C@H]4[C@]3(CC[C@@H]5[C@@]4(CCCC5(C)C)C)C)C)C
+92157	Lupeol Acetate	CC(=C)[C@@H]1CC[C@]2([C@H]1[C@H]3CC[C@@H]4[C@]5(CC[C@@H](C([C@@H]5CC[C@]4([C@@]3(CC2)C)C)(C)C)OC(=O)C)C)C
+92158	Lupenone	CC(=C)[C@@H]1CC[C@]2([C@H]1[C@H]3CC[C@@H]4[C@]5(CCC(=O)C([C@@H]5CC[C@]4([C@@]3(CC2)C)C)(C)C)C)C
+99615	Betulinaldehyde	CC(=C)[C@@H]1CC[C@]2([C@H]1[C@H]3CC[C@@H]4[C@]5(CC[C@@H](C([C@@H]5CC[C@]4([C@@]3(CC2)C)C)(C)C)O)C)C=O
+122844	(+)-Betulonic acid	CC(=C)[C@@H]1CC[C@]2([C@H]1[C@H]3CC[C@@H]4[C@]5(CCC(=O)C([C@@H]5CC[C@]4([C@@]3(CC2)C)C)(C)C)C)C(=O)O
+122865	3-Hydroxydiploptene	CC(C)[C@H]1CCC2[C@@]1(CC[C@]3([C@]2(CC=C4C3CCC5[C@@]4(CC[C@@H](C5(C)C)O)C)C)C)C
+128137	Methyl helicterate	CC(=C)[C@@H]1CC[C@]2([C@@H]1[C@H]3CC[C@@H]4[C@]5(CC[C@@H](C([C@@H]5CC[C@]4([C@@]3(CC2)COC(=O)C6=CC=CC=C6)C)(C)C)OC(=O)C)C)C(=O)OC
+132563	Cynanester A	CCCCCC(=O)O[C@H]1CC[C@@]2([C@H]3CC[C@@H]4[C@H]5[C@@H](CC[C@@]5(CC[C@]4([C@@]3(CC[C@H]2C1(C)C)C)C)C)C(=C)C)C
+156497	Lup-12-en-3-ol	CC(C)[C@H]1CC[C@]2([C@@H]1C3=CC[C@@H]4[C@]5(CC[C@@H](C([C@@H]5CC[C@]4([C@@]3(CC2)C)C)(C)C)O)C)C
+158699	Hopan-3-yl acetate	CC(C)[C@H]1CC[C@]2([C@H]1CC[C@@]3([C@@H]2CC[C@H]4[C@]3(CC[C@@H]5[C@@]4(CC[C@@H](C5(C)C)OC(=O)C)C)C)C)C
+159931	Zeorin	C[C@]12CC[C@@H]([C@@H]1CC[C@@]3([C@@H]2CC[C@H]4[C@]3(C[C@@H]([C@@H]5[C@@]4(CCCC5(C)C)C)O)C)C)C(C)(C)O
+161739	Lupeol palmitate	CCCCCCCCCCCCCCCC(=O)O[C@H]1CC[C@@]2([C@H]3CC[C@@H]4[C@H]5[C@@H](CC[C@@]5(CC[C@]4([C@@]3(CC[C@H]2C1(C)C)C)C)C)C(=C)C)C
+162967	Bacteriohopane-32-ol	C[C@H](CCCO)[C@H]1CC[C@]2([C@H]1CC[C@@]3([C@@H]2CC[C@H]4[C@]3(CC[C@@H]5[C@@]4(CCCC5(C)C)C)C)C)C
+164874	Diplopterol	C[C@]12CC[C@@H]([C@@H]1CC[C@@]3([C@@H]2CC[C@H]4[C@]3(CC[C@@H]5[C@@]4(CCCC5(C)C)C)C)C)C(C)(C)O
+177275	Polytolypin	CC(C)[C@H]1CC[C@@H]2[C@@]1(CC[C@]3([C@]2(CC[C@H]4C3=CC[C@@H]5[C@@]4([C@@H]([C@H]([C@@H]([C@@]5(C)C(=O)O)O)O)O)C(=O)O)C)C)C
+179507	Hopan-3-ol	CC(C)[C@H]1CC[C@]2([C@H]1CC[C@@]3([C@@H]2CC[C@H]4[C@]3(CC[C@@H]5[C@@]4(CC[C@@H](C5(C)C)O)C)C)C)C
+180607	3-Epi-Betulinaldehyde	CC(=C)[C@@H]1CC[C@]2([C@H]1[C@H]3CC[C@@H]4[C@]5(CC[C@H](C([C@@H]5CC[C@]4([C@@]3(CC2)C)C)(C)C)O)C)C=O
+182433	Trematol	CC(C)[C@@H]1CC[C@@H]2[C@@]1(CC[C@]3([C@]2(CC=C4[C@@H]3CC[C@@H]5[C@@]4(CC[C@@H](C5(C)C)O)C)C)C)C
+185302	Lup-20(29)-en-3-yl 3-phenylpropanoate	CC(=C)[C@@H]1CC[C@]2([C@H]1[C@H]3CC[C@@H]4[C@]5(CC[C@@H](C([C@@H]5CC[C@]4([C@@]3(CC2)C)C)(C)C)OC(=O)CCC6=CC=CC=C6)C)C
+189045	Cylindrin	CC(C)[C@@H]1CC[C@H]2[C@]1(CC[C@@]3([C@@]2(CC=C4[C@H]3CC[C@@H]5[C@@]4(CC[C@@H](C5(C)C)OC)C)C)C)C
+193011	Mollugogenol A	C[C@]12CC[C@H]([C@@H]1[C@H](C[C@@]3([C@@H]2CC[C@H]4[C@]3(C[C@@H]([C@@H]5[C@@]4(CC[C@@H](C5(C)C)O)C)O)C)C)O)C(C)(C)O
+195707	Hancockinol	CC(C)[C@@H]1CC[C@@]2([C@H]1[C@]3(CC[C@]4([C@@H]5CC[C@@H](C(C5=CC[C@H]4[C@@]3(CC2)C)(C)C)O)C)C)C
+195723	Hancolupenol	CC(C)[C@@H]1CC[C@@]2([C@H]1[C@]3(CC=C4[C@H]([C@@]3(CC2)C)CC[C@@H]5[C@@]4(CC[C@@H](C5(C)C)O)C)C)C
+195724	Hancolupenone	CC(C)[C@@H]1CC[C@@]2([C@H]1[C@]3(CC=C4[C@H]([C@@]3(CC2)C)CC[C@@H]5[C@@]4(CCC(=O)C5(C)C)C)C)C
+219629	Lupeol benzoate	CC(=C)[C@@H]1CC[C@]2([C@H]1[C@H]3CC[C@@H]4[C@]5(CC[C@@H](C([C@@H]5CC[C@]4([C@@]3(CC2)C)C)(C)C)OC(=O)C6=CC=CC=C6)C)C
+259846	Lupeol	CC(=C)[C@@H]1CC[C@]2([C@H]1[C@H]3CC[C@@H]4[C@]5(CC[C@@H](C([C@@H]5CC[C@]4([C@@]3(CC2)C)C)(C)C)O)C)C
+386922	Ochraceolide A	C[C@@]12CC[C@@]3([C@@H]([C@H]1[C@H]4[C@@H](C2)OC(=O)C4=C)CC[C@H]5[C@]3(CC[C@@H]6[C@@]5(CCC(=O)C6(C)C)C)C)C
+441680	Hopane-29-acetate	CC(COC(=O)C)[C@H]1CC[C@]2([C@H]1CC[C@@]3([C@@H]2CC[C@H]4[C@]3(CC[C@@H]5[C@@]4(CCCC5(C)C)C)C)C)C
+455272	Betulinic acid, 28-COOHCH2COOMe	CC(=C)C1CC[C@]2([C@H]1[C@H]3CC[C@@H]4[C@]5(CC[C@@H](C([C@@H]5CC[C@]4([C@@]3(CC2)C)C)(C)C)O)C)C(=O)OCC(=O)OC
+457928	Bevirimat	CC(=C)[C@@H]1CC[C@]2([C@H]1[C@H]3CC[C@@H]4[C@]5(CC[C@@H](C([C@@H]5CC[C@]4([C@@]3(CC2)C)C)(C)C)OC(=O)CC(C)(C)C(=O)O)C)C(=O)O
+461835	Calenduladiol	CC(=C)[C@@H]1CC[C@]2([C@H]1[C@H]3CC[C@@H]4[C@]5(CC[C@@H](C([C@@H]5CC[C@]4([C@@]3(C[C@@H]2O)C)C)(C)C)O)C)C
+463462	Betulinic acid NH-UndecCOOH deriv.	CC(=C)[C@@H]1CC[C@]2([C@H]1[C@H]3CC[C@@H]4[C@]5(CC[C@@H](C([C@@H]5CC[C@]4([C@@]3(CC2)C)C)(C)C)O)C)C(=O)NCCCCCCCCCCCC(=O)O
+124303784	(1S,3aR,5aS,5bS,7aS,9R,11aS,11bS,13aS,13bS)-3a-(hydroxymethyl)-5a,5b,8,8,11a-pentamethyl-1-prop-1-en-2-yl-1,2,3,4,5,6,7,7a,9,10,11,11b,12,13,13a,13b-hexadecahydrocyclopenta[a]chrysen-9-ol	CC(=C)[C@H]1CC[C@@]2([C@@H]1[C@@H]3CC[C@H]4[C@@]5(CC[C@H](C([C@H]5CC[C@@]4([C@]3(CC2)C)C)(C)C)O)C)CO
+129382585	(1S,3aR,5aS,5bS,7aS,9R,11aS,11bS,13aS,13bS)-9-hydroxy-5a,5b,8,8,11a-pentamethyl-1-prop-1-en-2-yl-1,2,3,4,5,6,7,7a,9,10,11,11b,12,13,13a,13b-hexadecahydrocyclopenta[a]chrysene-3a-carboxylic acid	CC(=C)[C@H]1CC[C@@]2([C@@H]1[C@@H]3CC[C@H]4[C@@]5(CC[C@H](C([C@H]5CC[C@@]4([C@]3(CC2)C)C)(C)C)O)C)C(=O)O

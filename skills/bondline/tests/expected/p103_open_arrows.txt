@@ -1,0 +1,13 @@
+check: OK
+arrow tails (BU): [7.53, 7.53, 7.53] first structure's left (BU): [5.93, 3.46, 0.0]
+ValueError: row(): align='arrow' does not go with via=
+check: OK
+curve path2 kinds: [None, None, 'ts', None, None] path2 pieces: [(0, 'curve2'), (2, 'bar2'), (2, 'curve2')]
+check: OK
+levels path2 kinds: [None, None, 'ts', None, None] path2 pieces: [(0, 'link2'), (2, 'bar2'), (2, 'link2')]
+ValueError: profile(): path2: give one entry per point (5), None where it runs through the main path's point, "skip" where it has none, and at least one point of its own
+ValueError: profile(): path2: "skip" is for a point between the ends: the second pathway starts and ends at a point (None: the main path's)
+ValueError: profile(): deltas2 entry (0, 1): the second pathway has no point at 1
+check:
+  a label of the energy profile runs into its lines or another label: give it more height=
+  energy profile of the second pathway: point 2 (T) is a transition state but lies below point 0 (A): a transition state is the highest point between its two neighbours (a submerged barrier hides a minimum between them: add it), or the energy or kind is wrong

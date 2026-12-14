@@ -1,0 +1,14 @@
+== profile: guides broken where they cross another ΔG arrow
+check: OK
+  guide of (0, 2) at y +0.72 BU crosses arrow (1, 2): drawn across it False, nearest dash end 0.32 BU from it
+== scope_values() and scope_product() take entries as scope() does
+  76%, 92% ee
+  76%^{b}, 95:5 er, >20:1 dr
+  C[C@@H](O)c1ccc(F)cc1 C[C@@H](O)c1ccccc1
+== ring_fuse(side=) into the ring a-b is already in
+  side=None: 10 atoms
+  side=-1: 10 atoms
+  side=1: ValueError: ring_fuse(): side=1 puts the new ring on the ring Atom(C)-Atom(C) is already in; give the other side or leave side= out
+== SN2 drawn join() then release(): the other groups turn over as with release() then join()
+  C[C@H](Br)CC   {'join first': ([30, 150, 270], 'R'), 'release first': ([30, 150, 270], 'R')}
+  F[C@H](Cl)Br   {'join first': ([30, 150, 270], 'S'), 'release first': ([30, 150, 270], 'S')}

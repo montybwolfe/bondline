@@ -1,0 +1,10 @@
+== kekule=True: dihydro rings
+  1,4-dihydropyridine            NH-C=C-CH2-C=C-
+  4H-pyran                       O-C=C-CH2-C=C-
+  1,4-cyclohexadiene             CH2-C=C-CH2-C=C-
+  pyridinium (charge set after)  NH=C-C=C-C=C-
+  pyrylium (charge set after)    O=C-C=C-C=C-
+  2-pyridone                     C-NH-C=C-C=C-
+  4-pyranone                     C-C=C-O-C=C-
+(297.6, 64.8)
+check: []

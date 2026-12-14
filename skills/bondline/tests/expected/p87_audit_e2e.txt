@@ -1,0 +1,13 @@
+== like= a 4-methylbiphenyl: the group's side (x > 0: on the right, as the drawing's methyl)
+  COc1ccc(cc1)-c1ccccc1          O x=+3.0
+  Fc1ccc(cc1)-c1ccccc1           F x=+3.2
+  FC(F)(F)c1ccc(cc1)-c1ccccc1    CF3 x=+3.2
+  Clc1ccc(cc1)-c1ccccc1          Cl x=+3.2
+  c1ccccc1-c1ccc(N)cc1           NH2 x=+3.2
+== scope() like= the first product: every entry's phenyl on the left
+  substituent right of centre: True
+  substituent right of centre: True
+  substituent right of centre: True
+  substituent right of centre: True
+(241.7, 121.0)
+check: OK

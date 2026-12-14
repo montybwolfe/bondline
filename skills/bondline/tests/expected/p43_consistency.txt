@@ -1,5 +1,5 @@
 == water: the O-H an arrow leaves shows as much line as the other
-(32.4, 41.5)
+(33.9, 41.5)
 check: OK
 O-H lines (pt): [6.0, 6.0]
 == centred double bonds: the neighbours stop at the near line, never in the gap
@@ -16,7 +16,7 @@ isopulegol's C=CH2 beside the hash is offset: True
 + 7.0 pt: bar 0.792 pt (marks: 0.792 )
 − 7.0 pt: bar 0.792 pt (marks: 0.792 )
 an operator (a − b in an exponent) keeps the font's weight: 0.499 pt
-(110.6, 25.9)
+(110.6, 27.3)
 check: OK
 == text on whole pixels: one letter, the same pixels anywhere
 top and bottom L identical: True

@@ -1,0 +1,20 @@
+== layout map: a lobe's box holds its outline; ring text, frame label, path2 arrow
+  orbital lobe ink just above or below its box: 0 px
+  orbital lobe ink just above or below its box: 0 px
+  orbital lobe ink just above or below its box: 0 px
+  ring text      text 'A'
+  frame          text 'B'
+check: OK
+  energy arrow [0, 1] path 1
+  energy arrow [0, 2] path 2
+== like=: sp centres stay straight (check() was naming each bent one)
+  CC(C)CC#N                sp angles [180]
+  CC(C)CC#CC               sp angles [180, 180]
+  CC(C)CC=C=C              sp angles [180]
+  C[C@H](O)C#Cc1ccccc1     sp angles [180, 180]
+  OC(=O)C#CC(C)(C)O        sp angles [180, 180]
+check: OK
+== ORCA 6.1: OptTS+Freq (Calc_Hess first: the last block is read) and a minimum with that file's format
+  Calc('orca_sn2_identity_ts', ORCA, E=-960.291217, H=-960.248741, G=-960.281830, imag=[-343.71], normal=True) [-343.71] 298.15 -1 {'Cl': 2, 'C': 1, 'H': 3}
+  {'points': [('Cl^{−} + CH_3Cl', 0.0, 'min'), ('TS', 47.7, 'ts'), ('ClCH_3 + Cl^{−}', 0.0, 'min')], 'path2': None, 'energy': 'G', 'unit': 'kJ'}
+check: OK

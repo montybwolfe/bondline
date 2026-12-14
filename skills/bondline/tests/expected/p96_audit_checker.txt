@@ -1,0 +1,18 @@
+== lithium enolate written OLi (the Li in the label, not a charge change): 0 finding(s)
+== Suzuki cycle ArPd^{II}X: 0 finding(s)
+== Suzuki cycle ArPd^{II}X, steps named the wrong way round: 2 finding(s)
+   issue cycle: the step 'reductive elimination' goes from Pd(0) to Pd(II), but a reductive elimination lowers the metal's oxidation state by two: the step's name or a station's oxidation state is wrong
+   issue cycle: the step 'oxidative addition' goes from Pd(II) to Pd(0), but an oxidative addition raises the metal's oxidation state (by two; by one for a radical one): the step's name or a station's oxidation state is wrong
+== Suzuki cycle ArPd(II)X: 0 finding(s)
+== Suzuki cycle ArPd(II)X, steps named the wrong way round: 2 finding(s)
+   issue cycle: the step 'reductive elimination' goes from Pd(0) to Pd(II), but a reductive elimination lowers the metal's oxidation state by two: the step's name or a station's oxidation state is wrong
+   issue cycle: the step 'oxidative addition' goes from Pd(II) to Pd(0), but an oxidative addition raises the metal's oxidation state (by two; by one for a radical one): the step's name or a station's oxidation state is wrong
+stations read: [('Pd', 2), ('Ni', 2), ('Pd', 0), None, None]
+== SN2 by an enolate, drawn with retention: 1 finding(s)
+   issue mol0 -> mol1+mol2: SN2 at Atom(C:1): the nucleophile comes in opposite the leaving group, so the centre inverts, but the next step shows it retained (swap the wedge and hash, or draw the new group where the leaving group's opposite side was)
+== profile: TS1 below I: 1 finding(s)
+   issue energy profile: point 1 (TS1) is a transition state but lies below point 2 (I): a transition state is the highest point between its two neighbours (a submerged barrier hides a minimum between them: add it), or the energy or kind is wrong
+== profile: sound: 0 finding(s)
+== profile: second pathway's TS below A: 1 finding(s)
+   issue energy profile of the second pathway: point 1 (TS_{cat}) is a transition state but lies below point 0 (A): a transition state is the highest point between its two neighbours (a submerged barrier hides a minimum between them: add it), or the energy or kind is wrong
+== the same, overridden: 0 finding(s)

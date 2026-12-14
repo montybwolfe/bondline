@@ -4,22 +4,22 @@ arrow len pt 37.440000000000005 text widths [136.91, 69.11]
 captioned mol centre y 4.440892098500626e-16 arrow y 0.0 uncaptioned mol centre y 4.440892098500626e-16
 E2
   #0 class=inter sweep=65 shaft=0.98 BU head=0.40 BU ok=True
-  #1 class=adj sweep=120 shaft=0.80 BU head=0.40 BU ok=True
-  #2 class=hook sweep=170 shaft=1.29 BU head=0.40 BU ok=True
+  #1 class=adj sweep=159 shaft=0.95 BU head=0.40 BU ok=True
+  #2 class=hook sweep=190 shaft=1.55 BU head=0.40 BU ok=True
 mid22 (90.4, 32.4)
   check issues: ['bond angle at Atom(C) is 60 deg (use 120 or 180)']
-  #0 class=lpadj sweep=180 shaft=0.96 BU head=0.40 BU ok=True
+  #0 class=lpadj sweep=200 shaft=1.06 BU head=0.40 BU ok=True
   #1 class=inter sweep=81 shaft=2.27 BU head=0.40 BU ok=True
   #2 class=hook sweep=190 shaft=1.50 BU head=0.40 BU ok=True
 atom22 (90.4, 32.4)
   check issues: ['bond angle at Atom(C) is 60 deg (use 120 or 180)']
-  #0 class=lpadj sweep=180 shaft=0.96 BU head=0.40 BU ok=True
+  #0 class=lpadj sweep=200 shaft=1.06 BU head=0.40 BU ok=True
   #1 class=inter sweep=81 shaft=2.27 BU head=0.40 BU ok=True
   #2 class=hook sweep=190 shaft=1.50 BU head=0.40 BU ok=True
 atom16 (81.7, 32.4)
   check issues: ['bond angle at Atom(C) is 60 deg (use 120 or 180)']
-  #0 class=lpadj sweep=175 shaft=0.88 BU head=0.40 BU ok=True
-  #1 class=inter sweep=88 shaft=1.50 BU head=0.40 BU ok=True
+  #0 class=lpadj sweep=195 shaft=0.94 BU head=0.40 BU ok=True
+  #1 class=inter sweep=82 shaft=1.62 BU head=0.40 BU ok=True
   #2 class=hook sweep=190 shaft=1.50 BU head=0.40 BU ok=True
 deterministic: True
 font used: Liberation Sans

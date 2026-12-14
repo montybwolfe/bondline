@@ -1,0 +1,11 @@
+== 1. decalin pinned to a twin chair: sdf() and to_rdkit keep the SMILES's isomer
+trans plain bonds: True | to_rdkit: True | sdf: True | report: ([(1, 'r'), (6, 'r')], [])
+cis plain bonds: True | to_rdkit: True | sdf: True | report: ([(1, 's'), (6, 's')], [])
+== 2. cis-1,2-dimethylcyclohexane pinned to a chair; wedges=True as before
+pinned: True True ([(1, 'S'), (6, 'S')], [])
+wedges=True: ['wedge', 'wedge'] True ([(1, 'S'), (6, 'S')], [])
+copy (a later step, nothing changed at the centres): True
+== 3. a step that changes a bond at a centre drops its kept configuration
+unbond+bond: ([(6, 'S')], [1])
+neighbour swapped: ([(1, 'S')], [6])
+hash drawn at the centre wins: ([(1, 'S'), (6, 'R')], []) False

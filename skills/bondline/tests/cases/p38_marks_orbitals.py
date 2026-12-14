@@ -2,7 +2,8 @@
 import numpy as np
 from bondline import *
 
-print("== two or more lone pairs on one atom stand apart as pairs (120 deg for two, 90 for more), on the open side")
+print("== two or more lone pairs on one atom stand apart as pairs (120 deg for two, 90 for more), on the open side;"
+      " a pair an arrow leaves turns toward its target (water's 105 apart)")
 S = Scene(Style())
 k = Mol(); c = k.atom("C", (0, 0)); k.attach(c, 210); o = k.attach(c, 90, "O", 2); k.attach(c, 330)
 w = water(); w.key.lp(); src = w.key.lp(); k.attack(w, c)                # water adds to a ketone C=O

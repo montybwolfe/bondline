@@ -1,0 +1,17 @@
+== 1-2. enolate + alkyl iodide, join() then release() and release() then join()
+  CCI           jr: -->- closest non-bonded 1.00 BU, angles at C-I carbon [120, 240], check OK
+  CC(C)CI       jr: -->- closest non-bonded 1.00 BU, angles at C-I carbon [120, 240], check ["Atom(C:0) sits 0.95 BU from Atom(C:0') but no bond or curly arrow join"]
+  CC[C@@H](C)I  jr: R->S closest non-bonded 0.90 BU, angles at C-I carbon [120, 120, 120], check ["Atom(C:0) sits 1.38 BU from Atom(C:1') but no bond or curly arrow join"]
+  CC[C@@H](C)I  rj: R->S closest non-bonded 0.90 BU, angles at C-I carbon [120, 120, 120], check ["Atom(C:0) sits 1.38 BU from Atom(C:1') but no bond or curly arrow join"]
+== 3. bicyclo[3.1.0]hexan-6-one's fusion bond broken: the six-ring is regular
+  ring size 6 inner angles [120, 120, 120, 120, 120, 120]
+  C=O on the exterior bisector: 0 deg off; continuity OK
+  a norcarane opened: OH, Me bonds ['wedge', 'wedge'] -> ['wedge', 'wedge'] OH off the bisector 0 check OK
+== 4. ring-closing SN2 drawn product first: the reactant drawn inverts
+  C[C@H]1O[C@@H]1C           reactant S -> product R angles at the nucleophile [0] check OK
+  C[C@H]1CCCO1               reactant R -> product S angles at the nucleophile [0] check OK
+  CC[S+]1[C@@H](C)[C@@H]1C   reactant R -> product S angles at the nucleophile [120, 240] check OK
+== 5. small rings opened by Cl- (attack, copy, unbond, join)
+  C[C@@H]1CC[N+]1(C)C        R -> S angles [[112, 112, 135], [120, 240], [120, 240], [120, 120, 120]] check OK
+  C[C@@H]1CC[OH+]1           R -> S angles [[113, 113, 135], [120, 240], [120, 240]] check OK
+  C[C@@H]1[C@@H](C)[N+]1(C)C R -> S angles [[105, 105, 150], [120, 120, 120], [120, 120, 120]] check OK

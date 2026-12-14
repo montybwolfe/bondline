@@ -1,0 +1,5 @@
+4-iodoanisole C-I: turns [200, 214] deg, all clean True, loop/touch findings 0
+4-bromotoluene C-Br: turns [180, 210] deg, all clean True, loop/touch findings 0
+ring_fuse onto a spot another part's atom holds: 4 atoms added, that atom has 1 bond(s), most bonds at one carbon 3
+phenalene by ring_fuse into the bay: 3 atoms added (3 expected)
+(118.0, 59.7)

@@ -23,7 +23,7 @@
    bonds at the ring carbon: [80, 80, 80, 120] deg apart | wavy: [(8, 5)]
 check: OK
 == a 3D or 0D molfile: an unbonded SUP group (TfOH) set beside the structure, not 4 BU out
-   TfOH label from the benzene centre (BU): [2.85, 2.85]
+   TfOH label from the benzene centre (BU): [2.86, 2.86]
 check: OK
 == an isotope-labelled nitrene keeps both its pairs when its bond is made; a ring charge from SMILES (on an atom)
    is kept by the Kekule form; an N+ is chosen before S+ or O+, from any start atom

@@ -1,0 +1,44 @@
+cid	name	smiles
+163143	Normorphine-3-glucuronide	C1CNC2CC3=C4[C@@]15[C@H]2C=CC(C5OC4=C(C=C3)OC6C(C(C(C(O6)C(=O)O)O)O)O)O
+163158	Acetaminophen; Codeine Phosphate	CC(=O)NC1=CC=C(C=C1)O.CN1CC[C@]23[C@@H]4C1CC5=C2C(=C(C=C5)OC)O[C@H]3[C@H](C=C4)O.OP(=O)(O)O
+3035994	14-Bromoacetamido-7,8-dihydromorphinone	CN1CCC23[C@H]4C(=O)CCC2([C@H]1CC5=C3C(=C(C=C5)O)O4)NC(=O)CBr
+3086440	Nalorphine-7,8-oxide	C=CCN1CCC23[C@@H]4[C@H](C5C(C2C1CC6=C3C(=C(C=C6)O)O4)O5)O
+5284371	Codeine	CN1CC[C@]23[C@@H]4[C@H]1CC5=C2C(=C(C=C5)OC)O[C@H]3[C@H](C=C4)O
+5284543	Dihydrocodeine	CN1CC[C@]23[C@@H]4[C@H]1CC5=C2C(=C(C=C5)OC)O[C@H]3[C@H](CC4)O
+5284569	Hydrocodone	CN1CC[C@]23[C@@H]4[C@H]1CC5=C2C(=C(C=C5)OC)O[C@H]3C(=O)CC4
+5284570	Hydromorphone	CN1CC[C@]23[C@@H]4[C@H]1CC5=C2C(=C(C=C5)O)O[C@H]3C(=O)CC4
+5284595	Nalorphine	C=CCN1CC[C@]23[C@@H]4[C@H]1CC5=C2C(=C(C=C5)O)O[C@H]3[C@H](C=C4)O
+5288826	Morphine	CN1CC[C@]23[C@@H]4[C@H]1CC5=C2C(=C(C=C5)O)O[C@H]3[C@H](C=C4)O
+5311356	Pholcodine	CN1CC[C@]23[C@@H]4[C@H]1CC5=C2C(=C(C=C5)OCCN6CCOCC6)O[C@H]3[C@H](C=C4)O
+5324287	Isomorphine	CN1CC[C@]23[C@@H]4[C@H]1CC5=C2C(=C(C=C5)O)O[C@H]3[C@@H](C=C4)O
+5324288	Isocodeine	CN1CC[C@]23[C@@H]4[C@H]1CC5=C2C(=C(C=C5)OC)O[C@H]3[C@@H](C=C4)O
+5354307	Bromo-methoxy-methyl-[?]	CN1CC[C@]23[C@@H]4[C@H]1CC5=C2C(=C(C=C5)OC)O[C@H]3C(C=C4)Br
+5359227	(-)-Codeine phosphate	CN1CC[C@]23[C@@H]4[C@H]1CC5=C2C(=C(C=C5)OC)O[C@H]3[C@H](C=C4)O.OP(=O)(O)O
+5359271	Ethylmorphine	CCOC1=C2C3=C(C[C@@H]4[C@H]5[C@]3(CCN4C)[C@@H](O2)[C@H](C=C5)O)C=C1
+5359353	Metopon	C[C@]12C(=O)CC[C@@H]3[C@]14CCN([C@@H]3CC5=C4C(=C(C=C5)O)O2)C
+5359380	Morphine Tartrate	CN1CC[C@]23[C@@H]4[C@H]1CC5=C2C(=C(C=C5)O)O[C@H]3[C@H](C=C4)O.CN1CC[C@]23[C@@H]4[C@H]1CC5=C2C(=C(C=C5)O)O[C@H]3[C@H](C=C4)O.[C@@H]([C@H](C(=O)O)O)(C(=O)O)O
+5359402	N-Desmethylcodein	COC1=C2C3=C(C[C@@H]4C5[C@]3(CCN4)C(O2)C(C=C5)O)C=C1
+5359421	Dihydromorphine	CN1CC[C@]23[C@@H]4[C@H]1CC5=C2C(=C(C=C5)O)O[C@H]3[C@H](CC4)O
+5359460	Diacetyldihydromorphine	CC(=O)O[C@H]1CC[C@H]2[C@H]3CC4=C5[C@]2([C@H]1OC5=C(C=C4)OC(=O)C)CCN3C
+5360112	Hydrocodone hydrochloride monohydrate	CN1CC[C@]23[C@@H]4[C@H]1CC5=C2C(=C(C=C5)OC)O[C@H]3C(=O)CC4.O.Cl
+5360139	Dihydrocodeinon	CN1CC[C@]23[C@@H]4C(=O)CCC2[C@H]1CC5=C3C(=C(C=C5)OC)O4
+5360621	Morphine 6-glucuronide	CN1CC[C@]23[C@@H]4[C@H]1CC5=C2C(=C(C=C5)O)O[C@H]3[C@H](C=C4)O[C@H]6[C@@H]([C@H]([C@@H]([C@H](O6)C(=O)O)O)O)O
+5360692	3-O-Ethylmorphine hydrochloride	CCOC1=C2C3=C(C[C@@H]4[C@H]5[C@]3(CCN4C)[C@@H](O2)[C@H](C=C5)O)C=C1.Cl
+5361887	Conorfone	CC[C@H]1CC(=O)[C@H]2[C@@]34[C@@H]1[C@@H](CC5=C3C(=C(C=C5)OC)O2)N(CC4)CC6CC6
+5362445	Morphine methylbromide	C[N+]1(CC[C@]23[C@@H]4[C@H]1CC5=C2C(=C(C=C5)O)O[C@H]3[C@H](C=C4)O)C.[Br-]
+5362446	N-Methylmorphine ion	C[N+]1(CC[C@]23[C@@H]4[C@H]1CC5=C2C(=C(C=C5)O)O[C@H]3[C@H](C=C4)O)C
+5362447	Codeine methyl bromide	C[N+]1(CC[C@]23[C@@H]4[C@H]1CC5=C2C(=C(C=C5)OC)O[C@H]3[C@H](C=C4)O)C.[Br-]
+5362456	Desomorphine	CN1CC[C@]23[C@@H]4[C@H]1CC5=C2C(=C(C=C5)O)O[C@H]3CCC4
+5362457	Myrophine	CCCCCCCCCCCCCC(=O)O[C@H]1C=C[C@H]2[C@H]3CC4=C5[C@]2([C@H]1OC5=C(C=C4)OCC6=CC=CC=C6)CCN3C
+5362460	Nicomorphine	CN1CC[C@]23[C@@H]4[C@H]1CC5=C2C(=C(C=C5)OC(=O)C6=CN=CC=C6)O[C@H]3[C@H](C=C4)OC(=O)C7=CN=CC=C7
+5362507	Benzylmorphine	CN1CC[C@]23[C@@H]4[C@H]1CC5=C2C(=C(C=C5)OCC6=CC=CC=C6)O[C@H]3[C@H](C=C4)O
+5362518	Methyldesorphine	CC1=CC[C@H]2[C@H]3CC4=C5[C@]2([C@H]1OC5=C(C=C4)O)CCN3C
+5420817	CHEMBL5532357	CN1CC[C@@]23[C@H]4[C@@H]1CC5=C2C(=C(C=C5)OC)O[C@@H]3C(=O)CC4
+5459823	Morphinone	CN1CC[C@]23[C@@H]4[C@H]1CC5=C2C(=C(C=C5)O)O[C@H]3C(=O)C=C4
+5459910	Codeinone	CN1CC[C@]23[C@@H]4[C@H]1CC5=C2C(=C(C=C5)OC)O[C@H]3C(=O)C=C4
+5462328	Heroin	CC(=O)O[C@H]1C=C[C@H]2[C@H]3CC4=C5[C@]2([C@H]1OC5=C(C=C4)OC(=O)C)CCN3C
+5462347	Hydromorphone Hydrochloride	CN1CC[C@]23[C@@H]4[C@H]1CC5=C2C(=C(C=C5)O)O[C@H]3C(=O)CC4.Cl
+5462504	3-Acetylmorphine	CC(=O)OC1=C2C3=C(C[C@@H]4[C@H]5[C@]3(CCN4C)[C@@H](O2)[C@H](C=C5)O)C=C1
+5462505	Heterocodeine	CN1CC[C@]23[C@@H]4[C@H]1CC5=C2C(=C(C=C5)O)O[C@H]3[C@H](C=C4)OC
+15558924	(4S,4aS,7R,7aS,12bR)-9-methoxy-3-methyl-2,4,4a,5,6,7,7a,13-octahydro-1H-4,12-methanobenzofuro[3,2-e]isoquinolin-7-ol	CN1CC[C@@]23[C@H]4[C@@H]1CC5=C2C(=C(C=C5)OC)O[C@@H]3[C@@H](CC4)O
+118324209	(4S,4aS,7aS,12bR)-9-Hydroxy-3-methyl-2,3,4,4a,5,6-hexahydro-1H-4,12-methanobenzofuro[3,2-e]isoquinolin-7(7aH)-one	CN1CC[C@@]23[C@H]4[C@@H]1CC5=C2C(=C(C=C5)O)O[C@@H]3C(=O)CC4

@@ -1,0 +1,43 @@
+cid	name	smiles
+65724	Verbenone, (A+-)-	CC1=CC(=O)[C@@H]2C[C@H]1C2(C)C
+82227	alpha-Pinene, (+)-	CC1=CC[C@@H]2C[C@H]1C2(C)C
+84532	Isopinocamphone	C[C@H]1[C@@H]2C[C@@H](C2(C)C)CC1=O
+84880	trans-Myrtanol	CC1([C@@H]2CC[C@H]([C@H]1C2)CO)C
+87749	(1S,2S,5R)-(+)-2,10-Epoxypinane	CC1([C@@H]2CC[C@]3([C@H]1C2)CO3)C
+87839	Verbenol, (S)-cis-	CC1=C[C@@H]([C@H]2C[C@@H]1C2(C)C)O
+88298	Verbenol, (S)-trans-	CC1=C[C@H]([C@H]2C[C@@H]1C2(C)C)O
+88301	Myrtenol, (-)-	CC1([C@H]2CC=C([C@@H]1C2)CO)C
+88302	trans-Pinocarveol	CC1([C@@H]2C[C@H]1C(=C)[C@H](C2)O)C
+89664	Bicyclo(3.1.1)hept-3-en-2-ol, 4,6,6-trimethyl-, (1R,2S,5R)-rel-	CC1=C[C@@H]([C@@H]2C[C@H]1C2(C)C)O
+90137	(1S,2R,5R)-2,10-Epoxypinane	CC1([C@@H]2CC[C@@]3([C@H]1C2)CO3)C
+90350	(+)-Isopinocampheol	C[C@H]1[C@@H]2C[C@@H](C2(C)C)C[C@@H]1O
+92874	Levoverbenone	CC1=CC(=O)[C@H]2C[C@@H]1C2(C)C
+104241	(-)-cis-(Pinan-2-ylmethyl)amine	CC1([C@@H]2CC[C@H]([C@H]1C2)CN)C
+104476	(-)-Myrtanol	CC1([C@H]2CC[C@@H]([C@@H]1C2)CO)C
+131191	Euglobal G1	CC(C)CC(=O)C1=C2C(=C(C(=C1O)C=O)O)C[C@@H]3C[C@@H]4CC([C@@]3(O2)C)C4(C)C
+159204	Robustadial A	CC(C)C[C@H]1C[C@@]2(CC[C@H]3C[C@@H]2C3(C)C)OC4=C(C(=C(C(=C14)O)C=O)O)C=O
+159219	Robustadial B	CC(C)C[C@@H]1C[C@@]2(CC[C@H]3C[C@@H]2C3(C)C)OC4=C(C(=C(C(=C14)O)C=O)O)C=O
+164888	(+)-cis-Verbenol	CC1=C[C@H]([C@@H]2C[C@H]1C2(C)C)O
+220076	trans-Pinan-2-ol	C[C@@]1(CCC2CC1C2(C)C)O
+440967	(-)-beta-Pinene	CC1([C@H]2CCC(=C)[C@@H]1C2)C
+440968	(-)-alpha-Pinene	CC1=CC[C@H]2C[C@@H]1C2(C)C
+636475	(+)-Myrtenol	CC1([C@@H]2CC=C([C@H]1C2)CO)C
+929336	Nopyl acetate	CC(=O)OCCC1=CC[C@H]2C[C@@H]1C2(C)C
+929337	Lignyl acetate	CC(=O)OCCC1=CC[C@@H]2C[C@H]1C2(C)C
+1201529	Myrtenal, (A+-)-	CC1([C@H]2CC=C([C@@H]1C2)C=O)C
+1201530	Pinocarveol, trans-(-)-	CC1([C@H]2C[C@@H]1C(=C)[C@@H](C2)O)C
+1268070	trans-2-Hydroxypinocamphone	C[C@@]1([C@@H]2C[C@@H](C2(C)C)CC1=O)O
+1268143	2-Pinanol, trans-	C[C@]1(CC[C@H]2C[C@@H]1C2(C)C)O
+1272250	Nopol, (+-)-	CC1([C@H]2CC=C([C@@H]1C2)CCO)C
+2734021	Npc197942	CC1=C[C@@H](C2CC1C2(C)C)O
+3037020	Euglobal G3	CC(C)CC(=O)C1=C(C(=C2C(=C1O)CC[C@]3(O2)CC[C@@H]4C[C@H]3C4(C)C)C=O)O
+5312147	C22H30Ino4S	CC1([C@@H]2C[C@H]1[C@@H]([C@H](C2)NS(=O)(=O)C3=CC=C(C=C3)I)C/C=C\CCCC(=O)O)C
+5318631	pinocamphone isomer (T)	C[C@@H]1C2CC(C2(C)C)CC1=O
+5351450	Pinanol,2-	C[C@@]1(CC[C@@H]2C[C@H]1C2(C)C)O
+5708396	Bis((-)-pinanediolato) diboron	B1(OC2C[C@H]3C[C@@H]([C@]2(O1)C)C3(C)C)B4OC5C[C@H]6C[C@@H]([C@]5(O4)C)C6(C)C
+6427105	Pinocamphone	C[C@@H]1[C@@H]2C[C@@H](C2(C)C)CC1=O
+6427473	beta-Bergamotene	CC(=CCCC1([C@H]2CCC(=C)[C@@H]1C2)C)C
+6427491	Pinocarvyl acetate, trans-(+)-	CC(=O)O[C@H]1C[C@H]2C[C@@H](C1=C)C2(C)C
+6427494	cis-Verbenyl acetate	CC1=C[C@H]([C@H]2C[C@@H]1C2(C)C)OC(=O)C
+6427502	trans-Myrtanol, acetate	CC(=O)OC[C@H]1CCC2CC1C2(C)C
+11870244	(1alpha,2alpha,5alpha)-6,6-Dimethylspiro(bicyclo(3.1.1)heptane-2,2'-oxirane)	CC1([C@H]2CC[C@@]3([C@@H]1C2)CO3)C

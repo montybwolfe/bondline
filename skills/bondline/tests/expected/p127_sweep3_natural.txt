@@ -1,0 +1,12 @@
+ingenol: label ways {21: 'up', 22: 'left'}, check() issues 0
+histrionicotoxin: label ways {20: 'down'}, check() issues 0
+anisatin: label ways {21: 'left'}, check() issues 0
+amphotericin B: label ways {46: 'left', 47: None}, check() issues 4
+    mol0: bond Atom(C:22)-Atom(C:24) length 1.25 BU (flag free=True if intended)
+    bonds at Atom(C:22) only 32 deg apart
+    the three bonds at Atom(C:35) make a T (95, 95, 170 deg): draw a three-bond centre with its bonds 120 deg apar
+    substituent Atom(C:17) on ring atom Atom(C:18) is 15 deg off the exterior bisector
+ingenol, ldir='right' set by the user: {21: 'right', 22: 'right'} check() issues 0
+pinned HO/Cl, ldir None: way left, []
+pinned HO/Cl, ldir right: way right, ['labels of Atom(OH:0) and Atom(Cl:4) run together on one line (1.9 pt apart): they read as one; turn one of the groups, or move the atoms apart']
+row: check() issues 0

@@ -1,0 +1,14 @@
+== 1. all six axial bonds, both chairs: the crossings are drawn with depth
+False [] broken: [('C1', 'C2'), ('C2', 'X2')] z: [0.0, -0.5, -0.5, 0.0, 0.5, 0.5]
+True [] broken: [('C4', 'C5'), ('C5', 'X5')] z: [0.0, 0.5, 0.5, 0.0, -0.5, -0.5]
+== 1b. a labelled axial group on a back atom goes behind the front edge, up to its label
+[] broken: [('C2', 'Hax')]
+== 2. B...O dotted bonds on a chair hold three dots
+b o1 dots 3
+o2 b dots 3
+== 3. a chair aldolate: C=O second line outside, clear of the ring O; converging labels get advice
+['labels overlap: Atom(Et) / Atom(Me): on a chair these two bonds converge; draw the one to Atom(Me) longer (length=1.2) and the one to Atom(Et) shorter (length=0.85), or put the ring on other chair atoms']
+C=O side: 1 runs into O: False
+advice taken: []
+== 3b. an open chair TS (Claisen): the C=C across from the ring O takes its second line outside
+[] c5=c6 side: 1 c1=c2 side: 0

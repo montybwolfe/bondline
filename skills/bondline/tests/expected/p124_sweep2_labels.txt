@@ -1,0 +1,22 @@
+== bonded, typed rightwards: 26 labels, rdkit/molfile/cdxml/formula() off for 0
+== a label's chain double bond lies trans in both files, as written (the CDXML had CH=CHCO2Me cis)
+  CH=CHPh: CC=Cc1ccccc1 | C/C=C/c1ccccc1 | C/C=C/c1ccccc1
+  CH=NOMe: CC=NOC | C/C=N/OC | C/C=N/OC
+  CH=CHCO2Me: CC=CC(=O)OC | C/C=C/C(=O)OC | C/C=C/C(=O)OC
+  CH=NNHTs: CC=NNS(=O)(=O)c1ccc(C)cc1 | C/C=N/NS(=O)(=O)c1ccc(C)cc1 | C/C=N/NS(=O)(=O)c1ccc(C)cc1
+== bonded, typed leftwards: 30 labels, rdkit/molfile/cdxml/formula() off for 0
+== aryls with locants, rightwards: 14 labels, rdkit/molfile/cdxml/formula() off for 0
+== aryls with locants, leftwards: 14 labels, rdkit/molfile/cdxml/formula() off for 0
+== lone: 28 labels, rdkit/molfile/cdxml/formula() off for 0
+== radicals and charges set on the atom (HO and H2N radicals: the CDXML gave them H2O's and NH3's H count)
+  OH• yyyy  NH2• yyyy  SH• yyyy  tBuO• yyyy  NO• yyyy  CH3• yyyy  Br• yyyy  Br+ yyyy  I+ yyyy
+check:
+  radical written into the label 'Br•' of Atom(Br•): set Atom(Br•).radical = True instead (its dot is placed clear of bonds and the exports read it)
+== label text: a locant is not a charge or a count; a bare CH3 is not read leftwards
+  stored: ['2-Py', '4-ClC6H4', '4-O2NC6H4', 'CO2^{−}', 'OPO3^{2−}', 'NH3^{+}'] | units: ['3,5-(CF3)2C6H3'] ['C', 'H3']
+(479.4, 218.4)
+check:
+  charge written into the label 'SO2^{−}' of Atom(SO2^{−}): set Atom(SO2^{−}).charge instead (it is placed clear of bonds and arrows and counted by validate())
+  isoproterenol HCl: HCl right of the cation True on its line True
+(148.6, 58.5)
+check: OK

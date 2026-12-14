@@ -1,0 +1,12 @@
+C=O nearly in line with a ring bond: 
+  close atoms | 0.9 | 0.9 (OH) and 0.11 (C) are 0.48 BU apart
+  double bonds (side): [0]  join fills: 7
+  C6-C1 stops 5.28 pt short of C1, on the C=O's near line: True
+C=O, both bonds on one side: OK
+  double bonds (side): [1]  join fills: 1
+C=CH2, both bonds on one side: OK
+  double bonds (side): [1]  join fills: 1
+bold C=C between a hash and a wedge: OK
+  double bonds (side): [1]  join fills: 4
+perspective benzene, Kekule: OK
+  double bonds (side): [1, 1, 1]  join fills: 6

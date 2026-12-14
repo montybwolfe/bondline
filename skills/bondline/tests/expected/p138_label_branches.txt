@@ -1,0 +1,4 @@
+sofosbuvir   P groups [[50, 150, 250, 330]] P marks ['P-O'] check() issues 0
+NAD+         P groups [[54, 144, 234, 324], [54, 144, 234, 324]] P marks [] check() issues 0
+Ala-Phe-Gly  P groups [] P marks [] check() issues 0
+ATP          P groups [[25, 85, 205, 295], [40, 145, 235, 325], [85, 175, 265, 355]] P marks [] check() issues 0

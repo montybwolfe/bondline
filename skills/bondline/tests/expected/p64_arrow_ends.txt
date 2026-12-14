@@ -1,0 +1,37 @@
+== arrow ends on textbook steps
+addition: inter; hook tail 0.5 | check 0
+enolisation: inter; adj tail 0.5 head 0.5; hook tail 0.5 | check 0
+tetrahedral collapse: lpadj head 0.5; hook tail 0.5 | check 0
+allyl cation: adj tail 0.3 head 0.5 | check 0
+Br2 homolysis: hook tail 0.5; hook tail 0.65 | check 0
+benzene Kekule: adj tail 0.35 head 0.5; adj tail 0.35 head 0.5; adj tail 0.35 head 0.5 | inside True | check 0
+phenoxide resonance: lpadj head 0.5; adj tail 0.3 head 0.5 | ring arrow inside True | check 0
+beta-hydride elimination: inter tail 0.35; adj tail 0.5 head 0.5 | turns [68, 159]
+enolate C onto MeBr: head onto the CH3 [True, True]
+== SN2 by release() and join(): the product inverted
+(R)-2-bromobutane + HO-: C-O at 270 deg, C-Br was at 90 deg; R -> S; tail hook tail 0.5; check 0
+== explicit_h='CHO'
+O=Cc1ccccc1: 1 H drawn, 1 atoms added
+CC(C)C=O: 1 H drawn, 1 atoms added
+C=O: 2 H drawn, 2 atoms added
+O=C/C=C/c1ccccc1: 1 H drawn, 1 atoms added
+CC(C)=O: 0 H drawn, 0 atoms added
+OC(=O)C=O: 1 H drawn, 1 atoms added
+drawn, check(): []
+explicit_h='yes': EXC ValueError from_smiles: explicit_h is True, False or 'CHO'
+== atom-map handles
+labels and map numbers: [('OH', 1), ('C', 2), ('Br', 3)]
+same layout as unmapped: True
+kept through copy() and attack(): ['OH', 'C', 'Br']
+kept with xy= pins: [2, 3]
+no such number: EXC KeyError 'no atom with map number 1 here (write it in the SMILES: [OH-:1], [CH3:2]Br)'
+on two atoms: EXC KeyError 'map number 1 is on 2 atoms here (give each SMILES its own numbers)'
+== highlight(SMARTS)
+C=O in methyl acetoacetate: ['C', 'O', 'C', 'O'], bonds coloured 2
+[OX2H] in a diol: ['OH', 'OH'], bonds coloured 0
+ester in a CO2Me label: ['CO2Me'], bonds coloured 0
+C=C beside a ring: ['C', 'C'], bonds coloured 1
+benzene ring, aromatic: ['C', 'C', 'C', 'C', 'C', 'C'], bonds coloured 6
+no match: EXC ValueError highlight: nothing here matches 'C=O'
+unreadable: EXC ValueError highlight: RDKit cannot read the SMARTS 'C=('
+drawn, check(): []

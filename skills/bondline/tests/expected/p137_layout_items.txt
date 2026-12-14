@@ -1,0 +1,8 @@
+== 1. a stretched bond set back with an alkyl branch turned
+  XPhos        bonds 0.99-1.00 BU, turned [9], check() issues 0
+  cannabidiol  bonds 0.95-1.02 BU, turned [18], check() issues 1
+     mol0: bond Atom(C:17)-Atom(C:18) length 0.95 BU: RDKit's layout of a crowded centre stretched it; pin the atom
+  amlodipine   bonds 0.66-1.00 BU, turned [], check() issues 3
+     mol0: bond Atom(C:16)-Atom(Cl:17) length 0.66 BU: RDKit's layout of a crowded centre stretched it; pin the ato
+     mol0: bond Atom(C:18)-Atom(O:19) length 0.66 BU: RDKit's layout of a crowded centre stretched it; pin the atom
+     bond Atom(C:16)-Atom(Cl:17) shows only 4.1 pt between labels (stub); the label's other characters stand in its

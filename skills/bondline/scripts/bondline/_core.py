@@ -1,7 +1,7 @@
-"""bondline engine core: geometry primitives, Style (with the HETERO atom colours) and the scene item classes
-(Item, Text, RArrow, Group, Pointer, Curly)."""
-# Part of the bondline engine (see __init__.py): the package's modules share one namespace, so names
-# defined in any of them are visible here at call time, as in a single module.
+"""bondline engine core: geometry primitives, Style (with the HETERO atom colours, and TOUCH, the contact distance
+check() and the layouts share) and the scene item classes (Item, Text, RArrow, Group, Pointer, Curly)."""
+# Part of the bondline engine (see __init__.py): every module sees the names of _core ... _chem, Scene and its
+# mixins at call time (_share()), as in a single module; other top-level names of a Scene-mixin module are its own.
 import math, re, os, copy as _copy, itertools, warnings, functools
 import numpy as np
 import matplotlib

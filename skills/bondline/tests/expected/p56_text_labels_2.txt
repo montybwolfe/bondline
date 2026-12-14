@@ -10,12 +10,12 @@ check: OK
 PhSO2CH2 CH2SO2Ph CS(=O)(=O)c1ccccc1 | (EtO)2PO P(O)(OEt)2 CCO[PH](=O)OCC | (EtO)2P(O)CH2 CH2P(O)(OEt)2 CCOP(C)(=O)OCC | (EtO)2P(O) P(O)(OEt)2 CCO[PH](=O)OCC | PhS(O)CH2 CH2S(O)Ph CS(=O)c1ccccc1 | Ph2PO P(O)Ph2 O=[PH](c1ccccc1)c1ccccc1 | NCCH2 CH2CN CC#N | MeSO3 MeSO3 * | Me2SO Me2SO * | NCO NCO N=C=O
 == labels: Unicode prefixes (ᵗBu, ⁱPr) are the alkyl prefixes; label_units() and label_mol() read Unicode as the label does
 label: tBu OtBu SiiPr3 CO2nBu | units: ['C', 'O2', 'Me'] ['tBu'] | mol: COC=O CC(C)(C)O CC CC(C)C
-== labels: an isotope label bonded from its superscript's side: check() says to bring the bond in from the right or below
-(81.9, 22.3)
-bond Atom(C)-Atom(^{18}O) shows only 0.0 pt between labels (stub) | advice for isotopes
+== labels: a one-bond isotope label bonded from its superscript's side slides clear (in a chain check() says why: p73)
+(87.1, 22.9)
+no stub
 == charges: a sideways NH label's charge sits by its N, not in the notch between the bonds behind it
 (222.2, 96.4)
 check: OK
 iminium NH reads right: charge at 75 deg | ring NMe reads right: charge at 75 deg | NH2 reads right: charge at 270 deg | NH3 reads left: charge at 300 deg
-== labels: an S, P or Se oxo typed leftwards reads as an oxo both ways, never as an ester (Ph2PO: P(O)Ph2 / Ph2(O)P)
-Me2PO P(O)Me2 Me2(O)P | Ph2PO P(O)Ph2 Ph2(O)P | (EtO)2PO P(O)(OEt)2 (EtO)2(O)P | (EtO)2P(O) P(O)(OEt)2 (EtO)2(O)P | PhSO S(O)Ph Ph(O)S | MeSeO Se(O)Me Me(O)Se | (CF3CH2O)2P(O) P(O)(OCH2CF3)2 (CF3CH2O)2(O)P | Ph2P(O) P(O)Ph2 Ph2(O)P | MeSO2 SO2Me MeO2S | PhS(O)2 S(O)2Ph Ph(O)2S
+== labels: an S, P or Se oxo typed leftwards reads as an oxo both ways, never as an ester (Ph2PO: P(O)Ph2 / Ph2P(O))
+Me2PO P(O)Me2 Me2P(O) | Ph2PO P(O)Ph2 Ph2P(O) | (EtO)2PO P(O)(OEt)2 (EtO)2P(O) | (EtO)2P(O) P(O)(OEt)2 (EtO)2P(O) | PhSO S(O)Ph PhS(O) | MeSeO Se(O)Me MeSe(O) | (CF3CH2O)2P(O) P(O)(OCH2CF3)2 (CF3CH2O)2P(O) | Ph2P(O) P(O)Ph2 Ph2P(O) | MeSO2 SO2Me MeO2S | PhS(O)2 S(O)2Ph PhS(O)2

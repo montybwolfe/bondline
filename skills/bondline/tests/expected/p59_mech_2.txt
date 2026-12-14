@@ -1,6 +1,6 @@
 == check()'s bend= note follows the arrow as drawn: benzene's Kekule arrows are placed alike, overriding bend=
-bend=150 on one of three: turns 94 94 94 deg, noted True
-bend=100 on one of three: turns 94 94 94 deg, noted False
+bend=150 on one of three: turns 92 92 92 deg, noted True
+bend=100 on one of three: turns 92 92 92 deg, noted False
 == bad arguments are refused when given
 pointer side='up': ValueError: pointer(): side 'up': use 'below', 'above', 'left' or 'right', or an angle in degrees
 pointer side=None: ValueError: pointer(): side None: use 'below', 'above', 'left' or 'right', or an angle in degrees

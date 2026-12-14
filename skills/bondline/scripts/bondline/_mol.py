@@ -1,8 +1,8 @@
 """bondline engine: molecules. LP, Mid, Atom, Bond and Mol, the helpers Mol's methods use (_kek, _sp_line, _gem,
 _hyb ... _newman_back) and the stock reagents (hydroxide, water, hydronium, alkoxide, halide, amine, base,
 acid)."""
-# Part of the bondline engine (see __init__.py): the package's modules share one namespace, so names
-# defined in any of them are visible here at call time, as in a single module.
+# Part of the bondline engine (see __init__.py): every module sees the names of _core ... _chem, Scene and its
+# mixins at call time (_share()), as in a single module; other top-level names of a Scene-mixin module are its own.
 from ._text import *  # noqa: F401,F403
 import difflib
 
@@ -31,19 +31,20 @@ class Atom:
         self.uid = next(_UID)
         self.charge, self.radical, self.lps = 0, False, []
         self.ldir = None; self.show = False; self.color = None
-        self.charge_at = None; self.radical_at = None; self.partial = None; self.number = None
+        self.charge_at = None; self.radical_at = None; self.partial = None; self.number = None; self.mapno = None
         self.hidden = False; self.clear = None; self.generic = False; self.site = None; self._site = None
         self.ambi = False                      # the + - notation of a carbene (empty p, filled sp2): net charge 0
         self.z = None                          # depth (BU, + toward the viewer) where bonds cross: the back one is broken
         self._g = None; self._avoid = []; self._lin = False    # _lin: an sp carbon between collinear double bonds
-    def __setattr__(self, k, v):       # a.charge and a.partial are checked (_mark)
-        object.__setattr__(self, k, _mark(k, v) if k in ("charge", "partial") else v)
+    def __setattr__(self, k, v):       # a.charge, a.partial and a.color are checked (_mark)
+        object.__setattr__(self, k, _mark(k, v) if k in ("charge", "partial", "color") else v)
     @property
     def label(self):
         if self._typed in SIDED and self._nc_iso(): return self._typed   # tBu-NC: an isocyanide, bonded through its N
         return self._label
     @label.setter
     def label(self, v):                       # HO, MeO, BrMg ... are stored anchor-first; a lone species keeps its typed order
+        if v is not None and not isinstance(v, str): raise TypeError(f"an atom's label is text ('C', 'OMe', 'R1'), not {v!r}")
         if v and v[:1] != "\\": v = _plain_label(v)    # CO₂Me, R¹, NMe3+ as CO2Me, R^{1}, NMe3^{+} (in _chem)
         self._typed = v if v is not None else "C"
         self._label, self._tl, self._pivot = _anchor(self._typed)
@@ -71,7 +72,7 @@ class Bond:
         self.side, self.free, self.color = side, free, color
         self.behind = False                    # True: broken wherever it crosses another bond (drawn behind it)
     def __setattr__(self, k, v):               # a style it cannot draw would lose the bond unseen (_mark)
-        object.__setattr__(self, k, _mark(k, v) if k == "style" else v)
+        object.__setattr__(self, k, _mark(k, v) if k in ("style", "order", "color") else v)
     _endon = False                             # a Newman projection's C-C bond, seen end on: not drawn, and no direction
 
 def _turn_fixed(a, f):
@@ -79,7 +80,7 @@ def _turn_fixed(a, f):
     deprotonate(), protonate() and attack() last put a partner): f maps an old angle (deg) to the new one."""
     for l in a.lps:
         if l.angle is not None and not l.auto: l.angle = f(l.angle)
-    for k in ("charge_at", "radical_at", "_out", "_open", "_dep_t", "_prot_t", "_atk_t"):
+    for k in ("charge_at", "radical_at", "_out", "_open", "_dep_t", "_prot_t", "_atk_t", "_ax"):
         if getattr(a, k, None) is not None: setattr(a, k, f(getattr(a, k)))
     for r in getattr(a.mol, "_persp", None) or []:      # a perspective ring's frame, with its first atom
         if r["atoms"][0] is a: r["tilt"] = f(r["tilt"] + 90.0) - 90.0   # (its up axis turned as a direction)
@@ -92,6 +93,7 @@ class Mol:
         for k, v in kw.items(): setattr(a, k, v)
         self.atoms.append(a); return a
     def bond(self, a, b, order=1, style="plain", **kw):
+        _own(self, "bond", a, b)
         old = self.find(a, b)
         if old:
             _kw_ok("bond", old, kw)                                         # (before the re-point: a refused call changes nothing)
@@ -102,7 +104,12 @@ class Mol:
             for k, v in kw.items(): setattr(old, k, v)
             _nb_trim(self, a); _nb_trim(self, b)
             return old
-        bb = Bond(a, b, order, style, **kw); self.bonds.append(bb); _nb_trim(self, a); _nb_trim(self, b); return bb
+        bb = Bond(a, b, order, style, **kw); self.bonds.append(bb); _nb_trim(self, a); _nb_trim(self, b)
+        for x, h in ((a, b), (b, a)):        # an H drawn onto a from_smiles atom is one of its SMILES H: the count check()
+            h0 = getattr(x, "_h0", None)     # reads (H, bonds, charge) moves with it, so the atom left when it goes (a
+            if h0 is not None and h0[0] > 0 and h.label in ("H", "D", "T") and order == 1:   # radical) is not held to
+                x._h0 = (h0[0] - 1, h0[1] + 1, h0[2])                                       # the full count
+        return bb
     def find(self, a, b):
         for x in self.bonds:
             if (x.a is a and x.b is b) or (x.a is b and x.b is a): return x
@@ -110,13 +117,34 @@ class Mol:
         """Break the bond a-b. A ring vertex left with one substituent that stood 30 deg off the exterior bisector (one of
         a gem pair, e.g. after its H leaves) swings back onto the bisector, the reverse of attach() making the pair; one
         38-50 deg off (a pair from from_smiles()) does too if it has room; so does a chain vertex left with three plain
-        bonds, one 30 deg off the bisector of the other two."""
+        bonds, one 30 deg off the bisector of the other two. A three-membered ring opened (an epoxide, a bromonium) leaves
+        no 60 deg angle at its atoms: their bonds are spread to standard angles (two outside groups beside a ring a gem
+        pair, three on a chain 120 deg apart), wedges kept reading the same."""
         x = self.find(a, b)
         if not x: return
+        a._ktag = b._ktag = None                        # (a pinned from_smiles centre's kept configuration: no longer so)
+        r3 = [y for y in (self.ring_of(x, 3) or []) if y is not a and y is not b]   # (its third atom)
+        r0 = self.ring_of(x) or []
+        r4 = [y for y in r0 if y is not a and y is not b] if len(r0) == 4 else []   # (a four-membered ring's other two)
+        for v, o in ((a, b), (b, a)):   # a stereocentre losing a group (not an H): how it stood, for a nucleophile join()ed
+            ok = self._elem(v) == "C" and _iso_split(o.label)[1] not in ("H", "D", "T") and \
+                all(bb.order == 1 for bb in self.bonds if v in (bb.a, bb.b)) and 3 <= len(self.nbrs(v)) <= 5   # to it
+            v._ubs = (o.uid, _stand(self, v)) if ok and any(z for *_, z in _stand(self, v).values()) else None   # this step
         self.bonds.remove(x)
+        if x.style == "dative" and hasattr(x.a, "_nb_h"):   # a read carbene's or nitrene's pair, which _nb_trim() took for
+            for l in x.a.add_lps(1): l.own = True            # the dative bond it donated, is its own again (NHC + Pd)
+        if r0:                          # a fusion bond broken (a ring closure drawn product first): the two rings that
+            R = next((r for r in (self.ring_of(self.find(a, n)) for n in self.nbrs(a) if n in r0) if r), None)   # are left
+            if R and len(R) > len(r0) and any(y is b for y in R) and all(any(y is z for z in R) for y in r0):   # as one
+                self._regular(R)                                                                    # ring: redrawn regular
+        for v in r3 + r4:               # the other atoms of a three- or four-membered ring opened: no 60 or 90 deg
+            rb = [n for n in self.nbrs(v) if self.ring_of(self.find(v, n))]; ex = [n for n in self.nbrs(v) if n not in rb]
+            if (len(rb), len(ex)) in ((2, 2), (0, 3), (0, 2)): self._spread(v, rb, ex)
         for v in (a, b):
             rb = [n for n in self.nbrs(v) if self.find(v, n) is not None and self.ring_of(self.find(v, n))]
             ex = [n for n in self.nbrs(v) if n not in rb]
+            if (r3 or r4) and ((len(rb), len(ex)) in ((2, 2), (0, 3)) or (len(rb), len(ex)) == (0, 2) and self._elem(v) != "C"):
+                self._spread(v, rb, ex); continue       # (a nucleophile join()ed; the ring's S or N left with two bonds)
             if not rb and len(ex) == 3 and all(self.find(v, n).style == "plain" for n in ex):
                 for k in range(3):                     # a chain vertex: the reverse of attach()'s chain gem pair
                     p, q = [x for j, x in enumerate(ex) if j != k]; d1, d2 = unit(p.xy - v.xy), unit(q.xy - v.xy)
@@ -130,6 +158,10 @@ class Mol:
             elif 35 < abs(off) <= 52:
                 fo = self.frag(b if v is a else a); pos = self._relay(v, {ex[0]: bis}, ignore=() if v in fo else fo)
                 if pos is not None: self._apply_pos(v, pos)
+        for v in (a, b):                # a nucleophile join()ed to it earlier in this step: an SN2 drawn join() first
+            jn = next((n for n in self.nbrs(v) if n.uid == getattr(v, "_jn", None)), None)
+            if jn is not None and getattr(v, "_ubs", None) is not None: self._inverted(v, jn)
+
     def remove(self, a):
         self.bonds = [b for b in self.bonds if b.a is not a and b.b is not a]; self.atoms.remove(a)
         _hyb(self, lambda at: all(x is not a for x in at))
@@ -140,13 +172,90 @@ class Mol:
         charges, lone pairs, radicals and δ marks take colour c ('#1F4FD1', 'tab:blue' ...; None = back to ink).
         Single bonds or atoms: set b.color / a.color directly. Colours travel with copy(), merge() and the helpers,
         so a coloured fragment stays coloured through every step of a mechanism. Returns the molecule."""
-        sel = {id(a) for a in (self.atoms if atoms is None else atoms)}
+        c = _mark("color", c); sel = {id(a) for a in (self.atoms if atoms is None else atoms)}
         for a in self.atoms:
             if id(a) in sel: a.color = c
         for b in self.bonds:
             if id(b.a) in sel and id(b.b) in sel: b.color = c
         return self
     colour = color
+    def highlight(self, smarts, c="#E8261A", every=True):
+        """Colour the atoms and bonds matching a SMARTS pattern ("C=O", "[OX2H]", "c1ccccc1") in colour c, as color() does
+        (labels, bonds between them and their marks, through every later step). A condensed label (CO2Me, OH) matches as
+        the atoms it stands for and is coloured whole when any of them matches. every=False colours the first match only.
+        Returns the atoms coloured; a pattern RDKit cannot read, or one with no match, is a ValueError."""
+        from rdkit import Chem, rdBase
+        from ._chem import to_rdkit
+        quiet = rdBase.BlockLogs(); q = Chem.MolFromSmarts(smarts); del quiet   # (RDKit's banner: the error below says it)
+        if q is None: raise ValueError(f"highlight: RDKit cannot read the SMARTS {smarts!r}")
+        rd, idx = to_rdkit(self)
+        own = sorted((i, a) for a in self.atoms for i in [idx.get(a.uid)] if i is not None)   # a label owns its run of
+        whose = {}                                                                             # RDKit atoms
+        for k, (i, a) in enumerate(own):
+            for j in range(i, own[k + 1][0] if k + 1 < len(own) else rd.GetNumAtoms()): whose[j] = a
+        hits = rd.GetSubstructMatches(q, useChirality=False, maxMatches=10000)
+        if not hits: raise ValueError(f"highlight: nothing here matches {smarts!r}")
+        sel = []
+        for h in (hits if every else hits[:1]):
+            for j in h:
+                a = whose.get(j)
+                if a is not None and all(a is not x for x in sel): sel.append(a)
+        bset = set()
+        for h in (hits if every else hits[:1]):
+            for bq in q.GetBonds():
+                bset.add(frozenset((id(whose.get(h[bq.GetBeginAtomIdx()])), id(whose.get(h[bq.GetEndAtomIdx()])))))
+        for a in sel: a.color = c
+        for b in self.bonds:
+            if frozenset((id(b.a), id(b.b))) in bset: b.color = c
+        return sel
+    def sdf(self, path, hydrogens=True, name=None, conformers=None, dihedral=None, ring=None, axial=(), equatorial=()):
+        """Write a 3D model of this structure as an SDF file (for a 3D viewer): RDKit ETKDGv3 conformers (fixed seed, one
+        thread), each MMFF94-optimised, the lowest-energy one kept (ties: the first embedded), wedge stereo kept,
+        hydrogens included (hydrogens=False: none, the 3D coordinates kept). name= the title line; the model's MMFF94
+        energy (kcal/mol) is a data field. conformers= how many to embed (default 30; 10 above 30 heavy atoms).
+        A chosen conformation (the lowest-energy conformer that has it; held during the MMFF step, so an energy maximum
+        such as eclipsed butane stays put):
+          dihedral=(atoms, angle), or a list of them: atoms a bond (b, c), whose ends are each side's heaviest other
+            neighbour (lowest index on ties; an H if none), or four atoms; angle in degrees, or "anti"/"staggered" 180,
+            "gauche" 60, "eclipsed" 120, "syn"/"fully eclipsed" 0 (or the -periplanar/-clinal names; a named angle
+            that is not 0 or 180 tries both signs).
+          ring="chair" or "boat" for the structure's one saturated six-membered ring, or (atom, shape) for atom's ring.
+          axial=/equatorial= ring atoms whose substituent (heaviest off-ring neighbour, else an H) is to be axial or
+            equatorial in a chair of that ring (the chair is implied).
+        Returns path, or None (nothing written) for what RDKit cannot sensibly model: an unread label, a metal or an atom
+        MMFF has no parameters for, a structure in separate pieces (a salt, ions), or no conformer found (a stereoisomer
+        with no 3D shape, a wrong diastereomer of a cage: given up after the first try, with a printed note). A
+        conformation that cannot be had is a ValueError."""
+        from rdkit import Chem, rdBase
+        from rdkit.Chem import AllChem
+        from ._chem import to_rdkit, _stereo_2d
+        quiet = rdBase.BlockLogs()
+        rd, idx = to_rdkit(self); rd = Chem.Mol(rd)
+        if any(x.HasProp("unread") or x.GetAtomicNum() == 0 or x.GetSymbol() in METALS - {"B"} for x in rd.GetAtoms()): return None
+        if len(Chem.GetMolFrags(rd)) > 1: return None      # (a salt or ions: ETKDG puts every piece on the same spot)
+        try: Chem.SanitizeMol(rd); _stereo_2d(rd, set(idx.values()))   # (E/Z too, as drawn: the embedding keeps it)
+        except Exception: return None
+        rd.RemoveAllConformers(); h = Chem.AddHs(rd)
+        if not AllChem.MMFFHasAllMoleculeParams(h): return None
+        def at(a):
+            if not isinstance(a, Atom) or a.uid not in idx: raise ValueError(f"sdf: {a!r} is not an atom of this structure")
+            return idx[a.uid]
+        variants = _conf_variants(h, at, dihedral, ring, axial, equatorial)
+        ps = AllChem.ETKDGv3(); ps.randomSeed = 20261213; ps.numThreads = 1
+        n = conformers or (30 if rd.GetNumHeavyAtoms() <= 30 else 10)
+        if not AllChem.EmbedMultipleConfs(Chem.Mol(h), 1, ps):   # one first, on a copy: a stereoisomer no 3D shape has
+            print("bondline: sdf: RDKit finds no 3D shape with this stereochemistry (a diastereomer the ring system "   # (a
+                  "cannot have?): check each stereocentre with stereo_report(); nothing written")   # wrong one) fails every
+            return None                                    # conformer, seconds each, and the rest would fail the same
+        cids = list(AllChem.EmbedMultipleConfs(h, n, ps))
+        if not cids: return None
+        best = _conf_best(h, cids, variants)
+        if best is None: raise ValueError(f"sdf: none of {len(cids)} conformers takes that conformation with this structure's stereo")
+        e, out = best
+        if not hydrogens: out = Chem.RemoveHs(out)
+        out.SetProp("_Name", name or ""); out.SetProp("MMFF94_energy_kcal_mol", f"{e:.2f}")
+        w = Chem.SDWriter(path); w.write(out); w.close()
+        del quiet; return path
     def std_dirs(self, a, toward=None, order=1):
         """ChemDraw-style directions for a new substituent on atom a: 120 deg zigzag from one bond (straight on at an
         sp centre, _sp_line() with the new bond's `order`), exterior bisector from two, largest-gap bisector from three
@@ -183,7 +292,11 @@ class Mol:
         """New atom bonded to `a` along `angle` (deg). angle=None picks the standard direction (120 deg
         zigzag / exterior bisector) that points outward; toward=atom reserves the direction of a partner
         the atom is about to react with (e.g. the H a base will remove)."""
+        _own(self, "attach", a)
         _kw_ok("attach", a, kw, ("side", "free", "color"))   # (before anything moves: a refused call changes nothing)
+        if angle is not None and (isinstance(angle, bool) or not isinstance(angle, (int, float, np.integer, np.floating))):
+            raise TypeError(f"attach: angle is in degrees (0 right, 90 up) or None for the standard direction, not {angle!r}")
+        _mark("style", style)
         if angle is None and getattr(a, "_out", None) is not None and toward is None:
             angle = a._out                                 # on a perspective ring: straight out from the ring, in its plane
         if angle is None:
@@ -219,7 +332,12 @@ class Mol:
         bkw = {k: kw.pop(k) for k in ("side", "free", "color") if k in kw}
         if abs(length - 1.0) > 1e-9: bkw.setdefault("free", True)    # a length asked for is deliberate
         n = self.atom(label, a.xy + dirv(angle) * length, name=name, **kw)
-        self.bond(a, n, order, style, **bkw); return n
+        self.bond(a, n, order, style, **bkw)
+        ub = getattr(a, "_ubs", None)                  # a's ring bond broken in this step, the partner still in this molecule:
+        if ub is not None and order == 1 and style == "plain" and _iso_split(label)[1] not in ("H", "D", "T") and \
+           any(y.uid == ub[0] for y in self.frag(a)):  # a ring-closing SN2 drawn product first, n its leaving group: drawn
+            self._inverted(a, n)                       # anti to the ring's nucleophile (inverted), as join() draws an SN2
+        return n
     def _ring_gem(self, a, rb, br, label, length):
         """A ring vertex a (ring neighbours rb) whose one branch br lies on the exterior bisector, taking a new atom: br
         swings 30 deg to the side where it (and the new atom on the other side) has room; returns the new atom's angle,
@@ -249,6 +367,7 @@ class Mol:
         return out
     def ring(self, n, center=(0, 0), rot=90.0, labels=None, kekule=False):
         """Regular n-ring, vertex i at angle rot + 360*i/n about center (CCW)."""
+        if not isinstance(n, (int, np.integer)) or isinstance(n, bool) or n < 3: raise ValueError(f"ring(n={n!r}): n is the ring size, a whole number from 3")
         R = 1.0 / (2 * math.sin(math.pi / n)); c = np.array(center, float)
         at = [self.atom((labels or {}).get(i, "C"), c + dirv(rot + 360.0 * i / n) * R) for i in range(n)]
         o = _kek(self, at, kekule)
@@ -280,9 +399,22 @@ class Mol:
             side = -1 if oth and cross(u, np.mean(oth, axis=0) - a.xy) > 1e-9 else 1
         c = (a.xy + b.xy) / 2 + perp(unit(u)) * side * ap; R = 1.0 / (2 * math.sin(math.pi / n))
         a0 = ang(b.xy - c); step = 360.0 / n * (1 if cross(a.xy - c, b.xy - c) > 0 else -1)
-        new = [self.atom((labels or {}).get(i, "C"), c + dirv(a0 + step * (i + 1)) * R) for i in range(n - 2)]
-        seq = [b] + new + [a]; o = _kek(self, seq, kekule)
-        for i in range(len(seq) - 1): self.bond(seq[i], seq[i + 1], o[i])
+        P = [c + dirv(a0 + step * (i + 1)) * R for i in range(n - 2)]   # (a vertex landing on an atom already there,
+        hit = [next((x for x in self.atoms if norm(x.xy - p) < 0.05), None) for p in P]   # bonded to the ring's atom
+        keep = [None] * (n - 2)                            # before it, is that atom: a ring fused into a bay shares two
+        for order, prev in ((range(n - 2), b), (range(n - 3, -1, -1), a)):   # bonds, phenalene, pyrene; an atom of
+            for i in order:                                # another part that happens to lie there, a chelate's
+                x = hit[i]                                 # far ligand, is not)
+                if x is None or self.find(prev, x) is None: break
+                keep[i] = prev = x
+        new = [keep[i] or self.atom((labels or {}).get(i, "C"), P[i]) for i in range(n - 2)]
+        seq = [b] + new + [a]
+        if all(self.find(x, y) for x, y in zip(seq, seq[1:])):   # (every vertex and bond already there: nothing made)
+            raise ValueError(f"ring_fuse(): side={side} puts the new ring on the ring {a}-{b} is already in; give the "
+                             f"other side or leave side= out")
+        o = _kek(self, seq, kekule)
+        for i in range(len(seq) - 1):
+            if self.find(seq[i], seq[i + 1]) is None: self.bond(seq[i], seq[i + 1], o[i])
         return new
     def ligate(self, metal, geom="sqpl", length=None, **sites):
         """Ligands on standard sites. sqpl: E N W S | sqplx: NE NW SW SE | oct: up down fl fr bl br | tbp: up down left fr br |
@@ -455,7 +587,11 @@ class Mol:
         for x in at: x._tmpl = "chair"                            # perspective template: 2D angle rules do not apply
         up = [False, True, False, True, False, True]
         if flip: up = [not u for u in up]
-        ax = [90.0 if u else 270.0 for u in up]; cen = np.mean([x.xy for x in at], axis=0); eq = []
+        ax = [90.0 if u else 270.0 for u in up]
+        for x, d in zip(at, ax): x._ax = d                         # (check()'s trans-diaxial test; turned by rotate())
+        for i, x in enumerate(at):                                 # depth: the upper long edge is the back one, so an
+            x.z = 0.0 if i in (0, 3) else (-0.5 if (i in (1, 2)) != flip else 0.5)   # axial bond crossing it is in front
+        cen = np.mean([x.xy for x in at], axis=0); eq = []
         for i in range(6):
             d = dirs[(i + 1) % 6]                                  # ring bond one removed is parallel to the equatorial bond
             e = d if np.dot(dirv(d), at[i].xy - cen) > 0 else d + 180
@@ -523,7 +659,7 @@ class Mol:
         m = _copy.deepcopy(self); m._moved = set(); m._fresh = set()
         for b in m.bonds: b._ez = None                  # (from_smiles()'s E/Z holds its own drawing, not an edited step)
         for a in m.atoms:
-            a._g = None; a.site = None; a._site = None; a._arrowed = False
+            a._g = None; a.site = None; a._site = None; a._arrowed = False; a._sn2_lg = None; a._jn = None; a._ubs = None   # (an SN1's next step: racemic)
             if not keep_lps: a.lps = [l for l in a.lps if l.own]
         return m
     def numbered(self, start=1):
@@ -541,6 +677,13 @@ class Mol:
         for a in self.atoms:
             if getattr(a, "ref", None) == k: return a
         raise KeyError(f"no atom numbered {k} here (numbered() first; merged reagents keep their own numbers)")
+    def map(self, k):
+        """The atom carrying atom-map number k in the SMILES ([OH-:1] -> map(1)), in this molecule or any step copied or
+        merged from it: a handle for curly arrows and the step helpers without drawing a numbered reference first."""
+        hit = [a for a in self.atoms if getattr(a, "mapno", None) == k]
+        if len(hit) == 1: return hit[0]
+        if hit: raise KeyError(f"map number {k} is on {len(hit)} atoms here (give each SMILES its own numbers)")
+        raise KeyError(f"no atom with map number {k} here (write it in the SMILES: [OH-:1], [CH3:2]Br)")
     def __getitem__(self, k):
         if isinstance(k, Atom):
             for a in self.atoms:
@@ -779,15 +922,16 @@ class Mol:
     def protonate(self, H, acceptor, dist=None, angle=None):
         """Place an acid so its proton H points at `acceptor`, dist BU away (2.0 by default) along the acceptor's free
         standard direction (where the new bond will point), with the acid's own H-A bond in line. `H` is the acid's H
-        atom or a stock acid such as hydronium() or acid("Cl") (merged in). The species added in this step moves:
-        normally the acid. Returns the H atom."""
+        atom or a stock acid such as hydronium() or acid("Cl") (merged in). If that spot is crowded, the nearest clear
+        direction within 60 deg is used. The species added in this step moves: normally the acid. Returns the H atom."""
         H = self._proton(H); dist = self._dock_dist(H, acceptor) if dist is None else dist
         A = self.nbrs(H); tH = [ang(H.xy - A[0].xy)] if len(A) == 1 else None
         if self._fresh_side(H, acceptor):
             self._place_pair(acceptor, H, dist, [tH or [0.0]], None, "_prot_t")
         else:
             ds = [angle] if angle is not None else self._new_bond_dirs(acceptor, H)
-            self._place_pair(H, acceptor, dist, [ds], tH, "_prot_t")
+            tiers = [ds] + ([[d + s * k for d in ds for s in (1, -1)] for k in (15, 30, 45, 60)] if angle is None else [])
+            self._place_pair(H, acceptor, dist, tiers, tH, "_prot_t")   # (crowded: the nearest clear turn, as deprotonate())
         return H
     def attack(self, nu, E, dist=None, angle=None):
         """Place nucleophile `nu` and electrophile E for attack, dist BU apart (2.0 from a lone-pair donor, 1.7 from a
@@ -805,7 +949,11 @@ class Mol:
             self.atoms = [y for y in keep if id(y) not in fo]; free = self._free_dirs(E) or self._free_dirs(E, 40) or [self.free_angle(E)]
             nbs = [(n, self.find(E, n)) for n in self.nbrs(E)]
             lg = [n for n, b in nbs if b.order == 1 and n.drawn and (label_units(n.label)[0] in ("Cl", "Br", "I")
-                  or n.label in ("OTs", "OMs", "OTf", "ONs", "OBs", "OH2", "N2", "SMe2", "NMe3") or n.charge > 0)]
+                  or n.label in ("OTs", "OMs", "OTf", "ONs", "OBs", "OH2", "N2", "SMe2", "NMe3") or n.charge > 0
+                  or n.label in ("O", "S") and any(x.charge > 0 for x in self.nbrs(n) if x is not E))]   # O-P+Ph3 (Mitsunobu,
+                                                                                                 # Appel), O-S+Me2
+            rank = ("N2", "OTf", "I", "Br", "ONs", "OBs", "OTs", "OMs", "Cl", "OH2", "SMe2", "NMe3")   # of two, the better
+            lg.sort(key=lambda n: rank.index(n.label) if n.label in rank else len(rank))           # leaving group (CHFClBr: Br)
             mult = [n for n, b in nbs if b.order >= 2 and n.drawn]
             plan = self._cross_plan(E) if (mult and angle is None) else None
             rc = [np.mean([y.xy for y in r], axis=0) for r in (self.ring_of(self.find(E, n)) for n in self.nbrs(E)) if r]
@@ -823,6 +971,7 @@ class Mol:
             pick = (lambda t: sc[t]) if (mult and not sn2 and angle is None and plan is None) else (lambda t: abs(adiff(t, cands[0])))
             alt = sorted([t for t in free if all(abs(adiff(t, u)) > 1e-6 for u in cands)], key=pick)   # if those are blocked
         finally: self.atoms = keep
+        E._lg_uid = lg[0].uid if sn2 else None             # (join() before release(): the centre stays, the bond comes anti)
         fresh = self._fresh_side(nu, E)
         if angle is None and nbs and len(self.frag(E if fresh else nu)) > 1:
             # the partner that moves has bonds of its own: keep them on the 30-degree grid of E's bonds (a structure is
@@ -836,7 +985,10 @@ class Mol:
                 u = float((ref + 30.0 * round(adiff(t, ref) / 30.0)) % 360)
                 if all(abs(adiff(u, w)) > 1e-6 for w in snap + cands): snap.append(u)
             alt = snap
-        if fresh: self._place_pair(E, nu, dist, [self._new_bond_dirs(nu, E)], cands, "_atk_t", sight=True)
+        if fresh:                                          # the electrophile just added comes to the nucleophile; a
+            ds = self._new_bond_dirs(nu, E)                # crowded spot turns up to 60 deg, as for protonate()
+            self._place_pair(E, nu, dist, [ds] + [[d + s * k for d in ds for s in (1, -1)] for k in (15, 30, 45, 60)],
+                             cands, "_atk_t", sight=True)
         elif sn2:                                          # backside attack: as near anti to the leaving group as is clear
             c0 = cands[0]; tiers, seen = [], []            # (a group beside the carbon may block the exact line)
             for dv in (0, 15, 30, 45, 60, 75):
@@ -1001,7 +1153,31 @@ class Mol:
                              "out: build the ring product (from_smiles(), ring()), then copy() it and break the new bond for "
                              "the earlier step (unbond(), swing() to open it out); bond() adds it only where the atoms "
                              "already stand about 1 BU apart")
-        if len(fb) > len(fa): a, b, fa, fb = b, a, fb, fa                    # the smaller fragment (fb, holding b) moves
+        sn = lambda x: getattr(x, "_sn2", None) is not None or getattr(x, "_sn2_lg", None) is not None or _lgn(self, x) is not None
+        if sn(b) and not sn(a) or len(fb) > len(fa) and not (sn(a) and not sn(b)):   # the smaller fragment (fb, holding b)
+            a, b, fa, fb = b, a, fb, fa                    # moves; an SN2 centre's stays, a larger nucleophile coming to it
+        sn2 = getattr(a, "_sn2", None); a._sn2 = None
+        lgc = a if getattr(a, "_sn2_lg", None) else b if getattr(b, "_sn2_lg", None) else None   # a stereocentre that lost
+        lg = lgc._sn2_lg if lgc is not None and style == "plain" else None; a._sn2_lg = b._sn2_lg = None   # a wedged group
+        auto = lg is not None
+        if angle is None and sn2 is not None and abs(adiff(ang(b.xy - a.xy), sn2[0] + 180.0)) <= 45.0:
+            # an SN2: the nucleophile came in anti to the group that left, so the new bond takes that line and the other
+            # three groups turn over like an umbrella (their places mirrored across the line square to it, wedges kept)
+            u = dirv(sn2[0]); byid = {x.uid: x for x in fa}
+            if all(k in byid for k in sn2[1]) and {n.uid for n in self.nbrs(a)} == sn2[2]:
+                for k, q in sn2[1].items():
+                    v = q - a.xy; byid[k].xy = a.xy + v - 2 * (v @ u) * u
+                    _turn_fixed(byid[k], lambda t: 2 * (sn2[0] + 90.0) - t)
+                self._moved = getattr(self, "_moved", set()) | set(sn2[1])   # (a deliberate move: continuity)
+                angle = sn2[0] + 180.0; a._ubs = None
+                if lg is not None and lgc is a: style = lg[0]; lg = None   # (the mirrored rest inverts it: the wedge kept)
+        um = None                                          # (the leaving group release() will take, the rest turned over)
+        if angle is None and sn2 is None and _lgn(self, a) is not None and \
+           not any(self.ring_of(self.find(a, n)) for n in self.nbrs(a)):  # attack()ed, its leaving group still on: the
+            um = _lgn(self, a); angle = ang(a.xy - um.xy)  # new bond anti to it (release() then turns the rest over)
+        if lg is not None:                                 # an SN2 in this step whose leaving group was wedged: the
+            style = {"wedge": "hash", "hash": "wedge"}[lg[0]]; lgc._ubs = None   # nucleophile takes its place on the other
+            if lgc is a and angle is None: angle = lg[1]   # face (inverted)
         if angle is None and len(fa) == 1:                 # a lone atom: the partner comes in from where it is (H-Br, not Br-H)
             angle = 30.0 * round(ang(b.xy - a.xy) / 30.0)
         if angle is None:                                  # a linear centre (N=C=N, O=C=O) taking a third bond: the new
@@ -1026,11 +1202,23 @@ class Mol:
             self.atoms = [x for x in keep_at if id(x) not in ib]
             t_a = _gem(self, a, b.label, length) if angle is None else float(angle)
             if t_a is None: t_a = self.free_angle(a, length, None, order)
-            self.atoms = list(fb); self.bonds = [bb for bb in keep_b if id(bb.a) in ib]; t_b = _gem(self, b, a.label, length)
+            self.atoms = list(fb); self.bonds = [bb for bb in keep_b if id(bb.a) in ib]
+            nbb = self.nbrs(b)                  # a linear centre on the moving side (O=C=O, an acylium, R-N=C=O) taking a
+            if len(nbb) == 2 and abs(abs(adiff(ang(nbb[0].xy - b.xy), ang(nbb[1].xy - b.xy))) - 180.0) < 10 \
+               and all(self.find(b, n).style == "plain" and not self.ring_of(self.find(b, n)) for n in nbb):   # third bond:
+                tn = ang(nbb[0].xy - b.xy) + 90.0                                    # its two open to 120 deg, as at a
+                pos = self._relay(b, {nbb[0]: tn - 120.0, nbb[1]: tn + 120.0})      # (above), not a T
+                if pos is not None: self._apply_pos(b, pos)
+            t_b = _gem(self, b, a.label, length)
             tbs = [t_b] if t_b is not None else self.std_dirs(b, None, order) if self.nbrs(b) else [t_a + 180.0]
+            if lg is not None and lgc is b: tbs = [lg[1]]
         finally: self.atoms, self.bonds = keep_at, keep_b
         stereo = any(bb.style in ("wedge", "hash") for bb in self.bonds if id(bb.a) in ib)
         P0 = b.xy.copy(); target = a.xy + dirv(t_a) * length; rest = [(x.xy, self._lab_w(x)) for x in fa if x is not a]
+        if um is not None:                                 # room judged against a's groups as they will stand once
+            u = unit(a.xy - um.xy); gone = {id(y) for y in self.branch(um, a)}   # release() has taken the leaving group
+            rest = [(a.xy + (x.xy - a.xy) - 2 * ((x.xy - a.xy) @ u) * u, self._lab_w(x)) for x in fa   # and turned the
+                    if x is not a and id(x) not in gone]                                                # rest over
         def place(t_b, mir):
             u = dirv(t_b); out = {}
             for x in fb:
@@ -1046,9 +1234,94 @@ class Mol:
         pos = place(t_b, mir); rot = (t_a + 180.0) - t_b
         for x in fb:
             x.xy = pos[id(x)]; _turn_fixed(x, lambda v: (2 * t_b - v if mir else v) + rot)
+        if auto and ends[0] is not lgc: ends = ends[::-1]  # (its narrow end on the centre)
         bd = self.bond(*ends, order, style, free=abs(length - 1) > 1e-9)
         self._moved = getattr(self, "_moved", set()) | {x.uid for x in fb}
+        if order == 1: a._jn, b._jn = b.uid, a.uid      # (an SN2 drawn join() first: release() turns the rest over)
+        if order == 1 and style == "plain" and getattr(a, "_ubs", None) is not None: self._inverted(a, b)   # (unbond() first;
+        a._ubs = None                                                                     # a style asked for is kept)
         return bd
+    def _regular(self, R):
+        """Redraw ring R (atoms in ring order) as a regular polygon if an angle in it is more than 20 deg off (the
+        cyclopropane's 60 deg left in the six-ring of a fused bicycle opened): placed where it moves its atoms least, an
+        edge on the 30-degree grid; each ring atom's own groups move with it, one onto its exterior bisector, two a gem pair
+        in the order they stood (wedges read the same). Nothing moves if a group runs back into the ring (another ring fused on)."""
+        n = len(R); P = np.array([y.xy for y in R], float); ids = {id(y) for y in R}
+        if n > 8 or any(id(z) in ids for v in R for e in self.nbrs(v) if id(e) not in ids for z in self.branch(e, v)): return
+        bis = lambda Q, k: ang(2 * Q[k] - Q[k - 1] - Q[(k + 1) % n])
+        inner = lambda Q, k: abs(adiff(ang(Q[k - 1] - Q[k]), ang(Q[(k + 1) % n] - Q[k])))
+        reg = 180.0 * (n - 2) / n
+        if max(abs(inner(P, k) - reg) for k in range(n)) <= 20.0: return
+        sg = 1.0 if sum(P[k - 1][0] * P[k][1] - P[k][0] * P[k - 1][1] for k in range(n)) > 0 else -1.0   # ring order's turn
+        r = 0.5 / np.sin(np.pi / n); c = P.mean(0); best = None
+        for k in range(n):                                 # edge k (R[k] to R[k+1]) along each grid direction
+            for g in range(0, 360, 30):
+                th = np.radians(g) - sg * (np.pi / 2 + np.pi / n) - sg * 2 * np.pi * k / n   # (vertex 0's polar angle)
+                Q = np.array([c + r * dirv(np.degrees(th + sg * 2 * np.pi * j / n)) for j in range(n)])
+                cost = round(float(((Q - P) ** 2).sum()), 6)
+                if best is None or cost < best[0]: best = (cost, Q)
+        Q = best[1]; mv = set()
+        for k, v in enumerate(R):                          # its own groups: one on the new exterior bisector, two a gem
+            ex = sorted((e for e in self.nbrs(v) if id(e) not in ids), key=lambda e: adiff(ang(e.xy - v.xy), bis(P, k)))
+            tg = {e: bis(Q, k) + 30.0 * (2 * i - len(ex) + 1) for i, e in enumerate(ex)} if len(ex) <= 2 else \
+                 {e: ang(e.xy - v.xy) + adiff(bis(Q, k), bis(P, k)) for e in ex}   # pair either side, in the order they had
+            for e, t in tg.items():
+                dt = adiff(t, ang(e.xy - v.xy))
+                for y in self.branch(e, v):
+                    y.xy = Q[k] + rotv(y.xy - v.xy, dt); _turn_fixed(y, lambda u: u + dt); mv.add(y.uid)
+            dv = adiff(bis(Q, k), bis(P, k)); v.xy = Q[k].copy(); _turn_fixed(v, lambda t: t + dv); mv.add(v.uid)
+        self._moved = getattr(self, "_moved", set()) | mv  # (a deliberate move: continuity)
+    def _spread(self, v, rb, ex):
+        """After a three-membered ring at v is opened: v's outside groups to standard angles (two beside a ring: the gem
+        pair at the exterior bisector +-30 deg; three on a chain: 120 deg apart, the smaller branches turned; two on a
+        chain, left 90 or 150 deg apart by a small ring: set 120 deg about their bisector), the nearer assignment;
+        nothing changes if a branch would clash or a wedge at v would read the other way."""
+        st = _stand(self, v); od = list(st); h0 = _hand([st[u] for u in od])
+        keep = {id(y): y.xy.copy() for y in self.atoms}
+        if not rb and len(ex) == 2:
+            bis = ang(unit(ex[0].xy - v.xy) + unit(ex[1].xy - v.xy)); sg = 1 if adiff(ang(ex[0].xy - v.xy), bis) > 0 else -1
+            if 105 <= abs(adiff(ang(ex[0].xy - v.xy), ang(ex[1].xy - v.xy))) <= 135: return
+            fv = {id(y) for y in self.frag(v)}           # (a partner docked for the next bond is not in the way)
+            pos = self._relay(v, {ex[0]: bis + sg * 60.0, ex[1]: bis - sg * 60.0}, ignore=[y for y in self.atoms if id(y) not in fv])
+            if pos is not None: self._apply_pos(v, pos)
+            return
+        if rb:
+            bis = ang(-(unit(rb[0].xy - v.xy) + unit(rb[1].xy - v.xy)))
+            tg = min(({ex[0]: bis + sg * 30.0, ex[1]: bis - sg * 30.0} for sg in (1, -1)),
+                     key=lambda t: sum(abs(adiff(d, ang(n.xy - v.xy))) for n, d in t.items()))
+            pos = self._relay(v, tg)
+            if pos is None: return
+            self._apply_pos(v, pos)
+        else:                                              # (a partner docked for the next bond is not in the way)
+            keep_at = self.atoms; fv = self.frag(v)
+            try: self.atoms = [y for y in keep_at if any(y is z for z in fv)]; self._trigonal(v, True)
+            finally: self.atoms = keep_at
+        cur = _stand(self, v)
+        if h0 and _hand([cur[u] for u in od]) != h0:
+            for y in self.atoms: y.xy = keep[id(y)]
+    def _inverted(self, c, nu):
+        """An SN2 drawn with unbond() and join() in one step (either order; a ring opened, an epoxide, a bromonium): stereocentre
+        c lost a group (c._ubs, from unbond()) and gained nu. If the drawing shows c retained (or lost its wedge), its wedges
+        and hashes are swapped, or nu's bond takes the one that shows it inverted. Not a 1,2-shift (nu bonded to the group
+        that left: the migrating group keeps its configuration)."""
+        xu, st = c._ubs; c._ubs = None; bn = self.find(c, nu)
+        if bn is None or bn.order != 1 or xu == nu.uid: return
+        X = next((y for y in self.atoms if y.uid == xu), None)
+        if X is not None and (self.find(X, nu) is not None or X is c): return
+        nb = {n.uid for n in self.nbrs(c)}; o0 = [u for u in st if u != nu.uid]; o1 = [nu.uid if u == xu else u for u in o0]
+        if xu not in o0 or sorted(o1) != sorted(nb): return
+        h0 = _hand([st[u] for u in o0])
+        def h1(): cur = _stand(self, c); return _hand([cur[u] for u in o1])
+        if not h0 or h1() == -h0: return
+        bs = [b for b in self.bonds if b.a is c and b.style in ("wedge", "hash") and b is not bn]
+        was = [(b, b.style, b.a, b.b) for b in bs + [bn]]
+        for b in bs: b.style = {"wedge": "hash", "hash": "wedge"}[b.style]
+        if bs and h1() == -h0: return
+        for b in bs: b.style = {"wedge": "hash", "hash": "wedge"}[b.style]
+        for k in ("wedge", "hash"):
+            self.stereo(c, nu, k)
+            if h1() == -h0: return
+        for b, st_, a_, b_ in was: b.style, b.a, b.b = st_, a_, b_
     def split(self, atom):
         """The fragment holding `atom` (already unbonded from the rest) taken out of this Mol as a Mol of its own,
         returned, so a leaving group or by-product stands in the scheme as its own item behind a '+'."""
@@ -1064,8 +1337,8 @@ class Mol:
             if len(u) > 1 and (el in ("O", "S") or (el == "N" and any(not re.fullmatch(r"H\d*", x) for x in u[1:]))):
                 fr[0]._face = "left"
         if len(fr) == 2:                                     # a lone diatomic shows its carbon (C≡N-, C≡O), never a bare
-            for x in fr:                                     # line end
-                if x.label == "C": x.show = True
+            for x in fr:                                     # line end; with its H (H3C-O-, H3C-Cl), not a bare C
+                if x.label == "C": x.label = _lone_c(x, _bsum(new, x)); x.show = True
         return new
     TRIG = ("C", "N", "O", "B", "Si", "P", "S", "Se", "Ge", "As")
     @staticmethod
@@ -1106,7 +1379,33 @@ class Mol:
         if _ring_back(self, self.branch(atom, partner), partner):    # nothing would leave
             raise ValueError("release: the bond is in a ring; use unbond() (and swing()) to open it")
         lone = atom.label == "C" and len(self.nbrs(atom)) == 1 and _lone_c(atom, _bsum(self, atom))   # a methyl leaving
-        self.unbond(atom, partner); out = self.split(atom)
+        rest = [n for n in self.nbrs(partner) if n is not atom]   # an sp3 centre losing a group: how its other three stood,
+        partner._sn2 = None                                       # for join() to turn them over if a nucleophile comes in
+        b0 = self.find(atom, partner)                             # (and a wedge or hash it had to the leaving group, for
+        partner._sn2_lg = (b0.style, ang(atom.xy - partner.xy)) if b0 is not None and b0.style in ("wedge", "hash") \
+            and b0.a is partner else None                         # the nucleophile joining in this step: inverted)
+        nu = next((n for n in rest if n.uid == getattr(partner, "_jn", None) and self.find(partner, n).style == "plain"), None)
+        if nu is not None and abs(adiff(ang(nu.xy - partner.xy), ang(atom.xy - partner.xy) + 180.0)) <= 45.0:
+            oth = [n for n in rest if n is not nu]          # an SN2 whose nucleophile was join()ed first, anti to the group
+            br = [y for n in oth for y in self.branch(n, partner)]   # leaving: the other groups turn over like an umbrella,
+            if len(oth) in (1, 2) and all(self.find(partner, n).order == 1 for n in oth) and \
+               not any(y is partner or y is nu or y is atom for y in br) and \
+               not any(_ring_back(self, self.branch(n, partner), partner) for n in oth) and \
+               not _mirror_clash(self, br, partner, ang(atom.xy - partner.xy), (atom,)):   # (not a ring; nothing struck)
+                t = ang(atom.xy - partner.xy); u = dirv(t)                  # as join() does after release() (wedges kept:
+                for y in br:                                                # the mirrored rest inverts the centre)
+                    v = y.xy - partner.xy; y.xy = partner.xy + v - 2 * (v @ u) * u
+                    _turn_fixed(y, lambda q: 2 * (t + 90.0) - q)
+                if partner._sn2_lg is not None: self.stereo(partner, nu, partner._sn2_lg[0])   # (a wedged leaving group's
+                partner._sn2_lg = None; self._moved = getattr(self, "_moved", set()) | {y.uid for y in br}   # face)
+                partner._jn = None
+        # (no umbrella: a ring centre, the nucleophile not anti, or the turned groups would strike it: unbond() below
+        # shows the inversion with the wedges, Mol._inverted)
+        if len(rest) in (2, 3) and all(self.find(partner, n).order == 1 for n in rest + [atom]) and \
+           not any(_ring_back(self, self.branch(n, partner), partner) for n in rest):   # (an implicit H: two; a ring stays)
+            partner._sn2 = (ang(atom.xy - partner.xy), {y.uid: y.xy.copy() for n in rest for y in self.branch(n, partner)},
+                            {n.uid for n in rest})
+        self.unbond(atom, partner); out = self.split(atom); atom._ubs = None   # (partner's stays: join() inverts an SN2
         if lone: atom.label = lone                         # alone is drawn as its formula, CH3 (never nothing)
         crossed = getattr(partner, "_cross", False); partner._cross = False
         self._trigonal(partner, crossed)
@@ -1166,10 +1465,13 @@ def hydronium(explicit=True):
     m.key = h; m.o = o; return m
 def alkoxide(R="Et", explicit=False):
     """Alkoxide RO⁻: the single label (EtO⁻, MeO⁻, ᵗBuO⁻), or O⁻ bonded to an R label with explicit=True."""
+    if not isinstance(R, str): raise TypeError(f"alkoxide: R is a group label ('Et', 'Me', 'tBu', 'R'), not {R!r}")
     if not explicit: return _lone(R + "O", -1)
     m = Mol(); o = m.atom("O", (0, 0)); o.charge = -1; m.attach(o, 210, R); m.key = o; return m
 def halide(X="Br"):
-    """Halide ion X⁻ (Cl⁻, Br⁻, I⁻, F⁻)."""
+    """Halide ion X⁻ (Cl⁻, Br⁻, I⁻, F⁻; a generic X⁻, A⁻)."""
+    if X not in ("F", "Cl", "Br", "I") and X not in GENERIC:
+        raise ValueError(f"halide({X!r}): F, Cl, Br, I or a generic symbol (X, Hal, A)")
     return _lone(X, -1)
 def amine(label="Et3N"):
     """An amine base or nucleophile as one label: Et3N, iPr2NEt, Me2NH, NH3 (bonds and lone pairs attach to N)."""
@@ -1194,15 +1496,16 @@ def _kek(m, seq, on, out=0):
     alternate, as many as fit, never on an atom with no room for one: a spiro centre, an atom with a double bond
     outside the ring and, in an odd ring, one whose label leaves none (O, S, NH, NMe, CH2). An odd ring leaves one
     atom out: preferably a heteroatom, else seq[0]; an even ring keeps 1.1.0's alternation, from bond 0, or in
-    ring_fuse() from bond 1 (the shared bond last). out: bonds seq[0] will have outside the ring (ring_out())."""
+    ring_fuse() from bond 1 (the shared bond last), unless a CH2 or an outside bond stops it going all round: then its
+    heteroatoms' labels count too (1,4-dihydropyridine). out: bonds seq[0] will have outside the ring (ring_out())."""
     n = len(seq); o = [1] * n
     if not on: return o
     sh = m.find(seq[0], seq[-1]); ids = {id(x) for x in seq}; odd = n % 2
-    def room(i):                                           # bonds left at seq[i] beyond two single ring bonds
-        x = seq[i]; u = label_units(x.label) if odd else ("C",)
-        own = sum(int(re.sub(r"\D", "", y) or 1) for y in u[1:])                  # H and groups in its label
+    def room(i, lab=odd):                                  # bonds left at seq[i] beyond two single ring bonds (an even
+        x = seq[i]; el = m._elem(x); u = label_units(x.label) if lab or el == "C" else ("C",)   # ring reads a carbon's
+        own = sum(int(re.sub(r"\D", "", y) or 1) for y in u[1:])                  # label, CH2, not a heteroatom's)
         ext = sum(b.order for b in m.bonds if x in (b.a, b.b) and not (id(b.a) in ids and id(b.b) in ids))
-        return VALENCE.get(m._elem(x) if odd else "C", 4) - own - 2 - (out if i == 0 else 0) - ext
+        return VALENCE.get(el if lab else "C", 4) - own - 2 - (out if i == 0 else 0) - ext
     rm = [room(i) for i in range(n)]; fix = [n - 1] if sh is not None and sh.order > 1 else []; best = None
     for t in range(n if odd else 2):                       # bonds t, t + 2, ...: odd rings leave atom t - 1 out
         have = [0] * n; kept = []
@@ -1213,6 +1516,20 @@ def _kek(m, seq, on, out=0):
         key = (len(kept), not odd or not (sh is not None and sh.order == 1 and n - 1 in kept),
                bool(odd) and m._elem(seq[(t - 1) % n]) != "C", -((t - (odd or sh is not None)) % n))
         if best is None or key > best[0]: best = (key, kept)
+    if not odd and len(best[1]) < n // 2 and n <= 24:      # an even ring that cannot alternate all round (a CH2, a C=O
+        tr = [room(i, True) for i in range(n)]             # outside it) is no -ium ion: its heteroatoms' labels count
+        def score(kept):                                   # (1,4-dihydropyridine, 4H-pyran, 2-pyridone), and the double
+            return (len(kept), -sum(tr[i] <= 0 or tr[(i + 1) % n] <= 0 for i in kept))   # bonds may fall anywhere
+        def walk(i, kept, have):
+            if i == n: yield kept; return
+            yield from walk(i + 1, kept, have)
+            k = (i + 1) % n
+            if i not in fix and not have[i] and not have[k] and rm[i] > 0 and rm[k] > 0:
+                have[i] = have[k] = 1; yield from walk(i + 1, kept + [i], have); have[i] = have[k] = 0
+        h0 = [0] * n
+        for i in fix: h0[i] = h0[(i + 1) % n] = 1
+        top = max(walk(0, list(fix), h0), key=score)       # (the first of equals)
+        if score(top) > score(best[1]): best = (None, top)
     for i in best[1]: o[i] = 2
     if sh is not None and n - 1 in best[1]: sh.order = 2
     return o
@@ -1301,7 +1618,14 @@ def _mark(k, v):
     if k == "style":
         if v in Bond.STYLES: return v
         raise ValueError(f"bond style {v!r}: one of {', '.join(Bond.STYLES)}")
+    if k == "color":
+        if v is None or matplotlib.colors.is_color_like(v): return v
+        raise ValueError(f"colour {v!r}: a hex code ('#E8261A') or a colour name ('red', 'tab:blue'); None for black")
     num = isinstance(v, (int, float, np.integer, np.floating)) and not isinstance(v, bool)
+    if k == "order":
+        if num and v in (1, 2, 3): return int(v)
+        raise ValueError(f"bond order {v!r}: 1, 2 or 3 (a partial or forming bond is style='dash' or 'dot'; an aromatic "
+                         "ring is drawn Kekulé, ring(..., kekule=True), or with deloc())")
     if k == "charge":
         if num and float(v).is_integer(): return int(v)
         raise ValueError(f"Atom.charge is a whole number (1, -1, 2), not {v!r} (a partial charge: a.partial = '+' or '-')")
@@ -1320,6 +1644,14 @@ def _sides(m, vertical):
     for b in m.bonds:
         if b.side in ("left", "right"): b.side = "right" if b.side == "left" else "left"
         elif isinstance(b.side, (int, float)): b.side = -b.side
+def _own(m, fn, *atoms):
+    """Refuse an atom that is not in molecule m (one of another Mol, or not an atom at all), and a bond from an atom to
+    itself: it would be drawn as a stray bond or fail deep inside save()."""
+    for a in atoms:
+        if not isinstance(a, Atom): raise TypeError(f"{fn}(): give atoms of this molecule (m[i], m['name']), not {type(a).__name__} {a!r}")
+        if a.mol is not m: raise ValueError(f"{fn}(): {a} belongs to another molecule: merge() that molecule into this one "
+                                           "first (or join() the two fragments, attack() or dock() a reagent)")
+    if len(atoms) == 2 and atoms[0] is atoms[1]: raise ValueError(f"{fn}(): {atoms[0]} cannot bond to itself")
 def _kw_ok(fn, proto, kw, extra=()):
     """Refuse a keyword of atom(), attach() or a bond() restyle that is not a public attribute of proto (an Atom or Bond)
     or in extra: a misspelt chrage=-1 would be stored unseen and never drawn."""
@@ -1333,6 +1665,32 @@ def _ring_back(m, br, pivot):
     pivot's neighbours: a ring runs through pivot."""
     ids = {id(y) for y in br}
     return sum(id(n) in ids for n in m.nbrs(pivot)) > 1
+def _stand(m, c):
+    """How c's neighbours stand: {uid: (x, y, z)}, the unit direction from c and z +1 for a wedge from c, -1 for a hash."""
+    out = {}
+    for n in m.nbrs(c):
+        b = m.find(c, n); d = unit(n.xy - c.xy)
+        out[n.uid] = (d[0], d[1], (1 if b.style == "wedge" else -1 if b.style == "hash" else 0) if b.a is c else 0)
+    return out
+def _lgn(m, x):
+    """The leaving group attack() found at SN2 centre x (x._lg_uid), if still bonded to it, else None."""
+    u = getattr(x, "_lg_uid", None)
+    return next((n for n in m.nbrs(x) if n.uid == u), None) if u is not None else None
+def _mirror_clash(m, br, c, t, skip=()):
+    """True if branch atoms br, mirrored across the line through c square to direction t (deg), would come within 0.9 BU
+    of an atom outside them (skip: the group leaving), and closer than they stand now."""
+    u = dirv(t); ids = {id(y) for y in br} | {id(c)} | {id(y) for y in skip}
+    Q = [q.xy for q in m.atoms if id(q) not in ids and not q.hidden]
+    d = lambda P: min([norm(p - q) for p in P for q in Q] + [9.0])
+    dm = d([c.xy + (y.xy - c.xy) - 2 * ((y.xy - c.xy) @ u) * u for y in br])
+    return dm < 0.9 and dm < d([y.xy for y in br])
+def _hand(P):
+    """Handedness (+1, -1, 0 flat or not drawn) of a centre from its neighbours' (x, y, z) in a given order, an implicit
+    fourth H behind three (as Scene._handed reads a drawing)."""
+    if len(P) not in (3, 4) or not any(p[2] for p in P): return 0
+    P = np.array(P, float)
+    d = np.linalg.det(P[:3]) if len(P) == 3 else np.linalg.det(np.array([P[1] - P[0], P[2] - P[0], P[3] - P[0]]))
+    return 0 if abs(d) < 0.05 else (1 if d > 0 else -1)
 def _glyph_w(ch):
     """Rough advance (BU) of a label character in the default style, for layout choices made before anything is drawn."""
     return 0.13 if ch in "Iil|" else 0.17 if ch in "rtfj" else 0.55 if ch in "MW" else 0.45 if ch.isupper() else 0.31
@@ -1418,3 +1776,110 @@ def _newman_back(front, back, front_rot, back_rot, r=0.42, L=1.15):
 
 
 __all__ = [n for n in list(globals()) if not n.startswith("__")]   # every name, for the other parts
+
+
+# ------------------------------------------------------------------ 3D conformations (Mol.sdf)
+_TORSION = {"anti": 180, "staggered": 180, "antiperiplanar": 180, "gauche": 60, "synclinal": 60, "eclipsed": 120,
+            "anticlinal": 120, "syn": 0, "fully eclipsed": 0, "synperiplanar": 0}
+
+def _conf_variants(h, at, dihedral, ring, axial, equatorial):
+    """The conformations Mol.sdf() is to try, each (holds, seeds, test): holds are torsions (i, j, k, l, deg) kept through
+    the MMFF step, seeds torsion windows (i, j, k, l, lo, hi) applied first and then released, test(conf) a final
+    check (a chair, and its axial/equatorial requests). One unconstrained variant when nothing is asked for."""
+    from rdkit import Chem
+    def end(b, c):
+        ns = [x for x in h.GetAtomWithIdx(b).GetNeighbors() if x.GetIdx() != c]
+        if not ns: raise ValueError("sdf: a dihedral's bond needs a neighbour on each side")
+        return min(ns, key=lambda x: (-x.GetAtomicNum(), x.GetIdx())).GetIdx()
+    opts = []                                              # per dihedral: its choices of (i, j, k, l, deg)
+    for d in ([] if dihedral is None else [dihedral] if not isinstance(dihedral, list) else dihedral):
+        atoms, ang = d
+        q = [at(a) for a in atoms]
+        if len(q) == 2: q = [end(q[0], q[1])] + q + [end(q[1], q[0])]
+        if len(q) != 4 or len(set(q)) != 4 or any(h.GetBondBetweenAtoms(x, y) is None for x, y in zip(q, q[1:])):
+            raise ValueError("sdf: a dihedral is a bond (b, c) or four bonded atoms in a row (a, b, c, d)")
+        if any(h.GetBondBetweenAtoms(q[1], q[2]).IsInRingSize(k) for k in range(3, 9)):
+            raise ValueError("sdf: a dihedral about a bond in a small ring is fixed by the ring; use ring= for its shape")
+        if h.GetBondBetweenAtoms(q[1], q[2]).GetBondType() != Chem.BondType.SINGLE:   # (held, it turned E into Z)
+            raise ValueError("sdf: a dihedral about a double bond is fixed by its E/Z: draw the other isomer instead")
+        if isinstance(ang, str):
+            if ang.lower() not in _TORSION: raise ValueError(f"sdf: unknown dihedral {ang!r}; one of {', '.join(_TORSION)} or degrees")
+            v = _TORSION[ang.lower()]; vs = [v] if v in (0, 180) else [v, -v]
+        else: vs = [float(ang)]
+        opts.append([(*q, v) for v in vs])
+    six = [r for r in h.GetRingInfo().AtomRings() if len(r) == 6 and all(
+        h.GetBondBetweenAtoms(r[i], r[i - 1]).GetBondType() == Chem.BondType.SINGLE and not h.GetAtomWithIdx(r[i]).GetIsAromatic()
+        for i in range(6))]
+    def ring_of(i, what):
+        r = [r for r in six if i in r]
+        if not r: raise ValueError(f"sdf: {what} needs an atom of a saturated six-membered ring")
+        return r[0]
+    shapes = {}                                            # ring -> "chair" / "boat"
+    if ring is not None:
+        r, shape = (None, ring) if isinstance(ring, str) else (ring_of(at(ring[0]), "ring="), ring[1])
+        if shape not in ("chair", "boat"): raise ValueError(f"sdf: ring= is 'chair' or 'boat', not {shape!r}")
+        if r is None:
+            if len(six) != 1: raise ValueError(f"sdf: ring={shape!r} with {len(six)} saturated six-membered rings; name one with (atom, {shape!r})")
+            r = six[0]
+        shapes[r] = shape
+    want = []                                              # (ring, ring atom, substituent, axial?)
+    for flag, atoms in ((True, axial), (False, equatorial)):
+        for a in atoms:
+            i = at(a); r = ring_of(i, "axial=/equatorial=")
+            if shapes.setdefault(r, "chair") != "chair": raise ValueError("sdf: axial/equatorial asks for a chair")
+            ns = [x for x in h.GetAtomWithIdx(i).GetNeighbors() if x.GetIdx() not in r]
+            want.append((r, i, min(ns, key=lambda x: (-x.GetAtomicNum(), x.GetIdx())).GetIdx(), flag))
+    rt = lambda r: [(r[i - 1], r[i], r[(i + 1) % 6], r[(i + 2) % 6]) for i in range(6)]   # torsion about bond i, i+1
+    for r, shape in shapes.items():
+        if shape == "chair": opts.append([("seed", [(*t, s * (-1) ** i * 55 - 15, s * (-1) ** i * 55 + 15)
+                                                     for i, t in enumerate(rt(r))]) for s in (1, -1)])
+        else: opts.append([("boat", [(*rt(r)[k], 0), (*rt(r)[k + 3], 0)]) for k in range(3)])
+    chairs = [r for r, shape in shapes.items() if shape == "chair"]
+    def test(c):
+        from rdkit.Chem import rdMolTransforms as T
+        for r in chairs:
+            t = [T.GetDihedralDeg(c, *x) for x in rt(r)]
+            if any(abs(x) < 30 or x * y > 0 for x, y in zip(t, t[1:] + t[:1])): return False
+        for r, i, j, ax in want:
+            p = np.array([list(c.GetAtomPosition(k)) for k in r]); n = np.linalg.svd(p - p.mean(0))[2][2]
+            v = np.array(list(c.GetAtomPosition(j))) - np.array(list(c.GetAtomPosition(i)))
+            if (abs(v @ n) / np.linalg.norm(v) > 0.7) != ax: return False
+        return True
+    out = []
+    for combo in itertools.product(*opts):
+        holds, seeds = [], []
+        for o in combo:
+            if o[0] == "seed": seeds += o[1]
+            elif o[0] == "boat": holds += o[1]
+            else: holds.append(o)
+        out.append((holds, seeds, test if chairs else None))
+    return out
+
+def _conf_best(h, cids, variants):
+    """(MMFF94 energy, single-conformer copy of h) for the lowest-energy conformer over every variant of
+    _conf_variants() and embedded conformer that keeps its holds (within 5 deg) and its stereocentres and passes its
+    test; ties go to the earlier variant, then the earlier conformer. None if none does."""
+    from rdkit import Chem
+    from rdkit.Chem import AllChem, rdMolTransforms as T
+    props = AllChem.MMFFGetMoleculeProperties(h); best = None
+    cip = {x.GetIdx(): x.GetProp("_CIPCode") for x in h.GetAtoms() if x.HasProp("_CIPCode")}   # a strong hold can push
+    def same_stereo(m):                                                                          # a centre through
+        x = Chem.Mol(m); Chem.AssignStereochemistryFrom3D(x)                                     # planar: refuse it
+        return all(x.GetAtomWithIdx(i).HasProp("_CIPCode") and x.GetAtomWithIdx(i).GetProp("_CIPCode") == v for i, v in cip.items())
+    def mini(m, tors):
+        ff = AllChem.MMFFGetMoleculeForceField(m, props)
+        for i, j, k, l, lo, hi in tors: ff.MMFFAddTorsionConstraint(i, j, k, l, False, lo, hi, 1000.0)
+        ff.Initialize(); ff.Minimize(maxIts=10000)
+    for holds, seeds, test in variants:
+        for cid in cids:
+            m = Chem.Mol(h, confId=cid); c = m.GetConformer()
+            for i, j, k, l, v in holds:
+                if not h.GetBondBetweenAtoms(j, k).IsInRing(): T.SetDihedralDeg(c, i, j, k, l, v)
+            hold = [(i, j, k, l, v, v) for i, j, k, l, v in holds]
+            if seeds: mini(m, seeds + hold)
+            mini(m, hold)
+            if any(abs((T.GetDihedralDeg(c, i, j, k, l) - v + 180) % 360 - 180) > 5 for i, j, k, l, v in holds): continue
+            if test is not None and not test(c) or not same_stereo(m): continue
+            e = AllChem.MMFFGetMoleculeForceField(m, props).CalcEnergy()
+            if best is None or round(e, 4) < round(best[0], 4): best = (e, m)
+    return best

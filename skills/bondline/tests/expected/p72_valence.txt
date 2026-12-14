@@ -1,0 +1,27 @@
+== right:
+  C[Si](C)(C)C           ok
+  F[Si-](C)(C)(C)C       ok
+  F[Si-2](F)(F)(F)(F)F   ok
+  C[Ge](C)(C)C           ok
+  Cl[Sn]Cl               ok
+  Cl[Sn-](Cl)Cl          ok
+  C[Se]C                 ok
+  C[Se+](C)C             ok
+  C[Se](=O)C             ok
+  C[Te](Cl)(Cl)C         ok
+  C[As](C)C              ok
+  C[As+](C)(C)C          ok
+  F[As-](F)(F)(F)(F)F    ok
+  with pairs: ok ok ok
+  SnCl2                  ok
+  SnCl4                  ok
+  SiCl4                  ok
+  GeCl2                  ok
+  AsPh3                  ok
+  TeCl4                  ok
+== wrong:
+   ['valence: Atom(Si:1) uses 3, expected 4 (charge +0)'] ['valence: Atom(Sn:1) uses 3, expected 4 (charge +0)'] ['valence: Atom(As:1) uses 2, expected 3 (charge +0)']
+   ['valence: Atom(SiMe3:1) uses 4, expected 3 (charge -1)'] ['valence: Atom(Se:1) uses 2, expected 3 (charge +1)'] ['valence: Atom(Ge:1) uses 4, expected 3 (charge +1)']
+  with pairs: ['Atom(Se:1) has 3 lone pairs drawn, but its bonds and charge leave room for 2: one is on the wrong atom'] ['Atom(As:1) has 2 lone pairs drawn, but its bonds and charge leave room for 1: one is on the wrong atom'] ['Atom(SiMe3:1) has 1 lone pair drawn, but its bonds and charge leave room for 0: one is on the wrong atom', 'valence: Atom(SiMe3:1) uses 4, expected 2 (charge +0)']
+  C-SiMe2: ['valence: Atom(SiMe2) uses 3, expected 4 (charge +0)']
+siliconate: []

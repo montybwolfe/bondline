@@ -1,0 +1,17 @@
+== br2: to Atom(Br:0) 190 deg, tail 0.5; to Atom(Br:1) 188 deg, tail 0.65
+== peroxide_upright: to Atom(O:4) 208 deg, tail 0.35; to Atom(O:5) 192 deg, tail 0.5
+== ethyl_ch3: to Atom(C:0) 190 deg, tail 0.5; to Atom(C:1) 210 deg, tail 0.5
+== benzyl_bromide: to Atom(C:6) 210 deg, tail 0.5; to Atom(Br:7) 180 deg, tail 0.5
+== order_12: to Atom(O:3) 192 deg, tail 0.5; to Atom(O:4) 208 deg, tail 0.65
+== order_21: to Atom(O:3) 192 deg, tail 0.5; to Atom(O:4) 208 deg, tail 0.65
+== same whichever is written first: True
+== side='left' on fishhook #0 only: [208, 192] deg; check OK
+== side='left' on fishhook #1 only: [192, 208] deg; check OK
+== branch() after row(): the product moves along
+   branch before row: product from x = 8.45 BU; check []
+   branch after row: product from x = 8.45 BU; check []
+   product moved onto the arrow by hand: ['a reaction arrow or its text comes within 1 pt of a bond of a structure beside it: give the row more room (gap=) or move the structure']
+== abbrev= keeps mapped atoms
+   C[C:1](=O)[O:2][CH3:3]     5 atoms, maps ['1:C', '2:O', '3:C']
+   [CH3:3][Mg]Br              2 atoms, maps ['3:C']
+   c1ccccc1[C:1](=O)[O:2]C    9 atoms, maps ['1:C', '2:OMe']

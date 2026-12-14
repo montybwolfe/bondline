@@ -9,7 +9,7 @@
 # tBu, iPr, and label_units()/label_mol() read Unicode as Atom.label does; an isotope label hit by its bond from the
 # superscript's side gets check() advice that fits it; a sideways NH label's charge stays out of the notch behind it
 # (and a label with bonds on one side only, CC[NH3+], keeps its usual place); an S, P or Se oxo typed leftwards (Ph2PO,
-# PhSO, MeSeO, (CF3CH2O)2P(O)) draws as an oxo on either side of its bond (P(O)Ph2, Ph2(O)P), never as an ester.
+# PhSO, MeSeO, (CF3CH2O)2P(O)) draws as an oxo on either side of its bond (P(O)Ph2, Ph2P(O)), never as an ester.
 from bondline import *
 from bondline import _typo, LPCH
 
@@ -41,7 +41,7 @@ def mol(lab):
 m = Mol(); print("label:", " ".join(m.atom(l, (0, 0)).label for l in ("ᵗBu", "OᵗBu", "SiⁱPr3", "CO₂ⁿBu")),
                 "| units:", label_units("CO₂Me"), label_units("ᵗBu"), "| mol:", mol("CO₂Me"), mol("OᵗBu"), mol("CH₂CH₃"), mol("ᵗBu"))
 
-print("== labels: an isotope label bonded from its superscript's side: check() says to bring the bond in from the right or below")
+print("== labels: a one-bond isotope label bonded from its superscript's side slides clear (in a chain check() says why: p73)")
 S = Scene(Style()); ms = []
 for lab, y in (("^{18}O", 0.5), ("^{18}O", -0.5)):          # (the bond from the upper left runs into the 18; from the lower left not)
     m = Mol(); a = m.atom("C", (0, 0)); b = m.atom("C", (0.866, y)); m.bond(a, b); m.bond(b, m.atom(lab, (1.732, 0))); ms.append(m)
@@ -59,7 +59,7 @@ S.row([imn, m, h, e], gap=1.2); print(S.save("charges.png", dpi=300)); S.check()
 print(f"iminium {n.label} reads {n._dir}: charge at {n._chg[2]} deg | ring NMe reads {r[0]._dir}: charge at {r[0]._chg[2]} deg"
       f" | NH2 reads {n2._dir}: charge at {n2._chg[2]} deg | NH3 reads {n3._dir}: charge at {n3._chg[2]} deg")
 
-print("== labels: an S, P or Se oxo typed leftwards reads as an oxo both ways, never as an ester (Ph2PO: P(O)Ph2 / Ph2(O)P)")
+print("== labels: an S, P or Se oxo typed leftwards reads as an oxo both ways, never as an ester (Ph2PO: P(O)Ph2 / Ph2P(O))")
 def side(lab, ang):                     # the label as drawn on a bond from the left (ang 30) or from the right (210)
     m = Mol(); c = m.atom("C", (0, 0)); a = m.attach(c, ang, lab); S._prep_mol(m)
     return "".join(t for x, t in sorted((x, t) for g in a._g for t, x, y, sz, it, bd in g["runs"]))

@@ -2,7 +2,8 @@
 # No hand-placed coordinates: reagents are placed by deprotonate / protonate / attack at the standard distances, bonds
 # are made and broken with join / release, products are tidied to the standard depiction (OH labels) and by-products
 # stand behind a "+". Printed: check(), validate(), continuity(), every arrow's shaft and sweep, the reagent distances
-# against the rule, and how far each structure's main fragment sits from its row's arrow line.
+# against the rule (water's H then stands nearer: its O-H lengthens to show between the labels, as every O-H does), and
+# how far each structure's main fragment sits from its row's arrow line.
 from bondline import *
 st = Style()
 

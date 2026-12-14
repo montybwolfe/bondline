@@ -18,7 +18,8 @@ print("O-H lines (pt):", vis(m))
 
 print("== centred double bonds: the neighbours stop at the near line, never in the gap")
 S = Scene(Style())
-k = Mol(); c = k.atom("C", (0, 0)); k.attach(c, 90); k.attach(c, 210); k.attach(c, 300, "O", order=2)
+k = Mol(); c = k.atom("C", (0, 0)); k.attach(c, 90); k.attach(c, 210); k.attach(c, 300, "O", order=2)   # (a wide angle on
+                                                                             # purpose: check() names its 90/120/150 spread)
 ib = from_smiles("CC(=C)C"); iso = from_smiles("C[C@@H]1CC[C@H]([C@@H](C1)O)C(=C)C")
 S.row([k, ib, iso], gap=1.5); print(S.save("centred.png", dpi=1200)); S.check()
 for mol in (k, ib):

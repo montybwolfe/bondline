@@ -26,7 +26,7 @@ ValueError: from_smiles labels: no atom 9 (atom indices follow the SMILES string
 ValueError: from_smiles align: atom 2 is part of an abbreviation here (OtBu); name a drawn atom, or pass abbrev=False
 ValueError: from_smiles xy: RDKit cannot lay the molecule out around these pins; check the indices (they follow the SMILES string fr
 ['Me', 'C', 'Me', 'Me', 'OEt']
-(105.1, 29.6)
+(105.2, 29.6)
 check: OK
 broken: [(3, 4, [2.9])] dashed pieces: []
 broken: [(0, 1, [2.9])] dashed pieces: []
@@ -50,8 +50,7 @@ CCc1ccccc1 ['Et'] ['Et']
 (271.4, 55.4)
 check: OK
 formula NMe ring: C8H15NO2
-check:
-  labels of Atom(OH:0) and Atom(Cl:4) run together on one line (1.9 pt apart): they read as one; turn one of the groups, or move the atoms apart
+check: OK
 check: OK
 (133.5, 52.7)
 check: OK

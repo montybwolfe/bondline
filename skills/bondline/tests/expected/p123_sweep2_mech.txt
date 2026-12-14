@@ -1,0 +1,12 @@
+validate: OK
+stereo: Atom(C:2)=R
+stereo: Atom(C:2)=S
+Mitsunobu: ['R'] -> ['S'] OK
+Diels-Alder via its TS: OK
+  a wrong arrow, compared past the TS: ['mol0 -> mol2: bond Atom(C:c0)-Atom(C:c5): arrows give order ', 'mol0 -> mol2: charge on Atom(C:c0): arrows give +1, next ste']
+azide-alkyne cycloaddition: OK
+  terminal N: white between its charge and lone pair 1.00 pt
+  the same azide bent with no arrows: ['Atom(N:t1) has two double bonds: an sp centre is s']
+validate: OK
+methoxide leaving: ['O', 'CH3'] OK
+epoxide opened, hint: []

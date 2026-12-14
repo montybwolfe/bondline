@@ -1,0 +1,24 @@
+== SN1 of tert-butyl bromide in ethanol, drawn structures (curve and levels)
+curve: minv ts^ minv ts^ minv; arrows 3 (1 with heads inside), tips on the levels True; check []
+levels: minv ts^ minv ts^ minv; arrows 3 (1 with heads inside), tips on the levels True; check []
+== one step, text labels, the lecture-handout layout
+A -> B: minv ts^ minv; arrows 2 (1 with heads inside), tips on the levels True; labels ['Δ<i>G</i>^‡ = 90 kJ mol^{−1}', 'Δ<i>G</i>° = −35 kJ mol^{−1}']; check []
+== a computed profile: decimals kept, kcal, a TS at the end, a delta written by hand
+levels: minv ts^ minv ts^ minv ts^; arrows 3 (2 with heads inside), tips on the levels True; values ['0.00', '21.40', '−3.25', '14.00', '8.60', '12.00']; deltas ['Δ<i>G</i>^‡ = 21.40', 'Δ<i>G</i>^‡ =\n17.25', 'Δ<i>G</i>^‡_{rds}']; check []
+== close levels: the ΔG‡ arrow's heads point in from outside
+I -> TS2 (6 kJ/mol over 92): minv ts^ minv ts^ minv; arrows 1 (0 with heads inside), tips on the levels True; check []
+== two pathways on one diagram (the second in grey), and a numbered energy axis
+catalysed vs uncatalysed: minv ts^ minv; arrows 2 (2 with heads inside), tips on the levels True; check []
+kinetic vs thermodynamic, scale=True: minv ts? min?; arrows 2 (2 with heads inside), tips on the levels True; ticks ['−50', '−25', '0', '25', '50', '75']; ylabel '<i>G</i>\n(kJ mol^{−1})'; deltas ['Δ<i>G</i>^‡ = 60', 'Δ<i>G</i>^‡ = 80']; check []
+levels, scale=5: minv ts^ minv ts^ minv; arrows 2 (2 with heads inside), tips on the levels True; ticks ['−10', '−5', '0', '5', '10', '15', '20', '25']; check []
+== check() and errors
+a delta between equal levels: ['the arrow between points 0 and 2 measures nothing: the two levels are 0.0 pt apart']
+one point: EXC ValueError profile(): give at least two points, [(label, G), ...]
+one energy: EXC ValueError profile(): the points all have one energy: nothing to draw
+style: EXC ValueError profile(): style 'bars': use 'curve' or 'levels'
+kind: EXC ValueError profile(): point 1's kind 'max': use 'ts' or 'min'
+delta: EXC ValueError profile(): delta (0, 0): give (i, j) or (i, j, text), two different point indices
+energy: EXC ValueError profile(): point 0's energy '0' is not a number
+path2 length: EXC ValueError profile(): path2: give one entry per point (2), None where it runs through the main path's point, "skip" where it has none, and at least one point of its own
+path2 empty: EXC ValueError profile(): path2: give one entry per point (2), None where it runs through the main path's point, "skip" where it has none, and at least one point of its own
+scale: EXC ValueError profile(): scale -5: give True or the step between numbers, > 0

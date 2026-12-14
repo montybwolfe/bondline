@@ -1,0 +1,21 @@
+amlodipine besylate: 2 parts, nearest 2.00 BU, check() issues 3
+HATU: 2 parts, nearest 2.00 BU, check() issues 1
+Selectfluor: 3 parts, nearest 2.00 BU, check() issues 0
+Pd(OAc)2: 3 parts, nearest 1.63 BU, check() issues 0
+metformin HCl: 2 parts, nearest 2.60 BU, check() issues 0
+methane, water: 2 parts, nearest 2.00 BU, check() issues 0
+(704.5, 86.0)
+check:
+  mol0: bond Atom(C:16)-Atom(Cl:17) length 0.66 BU: RDKit's layout of a crowded centre stretched it; pin the atoms round it with xy= (flag free=True if intended)
+  mol0: bond Atom(C:18)-Atom(O:19) length 0.66 BU: RDKit's layout of a crowded centre stretched it; pin the atoms round it with xy= (flag free=True if intended)
+  bond Atom(C:16)-Atom(Cl:17) shows only 4.1 pt between labels (stub); the label's other characters stand in its way: write the label to read away from the bond
+  the charge on Atom(P:18) sits 3.9 pt from it (at most 3.2 pt): crowding pushed it out; give it a clearer side (charge_at=deg) or more room round the atom
+DMP check: OK
+IBX check: OK
+PhI(OAc)2 check: OK
+C-I-C (no charge): ['valence: Atom(I) uses 2, expected 1 (cha']
+kainic acid: labels on bonds [] | stereo = CIP: True
+(86.6, 69.7)
+check:
+  mol0: bond Atom(C:9)-Atom(O:10) length 0.90 BU: RDKit's layout of a crowded centre stretched it; pin the atoms round it with xy= (flag free=True if intended)
+  mol0: bond Atom(C:12)-Atom(O:13) length 0.90 BU: RDKit's layout of a crowded centre stretched it; pin the atoms round it with xy= (flag free=True if intended)

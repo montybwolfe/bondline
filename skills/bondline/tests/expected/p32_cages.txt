@@ -1,4 +1,4 @@
-(257.8, 58.5)
+(256.5, 58.7)
 check: OK
 cubane: cage atoms 8, broken bonds 2, wedges 0, bonds out of the cage [1.0]
 adamantanol: cage atoms 10, broken bonds 1, wedges 0, bonds out of the cage [1.0]

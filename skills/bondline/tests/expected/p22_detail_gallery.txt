@@ -11,7 +11,7 @@ check: OK
 (425.9, 56.5)
 check: OK
 == curly arrows of every class
-(130.3, 58.3)
+(135.9, 58.3)
 check: OK
 == brackets, TS, resonance
 (75.4, 52.3)

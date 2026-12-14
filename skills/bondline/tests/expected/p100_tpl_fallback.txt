@@ -1,0 +1,15 @@
+nortropinone stereo = CIP: True | N8-C3 (0.0, 2.5), N-bridge ['wedge', 'wedge']
+noratropine stereo = CIP: True | N8-C3 (0.0, 2.5), N-bridge ['wedge', 'wedge']
+trospium stereo = CIP: True | N8-C3 (0.0, 2.5), N-bridge ['wedge', 'wedge']
+(232.7, 121.3)
+check: OK
+butorphanol stereo = CIP: True | 14-O from C14 (0.86, 0.5) N from C14 (1.83, 1.35)
+(151.4, 68.2)
+check: OK
+scopolamine like= hyoscyamine stereo = CIP: True | N8-C3 (0.0, 2.5), N-bridge ['wedge', 'wedge'] | O from N8 (0.0, -0.85) | C-O marks ['hash', 'hash']
+(192.8, 123.8)
+check: OK
+nortropinone like= tropinone stereo = CIP: True | N8-C3 (0.0, 2.5), N-bridge ['wedge', 'wedge']
+hyoscyamine like= scopolamine stereo = CIP: True | N8-C3 (0.0, 2.5), N-bridge ['wedge', 'wedge']
+(315.0, 123.8)
+check: OK

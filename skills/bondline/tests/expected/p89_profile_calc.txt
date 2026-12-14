@@ -1,0 +1,30 @@
+== read_calc: Gaussian and ORCA, energies in hartree
+sn2_F-.log.gz: Gaussian E -99.742827 H -99.740467 G -99.756986 imag [] normal True T 298.15 P 1.0 charge -1 F level PBE1PBE/def2SVP notes []
+sn2_TS.log.gz: Gaussian E -599.477336 H -599.434735 G -599.467186 imag [-552.4294] normal True T 298.15 P 1.0 charge -1 CH3ClF level PBE1PBE/def2SVP notes []
+sn2_CH3Cl.log.gz: Gaussian E -499.731035 H -499.689360 G -499.716983 imag [] normal True T 298.15 P 1.0 charge 0 CH3Cl level PBE1PBE/def2SVP notes []
+orca_water.out.gz: ORCA E -76.009114 H -75.982992 G -76.004402 imag [] normal True T 298.15 P 1.0 charge 0 H2O level None notes []
+orca_sn2_identity_ts.out.gz: ORCA E -960.291217 H -960.248741 G -960.281830 imag [-343.71] normal True T 298.15 P 1.0 charge -1 CH3Cl2 level None notes []
+single point on frequencies: E -599.839881, G -599.829731 (correction kept: True), level PBE1PBE/def2TZVP//PBE1PBE/def2SVP
+== F⁻ + CH3Cl, levels style, G at 1 M (kinds from the frequencies)
+levels: [('F^{−} + CH_{3}Cl', 0.0, 'min'), ('TS', 63.8, 'ts'), ('CH_{3}F + Cl^{−}', -53.5, 'min')]; deltas ['Δ<i>G</i>^‡ = 63.8', 'Δ<i>G</i>° = −53.5']; ylabel 'Δ<i>G</i>\n(kJ mol^{−1})'; check []
+== the curve, ΔE in kcal (the symbol follows energy=), labels from the files (formulas, TS)
+curve, E: [('F^{−} + CH_{3}Cl', 0.0, 'min'), ('TS', 10.7, 'ts'), ('CH_{3}F + Cl^{−}', -14.1, 'min')]; deltas ['Δ<i>E</i>^‡ = 10.7 kcal mol^{−1}', 'Δ<i>E</i> = −14.1 kcal mol^{−1}']; check []
+== ΔH from the frequency files alone: the TS lies below the separated reactants
+submerged barrier: ['point 1 (sn2_TS) is a transition state but lies below point 0 (sn2_F- + sn2_CH3Cl) in H: a submerged barrier, so a minimum (a complex or intermediate) lies between them: add it, or the profile misleads']
+energies, E, 1 atm: ([('F^{−} + CH_{3}Cl', 0.0, 'min'), ('TS', 44.8, 'ts'), ('CH_{3}F + Cl^{−}', -58.8, 'min')], [])
+energies, G, 1 atm: ([('F^{−} + CH_{3}Cl', 0.0, 'min'), ('TS', 71.8, 'ts'), ('CH_{3}F + Cl^{−}', -53.5, 'min')], [])
+== what check() catches
+solvent G at 1 atm, species count changes: ["solvent-model G with the programs' 1 atm standard state, and the number of species changes along the profile: give standard_state='1 M' for the solution values (or standard_state='1 atm' to keep these)"]
+a missing product: ["a line runs through the text '1207740.2'", 'a label of the energy profile runs into its lines or another label: give it more height=', 'point 2 (sn2_CH3F) has CH3F but the reference has CH3ClF: every point needs the same atoms (add the missing species to its list)', 'point 2 (sn2_CH3F) has total charge +0 but the reference has -1']
+a minimum called a TS, a TS called a minimum: ['point 0 (sn2_F- + sn2_CH3Cl) is given as a transition state but has 0 imaginary frequencies: a transition state has exactly one', 'point 1 (sn2_TS) is given as a minimum but has 1 imaginary frequency (-552 cm⁻¹): a minimum has none']
+mixed programs: ['point 1 (sn2_F-) has F but the reference has H2O: every point needs the same atoms (add the missing species to its list)', 'point 1 (sn2_F-) has total charge -1 but the reference has +0', 'the files mix programs (Gaussian, ORCA): compare like with like']
+a job that did not finish: ['TS_killed did not terminate normally: its energy may not be final']
+== errors
+not output: EXC ValueError read_calc(): p89_profile_calc.py is not Gaussian or ORCA output, the two programs bondline reads
+no frequencies for G: EXC ValueError profile_calc(): sn2_F-_sp has no G (no frequency calculation in it): use energy='E' or give a frequency job
+energy: EXC ValueError profile_calc(): energy 'S': use 'E', 'H' or 'G'
+unit: EXC ValueError profile_calc(): unit 'eV': use 'kJ' or 'kcal'
+standard state: EXC ValueError profile_calc(): standard_state '1 bar': use '1 M' or None
+ref: EXC ValueError profile_calc(): ref 5: give the index of the point that is zero
+sp of another molecule: EXC ValueError read_calc(): sn2_F-_sp.log.gz is not the same molecule as sn2_TS.log.gz (F vs CH3ClF)
+profile quantity: EXC ValueError profile(): quantity 'S': use 'G', 'H' or 'E'

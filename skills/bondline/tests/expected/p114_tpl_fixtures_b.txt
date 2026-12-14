@@ -1,0 +1,16 @@
+2-hydroxystrychnidin-10-one strychnos stereo = CIP: True | marks onto an unassigned centre: 0 | check(): 0
+hopane-29-acetate lupane stereo = CIP: True | marks onto an unassigned centre: 0 | check(): 0
+OA 6129D carbapenem stereo = CIP: True | marks onto an unassigned centre: 0 | check(): 0
+(295.8, 85.0)
+check: OK
+notes (deliberate near reacting centres? confirm):
+  wedge Atom(C:14)-Atom(C:13) joins two stereocentres (IUPAC prefers wedges on exocyclic bonds)
+calystegine B2 nortropane stereo = CIP: True | 0.67-1.41 BU | check(): 0
+calystegine A3 nortropane stereo = CIP: True | 0.67-1.41 BU | check(): 0
+taxicin triacetate taxane stereo = CIP: True | 1.00-1.46 BU | check(): 0
+1-hydroxy-7,9-dideacetylbaccatin I taxane stereo = CIP: True | 1.00-1.46 BU | check(): 0
+1-dehydroxybaccatin VI baccatin_1h stereo = CIP: True | 1.00-1.46 BU | check(): 0
+(156.0, 73.5)
+check: OK
+(159.3, 124.8)
+check: OK

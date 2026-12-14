@@ -3,6 +3,7 @@ determinism-5: curly: Atom(OH:0) belongs to a molecule that is not in this Scene
 determinism-3: this Mol is already in another Scene, which draws it where its atoms stand: give this Scene a copy (m.copy(keep_lps=True), which keeps its lone pairs) instead
 determinism-3: the first scene after the second: True []
 lead-25: radius 4.25 BU fitted, 6.00 drawn | check: []
+lead-25: rebuilt with 7 pt text: radius 4.75 BU, a fresh Scene 4.75
 lead-26: radius 3.50 -> 5.00 BU | 'transmetalation' inside the cycle: True | check: []
 lead-26: a branch added after a grown build: radius 5.00 BU, as in a fresh Scene (5.00): True
 lead-26: names forced inside: radius 3.50 -> 5.00 BU | check: []

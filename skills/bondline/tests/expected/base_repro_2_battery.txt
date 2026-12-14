@@ -9,7 +9,7 @@ check:
   bonds at Atom(C:C) only 30 deg apart
 ===== e2
 validate: OK
-(126.4, 86.9)
+(127.8, 86.9)
 check:
   Atom(C:c2) sits 1.00 BU from Atom(Br:Br) but no bond or curly arrow joins them (split() a departing group off as its own item, or keep it with its arrow)
 notes (deliberate near reacting centres? confirm):
@@ -28,7 +28,7 @@ validate: OK
 check: OK
 ===== radical
 validate: OK
-(191.1, 29.3)
+(191.1, 29.5)
 check:
   mol1: bond Atom(H:H)-Atom(Cl:Cl) length 2.20 BU: to connect two fragments use join(), which lays the new bond out at 1 BU (flag free=True if intended)
   Atom(CH3:C) sits 1.00 BU from Atom(H:H) but no bond or curly arrow joins them (split() a departing group off as its own item, or keep it with its arrow)
@@ -46,5 +46,5 @@ check:
 notes (deliberate near reacting centres? confirm):
   explicit H on Atom(O:Om) with no arrow on it: fold it into the label (Mol.tidy()) unless it is shown on purpose
 ===== cyc
-(198.2, 175.5)
+(198.1, 175.5)
 check: OK

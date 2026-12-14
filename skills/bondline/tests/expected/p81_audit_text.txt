@@ -1,0 +1,47 @@
+== labels read leftwards (bond from the right) and rightwards
+(465.9, 64.3)
+  Ni(II)     right: Ni(II)                 bond shows 8.9 pt
+  Ni(II)     left : Ni(II)                 bond shows 11.8 pt
+  L2Pd(0)    right: Pd(0)L_2               bond shows 7.5 pt
+  L2Pd(0)    left : L_2Pd(0)               bond shows 11.8 pt
+  Pd(II)Cl   right: Pd(II)Cl               bond shows 7.5 pt
+  Pd(II)Cl   left : ClPd(II)               bond shows 11.8 pt
+  Fe(III)Cl2 right: Fe(III)Cl_2            bond shows 7.8 pt
+  Fe(III)Cl2 left : Cl_2Fe(III)            bond shows 11.8 pt
+  n-C6H13    right: n-C_6H_13              bond shows 9.2 pt
+  n-C6H13    left : n-C_6H_13              bond shows 9.2 pt
+  nC6H13     right: `nC_6H_13              bond shows 6.7 pt
+  nC6H13     left : `nC_6H_13              bond shows 9.2 pt
+  BMIDA      right: BMIDA                  bond shows 9.2 pt
+  BMIDA      left : MIDAB                  bond shows 9.2 pt
+  ODMT       right: ODMT                   bond shows 9.2 pt
+  ODMT       left : DMTO                   bond shows 9.2 pt
+check: OK
+== formula(): an oxidation state is no iodine
+  PdII       {'Pd': 1}
+  Pd(II)     {'Pd': 1}
+  Pd^{II}    {'Pd': 1}
+  L2Pd(0)    {'L': 2, 'Pd': 1}
+  Ni(II)Cl2  {'Cl': 2, 'Ni': 1}
+  CuI        {'Cu': 1, 'I': 1}
+  AgI        {'Ag': 1, 'I': 1}
+  Cu(I)      {'Cu': 1}
+== diazonium label N2+
+  stored 'N2^{+}' formula (Counter({'C': 6, 'H': 5, 'N': 2}), 1)
+(34.0, 57.4)
+check:
+  charge written into the label 'N2^{+}' of Atom(N2^{+}): set Atom(N2^{+}).charge instead (it is placed clear of bonds and arrows and counted by validate())
+== text
+  'ArN2+ Cl−'      -> ArN_{2}^{+} Cl^{−}
+  'N2+'            -> N_{2}^{+}
+  'C3′-endo'       -> C3′-endo
+  "C2'-OH"         -> C2′-OH
+  'CO2, C60'       -> CO_{2}, C60
+  'BMIDA, Pd(II)'  -> BMIDA, Pd(II)
+== dipole arrows keep 0.45 BU from the bond's outer line on their side (pt from the bond's centre line)
+(132.6, 42.3)
+check: OK
+  3-bond, side None: 9.22
+  2-bond, side right: 9.22
+  2-bond, side left: 6.48
+  1-bond, side None: 6.48

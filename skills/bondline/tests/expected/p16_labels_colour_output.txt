@@ -1,7 +1,7 @@
 == numbered groups are superscripts, counts are subscripts
 check: OK
   OR¹  CO₂R²  Pd⁰  NR¹R²  R¹R²N  NR₂  CO₂R³  SiR₃  Pd  PAr₃  Cl
-== a bond leaving R3 between 0 and 90 deg: up to about 57 deg it starts past the 3, steeper the 3 moves aside
+== a bond leaving R3 between 0 and 90 deg: up to about 57 deg it starts past the 3, a little steeper the 3 moves aside, and from 75 deg the bond clears it
     0 deg: superscript 7.22 pt after the R, bond shows 6.6 pt
    15 deg: superscript 7.22 pt after the R, bond shows 5.3 pt
    30 deg: superscript 7.22 pt after the R, bond shows 4.2 pt

@@ -1,0 +1,9 @@
+(337.6, 80.1)
+check: OK
+imipenem: 11 joined vertices, 25 line ends | end corners out of the outline 0, open corners 0, fill corners inside a line 0
+cubane: 8 joined vertices, 23 line ends | end corners out of the outline 0, open corners 0, fill corners inside a line 0
+cyclobutanone: 5 joined vertices, 10 line ends | end corners out of the outline 0, open corners 0, fill corners inside a line 0
+pinned bicycle: 9 joined vertices, 22 line ends | end corners out of the outline 0, open corners 0, fill corners inside a line 0
+imipenem square upright, C6 top left: True
+C6 corner: spread of the edge row and column (levels) at 150/300/1200 dpi: [0, 0, 0] | even: True
+meeting points 33: palest ink pixel around them at 300 and 1200 dpi 0 | solid: True

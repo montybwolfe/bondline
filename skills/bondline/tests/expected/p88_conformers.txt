@@ -1,0 +1,35 @@
+== butane about C2-C3 (energies relative to anti, kcal/mol)
+anti: C-C-C-C 180, +0.0
+gauche: C-C-C-C 60, +0.8
+eclipsed: C-C-C-C 120, +4.0
+fully eclipsed: C-C-C-C 0, +5.2
+anti < gauche < eclipsed < fully eclipsed: True
+no request is anti: 180
+four atoms and degrees: 90
+== ethane: the ends of a bond with no heavy neighbours are hydrogens
+staggered: H-C-C-H [60, 60, 60, 60, 60, 60, 180, 180, 180]
+eclipsed: H-C-C-H [0, 0, 0, 120, 120, 120, 120, 120, 120]
+eclipsing barrier 2-4 kcal/mol: True
+== lowest energy kept
+menthol: 30 conformers beat 1 by > 1 kcal/mol: True
+stereo kept: True
+isopropyl, methyl, OH axial: [False, False, False]
+same bytes twice: True
+hydrogens=False keeps the energy: (11, True)
+== methylcyclohexane chairs and boat (relative to the equatorial chair)
+equatorial: methyl axial False, ring torsions near 0: 0, alternate: True, +0.0
+axial: methyl axial True, ring torsions near 0: 0, alternate: True, +1.4
+boat: methyl axial False, ring torsions near 0: 2, alternate: False, +6.8
+chair (ring='chair') is the equatorial one: True
+== anti-periplanar Br-C-C-Br (meso-2,3-dibromobutane, as for E2)
+anti: (180, [(1, 'R'), (3, 'S')])
+== what cannot be had
+ring='chair' with two rings: EXC ValueError sdf: ring='chair' with 2 saturated six-membered rings; name one with (atom, 'chair')
+ring=(atom, 'chair') names one: True
+cis-1,2-dimethyl, both equatorial: EXC ValueError sdf: none of 30 conformers takes that conformation with this structure's stereo
+cis-1,2-dimethyl, one each: C[C@@H]1CCCC[C@@H]1C
+a ring bond held anti: EXC ValueError sdf: a dihedral about a bond in a small ring is fixed by the ring; use ring= for its shape
+unknown name: EXC ValueError sdf: unknown dihedral 'skew'; one of anti, staggered, antiperiplanar, gauche, synclinal, eclipsed, anticlinal, syn, fully eclipsed, synperiplanar or degrees
+not bonded in a row: EXC ValueError sdf: a dihedral is a bond (b, c) or four bonded atoms in a row (a, b, c, d)
+another structure's atom: EXC ValueError sdf: Atom(C:0) is not an atom of this structure
+axial on a benzene: EXC ValueError sdf: axial=/equatorial= needs an atom of a saturated six-membered ring

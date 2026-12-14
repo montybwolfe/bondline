@@ -5,7 +5,7 @@ structure centre - arrow line: 0.0 pt
 structure centre - arrow line: 0.0 pt
 check: OK
 == docked reagent below, curly arrows
-(136.3, 77.0)
+(136.3, 70.7)
 main fragment centre - arrow line: 0.0 pt
 gaps (BU): 0.6 0.6
 check: OK

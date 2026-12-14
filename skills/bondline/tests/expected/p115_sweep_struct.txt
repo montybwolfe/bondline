@@ -1,0 +1,9 @@
+triptycene: nearest unbonded atoms 0.77 BU, bonds 0.91-1.88 BU, check() 0
+bicyclo[3.2.1]octan-8-one: nearest unbonded atoms 0.82 BU, bonds 0.58-1.00 BU, check() 0
+1-adamantyl cation: nearest unbonded atoms 0.54 BU, bonds 0.90-1.09 BU, check() 0
+pyrene skeleton by ring_fuse: 16 atoms, 19 bonds, nearest unbonded 1.73 BU, check() 0
+Meerwein's salt: parts 2.0 BU apart, check() 0
+ArN2+ BF4-: parts 2.0 BU apart, check() 0
+PCC: parts 2.0 BU apart, check() 0
+(407.1, 82.3)
+check: OK

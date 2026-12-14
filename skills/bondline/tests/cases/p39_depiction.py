@@ -95,7 +95,8 @@ for smi, ab in (("CC(C)(C)c1ccc(C(C)=O)cc1", ["tBu", "Ac"]), ("COc1ccccc1OCOC", 
 S = Scene(Style()); S.row(ms[:3], gap=1.5); print(S.save("abbrev.png", dpi=300)); S.check()
 print("formula NMe ring:", hill(formula(ms[2])[0]))
 
-# 10. check(): labels of unbonded atoms on one line under a word space apart read as one (reported); a metal's wedges
+# 10. check(): labels of unbonded atoms on one line under a word space apart read as one (reported; since sweep 3 the
+#     Scene turns the OH clear first, and p127 pins the report with the user's ldir); a metal's wedges
 #     show perspective, not a stereocentre; four ring bonds at one atom (an angular triquinane) may meet at 36 deg
 for dx in (1.15, 1.6):
     m = from_smiles("OCCCCl", xy={0: (0, 1), 1: (0, 0), 2: (0.6, -0.5), 3: (dx, 0), 4: (dx, 1)})

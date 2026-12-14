@@ -1,0 +1,33 @@
+== balance(): a reagent in and a by-product out together
+balance: gained CH2
+balance: gained CH2 (no arrow mentions it)
+balance: gained CH2 (no arrow mentions it)
+balance: lost Cl; gained CH4N
+== balance(): branch() labels on a reaction arrow and on a cycle
+balance: lost Cl; gained CH4N
+balance: gained CH2
+== scope_values(): footnote markers as a spreadsheet keeps them
+  '76^{b}'   -> 76%^{b}, 90% ee
+  '76b'      -> 76%^{b}, 90% ee
+  '76 b'     -> 76%^{b}, 90% ee
+  '76ᵇ'      -> 76%^{b}, 90% ee
+  '76^b'     -> 76%^{b}, 90% ee
+  '76[b]'    -> 76%^{b}, 90% ee
+  '76b,c'    -> 76%^{b,c}, 90% ee
+  '>99'      -> >99%, 90% ee
+  'n.d.'     -> n.d., 90% ee
+  '95 (88)'  -> 95 (88), 90% ee
+  dr '5:1b'    -> 70%, 5:1 dr^{b}
+  dr '>20:1 c' -> 70%, >20:1 dr^{c}
+  dr '95:5ᵇ'   -> 70%, 95:5 dr^{b}
+  dr '5:1'     -> 70%, 5:1 dr
+== scope entries: the compound number from Product, not Entry
+  Entry,Product,Ar,Yield (%)   -> no 2a
+  Product,Entry,Ar,Yield (%)   -> no 2a
+  Entry,Ar,Yield (%)           -> no 1
+  ID,Ar,Yield (%)              -> no 7
+check: OK
+  captions ['<b>2a</b>', '92%, 96% ee', '<b>2b</b>', '76%^{b}, 93% ee']
+== profile(): two ΔG arrows meeting at one level stand apart
+  arrows at x [10.75, 12.5] BU, 1.75 BU apart, points [(0, 3), (0, 4)]
+check: OK

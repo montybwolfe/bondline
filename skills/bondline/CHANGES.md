@@ -1,5 +1,556 @@
 # bondline changes
 
+## 1.2.0 (unreleased)
+
+Curly arrows now start and end where textbooks put them. There are new helpers for building mechanisms, and bondline
+now draws reaction energy profiles and substrate-scope tables, saves ChemDraw files and checks that a mechanism makes
+chemical sense. Taxanes, tropanes, morphinans with a 14-OH or a 6,14-bridge, cephalosporins, carbapenems, ergolines, pinanes and lupanes
+get their textbook drawings.
+Figures made with Claude Science can be commented on part by part and come with 3D models. An audit of the whole
+engine for this release fixed the faults listed below.
+
+### Scripts that may need a change
+
+- `from_smiles(explicit_h=)` takes True, False or "CHO" and raises ValueError for anything else. Other values used to
+  count as True or False.
+- Common slips now raise ValueError or TypeError before anything changes, and the message says what to give. Before,
+  they failed deep inside RDKit, numpy or matplotlib, or drew something wrong. They are: a bond to an atom of another
+  molecule or to the atom itself, a bond order other than 1, 2 or 3 (2.0 is stored as 2), a colour matplotlib can't
+  read, a label that isn't text, `ring()` with fewer than three atoms, a SMILES that is empty or not a string, a
+  malformed `align=`, `rotate=` or `like=`, `row()` or `flow()` without a list, `cycle()` without (species, angle)
+  pairs, wrong arguments to `dot()`, `dipole()`, `wiggle()` or `text()`, `save()` to a name with no extension or an
+  unknown one, a `layout=` that isn't a path, and `to_molfile()` or `stereo_report()` given something that isn't a
+  Mol, `alkoxide()` given a number, `attach(angle=)` given a word, and `halide()` given something that isn't a
+  halogen. A SMILES that RDKit refuses now says why ("Explicit valence for atom # 0 C, 5").
+- `S.orbital()` raises ValueError for `electrons=` other than 0, 1 or 2 and for an unknown `kind=` or `shade=`. A
+  third electron used to be drawn outside the lobe.
+- `from_smiles()` draws BINAP, XPhos and Xantphos with PPh2, PCy2 or PtBu2 labels by default (`abbrev="auto"`)
+  where the ligand drawn out would be crowded. `abbrev=False` draws every atom, and `abbrev=["PPh2"]` (or "PCy2",
+  "PtBu2") asks for the label. PPh3 stays drawn out.
+- An SN2 now comes out inverted whichever way the step helpers are called: `unbond()` and `join()` in either order,
+  `join()` before `release()`, and a ring-closing SN2 drawn product first (copy, `unbond()`, `attach()` the leaving
+  group). These used to keep the starting configuration. Epoxide and bromonium openings give the anti product.
+- `unbond()` of a three-membered ring bond spreads the remaining bonds to standard angles, so the substituents move (a
+  bromonium opens to two clean gem pairs). Breaking a fusion bond redraws the merged ring regular, and an opened
+  four-membered ring keeps no 90° angle. A `swing()` written for the old angles may need changing; check() names the
+  turn to give.
+- check() has new rules that can flag figures that passed before: a bare carbon between two like single or partial
+  bonds in a straight line (an SN2 transition state's CH3 drawn bare reads as one long bond: label it or draw its
+  other groups), an energy profile drawn over a structure placed by hand (place it with `row(y=)` or `place()`), and
+  a radical dot typed into a label (set `.radical`). It also notes an SN2 whose product loses its stereocentre's wedge.
+- A lone label is read as typed, and a reagent acronym (T3P, TBHP, DIPEA, HATU, HFIP, XPhos and the like) as no
+  structure: `formula()` counts it as itself and export leaves it unread. T3P used to be read as a tritiated
+  phosphine. An adduct written with a dot (BF3·OEt2, Et3N·HCl, LiOH·H2O) exports as two fragments, as PubChem gives it.
+- Water, hydronium, hydrogen halides and H2S from SMILES are written H2O, H3O⁺, HCl and H2S, as ChemDraw sets them,
+  not OH2, OH3⁺, ClH and SH2; a salt's HCl too, on the line after its cation. Hydroxide and hydrosulfide keep OH⁻ and
+  SH⁻. Nitromethane and acetonitrile come out as MeNO2 and MeCN. A script that finds labels by their text needs the
+  new spelling.
+- `ring_fuse(side=)` pointing into the ring the bond is already in raises ValueError. It used to add nothing.
+- A molecule's bonds are now filled as one shape where they meet, so most PNGs differ from 1.1.1 by a grey level along
+  their lines. Pixel comparisons against old images need new references.
+
+### New
+
+- Atom-map numbers in SMILES are atom handles. In `from_smiles("[OH-:1].[CH3:2]Br")`, `m.map(1)` is the O and
+  `m.map(2)` the C, in that molecule and in every step copied or merged from it, so arrows can be written without a
+  numbered reference drawing. The numbers aren't drawn and don't change the layout. A group label never takes in a
+  mapped atom, though its own atom may carry the map (`[CH3:3][Mg]Br` keeps its C–Mg bond for the arrow). A mapped H
+  (`[H:3]`) is drawn so it can carry an arrow, and pinned layouts (`xy=`) keep the numbers.
+- `m.highlight("C=O")` colours the atoms and bonds a SMARTS pattern matches (red by default, `c=` for another colour).
+  A condensed label such as CO2Me is coloured whole when part of it matches.
+- `from_smiles(..., explicit_h="CHO")` draws an aldehyde's H on its own bond, as most textbooks do. The default is
+  unchanged.
+- Claude Science support. When Science's code tool is available, the finished figure is saved to the Science project,
+  where you can draw a box on part of it and comment. bondline looks the box up in the figure's layout map and fixes
+  the atoms or arrows inside it. Single structures, and the final products of a scheme, also get a 3D model you can
+  turn round in claude.ai's viewer. Everything works as before with Science off.
+- `S.save(..., layout="fig.layout.json")` writes that layout map: the box of everything drawn, as fractions of the
+  saved image. That covers atoms, bonds, charges, lone pairs, curly and reaction arrows, conditions, captions and
+  text, and also site dots, pointers, dipoles, orbitals, brackets, frames, aromatic circles, atom numbers, highlights,
+  catalytic cycles and energy-profile axes. `layout_hits()` lists what a region contains.
+- `m.sdf("x.sdf")` writes a 3D model (RDKit conformers, MMFF-optimised, wedges and E/Z kept, the same file every run).
+  It tries several conformers and keeps the lowest-energy one, whose energy goes in the file. You can also ask for a
+  conformation and it stays put, even at an energy maximum: `dihedral=((b, c), "eclipsed")` for staggered, eclipsed,
+  anti, gauche or any angle about a single bond, `ring="chair"` or `"boat"`, and `axial=` or `equatorial=` for a
+  substituent on a chair. A `dihedral=` about a double bond raises ValueError, since its E/Z fixes it. `sdf()` returns
+  None for metal complexes, salts and other structures in more than one piece, and anything else RDKit can't model.
+  For a stereoisomer that has no 3D shape it returns None within seconds, with a note to check the stereocentres.
+- `S.save("fig.cdxml")` writes the whole figure as a ChemDraw document you can open and edit. Structures arrive as
+  ChemDraw structures with their wedges, charges, radicals and lone pairs. A contracted group such as CO2Me becomes a
+  ChemDraw abbreviation with its atoms inside, and Check Structure and Structure to Name read it. Generic labels such
+  as Ar and Y become ChemDraw generics, and label superscripts (R¹, ¹³C) stay superscripts. A curly arrow drawn as a
+  single arc is tied to the atom or bond at each end. Reaction arrows, conditions and text stay editable, and the
+  document uses the same ACS 1996 settings as the PNG. Things ChemDraw has no object for, such as the circle in a
+  delocalised ring, a retrosynthesis arrow or a Newman projection's back bonds, are drawn as shapes. `S.save_cdxml()`
+  returns the same text without writing a file.
+- `S.scope()` draws a substrate-scope table. Each product sits in a grid cell with its bold compound number and a
+  results line (yield, ee, er, dr, note) under it. Entries can come from a CSV file, CSV text or a list of dicts. The
+  CSV can be comma, tab or semicolon separated, so cells pasted from Excel work, and a European 85,5 reads as 85.5.
+  Either give a core SMILES with `[*:1]`, `[*:2]` at the R sites plus R1 and R2 columns, or give each product's full
+  SMILES. R groups can be labels (OMe, CO2Et), aryls written the way scope tables write them (4-MeOC6H4,
+  3,5-(CF3)2C6H3) or names (2-thienyl, 3-pyridyl). An R column the core has no site for is an error. All products are
+  laid out like the core or like the general scheme's product (a floating R included), with the shared part level
+  across each row and each group on the same ring in every cell. A `group` column splits the table under bold headings
+  such as "Aryl ketones". A footnote marker on a value (`76^{b}`, or `76b` and `5:1b` as a spreadsheet keeps them) is
+  set after its unit (76%ᵇ, 5:1 drᵇ). With both an Entry and a Product column, the compound number comes from Product.
+  `color=` highlights the part that changes, `under=` puts the table below the general scheme and `footnote=` adds the
+  conditions.
+- `scope_product(core, values)` gives a product's SMILES with its stereochemistry kept. `scope_values(entry)` gives
+  its results line.
+- Reaction energy profiles. `S.profile([("A", 0), ("TS", 95), ("B", -45)], deltas=[(0, 1), (0, 2)])` draws the
+  textbook curve, flat at each level. Transition states are labelled above their level and minima below, and the ΔG‡
+  and ΔG° arrows carry their values in kJ mol⁻¹. An arrow from a transition state to a minimum shows the barrier
+  whichever point is given first, and one between two transition states is labelled ΔΔG‡. A label can be text or a
+  structure; a drawn transition state gets brackets and ‡. `style="levels"` draws the layout used in computational
+  papers instead, with bold bars joined by dashed lines and each energy printed by its bar. `path2=` adds a second
+  pathway in grey, for a catalysed route or a thermodynamic product, and `scale=True` numbers the energy axis. Points
+  are spaced out until no label, line or arrow overlaps another; an arrow that no spacing can clear is drawn at its
+  best place without stretching the figure, and check() names it.
+- Energy profiles straight from Gaussian or ORCA output. `S.profile_calc()` takes the output files for each point in
+  order, reads G (or H, or E), adds up the species present together, and plots the values relative to the first point
+  in kJ or kcal mol⁻¹. `standard_state="1 M"` converts the programs' 1 atm free energies to 1 M for reactions in
+  solution. A single point at a higher level can be combined with a frequency job:
+  `read_calc("ts.log", sp="ts_sp.log")`. Gzipped files work too, as do counterpoise jobs (the corrected energy is
+  used); correlated energies bondline doesn't read (CCSD, QCISD, MP4) raise an error. Before drawing, bondline checks
+  that every job terminated normally, that a transition state has one imaginary frequency and a minimum none, and that
+  every point has the same atoms and total charge. A mode smaller than 50i cm⁻¹ doesn't make a structure a transition
+  state; check() names it, and giving the kind as `"ts"` overrides that. bondline also flags mixed programs,
+  temperatures or levels of theory, an ORCA file with thermochemistry at several temperatures (the last is used), and
+  a transition state lying below its neighbour, which means an intermediate is missing. check() lists anything it
+  finds.
+- `S.profile(quantity="H")` or `"E"` labels the axis and the arrows with H or E in place of G.
+- `profile(path2=[...])` takes "skip" for a point the second pathway doesn't have. Its line runs on to its next
+  point, so a one-step SN2 and a two-step SN1 share one set of axes.
+- `row(align="arrow")` starts the reaction arrow of every row at the same x, so the steps of a chain line up. Rows
+  only move right.
+- check() reads the chemistry of a mechanism, step by step, and reports what looks wrong. An arrow has to start at
+  electrons (a lone pair, a bond, an anion or a radical). One drawn from H⁺ or a carbocation is flagged. No atom can
+  end up over its octet once the arrows have moved, fishhooks come in pairs, and the next step has to show the bonds,
+  charges and radicals the arrows give. An SN2 step drawn with wedges in both steps has to invert, whether the
+  nucleophile attacks with a lone pair or a π bond. In a catalytic cycle, a named step has to change the oxidation
+  states written on its stations (`ArPd^{II}X`, `LnPd(0)`) the right way: oxidative addition up, reductive elimination
+  down, transmetalation and insertion not at all. A transition state typed into `S.profile()` that lies below a
+  neighbour is reported too. Things where conventions vary, like a by-product or a proton that disappears with nothing
+  written on the reaction arrow, are listed separately as chemistry notes. Steps with a metal and dashed arrows are
+  left alone.
+- These findings are suggestions and never change the drawing. `S.override(step)` silences them for one step and
+  `S.override()` for the whole figure. `S.partial(step)` marks a step drawn short on purpose. `S.findings` lists each
+  finding with its atoms and arrows, and a figure can colour them from there. `S.override(c)` with what `S.cycle()`
+  or `S.profile()` returned silences that cycle's or profile's findings only.
+- check() also covers geometry and bookkeeping beyond single arrows. An E2 needs the H and the leaving group
+  anti-periplanar: both axial on a chair, 180° apart in a Newman projection, never cis on a ring. On a chain with
+  both centres drawn, the alkene has to be the isomer that conformation gives. One reagent adding
+  across a ring C=C in a single step has to end up cis. A catalytic-cycle station drawn as a structure can't have
+  more than 18 electrons round the metal or more X ligands than its written oxidation state allows. As notes, it
+  points out an element in a scheme's product that neither the starting material nor the written reagents supply, and
+  an element leaving a catalytic cycle that nothing going in brings. It skips arrows with no reagent written (or only
+  heat or light) and reagents it can't read, such as Grubbs II or a generic R or X.
+- Eight more skeleton families have a curated textbook drawing, which `from_smiles()` uses automatically, as it does
+  for morphine and the steroids. Each is checked on several members of its family, in every way of writing the SMILES
+  tried, with `check()` clean and every stereocentre matching its CIP label.
+- Taxanes: paclitaxel, docetaxel, cabazitaxel and baccatin III with ring A on the left, ring C and the oxetane on the
+  right and ring B in perspective round C15, OAc and OBz contracted or drawn out; taxadiene on the bare skeleton.
+- Tropanes: cocaine, hyoscyamine (atropine), tropinone, tropine, ecgonine methyl ester, the nortropanes (nortropinone,
+  noratropine, norcocaine) and trospium. The piperidine ring is the outline, with the N-bridge in front on wedges and
+  the C6–C7 bridge behind it; scopolamine's epoxide sits inside the cage.
+- 14-Hydroxymorphinans: oxycodone, oxymorphone, naloxone, naltrexone and nalbuphine keep rings A–C and the ether as
+  morphine has them, with the 14-OH wedged out to the right and the N-bridge drawn wider round it. Butorphanol, which
+  has no 4,5-ether, is drawn the same way. Morphine and codeine are unchanged.
+- Cephalosporins and carbapenems: cefalexin, cefazolin, ceftriaxone, imipenem, meropenem and ertapenem (and
+  loracarbef, latamoxef and clavulanic acid) in the penicillins' orientation: the β-lactam square upright with its C=O
+  lower left, the other ring on its right with S or C1 on top, and the bridgehead H shown.
+- Orvinols: buprenorphine, etorphine, dihydroetorphine, diprenorphine and thevinone (and norbuprenorphine,
+  cyprenorphine and nepenthone) keep rings A–C, the ether and the N as morphine has them. The 6,14-bridge is hashed
+  behind ring C with the N-bridge crossing in front of it, and the C7 side chain points down to the right.
+  Buprenorphine used to fall back to morphine's drawing and lose a stereocentre.
+- Ergolines: lysergic acid, LSD, ergometrine, ergotamine, methysergide, pergolide, cabergoline and other ergot
+  alkaloids, flat, as textbooks draw LSD: the benzene ring on the left, the pyrrole below it, ring D up on the right
+  with the C8 group standing straight up. RDKit's layout drew them upside down.
+- Pinanes: α- and β-pinene, myrtenol, verbenone, nopinone and pinocarvone as the usual skeletal formula. The six-ring
+  is a hexagon with the gem-dimethyl carbon (C6) on top, the CH2 bridge (C7) is a plain corner inside it, so the
+  four-membered ring is a rhombus, and wedges from the bridgeheads to C6 show their configuration. An epoxide
+  (α-pinene oxide) or a fused ring (a pinanediol boronate) on the flat edge is drawn outside it, and a spiro epoxide
+  (2,10-epoxypinane) as a regular triangle outside the ring.
+- Lupanes and hopanes: betulin, betulinic acid, lupeol and hopane in the triterpene stair with ring E a pentagon.
+  They used to land on the steroid template upside down.
+- A 7-azanorbornane (epibatidine) takes the norbornane perspective with its NH on top, and four linearly fused
+  six-rings (tetracyclines, anthracyclines) are drawn as a straight row of hexagons.
+- Larotaxel, whose C19 closes a cyclopropane, takes the taxane drawing with the cyclopropane as a triangle.
+- A salt of a templated drug draws every copy on the template (morphine sulfate, atropine sulfate), with the acid set
+  beside it, not over it. A molecule with an extra bridge across a templated skeleton (aldrin, ergosterol peroxide)
+  is no longer forced onto the template, which lost stereocentres; it gets RDKit's layout.
+- Molecules whose bonds cross no longer take seconds to draw when a stereo mark runs from its bond's far atom.
+  Buprenorphine took 27 s.
+- `like=` carries these drawings over to products. Tropine drawn like tropinone keeps its bridgehead marks, and
+  scopolamine drawn like hyoscyamine gets its epoxide inside the cage and the N-bridge wedged.
+- `from_smiles()` draws a transition metal with four bonds outside any ring (cisplatin, AuCl4⁻, ArPd(Br)L2) square,
+  its bonds 90° apart, and reads a square-planar tag (`Cl[Pt@SP1](Cl)([NH3])[NH3]`) for cis or trans. These used to
+  come out as a carbon-like sawhorse, and cisplatin and transplatin looked the same. Where squaring would cross bulky
+  ligands (Wilkinson's catalyst) the old layout stays, and chelates are unchanged.
+- Chairs from `chair()` are drawn with depth. An axial bond that crosses a ring edge breaks the bond behind it (the
+  back edge behind a front axial bond; a back axial bond goes behind the front edge, up to its label), and check() no
+  longer reports these as crossings.
+- Substituted aryls with locants (4-MeOC6H4, p-ClC6H4, 3,5-(CF3)2C6H3, 2,4,6-Me3C6H2) and heteroaryls by position
+  (2-Py, 3-Py, 4-Py, 2-Th, 2-Fur, 1-Naph, 2-Naph) are read in labels and drawn as typed on either side of the bond.
+- Many more lone reagents are read as their structures by `formula()`, `balance()` and export: diazo compounds
+  (CH2N2, TMSCHN2, N2CHCO2Et), iodine(III) and (V) reagents (PhI(OAc)2, PhI(OCOCF3)2, PhICl2, PhIO2), PhN2⁺, onium
+  salts (Bu4NF, NH4Cl, Et3NHCl, Me3OBF4, BnNEt3Cl), metal oxo-anion salts (AgNO3, MgSO4, CuSO4), hydrates and adducts
+  (CeCl3·7H2O, whose seven waters `formula()` counts), ketones, aldehydes and condensed reagents (Me2CO, PhCHO, Ph3PO,
+  Me2SO, H2O2, N2H4, Pd(OAc)2, Ag2O, PtBu3, P(o-tol)3, TMSN3), deuterated reagents (D2, DCl, C6D6, (CD3)2SO) and small
+  molecules (Br2, O2, N2, H2, C6H6, C2H4, CS2, N2O, MeI, AcCl, TsCl, TMSCl, (COCl)2, (Me3Si)3SiH, (Bu3Sn)2, p-TsOH,
+  LiEt3BH).
+
+### Fixes
+
+#### Curly arrows
+
+- The two fishhooks of a homolysis are placed together, as mirror-image arches on one side of the bond, as Clayden
+  draws them. Their tails leave the middle of the bond as a V. When no clean pair fits on one side they go on the
+  other, and `side=` or `bend=` on one fishhook sets both. They used to be placed one after the other on opposite
+  sides of the bond and curled back past their atoms. A fishhook onto an unlabelled CH3 could loop.
+- check() reports a homolysis pair drawn on opposite sides of the bond or with unlike shapes, and any curly arrow that
+  turns more than 225°, which reads as a loop.
+- Curly arrows no longer turn past 225° when a clean placement that turns less exists. An explicit `bend=` is kept as
+  given. A 1,2-shift arrow written into the bond its group forms (`curly((C2, R), Mid(R, C1))`) ends on C1 as a short
+  arc instead of looping round R. An arrow into a short bond may end beside that bond's own label, so a lone pair
+  curls straight into its own bond instead of going round the label.
+- A curly arrow leaves a bond from the middle of its drawn line and ends in a bond at its middle. Most bond ends used
+  to sit off the middle, often a third of the way along, and an arrow into a C–O bond could end so close to the C that
+  it read as an attack on the C. Across the test figures and a larger set of test mechanisms, 72% of bond ends are now
+  at the middle, up from 28%. Where the middle has no room (a crowded label, a four-membered ring of arrows, the tail
+  of a short arrow inside a ring) the end still moves along the bond. A single bond beside a ketone's, ester's or
+  acid's C=O gets its end at the middle of the line as drawn too; that line stops short at the C=O, and arrows were
+  aimed at the middle of the full-length line.
+- Benzene's Kekulé arrows stay inside the ring, with their heads at the middles of the single bonds.
+- An arrow from one bond of a ring of six or more into the next (resonance round a benzene ring, a Wheland
+  intermediate) is drawn inside the ring, as textbooks draw it.
+- An arrow from an amide N's lone pair into the N–C bond no longer touches the C=O. Its loop is tighter than check()
+  likes, and check() says so.
+- A charge on an atom that an arrow curls round stays beside the atom and the arrow goes round it. The charge used to
+  be pushed out, sometimes onto a locant. A charge keeps 1 pt clear of a lone pair turned towards its arrow.
+- In a β-scission (a radical forming a π bond on its own σ bond while the next bond breaks: Barton–McCombie, alkoxy
+  radical fragmentation, cyclopropylcarbinyl opening) the fishhooks end beside the bond's middle, on one side when
+  both fit, and the radical's fishhook curls in from its dot instead of looping round it.
+- Two fishhooks from one bond that have no clean mirror pair on either side (an aryl C–X) are placed one each side,
+  instead of a pair with one arrow looping across the ring.
+
+#### Mechanism helpers
+
+- `join()` after `release()` draws an SN2 product inverted. The new bond takes the line the leaving group left along
+  and the other three groups turn over, where before the nucleophile was joined wherever it stood and the drawing
+  could keep the starting configuration. When the leaving group was on the centre's wedge or hash, the nucleophile
+  takes the other face (it used to come out with the centre unspecified).
+- `attack()` on a centre with two possible leaving groups (CHFClBr) comes in anti to the better one (I > Br > Cl,
+  sulfonates). It used to go anti to the first one listed, and `join()` then drew retention.
+- `protonate()` moves a crowded acid to the nearest clear direction within 60°, as `deprotonate()` does.
+- `attach()` with an unknown `style=` raises before it adds anything. It used to leave a stray atom in the molecule.
+- An SN2 on an alkoxyphosphonium or other onium oxygen (Mitsunobu, Appel) is drawn with inversion: `attack()` comes
+  in anti to the O–P⁺ group, and `join()` keeps the stereocentre in place when the nucleophile is the larger fragment.
+  A nucleophile docked anti into a ring no longer turns the ring over on `release()` then `join()`, which flipped the
+  ring's other stereocentre.
+- `attack()` turns a new electrophile up to 60° off a crowded spot, and `join()` before `release()` lays the
+  nucleophile out against the electrophile's groups as they stand after the umbrella, so an enolate alkylation no
+  longer stacks the halide on the O⁻ or overlaps. `join()` before `release()` keeps a centre placed by `attack()`
+  where it is. An aziridinium opened after `attack()` no longer strikes the docked chloride.
+- `join()` opens a linear centre on the fragment that moves (an acylium, CO2, an isocyanate, a ketene) to 120° for its
+  new bond, as it did on the fragment that stays. A Friedel–Crafts acylation's Wheland intermediate and a
+  carboxylation no longer draw the former sp carbon as a T.
+- A methyl split off as a diatomic (methoxide from a methyl ester, chloromethane) is drawn H3C–O⊖, not C–O⊖.
+- `ring_fuse()`: a ring fused into a bay shares the atom already there (phenalene, pyrene built by hand), and with
+  `kekule=True` only its new bonds alternate. It no longer merges a new vertex into an atom of another part that
+  happens to lie there (a chelate's ligand).
+
+#### Structures from SMILES
+
+- `kekule=True` draws 1,4-dihydropyridine and 4H-pyran when the CH2 is labelled
+  (`ring(6, labels={0: "NH", 3: "CH2"}, kekule=True)`), and 2-pyridone or 4-pyranone built with `ring_at()` on the C=O
+  carbon. A six-membered ring that can alternate all the way round still gives the pyridinium or pyrylium pattern.
+- `from_smiles(like=)` keeps a product's groups on the side where the drawing has its groups when the two share a
+  symmetric part (a biphenyl). It used to pick either way round. A drawn end atom that gains groups in the product
+  (CH3 to CF3) no longer makes `like=` give up.
+- `from_smiles()` no longer draws a templated or `like=` molecule upside down when RDKit hands back its fixed atoms
+  mirrored.
+- A Grignard reagent from SMILES (BuMgBr) meets its bond from above, clear of the g.
+- SMILES with dative bonds no longer print RDKit's "unrecognized bond type" warning.
+- A salt or mixture has its parts side by side, 2 BU apart, where RDKit's layout set them on one another (amlodipine
+  besylate, HATU, Selectfluor, Pd(OAc)2) or packed a polyatomic counter-ion against the cation (BF4⁻, PF6⁻, OTf⁻,
+  PCC). A 2:1 salt's second copy no longer sits 3 BU off, and a counter-ion no longer lands on the molecule when the
+  charged atom points into it (buprenorphine hydrochloride's Cl⁻, a quaternary morphinan's Br⁻).
+- A contracted group (NO2, OTIPS) is laid out as its label, without its hidden atoms, so nifedipine's ester and a
+  benzyl TIPS ether no longer have squashed or stretched bonds. Uneven bonds in an acyclic or one-ring molecule get a
+  second layout (methyl 2-oxocyclohexanecarboxylate, methadone). A stretched chain bond is set back to 1 BU where that
+  crowds nothing (BINAP's biaryl bond); one stretched beside an ortho alkyl group (XPhos, cannabidiol) is set back with
+  the alkyl turned 30°, which check() notes. A group set 15° off its ring's bisector, or a chain centre at an uneven
+  angle, is squared up where that crowds nothing (methadone's phenyl, nifedipine's ester).
+- A label on a nearby chain bond (pregabalin's H2N over its isobutyl) is
+  cleared by mirroring that branch. Two terminal labels that crowd each other (a tetracycline's 12-OH and 12a-OH,
+  ingenol's OH pair) are turned together, and so is a label a bond runs into (histrionicotoxin's OH by its C≡C) or one
+  that reads as one word with its neighbour (HO OH). An acid's OH and C=O swap when the OH label would sit on a bond
+  (kainic acid). A direction set with `ldir` is never changed, and pinned and `like=` drawings are left as they are.
+- Triptycene, or any layout that put two atoms on one spot, is no longer drawn with one ring stacked on another. The
+  1-adamantyl cation's cage crossing is broken like any cage's, and bicyclo[3.2.1]octan-8-one's perspective passes
+  check().
+- A wedge or hash at a centre with four bonds is no longer drawn in line with another bond there (a gem pair on a
+  cyclopentane or cyclobutane, which read as a plus sign). The free groups turn a few degrees, or the mark moves to a
+  group that can turn, as IUPAC recommends (ergotamine, cefoxitin, steroid C17). Ring and template atoms stay put, and
+  ring-fusion H's keep the steroid convention. An OH or NH2 turned off a crowded label is no longer swung into line
+  with a stereobond.
+- On the perspective templates (morphinans, orvinols, bornanes, pinanes, tropanes, taxanes) a spiro ring (a
+  6-spirohydantoin, a spiro epoxide) is drawn regular outside the cage, a lone atom on a skeleton atom with three
+  skeleton bonds (metopon's 5-Me, a calystegine's 1-OH) goes in its widest gap, and a group that lands on another is
+  turned clear. Calystegines and taxanes with a 1-OH, 1-OAc or spiro 4,20-epoxide draw that group in the open, not
+  inside a ring, and a baccatin with no 1-O (1-dehydroxybaccatin VI) draws as the other baccatins. A stereocentre
+  hanging off a template by one bond (an ergopeptide's C2′) is opened out of a Fischer-like cross.
+- A centre the SMILES leaves unassigned (common in PubChem) no longer gets a wedge or hash on the strychnos, lupane,
+  cephem, carbapenem or taxane template, where the mark could be read as that centre's.
+- `like=` keeps a product's alkynes, nitriles and allenes straight and a cyclic allene or alkyne's ring regular. A
+  carbon that goes from four bonds to three (an alcohol dehydrated to an alkene) is drawn at 120° instead of keeping
+  the cross's T. A core with a label such as Ar keeps its drawing where the label's atoms would otherwise take over
+  the match (a benzyl or 2-phenylethyl entry in a scope table was drawn unlike the rest).
+- A perspective drawing pinned with `from_smiles(xy=...)` keeps the SMILES's configuration at centres drawn without a
+  wedge: `stereo_report()` gives their R/S and `m.sdf()` writes the right stereoisomer (cis-decalin pinned to a twin
+  chair exported as trans). A wedge drawn later at the centre, or any bond change there, takes over.
+- At a stereocentre whose wedge has to move off a straight line, a branch is no longer turned so that its label runs
+  into another on the same line (sofosbuvir's HN and phenoxy O); the wedge goes onto another bond instead.
+- A diphosphate drawn with both P's as crosses has a straight P–O–P link, so the two P's groups no longer point into
+  each other (NAD⁺).
+- An NH or OH with its H stacked above or below it and a ring corner just beyond the H makes the layout try RDKit's
+  alternative (Ala-Phe-Gly).
+
+#### Bonds
+
+- Bonds join cleanly at every vertex. A molecule's bonds are filled as one shape, so an upright square's corners
+  (β-lactams) show no notch, and no pale speck or darker run appears where bonds meet when zoomed in (PNG, SVG and
+  PDF). Bold bonds meeting thinner ones or a wedge's tip, and the double bonds of a perspective ring, meet in clean
+  mitred or bevelled corners.
+- A C=O nearly in line with a ring bond (a cage's sharp angle) joins cleanly, the bond meeting the C=O's near line
+  instead of poking between its two lines. A terminal double bond (C=O, C=CH2, M=C) whose other two bonds stand on one
+  side is drawn offset towards them, so both bonds meet it.
+- A hashed bond runs all the way to its far atom when every other bond there is hashed too, the last bars meeting tip
+  to tip. Each used to stop short, leaving a gap where the atom should be.
+- A short dotted bond between two labels (B···O on a Zimmerman–Traxler chair, N···H in a cyclic enolisation) shows
+  three dots, since two read as a lone pair. A double bond on a chair or chair TS moves its second line to the other
+  side where it would run into a ring label (an aldolate's C=O, an Ireland–Claisen C=C next to the ring O).
+
+#### Labels
+
+- Labels in the CAS suffix spelling (OBu-t, Bu-t, Pr-i, SiMe2Bu-t) export to RDKit and molfiles as their groups (they
+  exported as `*`), set their t, i and s in italic on the line, and read t-BuO when drawn to the left of their bond.
+- A label typed POMe2 (or POEt2) is the phosphine oxide P(O)Me2 in exports and `formula()`. It was read as a
+  pivaloyloxymethyl group.
+- A P, S or Se oxo label drawn to the left of its bond reads Me₂P(O), (EtO)₂P(O), PhS(O), with the bond meeting its
+  closing bracket. It read Me₂(O)P, (EtO)₂(O)P, Ph(O)S.
+- `formula()` counts a sign typed on a label (OH-, Na+, Ca2+) in the net charge when the atom has no `.charge`, as
+  `to_rdkit()` already did, so `balance()` reports those ions' charges. A sign stored inside a label (Et3NH+ is stored
+  NH⁺Et3) counts in `formula()`, `to_rdkit()`, `to_molfile()` and ChemDraw export, and the ion exports as Et3NH⁺.
+- A lone ion label exports its real structure. NO3⁻ is nitrate; it, HSO4⁻ and HCO3⁻ were exported as peroxides. BF4⁻,
+  PF6⁻, ClO4⁻, SO4²⁻, CO3²⁻, H2PO4⁻, PO4³⁻, NO2⁺ (nitronium), HNO3 and H2SO4 export as themselves (they were `*` or
+  wrong), and a lone SO3 or CO2 is no longer exported with H's. HSO3⁻ has its H on O.
+- A lone ion typed with its anchor last (H3O⁺, TfO⁻, AcO⁻, MeO⁻, tBuO⁻), or an onium that fills its atom (Me4N⁺,
+  Bu4N⁺, Me3O⁺, Ph3C⁺), exports as itself, not a charged `*`.
+- Phosphate and phosphonate labels with their charge (OPO3 2-, PO3 2-) and their acids (PO3H2) export as their atoms.
+- A phosphine, amine or other labelled donor joined to a metal by a dative bond exports as its atoms (`to_rdkit()`,
+  molfiles and ChemDraw files) instead of `*`. An NHC that leaves a metal (`unbond()` of its dative bond) gets its
+  lone pair back, so the free carbene keeps its formula and exports as a carbene.
+- A molfile written with a dative bond (V3000) keeps the text of a label it can't read (PdCl2) as a superatom; it came
+  back as R. `to_rdkit()` reads a lone Y as a generic group, as `formula()` does, not as yttrium.
+- `formula()` no longer counts a metal's oxidation state (PdII, Pd(II), Pd^{II}) as iodine. A bracketed oxidation
+  state stays after its metal when the label reads leftwards (Ni(II), ClPd(II), L₂Pd(0)).
+- A label N2+ is an aryl diazonium (ArN₂⁺, exported Ar–N⁺≡N), not N²⁺.
+- n-C6H13 reads as one block on the left of its bond. MIDA, DMT, DMTr, MMTr, DNB and TDS are read whole (BMIDA on the
+  left is MIDAB), and `formula()` and `to_rdkit()` read BMIDA as the MIDA boronate.
+- Primes after groups (Ar', R', CO2R', R1') are drawn as ′ in labels and text, and a ′ typed in a text formula is
+  typeset. A primed carbon locant in text (C3′-endo, C2'-OH) stays as typed; the number was set as a subscript.
+- A one-bond isotope label (¹³CH₃, H¹⁸O) on a bare vertex moves out along its bond instead of leaving a stub.
+- A dipole arrow beside a triple bond, or beside a double bond on its second line's side, stands 0.45 BU from that
+  outer line rather than from the bond's centre.
+- Chain labels with a bracketed repeat ((CH2)3OH, (CH2)2CO2Me, CH2(CH2)2OH, (CF2)2CF3), C6F5, OC6F5, ONO2, CH2NO2
+  and CO2-t-Bu export as their atoms (they were `*`). A label that starts with (CH2)n is bonded at its first CH2, so
+  (CH2)3OH on the left reads HO(CH2)3. It read (CH2)3HO, bonded at the O. The same holds with subscript markup,
+  (CH2)_3OH.
+- A lone CO exports as carbon monoxide, and so does a CO ligand (CO→Ni), which came out as formaldehyde. NO⁺ is
+  nitrosonium. A lone CO2⁻, SO3⁻, NO, CF3 or NO2 exports as the radical it is; each used to gain an H. MnO4⁻,
+  CrO4²⁻, OsO4, TiCl4, FeCl3, PdCl2, AuCl4⁻ and salts written as one label (LiAlH4, NaBH4, KMnO4, Na2CO3) export as
+  themselves instead of `*`.
+- A B or Al label at the head of a dative bond (R3N→BF3, Et2O→BF3, Me2S→BH3) exports as the ate complex with its
+  formal charges, R3N⁺–B⁻F3. It was `*`, and BH3 lost an H. ChemDraw export keeps the dative bond and puts the B and
+  its F's inside the label.
+- `formula()` counts one S, O or N in SMe2, OMe2 and NHMe2. SMe2 came out as C2H6S2.
+- A Newman projection exports its back carbon to `to_rdkit()` and molfiles: butane, not ethane and methane.
+- In text, SRN1 is set as S_RN1 and AdE2 as Ad_E2, the p of C6H4-p-OMe is italic, and in "Na+ −OEt" the minus is
+  raised as the ethoxide's charge, as it is after a protonated amine (Et3NH+ −OAc). SN2' prints S_N2′ with a prime.
+- ChemDraw export no longer marks the bonded atom of NO2, NC, SiMe3, TMS, TBS and similar groups as a radical
+  (ChemDraw showed a radical; other readers dropped the molecule). It keeps the isotope of 18OH and 15NH2, gives a lone
+  OH⁻, HS⁻, NH2⁻, HO• and H2N• the right H count, and no longer gives a lone Li, Na or Mg hydrogens.
+- Labels with a chain double or triple bond (CH=CH2, C≡CH, CH2CH=CH2, CH=NOH), CH2N3, OPO3H2, p-Tol, NO, ONO, BF3K,
+  C2F5, C(O)H, Bpin or B(pin), 9-BBN, NHZ (Cbz), CF3CO, HF2C and HMe2Si export as their atoms (they were `*`), and
+  SO2⁻ is a sulfinate. Typed leftwards, H2C=CH and HC≡C are bonded at the right end, and CH=CH2 drawn on the left
+  reads H2C=CH.
+- An onium typed leftwards with its sign (Ph3P⁺, Me3N⁺) is bonded at P or N and keeps its sign, NMe3⁺ drawn on the
+  left reads Me3N⁺ (it read Me3⁺N), and an oxo-anion's sign on the left leads its O's (⁻O2C). NaO and NaO3S typed
+  leftwards export as themselves.
+- Labels typed leftwards with a mass number (N^{13}C, O2^{15}N) are bonded at the right atom (N^{13}C was an
+  isonitrile), and 13CO2H, 15NO2 and CO^{18}OH export with the isotope on the right atom.
+- A lone label never takes an H it doesn't write (HCHO exported as methanol). Lone NaNO2 is sodium nitrite (it was a
+  nitro on Na), PhIO is iodosylbenzene PhI=O (it was a hypoiodite), Ph3PCH3Br is the phosphonium bromide (it was a
+  pentavalent P–Br), and Pd/C is left unread (it was methyl-Pd). `balance()` no longer reads Grubbs II as I2 or the C
+  of Pd/C.
+- DMSO-d6, toluene-d8 and other deuterated solvents are set with an italic d and a lowered count, on arrows and in
+  labels. A locant after a bracket is italic ((p-cymene), (o-tolyl), (m-CPBA), RuCl[(S,S)-TsDPEN](p-cymene)), and so
+  is the i of Ti(OiPr)4 in a label. (DHQ)2PHAL lowers its 2, and a hydrate's figure stays on the line in a label
+  (CeCl3·7H2O).
+
+#### Schemes and checks
+
+- `S.balance()` no longer flags a reagent taken in and a by-product given off together (MeOH above, −H2O below an
+  esterification), and reads the labels of `branch()` co-reagents and by-products as arrow text.
+- `branch()` on a reaction arrow already placed by `row()` moves the rest of the row along instead of running the
+  arrow into the next structure. check() reports a reaction arrow or its text that comes within 1 pt of a structure.
+- `validate()`, `balance()` and `continuity()` accept what `row()` returned (its structures) for a step.
+- check() names a curly arrow drawn from one step across a reaction arrow into the next.
+- check() checks the valence and drawn lone pairs of Si, Ge, Sn, As, Se and Te as it does for C, N, O, S and P (it
+  skipped them). Pentacoordinate silicates and SnCl2 pass; a neutral Si with three bonds or an Se⁺ with two is
+  reported.
+- check() no longer suggests `join()` for an uneven bond that comes from a molfile's own drawing.
+- check() is about 2.5 times faster on a large scope table or a long scheme, with the same findings.
+- check() reads NCS, TBHP, CDI, DIC, CSI, HATU, HBTU, BOP, TBAI, TBAB, NHS and DHP on a scheme arrow as the reagents
+  they are, so a chlorination with NCS no longer says the Cl came from nowhere.
+- check() counts water, ammonia, thioether and ether ligands (OH2, NH3, SMe2, OEt2) on a cycle station as neutral
+  donors, as it does a CO drawn M–C≡O, and an alkene drawn with two lines to the metal as η². Such stations used to
+  get the wrong oxidation state. Its trans-diaxial E2 test follows a chair turned with `rotate()`.
+- check() notes a wedge or hash left on a three-coordinate carbocation or radical carbon, as in an SN1 drawn in
+  steps.
+- In an energy profile, a transition state of one pathway at the same point as a minimum of the other is labelled on
+  its own side. A ΔG arrow with no clean place goes where its guides and label cross the fewest labels.
+- check() accepts hypervalent iodine, bromine and chlorine (Dess–Martin periodinane, IBX, PhI(OAc)2, perchlorate drawn
+  with bonds) and a lone salt (Bu4NF, NH4Cl) instead of reporting a valence fault.
+- check() works out the oxidation state of a catalytic-cycle station drawn as a structure from its ligands, and holds
+  the cycle's step names (oxidative addition, reductive elimination, transmetalation) to it, not only to states
+  written on stations.
+- check() reads a mechanism through a transition state drawn in brackets with ‡, comparing the arrows on the reactant
+  with the product after it rather than with the TS. A 1,3-dipole (azide, nitrile oxide, diazo) drawn bent for its
+  cycloaddition is no longer told to straighten, a fused epoxide, aziridine or bromonium is no longer called
+  stereo-ambiguous, and `continuity()` no longer reports `join()`'s umbrella as drift.
+- check() no longer says a carbon radical has no room after a radical takes an H drawn on a carbon from SMILES (NBS
+  allylic bromination), or counts 10 electrons on an enolate carbon whose C=C attacks an alkyl halide placed nearer
+  the other end of the double bond.
+- check()'s advice for a centre left uneven by a ring opened with `unbond()` names `swing()` turns that even it out
+  (one branch or two). For labels that meet on neighbouring chair atoms it names the bond to lengthen and the one to
+  shorten.
+- check()'s reagent rule reads aq., conc. and a molarity (6 M HCl) as water, so a hydrolysis is no longer told that
+  its product's O comes from nowhere.
+- In a row, a lone ion or radical (Br⁻, Na⁺, H3O⁺, Br•, CH3⁺) and a text item with subscripts or a charge (Br2, H⁺,
+  "HA + H2O") sit with their letters on the arrow line, level with the + signs. They used to drop or rise by 1–2 pt.
+- `scope_values()` takes an entry with numbers and headers as `scope()` does, and `scope_product()` takes a one-site
+  core's group as R, Ar or X. An R value written with its ring position (4-OMe) gets an error saying what to give
+  instead: the aryl (4-MeOC6H4) or a smiles column.
+- In an energy profile, a ΔG arrow that finds no clean place between the levels (a second pathway's barrier beside two
+  main-path arrows, as in the SN1/SN2 example) stands in its own column past another arrow and its label, with its
+  guides drawn out to it; arrows that already placed cleanly don't move. A dashed guide that crosses another ΔG arrow
+  is broken there instead of running through its head, and a second pathway's guide on a level the main path shares
+  is drawn once, not as two dash patterns on one line.
+- In the layout map, the boxes of orbital lobes and of a Newman projection's circle include their outline, a second
+  pathway's ΔG arrow is marked `"path": 2`, and ring letters and frames carry their text.
+
+### Style decisions
+
+- Style points left open in earlier releases now follow Clayden and textbook practice unless bondline's way is clearly
+  neater. The calls made for this release are below. The 1.0.0 entry that put the homolysis fishhooks on opposite
+  sides no longer applies.
+- The two fishhooks of a homolysis sit on one side of the bond, as Clayden draws them, their tails meeting as a V at
+  the bond's middle.
+- Reaction and resonance arrowheads keep their size, ChemDraw's default (about 0.76 of a bond long). That is the size
+  most figures drawn in ChemDraw have, so Clayden's smaller heads were not followed.
+- Equilibrium arrows (⇌, unequal and dashed ones too) are drawn as ChemDraw draws them. The half-head barb reaches as
+  far from its shaft as a full head's, the halves are 0.23 of a bond apart and they are staggered; ChemDraw export
+  carries the same spacing. bondline's old barbs were 1.6 times taller and crowded the pair.
+- H⁺ and H₃O⁺ in conditions keep a plain superscript plus, as textbooks write them. Circled charges are for atoms in
+  structures; type ⊕ for Clayden's form.
+- δ+ and δ− keep their serif δ with a sans sign, as textbooks set them. The sign is a true minus, neater than the
+  hyphen often used.
+- A lone anion written with its O, N, S, P or C first (OMe, OR, CN, OAc) carries its charge before the label (⊖OMe,
+  ⊖CN), as textbooks draw it; OMe⊖ read as a charge on the methyl. MeO⊖, NMe4⊕, BF4⊖, MgBr⊕ and Base⊖ are unchanged.
+- A taxane's C15 methyls are drawn as a wedge (the upper one) and a hash, as textbooks draw them. Drawn plain, the
+  pair reads as two more ring bonds crossing at C15. This is the one exception to plain bonds on a non-stereocentre.
+- An X2 label with no bonds is the dihalogen X₂, as in text; a bonded X2 is still the numbered substituent X².
+- These stay as bondline draws them, as the IUPAC or Clayden form or where textbooks disagree:
+  - which bond of a stereocentre carries the wedge (out of a ring where possible, to a non-stereocentre), as textbooks
+    wedge different bonds;
+  - a wedge's narrow end on the stereocentre, small rings included (IUPAC);
+  - gem-dimethyls and other non-stereocentres drawn with plain bonds, since a wedge would read as stereochemistry;
+  - depth in a cage (morphinans, bornanes) shown by breaking the back bond rather than by bold wedges on the bridge.
+    Both are accepted, and a broken bond claims no stereochemistry;
+  - R¹ and R² as superscripts, counter-ions as separate ions with circled charges, and CO with its formal charges
+    (⊖C≡O⊕), as in Clayden;
+  - full square brackets where some figures use half brackets (ACS typesetting).
+- The middle of a bond is the middle of the line as drawn, after it is shortened for labels, not the midpoint between
+  the atoms. For a C–O bond the drawn middle sits a little towards the C.
+- An arrow from an oxyanion's lone pair into its own C–O bond ends at the middle of that bond, as Clayden and most
+  textbooks draw it. Some end it near the C.
+- The aldehyde H stays implicit unless `explicit_h="CHO"` is given.
+- An energy-profile arrow between two minima is labelled ΔG°, one from a transition state to a minimum ΔG‡, and one
+  between two transition states ΔΔG‡. Values are in kJ mol⁻¹ unless `unit=` says otherwise. The energy axis has no
+  numbers unless `scale=` is given, as in textbooks. When the axis carries the unit (the levels style, or `scale=`),
+  the arrow labels leave it off.
+- In energy profiles, a dashed guide ends on its arrow tip and keeps the same small gap from every other line it
+  meets, both where it leaves its own curve and where it crosses another line.
+- A second pathway in an energy profile is drawn in grey, with its labels and arrows in grey too, so the figure still
+  reads in black and white. Computed profiles join the bar ends with dashed lines.
+
+### Known limitations
+
+- A 6,14-bridged morphinan without the 6-O (BU72) falls back to morphine's drawing and comes out badly; only the
+  first pinane of Ipc2BH takes the template, and Alpine-Borane's 9-BBN crosses itself. A tropane with a group on C6 or C7 other than an epoxide (anisodamine), an oxetane
+  taxane without the 1-OH, 2-O and 4-acyl groups, and a cyclopentadiene Diels–Alder adduct with a group on the bridge
+  or a bridgehead get RDKit's layout. Pin such a molecule with `xy=` to match a picture.
+- Bridged cages with no curated drawing (lycopodine, longifolene, cedrol, patchoulol, aspidospermine, cephalotaxine,
+  ryanodine, batrachotoxin, aconitine) get RDKit's flat layout, which can be cramped or have bonds crossing; RDKit has
+  only one layout for them. Hexahelicene and [2.2]paracyclophane need a crossing or two stacked rings, which bondline
+  can't draw yet; their flat layouts overlap (check() names them). Large macrocycles (bryostatin, avermectin, humulene) can have long or crowded bonds. Pin them with `xy=`.
+- Amlodipine and felodipine put the aryl's Cl 0.66 BU from the ester's C=O (check() reports it); a clean drawing needs
+  the dihydropyridine's C4 at the top with the aryl upright.
+- In ATP and longer polyphosphates the P–O–P links stay bent, so neighbouring O and OH labels can crowd (check()
+  names them).
+- A proline iminium drawn `like=` its enamine runs the chain into the acid (check() names it); draw it `like=` proline
+  or without `like=`.
+- A dative bond between two labels that both have other bonds (Cl–Au←PPh3, PhAu←PMe3) isn't lengthened to clear
+  them; check() names it and gives the fix (`length=1.6, free=True`).
+- A pinned drawing keeps its R/S for `sdf()` and `stereo_report()` but not its E/Z, and its molfile and ChemDraw export
+  carry no stereo at centres drawn without a wedge.
+- An oxymorphone or other 14-hydroxymorphinan drawn `like=` morphine keeps morphine's N position, so its 14-OH runs
+  into a bond; draw it without `like=`. Fluticasone propionate's two C17 carbonyls come out 0.59 BU long (check()
+  reports it); pin them. A linear peptide such as Leu-enkephalin can fold back on itself; `check()`
+  reports it, and pins fix it.
+- In an SN1 drawn in steps, `release()` leaves a wedge on the planar carbocation, and the next `join()` gives one
+  enantiomer. check() notes the wedge; draw the cation's bonds plain.
+- Charges aren't placed round a step's curly arrows: an OH₂⁺ with an arrow into its bond can have its ⊕ in the arrow's
+  curl (check() reports it). Deprotonate the other H, or change the geometry. A homolysis at a crowded quaternary
+  carbon (AIBN's C–N bond) still loops, and a 1,2-shift arrow ends with a tight curl onto its carbon rather than an
+  even arch.
+- A crowded alkoxy radical fragmentation (tBuO•) and a 5-exo radical cyclisation drawn product first can still have
+  a fishhook touching a bond or looping; check() flags them.
+- A step where one ring forms beside another that breaks (a Payne rearrangement, an epoxide migration) can't be drawn
+  keeping atom identities: `join()` won't close a ring, and drawing it product first leaves the old ring to re-close.
+  A ring of more than eight atoms left by breaking a fusion bond (decalin's ten-ring) is not redrawn regular.
+- A lone HSO5⁻, IO4⁻ or ClO2 exports with the wrong bonding, because RDKit's valence rules don't allow the
+  right one, and a lone C6F5 exports as C6HF5 (as a lone Ph exports as benzene). `formula()` counts them right.
+- Some lone reagents are still unread and export as `*`: K2Cr2O7, Na2S2O3, Me2SO4, B2pin2, D2SO4, InCl3, Ba(OH)2,
+  Me3S(O)I, Cp2TiCl2 and Pd(PPh3)4.
+- `C[Mg:1]Br` is contracted to one MeMgBr label carrying the map number, leaving no C–Mg bond for an arrow. Map the C
+  too (`[CH3:2][Mg:1]Br`).
+- A Newman projection with bare back bonds turned near the front ones (`back_rot=100`) runs them into the front
+  labels; check() names them.
+- Two energy profiles in one Scene overlap; draw them side by side, or use `path2=`. A ΔG arrow with no clean place,
+  even in a column of its own, still runs its guide through a label: three main ΔG arrows plus a second pathway's, or
+  the levels style's guide past TS2 (check() names it; give that value in the caption or drop the arrow). Gaussian
+  composite methods (G4, CBS-QB3) aren't read as composites: a frequency file gives the B3LYP step's G. ORCA's level of
+  theory isn't read, so mixed ORCA levels aren't flagged.
+- ChemDraw export: a 2+ or 2− charge is free text, not tied to its atom; arrows, reactants and products aren't grouped
+  as reaction steps, so reaction-aware tools see loose objects; a Newman projection is exported as loose fragments
+  (ChemDraw draws a Newman as art, not as atoms). `save("fig.cdxml", layout=...)` writes no layout map. RDKit's
+  ChemDraw reader loses a stereocentre next to an abbreviation (CO2Et, OMe, CF3, Bpin) in these files; Indigo reads it.
+- In the layout map, a structure drawn over a reaction arrow is boxed with the arrow, not atom by atom.
+
 ## 1.1.1 (2026-11-29)
 
 A bug-fix and consistency release. Each part of the engine was checked against REFERENCE.md and against the other
@@ -355,13 +906,13 @@ parts, and what didn't agree was fixed.
   ring with `xy=`.
 - A propyl silicate (a five-coordinate spiro Si) is still laid out poorly, and ATP's triphosphate is legible but
   crowded.
-- Eplerenone's C19 wedge ends on the 9α,11α-epoxide O. Budesonide's PubChem SMILES and some writings of the other
-  16,17-acetonides draw the C17–C20 and C17–O bonds 45° apart; `check()` reports it, and pinning the atoms fixes it.
-- `kekule=True` can't draw 1,4-dihydropyridine, 4H-pyran or 2-pyridone; set their bond orders by hand.
+- `kekule=True` can't draw 1,4-dihydropyridine, 4H-pyran or 2-pyridone; set their bond orders by hand. Fixed in
+  1.2.0.
 - The suffix spellings OBu-t and Bu-t export as `*` (write Ot-Bu, t-Bu). A label typed POMe2 is misread; write Me2PO.
-- A P(O)R2 label drawn to the left of its bond reads Me₂(O)P, and Ph2PO reads Ph₂(O)P.
+  Fixed in 1.2.0.
+- A P(O)R2 label drawn to the left of its bond reads Me₂(O)P, and Ph2PO reads Ph₂(O)P. Fixed in 1.2.0.
 - `formula()` counts only `.charge` in the net charge, not a sign typed on a label, while `to_rdkit()` reads that
-  sign. Set `.charge` for the chemistry.
+  sign. Set `.charge` for the chemistry. Fixed in 1.2.0.
 - A crowded catalytic cycle grows by rebuilding the figure for each 0.25 BU step, so the most crowded cycles take up
   to about 2.5 times as long to save as in 1.1.0.
 

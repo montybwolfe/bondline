@@ -1,0 +1,24 @@
+lysergic acid stereo = CIP: True | N1 (-0.5, -1.43), C8 (1.73, 3.0), C5 ['wedge'], C8 ['wedge']
+LSD stereo = CIP: True | N1 (-0.5, -1.43), C8 (1.73, 3.0), C5 ['wedge'], C8 ['wedge']
+ergometrine stereo = CIP: True | N1 (-0.5, -1.43), C8 (1.73, 3.0), C5 ['wedge'], C8 ['wedge']
+(335.3, 136.4)
+check: OK
+ergotamine stereo = CIP: True | N1 (-0.5, -1.43), C8 (1.73, 3.0), C5 ['wedge'], C8 ['wedge']
+pergolide stereo = CIP: True | N1 (-0.5, -1.43), C8 (1.73, 3.0), C5 ['wedge'], C8 ['wedge']
+(277.9, 170.6)
+check: OK
+(+)-alpha-pinene stereo = CIP: True | C6 (0.0, 2.15), C7 (0.0, 1.1), bridgeheads ['wedge-C6', 'wedge-C6']
+(-)-alpha-pinene stereo = CIP: True | C6 (0.0, 2.15), C7 (0.0, 1.1), bridgeheads ['wedge-C6', 'wedge-C6']
+(-)-beta-pinene stereo = CIP: True | C6 (0.0, 2.15), C7 (0.0, 1.1), bridgeheads ['wedge-C6', 'wedge-C6']
+(-)-myrtenol stereo = CIP: True | C6 (0.0, 2.15), C7 (0.0, 1.1), bridgeheads ['wedge-C6', 'wedge-C6']
+verbenone stereo = CIP: True | C6 (0.0, 2.15), C7 (0.0, 1.1), bridgeheads ['wedge-C6', 'wedge-C6']
+nopinone stereo = CIP: True | C6 (0.0, 2.15), C7 (0.0, 1.1), bridgeheads ['wedge-C6', 'wedge-C6']
+pinocarvone stereo = CIP: True | C6 (0.0, 2.15), C7 (0.0, 1.1), bridgeheads ['wedge-C6', 'wedge-C6']
+alpha-pinene oxide stereo = CIP: True | C6 (0.0, 2.15), C7 (0.0, 1.1), bridgeheads ['wedge-C6', 'wedge-C6']
+pinanediol phenylboronate stereo = CIP: True | C6 (0.0, 2.15), C7 (0.0, 1.1), bridgeheads ['wedge-C6', 'wedge-C6']
+(285.6, 69.4)
+check: OK
+(238.2, 105.0)
+check: OK
+alpha-pinene oxide (no stereo), C2-Me at 0 deg | C6 (0.0, 2.15), C7 (0.0, 1.1), bridgeheads []
+check: OK

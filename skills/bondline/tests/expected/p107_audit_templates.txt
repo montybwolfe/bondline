@@ -1,0 +1,18 @@
+morphine sulfate ('epoxymorphinan', 2) stereo = CIP: True | 0.90-1.36 BU | fusion H: 4 | cage atoms: 16
+codeine phosphate ('epoxymorphinan', 1) stereo = CIP: True | 0.90-1.36 BU | fusion H: 2 | cage atoms: 8
+cocaine hydrochloride ('tropane', 1) stereo = CIP: True | 0.67-1.41 BU | fusion H: 0 | cage atoms: 5
+(577.3, 123.8)
+check: OK
+aldrin template: None
+ergosterol peroxide template: None
+tricyclene template: ('bornane', 1)
+i-cholesteryl methyl ether template: ('gonane', 1)
+aldrin stereo = CIP: True
+betulinic acid template: ('lupane', 1)
+lupeol ('lupane', 1) stereo = CIP: True | narrowest angle at a template atom: 60
+hopane ('lupane', 1) stereo = CIP: True | narrowest angle at a template atom: 60
+larotaxel ('baccatin', 1) stereo = CIP: True | C19 bonds [1.0, 1.0]
+(470.9, 156.8)
+check: OK
+notes (deliberate near reacting centres? confirm):
+  wedge Atom(C:7)-Atom(C:3) joins two stereocentres (IUPAC prefers wedges on exocyclic bonds)

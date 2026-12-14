@@ -1,0 +1,11 @@
+== arrow ends at a centred C=O, on the drawn line
+carbanion: head t 0.38, check 0
+enolisation: head t 0.5, check 0
+acyl chloride C-Cl: tail t 0.5, check 0
+== SN2: inverted
+F[C@:2](Cl)([Br:3])C: R -> S; attack 15 deg off anti; check 0
+F[C@H:2](Cl)[Br:3]: R -> S; attack 0 deg off anti; check 0
+== a mapped H stays drawn
+[H:3][CH2:1]C(=O)C: [('H', 3), ('C', 1), ('C', None), ('O', None), ('C', None)]
+[H][C@@](C)(O)CC (no map: implicit): ['C', 'C', 'OH', 'C', 'C']
+[H:3]C with explicit_h=True: [('H', 3), ('C', None), ('H', None), ('OH', None)]

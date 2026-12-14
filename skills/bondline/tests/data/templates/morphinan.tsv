@@ -1,0 +1,43 @@
+cid	name	smiles
+440592	Salutaridinol	CN1CC[C@]23C=C([C@H](C=C2[C@@H]1CC4=C3C(=C(C=C4)OC)O)O)OC
+821366	Salutaridine, (-)-	CN1CC[C@@]23C=C(C(=O)C=C2[C@@H]1CC4=C3C(=C(C=C4)OC)O)OC
+3037918	Dimemorfan	CC1=CC2=C(C[C@H]3[C@@H]4[C@]2(CCCC4)CCN3C)C=C1
+5359272	Levorphanol	CN1CC[C@]23CCCC[C@H]2[C@H]1CC4=C3C=C(C=C4)O
+5359371	Levallorphan	C=CCN1CC[C@]23CCCC[C@H]2[C@H]1CC4=C3C=C(C=C4)O
+5359966	Cyclorphan	C1CC[C@@]23CCN([C@@H]([C@@H]2C1)CC4=C3C=C(C=C4)O)CC5CC5
+5360696	Dextromethorphan	CN1CC[C@@]23CCCC[C@@H]2[C@@H]1CC4=C3C=C(C=C4)OC
+5360697	Dextrorphan	CN1CC[C@@]23CCCC[C@@H]2[C@@H]1CC4=C3C=C(C=C4)O
+5362449	Levomethorphan	CN1CC[C@]23CCCC[C@H]2[C@H]1CC4=C3C=C(C=C4)OC
+5362458	Phenomorphan	C1CC[C@@]23CCN([C@@H]([C@@H]2C1)CC4=C3C=C(C=C4)O)CCC5=CC=CC=C5
+5362482	Levophenacylmorphan	C1CC[C@@]23CCN([C@@H]([C@@H]2C1)CC4=C3C=C(C=C4)O)CC(=O)C5=CC=CC=C5
+5393138	14-Episinomenine	CN1CC[C@@]23CC(=O)C(=C[C@H]2[C@@H]1CC4=C3C(=C(C=C4)OC)O)OC
+5408233	Salutaridine	CN1CC[C@]23C=C(C(=O)C=C2[C@H]1CC4=C3C(=C(C=C4)OC)O)OC
+5416975	rac-3-Hydroxy-N-methyl-isomorphinan	CN1CC[C@]23CCCC[C@@H]2[C@H]1CC4=C3C=C(C=C4)O
+5459308	Sinomenine	CN1CC[C@@]23CC(=O)C(=C[C@@H]2[C@@H]1CC4=C3C(=C(C=C4)OC)O)OC
+5460042	(7S)-salutaridinol	CN1CC[C@]23C=C([C@H](C=C2[C@H]1CC4=C3C(=C(C=C4)OC)O)O)OC
+5460163	7-O-Acetylsalutaridinol	CC(=O)O[C@H]1C=C2[C@H]3CC4=C([C@@]2(CCN3C)C=C1OC)C(=C(C=C4)OC)O
+5462433	Amurine	CN1CC[C@]23C=C(C(=O)C=C2[C@H]1CC4=CC5=C(C=C34)OCO5)OC
+5462509	17-Methylmorphinan	CN1CC[C@]23CCCC[C@H]2[C@H]1CC4=CC=CC=C34
+5463854	(-)-3-Hydroxymorphinan	C1CC[C@@]23CCN[C@@H]([C@@H]2C1)CC4=C3C=C(C=C4)O
+5464025	Dextromethorphan Hydrobromide	CN1CC[C@@]23CCCC[C@@H]2[C@@H]1CC4=C3C=C(C=C4)OC.Br
+5464026	Levorphanol hydrobromide	CN1CC[C@]23CCCC[C@H]2[C@H]1CC4=C3C=C(C=C4)O.Br
+5464027	Levorphanol Tartrate	CN1CC[C@]23CCCC[C@H]2[C@H]1CC4=C3C=C(C=C4)O.[C@@H]([C@H](C(=O)O)O)(C(=O)O)O
+5464111	Levallorphan Tartrate	C=CCN1CC[C@]23CCCC[C@H]2[C@H]1CC4=C3C=C(C=C4)O.[C@@H]([C@H](C(=O)O)O)(C(=O)O)O
+5464188	Dextrorphan Hydrochloride	CN1CC[C@@]23CCCC[C@@H]2[C@@H]1CC4=C3C=C(C=C4)O.Cl
+5464452	Sinomenine Hydrochloride	CN1CC[C@@]23CC(=O)C(=C[C@@H]2[C@@H]1CC4=C3C(=C(C=C4)OC)O)OC.Cl
+5483929	3-Methoxy-17-methylmorphinan-10-one	CN1CC[C@]23CCCC[C@H]2[C@H]1C(=O)C4=C3C=C(C=C4)OC
+5483943	Dextromethorphan Hydrochloride	CN1CC[C@@]23CCCC[C@@H]2[C@@H]1CC4=C3C=C(C=C4)OC.Cl
+5484090	17-(3-Methylbut-2-en-1-yl)morphinan-3-ol	CC(=CCN1CC[C@]23CCCC[C@H]2[C@H]1CC4=C3C=C(C=C4)O)C
+5484286	3-Methoxymorphinan	COC1=CC2=C(C[C@@H]3[C@H]4[C@@]2(CCCC4)CCN3)C=C1
+5484438	Dextrorphan tartrate	CN1CC[C@@]23CCCC[C@@H]2[C@@H]1CC4=C3C=C(C=C4)O.[C@@H]([C@H](C(=O)O)O)(C(=O)O)O
+5484454	Tetrahydropseudocodeine	CN1CC[C@]23CCC[C@@H]([C@H]2[C@H]1CC4=C3C(=C(C=C4)OC)O)O
+5486036	Morphinan-3,4-diol, 17-methyl-	CN1CC[C@]23CCCC[C@H]2[C@H]1CC4=C3C(=C(C=C4)O)O
+5486052	3-Methoxy-17-methylmorphinan-4,8-diol	CN1CC[C@]23CCC[C@H]([C@H]2[C@H]1CC4=C3C(=C(C=C4)OC)O)O
+5486108	Norlevorphanol hydrobromide	C1CC[C@@]23CCN[C@@H]([C@@H]2C1)CC4=C3C=C(C=C4)O.Br
+5488631	Xorphanol	C[C@H]1CC(=C)C[C@@]23[C@@H]1[C@@H](CC4=C2C=C(C=C4)O)N(CC3)CC5CCC5
+5488784	Amurinine	CN1CC[C@]23C[C@H](C(=O)C=C2[C@H]1CC4=CC5=C(C=C34)OCO5)OC
+5489213	N-methyllevallorphan	C[N+]1(CCC23CCCC[C@H]2[C@H]1CC4=C3C=C(C=C4)O)CC=C.[I-]
+5490073	Phi-dihydrothebaine	CN1CC[C@]23C=C(CC=C2[C@H]1CC4=C3C(=C(C=C4)OC)O)OC
+5490677	Ketorfanol	C1CC(=O)C[C@@]23[C@@H]1[C@@H](CC4=C2C(=CC=C4)O)N(CC3)CC5CC5
+11637442	Dimemorfan Impurity 14	CC1=CC2=C(C[C@@H]3[C@H]4[C@@]2(CCCC4)CCN3C)C=C1
+11655318	(1S,9S,10S)-17-(cyclopropylmethyl)-17-azatetracyclo[7.5.3.01,10.02,7]heptadeca-2(7),3,5-trien-4-ol	C1CC[C@]23CCN([C@H]([C@H]2C1)CC4=C3C=C(C=C4)O)CC5CC5

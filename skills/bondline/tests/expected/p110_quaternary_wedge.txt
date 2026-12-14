@@ -1,0 +1,9 @@
+ergotamine stereo = CIP: True | nearest straight on: 20.0
+cefoxitin stereo = CIP: True | nearest straight on: 20.0
+hydrocortisone stereo = CIP: True | nearest straight on: 20.0
+(413.0, 170.6)
+check: OK
+cyclobutane stereo = CIP: True | nearest straight on: 17.0
+isavuconazonium stereo = CIP: True | nearest straight on: 30.0
+(347.9, 176.3)
+check: OK

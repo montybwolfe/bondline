@@ -16,7 +16,7 @@ check: OK
 validate: OK
 validate: OK
 validate: OK
-(269.0, 128.2)
+(269.0, 128.1)
 check: OK
 == 05_resonance.py
 validate: OK

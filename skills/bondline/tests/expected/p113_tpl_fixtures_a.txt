@@ -1,0 +1,10 @@
+16-methylcyprenorphine: geomcheck OK, check() 0 (), stereo = CIP True
+metopon: geomcheck OK, check() 0 (), stereo = CIP True
+oxymorphone-6-spirohydantoin: geomcheck OK, check() 1 (Atom(OH:20) on Atom(C:9) is drawn inside), stereo = CIP True
+buprenorphine HCl: geomcheck OK, check() 0 (), stereo = CIP True
+ergocristine: geomcheck OK, check() 5 (mol0: bond Atom(C:1)-Atom(C:2); mol0: bond Atom(C:1)-Atom(C:3); mol0: bond Atom(C:28)-Atom(C:26); mol0: bond Atom(C:3)-Atom(NH:25); mol0: bond Atom(NH:25)-Atom(C:26)), stereo = CIP True
+metopon 5-Me deg -106
+Cl- from N+ BU 3.0 nearest atom BU 1.7
+(366.5, 102.5)
+check:
+  Atom(OH:20) on Atom(C:9) is drawn inside its own 6-membered ring: put it outside

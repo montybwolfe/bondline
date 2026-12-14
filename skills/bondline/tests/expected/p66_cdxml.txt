@@ -1,0 +1,28 @@
+== a polar mechanism: lone pairs, charges, curly arrows from a pair and from a bond
+== mechanism: 178.1 x 77.3 pt (as the PNG), ids unique True, dangling references 0, same text as save_cdxml() True, PNG unchanged True
+   objects: CDXML 1, arrow 2, b 11, colortable 1, curve 1, fonttable 1, fragment 3, graphic 6, n 14, page 1, represent 6, t 14
+   nodes: Element | bonds: 1/Solid, 2/Solid
+   symbols: CircleMinus->Charge, CircleMinus->Charge, LonePair->Radical, LonePair->Radical, LonePair->Radical, LonePair->Radical
+   curly arrows (head: source -> target): Full:graphic->n
+   reaction arrows: ArrowheadHead=Full
+   text: H2O | 20 °C
+   read back: ['COC(C)([O-])O', 'COC(C)=O', '[OH-]']
+   same molecules as to_molfile(): True 
+== a scheme: wedges, a contracted ester and amide, conditions, an equilibrium, a two-step and a crossed arrow
+== scheme: 305.3 x 92.7 pt (as the PNG), ids unique True, dangling references 0, same text as save_cdxml() True, PNG unchanged True
+   objects: CDXML 1, arrow 5, b 31, colortable 1, fonttable 1, fragment 9, n 40, page 1, t 11
+   nodes: Element, ExternalConnectionPoint, Fragment | bonds: 1/Solid, 1/WedgeBegin, 1/WedgedHashBegin, 2/Solid
+   symbols: none
+   reaction arrows: ArrowheadHead=Full, ArrowheadHead=Full, ArrowheadHead=Full, ArrowheadHead=Full NoGo=Cross, ArrowheadHead=HalfLeft ArrowheadTail=HalfLeft ArrowShaftSpacing=301
+   text: Ac2O | Et3N, CH2Cl2
+   read back: ['C=C(C)O', 'C=CC=O', 'CC(=O)CBr', 'CC(C)=O', 'COC(=O)[C@H](C)N', 'COC(=O)[C@H](C)NC(C)=O']
+   same molecules as to_molfile(): True 
+== radicals and fishhooks, a coloured structure, hetero colours, a dashed partial bond
+== radicals: 169.1 x 28.1 pt (as the PNG), ids unique True, dangling references 0, same text as save_cdxml() True, PNG unchanged True
+   objects: CDXML 1, arrow 1, b 3, colortable 1, curve 2, fonttable 1, fragment 3, graphic 1, n 6, page 1, represent 1, t 8
+   nodes: Element | bonds: 1/Solid, hydrogen/Dash
+   symbols: Electron->Radical
+   reaction arrows: ArrowheadHead=Full
+   text: hν | +
+   read back: ['BrBr', 'N', 'O', '[CH3]']
+   same molecules as to_molfile(): True 

@@ -1,0 +1,11 @@
+check: OK
+elements: [('atom', 10), ('bond', 7), ('caption', 1), ('charge', 2), ('conditions', 2), ('curly arrow', 2), ('lone pair', 1), ('reaction arrow', 1)]
+image size matches: True
+boxes with no ink: []
+inked pixels outside every box: 0
+region round arrow 1: ('curly arrow', 1, 'bond 0.1-0.2', '0.2')
+region off the figure: []
+atom ids and map numbers: [('0.0', 'C', None), ('0.1', 'C', 1), ('0.2', 'O', 2), ('0.3', 'C', None)]
+== 3D models
+hydroxybutanoic acid: (('hb.sdf', 'hb_noH.sdf'), 15, 7, [(1, 'S')], True, True, '(S)-3-hydroxybutanoic acid')
+a metal complex is declined: None

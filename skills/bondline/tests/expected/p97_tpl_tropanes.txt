@@ -1,0 +1,11 @@
+cocaine stereo = CIP: True | N8-C3 (0.0, 2.5), N-bridge ['wedge', 'wedge'], bridge bonds [0.67, 0.67, 1.0, 1.41, 1.41]
+scopolamine stereo = CIP: True | N8-C3 (0.0, 2.5), N-bridge ['wedge', 'wedge'], bridge bonds [0.67, 0.67, 1.0, 1.41, 1.41]
+ecgonine methyl ester stereo = CIP: True | N8-C3 (0.0, 2.5), N-bridge ['wedge', 'wedge'], bridge bonds [0.67, 0.67, 1.0, 1.41, 1.41]
+(252.3, 123.8)
+check: OK
+tropinone stereo = CIP: True | N8-C3 (0.0, 2.5), N-bridge ['wedge', 'wedge'], bridge bonds [0.67, 0.67, 1.0, 1.41, 1.41]
+tropine stereo = CIP: True | N8-C3 (0.0, 2.5), N-bridge ['wedge', 'wedge'], bridge bonds [0.67, 0.67, 1.0, 1.41, 1.41]
+hyoscyamine stereo = CIP: True | N8-C3 (0.0, 2.5), N-bridge ['wedge', 'wedge'], bridge bonds [0.67, 0.67, 1.0, 1.41, 1.41]
+(241.7, 123.8)
+check: OK
+anisodamine on the template: False | stereo = CIP: True

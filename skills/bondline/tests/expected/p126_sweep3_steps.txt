@@ -1,0 +1,15 @@
+== 1-2. SN2 orders: the centre inverts (R->S here), a ring's other centre (Me-C) stays
+  C[C@@H]1CCCC[C@H]1Br   jr R->S Me-C R->R; dock R->S Me-C R->R
+  C[C@@H](Br)CC          unbond R->S
+  continuity after the umbrella: OK
+== 3. three-membered rings opened with unbond()
+  bromonium                unbond, join: ['R', 'R'] check OK
+  bromonium                join, unbond: ['R', 'R'] check -
+  cis-2,3-dimethyloxirane  unbond, join: ['R', 'R'] check -
+  C1CC[C@@H]2O[C@@H]2C1 alone: check OK
+== 4. enolate + (R)-2-iodobutane: attack() places the halide clear of the O-
+  nearest halide atom to the enolate's O, C2, Me: 1.38 BU
+  alkylation rj: C2' R -> S
+  alkylation jr: C2' R -> S
+== 5. SN2 product drawn with bond() by hand, the wedge lost
+  ['mol0 -> mol1+mol2: SN2 at Atom(C:6): drawn as a stereocentre, but the next step draws it w']

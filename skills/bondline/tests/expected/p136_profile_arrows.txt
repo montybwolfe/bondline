@@ -1,0 +1,23 @@
+== SN1/SN2, ΔG‡ of SN2 on path2, one
+  arrow 0-1 path 0: x -28.8, label x -123.4..-34.4, guides end on it True, clean True
+  arrow 0-2 path 1: x 183.6, label x 189.2..283.7, guides end on it True, clean True
+check: OK
+  grey arrow past every other arrow's label: True
+== SN1/SN2, ΔG‡ of SN2 on path2, two
+  arrow 0-1 path 0: x -28.8, label x -123.4..-34.4, guides end on it True, clean True
+  arrow 2-3 path 0: x 171.4, label x 177.0..260.4, guides end on it True, clean True
+  arrow 0-2 path 1: x 268.2, label x 273.8..368.3, guides end on it True, clean True
+check: OK
+  grey arrow past every other arrow's label: True
+== SN1/SN2, ΔG‡ of SN2 on path2, tall
+  arrow 0-1 path 0: x -28.8, label x -123.4..-34.4, guides end on it True, clean True
+  arrow 2-3 path 0: x 175.0, label x 180.6..264.0, guides end on it True, clean True
+  arrow 0-2 path 1: x 271.8, label x 277.4..371.9, guides end on it True, clean True
+check: OK
+  grey arrow past every other arrow's label: True
+== a column that would skim a label is refused (catalysed path: the arrow stays, check() names it)
+  arrow 0-1 path 0: x -28.8, label x -123.4..-34.4, guides end on it True, clean True
+  arrow 1-2 path 0: x 226.1, label x 231.7..320.6, guides end on it True, clean True
+  arrow 0-1 path 1: x 54.0, label x 59.6..148.7, guides end on it True, clean False
+check:
+  the arrow between points 0 and 1 of the second pathway finds no place clear of the profile and its labels: give the profile more height= or fewer deltas

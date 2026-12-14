@@ -1,0 +1,20 @@
+oxo ester: bonds 1.00-1.00, labels [], check() issues 0
+hydroxy ester: bonds 1.00-1.00, labels ['OH'], check() issues 1
+    substituent Atom(OH:11) on ring atom Atom(C:10) is 14 deg off the exterior bisector
+BnOTIPS: bonds 1.00-1.00, labels ['OTIPS'], check() issues 0
+nifedipine: bonds 1.00-1.00, labels ['NH', 'NO2'], check() issues 2
+    the three bonds at Atom(C:8) are spread unevenly (105, 120, 135 deg): draw a three-bond centre with its bonds 
+    substituent Atom(NO2:18) on ring atom Atom(C:17) is 15 deg off the exterior bisector
+BINAP: bonds 1.00-1.01, labels ['PPh2', 'PPh2'], check() issues 0
+XPhos: bonds 0.99-1.00, labels ['PCy2'], check() issues 0
+PPh3: bonds 1.00-1.00, labels ['P'], check() issues 0
+dppe: bonds 1.00-1.00, labels ['P', 'P'], check() issues 0
+epibatidine: bonds 0.66-1.56, labels ['Cl', 'NH'], check() issues 0, stereo = CIP: True
+cannabidiol: bonds 0.95-1.02, labels ['OH', 'OH'], check() issues 1, stereo = CIP: True
+    mol0: bond Atom(C:17)-Atom(C:18) length 0.95 BU: RDKit's layout of a crowded centre stretched it; pin the atom
+pregabalin: bonds 1.00-1.00, labels ['NH2', 'OH'], check() issues 0, stereo = CIP: True
+doxycycline: bonds 0.90-1.00, labels ['H', 'H', 'NH2', 'OH', 'OH', 'OH', 'OH', 'OH'], check() issues 0, stereo = CIP: True
+PPh3 abbrev=['PPh2']: ['P']
+tolyl-PPh2 abbrev=['PPh2']: ['PPh2']
+templates: ['naphthacene', 'azabicycloheptane']
+row: check() issues 2 (nifedipine's)

@@ -1,7 +1,7 @@
 (99.5, 60.0)
 check: OK
 structure boxes hold their lobes (captions go below them): True
-(100.1, 81.9)
+(102.0, 90.7)
 check: OK
 tidy: ['C', 'C', 'C', 'CH3']
 (321.7, 38.0)
@@ -12,7 +12,7 @@ check: OK
 cycle radius: 3 texts: 3
 (97.3, 101.4)
 check: OK
-(152.9, 31.1)
+(152.9, 29.4)
 check: OK
 (158.4, 44.3)
 check: OK

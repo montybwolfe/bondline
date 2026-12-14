@@ -1,0 +1,45 @@
+cid	name	smiles
+5761	(+)-Lysergic acid diethylamide	CCN(CC)C(=O)[C@H]1CN([C@@H]2CC3=CNC4=CC=CC(=C34)C2=C1)C
+6717	Lysergic Acid	CN1C[C@@H](C=C2[C@H]1CC3=CNC4=CC=CC2=C34)C(=O)O
+8223	Ergotamine	C[C@@]1(C(=O)N2[C@H](C(=O)N3CCC[C@H]3[C@@]2(O1)O)CC4=CC=CC=C4)NC(=O)[C@H]5CN([C@@H]6CC7=CNC8=CC=CC(=C78)C6=C5)C
+8226	Methylergometrine	CC[C@@H](CO)NC(=O)[C@H]1CN([C@@H]2CC3=CNC4=CC=CC(=C34)C2=C1)C
+9681	Methysergide	CC[C@@H](CO)NC(=O)[C@H]1CN([C@@H]2CC3=CN(C4=CC=CC(=C34)C2=C1)C)C
+10171	Bromolysergide	CCN(CC)C(=O)[C@H]1CN([C@@H]2CC3=C(NC4=CC=CC(=C34)C2=C1)Br)C
+10531	Dihydroergotamine	C[C@@]1(C(=O)N2[C@H](C(=O)N3CCC[C@H]3[C@@]2(O1)O)CC4=CC=CC=C4)NC(=O)[C@@H]5C[C@H]6[C@@H](CC7=CNC8=CC=CC6=C78)N(C5)C
+14987	Lysergol	CN1C[C@@H](C=C2[C@H]1CC3=CNC4=CC=CC2=C34)CO
+21692	Paspalic acid	CN1CC(=C[C@H]2[C@H]1CC3=CNC4=CC=CC2=C34)C(=O)O
+23508	Metoquizine	CC1=CC(=NN1C(=O)N[C@@H]2C[C@H]3[C@@H](CC4=CN(C5=CC=CC3=C45)C)N(C2)C)C
+28693	Metergoline	CN1C[C@@H](C[C@H]2[C@H]1CC3=CN(C4=CC=CC2=C34)C)CNC(=O)OCC5=CC=CC=C5
+28864	Lisuride	CCN(CC)C(=O)N[C@@H]1CN([C@@H]2CC3=CNC4=CC=CC(=C34)C2=C1)C
+31100	Bromocriptine Mesylate	CC(C)C[C@H]1C(=O)N2CCC[C@H]2[C@]3(N1C(=O)[C@](O3)(C(C)C)NC(=O)[C@H]4CN([C@@H]5CC6=C(NC7=CC=CC(=C67)C5=C4)Br)C)O.CS(=O)(=O)O
+31101	Bromocriptine	CC(C)C[C@H]1C(=O)N2CCC[C@H]2[C@]3(N1C(=O)[C@](O3)(C(C)C)NC(=O)[C@H]4CN([C@@H]5CC6=C(NC7=CC=CC(=C67)C5=C4)Br)C)O
+31116	Ergocristine	CC(C)[C@@]1(C(=O)N2[C@H](C(=O)N3CCC[C@H]3[C@@]2(O1)O)CC4=CC=CC=C4)NC(=O)[C@H]5CN([C@@H]6CC7=CNC8=CC=CC(=C78)C6=C5)C
+32350	Ergotamine, tartrate	C[C@@]1(C(=O)N2[C@H](C(=O)N3CCC[C@H]3[C@@]2(O1)O)CC4=CC=CC=C4)NC(=O)[C@H]5CN([C@@H]6CC7=CNC8=CC=CC(=C78)C6=C5)C.[C@@H]([C@H](C(=O)O)O)(C(=O)O)O
+34040	Nicergoline	CN1C[C@@H](C[C@]2([C@H]1CC3=CN(C4=CC=CC2=C34)C)OC)COC(=O)C5=CC(=CN=C5)Br
+47811	Pergolide	CCCN1C[C@@H](C[C@H]2[C@H]1CC3=CNC4=CC=CC2=C34)CSC
+47812	Pergolide Mesylate	CCCN1C[C@@H](C[C@H]2[C@H]1CC3=CNC4=CC=CC2=C34)CSC.CS(=O)(=O)O
+54746	Cabergoline	CCNC(=O)N(CCCN(C)C)C(=O)[C@@H]1C[C@H]2[C@@H](CC3=CNC4=CC=CC2=C34)N(C1)CC=C
+54803	Mergocriptine	CC1=C2C[C@@H]3C(=C[C@H](CN3C)C(=O)N[C@]4(C(=O)N5[C@H](C(=O)N6CCC[C@H]6[C@@]5(O4)O)CC(C)C)C(C)C)C7=C2C(=CC=C7)N1
+58144	CY 208-243	CN1CC2=CC=CC=C2[C@H]3[C@H]1CC4=CNC5=CC=CC3=C45
+58145	Sdz 208-912	CC(C)(C)C(=O)N[C@H]1C[C@H]2[C@@H](CC3=C(NC4=CC=CC2=C34)Cl)N(C1)C
+60262	Sergolexole	CC(C)N1C=C2C[C@@H]3[C@H](C[C@H](CN3C)C(=O)OC4CCC(CC4)OC)C5=C2C1=CC=C5
+65667	Epicriptine	CC[C@@H](C)[C@H]1C(=O)N2CCC[C@H]2[C@]3(N1C(=O)[C@](O3)(C(C)C)NC(=O)[C@@H]4C[C@H]5[C@@H](CC6=CNC7=CC=CC5=C67)N(C4)C)O
+65703	Metergotamine	C[C@@]1(C(=O)N2[C@H](C(=O)N3CCC[C@H]3[C@@]2(O1)O)CC4=CC=CC=C4)NC(=O)[C@H]5CN([C@@H]6CC7=CN(C8=CC=CC(=C78)C6=C5)C)C
+65898	Fce 23884	CN1C[C@@H](C=C2[C@H]1CC3=CNC4=CC=CC2=C34)CN5CC(=O)NC(=O)C5
+68788	Disulergine	CN1C[C@H](C[C@H]2[C@H]1CC3=CNC4=CC=CC2=C34)NS(=O)(=O)N(C)C
+68847	Etisulergine	CCN(CC)S(=O)(=O)N[C@H]1C[C@H]2[C@@H](CC3=CNC4=CC=CC2=C34)N(C1)C
+68848	Mesulergine	CN1C[C@H](C[C@H]2[C@H]1CC3=CN(C4=CC=CC2=C34)C)NS(=O)(=O)N(C)C
+71136	Cianergoline	CN1C[C@@H](C[C@H]2[C@H]1CC3=CNC4=CC=CC2=C34)CC(C#N)C(=O)N
+71171	Dihydroergotamine Mesylate	C[C@@]1(C(=O)N2[C@H](C(=O)N3CCC[C@H]3[C@@]2(O1)O)CC4=CC=CC=C4)NC(=O)[C@@H]5C[C@H]6[C@@H](CC7=CNC8=CC=CC6=C78)N(C5)C.CS(=O)(=O)O
+71266	Bromerguride	CCN(CC)C(=O)N[C@@H]1CN([C@@H]2CC3=C(NC4=CC=CC(=C34)C2=C1)Br)C
+71999	Proterguride	CCCN1C[C@H](C[C@H]2[C@H]1CC3=CNC4=CC=CC2=C34)NC(=O)N(CC)CC
+73453	Ergocornine	CC(C)[C@H]1C(=O)N2CCC[C@H]2[C@]3(N1C(=O)[C@](O3)(C(C)C)NC(=O)[C@H]4CN([C@@H]5CC6=CNC7=CC=CC(=C67)C5=C4)C)O
+73484	(-)-Agroclavine	CC1=C[C@H]2[C@@H](CC3=CNC4=CC=CC2=C34)N(C1)C
+99212	Ergoline, 9,10-didehydro-8-hydroxymethyl-6-methyl-	CN1C[C@H](C=C2[C@@H]1CC3=CNC4=CC=CC2=C34)CO
+104843	Ergovaline	CC(C)[C@H]1C(=O)N2CCC[C@H]2[C@]3(N1C(=O)[C@](O3)(C)NC(=O)[C@H]4CN([C@@H]5CC6=CNC7=CC=CC(=C67)C5=C4)C)O
+105137	Ergosine	CC(C)C[C@H]1C(=O)N2CCC[C@H]2[C@]3(N1C(=O)[C@](O3)(C)NC(=O)[C@H]4CN([C@@H]5CC6=CNC7=CC=CC(=C67)C5=C4)C)O
+107715	Dihydroergocristine	CC(C)[C@@]1(C(=O)N2[C@H](C(=O)N3CCC[C@H]3[C@@]2(O1)O)CC4=CC=CC=C4)NC(=O)[C@@H]5C[C@H]6[C@@H](CC7=CNC8=CC=CC6=C78)N(C5)C
+114948	Dihydroergocryptine	CC(C)C[C@H]1C(=O)N2CCC[C@H]2[C@]3(N1C(=O)[C@](O3)(C(C)C)NC(=O)[C@@H]4C[C@H]5[C@@H](CC6=CNC7=CC=CC5=C67)N(C4)C)O
+12300191	(6aS,9S)-5-bromo-N,N-diethyl-7-methyl-6,6a,8,9-tetrahydro-4H-indolo[4,3-fg]quinoline-9-carboxamide	CCN(CC)C(=O)[C@@H]1CN([C@H]2CC3=C(NC4=CC=CC(=C34)C2=C1)Br)C
+73945300	(6aS,9S)-N-[(1R,2R,4S,7R)-7-benzyl-2-hydroxy-4-methyl-5,8-dioxo-3-oxa-6,9-diazatricyclo[7.3.0.02,6]dodecan-4-yl]-7-methyl-6,6a,8,9-tetrahydro-4H-indolo[4,3-fg]quinoline-9-carboxamide	C[C@]1(C(=O)N2[C@@H](C(=O)N3CCC[C@@H]3[C@]2(O1)O)CC4=CC=CC=C4)NC(=O)[C@@H]5CN([C@H]6CC7=CNC8=CC=CC(=C78)C6=C5)C
+124604785	ent-Methysergide	CC[C@H](CO)NC(=O)[C@@H]1CN([C@H]2CC3=CN(C4=CC=CC(=C34)C2=C1)C)C

@@ -1,0 +1,35 @@
+== station: 16 electrons, Pd(II): none
+== station: two more phosphines: 20 electrons: issue
+   cycle: station 1 has 20 electrons round Pd (its group's electrons, 2 per neutral donor, 1 per X ligand, n per eta-n ligand, less the charge): more than 18, so a ligand must leave first or one is drawn too many
+== station: written Pd(0) with Ph and Br: issue
+   cycle: station 1 is written Pd(0), but its ligands make it Pd(II) (one per X ligand such as Ar, halide or H, none per neutral donor, plus the charge): a ligand or the oxidation state is wrong
+== station: Pd(II) with one X ligand: none
+== station with L_n in the metal's label: not counted: none
+== cycle giving PhPh: none
+== cycle giving PhCl: note
+   cycle: Cl comes out of the cycle (in PhCl) but no reagent going in brings it: a reagent is missing or a product is wrong
+== cycle with generic groups: not read: none
+== benzene to bromobenzene with Br_2, FeBr_3: none
+== benzene to bromobenzene with Cl_2, AlCl_3: note
+   scheme: Br is in the product (C6H5Br) but neither the starting material nor the reagents on its arrow bring it: write the reagent on the arrow, or check the product
+== benzene to bromobenzene with NBS, CCl_4, hν: none
+== benzene to bromobenzene with Grubbs II: none
+== benzene to bromobenzene with None: none
+== E2 in a Newman projection, back ['Br', 'Me', 'H']: none
+== E2 in a Newman projection, back ['Me', 'Br', 'H']: issue
+   mol0: E2 at Atom(C)-Atom(C): the H and the leaving group Atom(Br) are 60 deg apart in the Newman projection, but an E2 needs them anti-periplanar (180 deg): turn the back carbon
+== E2 on a ring, H wedged, Br hash: none
+== E2 on a ring, H wedged, Br wedge: issue
+   mol0: E2 at Atom(C:0)-Atom(C:1): the H and the leaving group Atom(Br) are drawn syn (cis on the ring, so they can never be anti-periplanar: this H cannot be lost by E2; take the H trans to the leaving group)
+== E2 on a chair, Br axial: none
+== E2 on a chair, Br equatorial: issue
+   mol0: E2 at Atom(C)-Atom(C) on a chair: the leaving group Atom(Br) is equatorial, but an E2 on a cyclohexane needs the H and the leaving group both axial (trans-diaxial): take an axial H or flip the chair
+== E2 on a chain drawn syn: a note: note
+   mol0: E2 at Atom(C:1)-Atom(C:2): the H and the leaving group Atom(Br:3) are drawn syn (both wedged or both hashed on one side), but an E2 goes through the anti-periplanar conformation: draw that one, one wedge and one hash
+== E2 on a chain giving the right alkene isomer: none
+== E2 on a chain giving the wrong alkene isomer: issue
+   mol0 -> mol1: E2 at Atom(C:1)-Atom(C:3): through the anti-periplanar conformation this stereoisomer puts Atom(C:0) and Atom(C:5) cis on the new C=C, but the product has them trans: the alkene is the wrong isomer for this starting material
+== hydroboration of cyclohexene, H wedge: none
+== hydroboration of cyclohexene, H hash: issue
+   mol0 -> mol1: Atom(BH2) and Atom(H) add across Atom(C:0)=Atom(C:1) in one step, so they go onto the same face (syn), but the product has them trans on the ring: draw them cis (both wedged or both hashed), or add them in two steps if the addition is anti
+== the wrong halogen, overridden: none

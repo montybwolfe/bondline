@@ -1,0 +1,8 @@
+cefalexin stereo = CIP: True | C=O (-1.0, 0.0) bridgehead (0.0, 1.0) ring atom 1 (0.87, 1.5) | bridgehead mark ['hash-H']
+ceftriaxone stereo = CIP: True | C=O (-1.0, 0.0) bridgehead (0.0, 1.0) ring atom 1 (0.87, 1.5) | bridgehead mark ['hash-H']
+meropenem stereo = CIP: True | C=O (-1.0, 0.0) bridgehead (0.0, 1.0) ring atom 1 (0.95, 1.31) | bridgehead mark ['hash-H']
+ertapenem stereo = CIP: True | C=O (-1.0, 0.0) bridgehead (0.0, 1.0) ring atom 1 (0.95, 1.31) | bridgehead mark ['hash-H']
+(304.2, 146.7)
+check: OK
+(307.6, 146.6)
+check: OK

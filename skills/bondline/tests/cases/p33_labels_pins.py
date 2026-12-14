@@ -13,6 +13,9 @@ pins = {1: (0, 0), 9: (0.5, -0.5), 8: (1.5, -0.5), 4: (2.0, 0), 3: (1.32, 0.22),
 for wd in (None, "exo"):
     p = from_smiles(smi, xy=pins, wedges=wd)
     print(f"wedges={wd!r}:", sorted((int(b.a.name), int(b.b.name), b.style) for b in p.bonds if b.style != "plain"))
+po = {**pins, 10: (0.2, -1.45)}                         # (the OH pinned too: a pinned substituent loses its wedge
+print("OH pinned too:", {wd: sorted((int(b.a.name), int(b.b.name), b.style) for b in from_smiles(smi, xy=po, wedges=wd).bonds
+                                    if b.style != "plain") for wd in (None, "exo")})   # unless wedges="exo")
 b = p.find(p[9], p[8]); b.style = "wedge"                # a front edge drawn as a wedge: depth, not a stereocentre
 S = Scene(Style()); S.row([p]); print(S.save("camphor_pins.png", dpi=300)); S.check()
 q = from_smiles("C[C@@]12CCCC[C@H]1CCCC2", xy={1: (0, 0.5), 2: (-0.866, 1.0), 3: (-1.732, 0.5), 4: (-1.732, -0.5),

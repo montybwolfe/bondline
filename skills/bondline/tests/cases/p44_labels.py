@@ -109,7 +109,7 @@ def rd(lab, bonded):
     m = Mol(); x = m.atom(lab, (0, 0))
     if bonded: m.bond(x, m.atom("C", (0.866, 0.5)))
     return Chem.MolToSmiles(to_rdkit(m)[0])
-print("  a C mid-chain with bonds to give is not read (to_rdkit *):", ", ".join(f"{l} {rd(l, False)}" for l in ("MeCN", "PhCHO", "Me2CO", "PhCH2CN")))
+print("  a C mid-chain with bonds to give: lone, read as the molecule (sweep 2):", ", ".join(f"{l} {rd(l, False)}" for l in ("MeCN", "PhCHO", "Me2CO", "PhCH2CN")))
 print("  nor an N mid-chain, or a bare C after N, S or an OH (isocyanide, isocyanate):",
       ", ".join(f"{l} {rd(l, False)}" for l in ("tBuNC", "MeNC", "TsCH2NC", "PhNCO", "TMSNCO", "MeSC", "HOC")), "; bonded MeNCO", rd("MeNCO", True),
       "HOC", rd("HOC", True), "| HO2C still reads:", rd("HO2C", True))

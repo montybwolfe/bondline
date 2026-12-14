@@ -29,7 +29,7 @@ bondline: a 3D molfile, laid out afresh as from_smiles('*C1=CC=C(*)C=C1') lays i
 bondline: a 0D molfile, laid out afresh as from_smiles('*C1=CC=C(*)C=C1') lays it out
 3D/0D molfiles, labels: {('SUP', '3D'): ['CO2Me', 'OTBS'], ('SUP', '0D'): ['CO2Me', 'OTBS'], ('alias', '3D'): ['CO2Me', 'OTBS'], ('alias', '0D'): ['CO2Me', 'OTBS']}
 bondline: a 3D molfile, laid out afresh as from_smiles('C1=CC=CC=C1.O[S@SP3](=O)(=O)C(F)(F)F') lays it out
-3D molfile, TfOH label from the benzene centre: 2.85 BU
+3D molfile, TfOH label from the benzene centre: 2.86 BU
 endo-MA: RSRS, wedges as the SMILES True, marks ['hash', 'hash', 'hash', 'hash'], check OK
 exo-MA: RSSR, wedges as the SMILES True, marks ['hash', 'hash', 'wedge', 'wedge'], check OK
 endo-NPM: RSRS, wedges as the SMILES True, marks ['hash', 'hash', 'hash', 'hash'], check OK

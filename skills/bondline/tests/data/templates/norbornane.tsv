@@ -1,0 +1,22 @@
+cid	name	smiles
+17795	4,7-Methano-1H-indene, octahydro-	C1CC2C3CCC(C3)C2C1
+636697	Petasitene	CC(C)C1=CC[C@]2([C@@]1([C@@H]3CC[C@H]2C3)C)C
+637794	Himic anhydride	C1[C@@H]2C=C[C@H]1[C@H]3[C@@H]2C(=O)OC3=O
+638352	1,4-Methylenetetrahydro-naphthalene	C1C[C@H]2C[C@@H]1C3=CC=CC=C23
+639589	Exo-dicyclopentadiene	C1C=C[C@H]2[C@@H]1[C@H]3C[C@@H]2C=C3
+2817784	Cyclopentadiene-quinone (2	C1[C@@H]2C=C[C@H]1C3C2C(=O)C4[C@H]5C[C@@H](C4C3=O)C=C5
+9964188	cis-5-Norbornene-endo-2,3-dicarboxylic anhydride	C1[C@@H]2C=C[C@H]1C3C2C(=O)OC3=O
+10898854	1-Hydroxydicyclopentadiene	C1[C@H]2C=C[C@@H]1C3C2C=CC3O
+11084199	Albene	C[C@@]12CC=C[C@@]1([C@H]3CC[C@@H]2C3)C
+11137619	1 4 4A 8A-Tetrahydro-endo-1 4-methano-	C1[C@@H]2C=C[C@H]1C3C2C(=O)C=CC3=O
+11159354	exo-Tetrahydrodicyclopentadiene	C1C[C@H]2[C@@H]3CC[C@@H](C3)[C@H]2C1
+15618650	Bis[cyclopentadiene]	C1C=C[C@@H]2[C@H]1C3CC2C=C3
+15618652	endo-Dicyclopentadiene	C1C=CC2C1[C@H]3C[C@@H]2C=C3
+15618653	Dicyclopentadiene. exo-	C1C=C[C@@H]2[C@H]1[C@@H]3C[C@H]2C=C3
+21675994	(1R,2R,6R,7S)-2,6-dimethyltricyclo[5.2.1.02,6]dec-3-ene	C[C@]12CC=C[C@]1([C@@H]3CC[C@H]2C3)C
+22297331	(1S,2R,6S,7R)-2,6-dimethyl-3-propan-2-yltricyclo[5.2.1.02,6]dec-3-ene	CC(C)C1=CC[C@@]2([C@]1([C@H]3CC[C@@H]2C3)C)C
+24939712	(1S,7R)-tricyclo[5.2.1.02,6]deca-4,8-dien-3-ol	C1[C@@H]2C=C[C@H]1C3C2C=CC3O
+60160965	8,9-Dihydrodicyclopentadiene, exo-	C1C[C@@H]2C[C@H]1[C@@H]3[C@H]2C=CC3
+92169693	Tolciclate	CC1=CC(=CC=C1)N(C)C(=S)OC2=CC3=C(C=C2)[C@H]4CC[C@@H]3C4
+102120786	Vitamin K1 Impurity 217	CC12[C@H]3C[C@@H](C1C(=O)C4=CC=CC=C4C2=O)C=C3
+121427236	Yimitasvir	CC(C)[C@@H](C(=O)N1CCC[C@H]1C2=NC3=C(N2)C=C(C=C3)C4=C5[C@H]6CC[C@H](C6)C5=C(C=C4)C7=CC=C(C=C7)C8=CN=C(N8)[C@@H]9CCCN9C(=O)[C@H](C(C)C)NC(=O)OC)NC(=O)OC

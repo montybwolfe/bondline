@@ -1,0 +1,11 @@
+== a labelled donor's dative bond takes none of its valence: the donor exports as its atoms (to_rdkit, CDXML)
+   PPh3->Pd [Pd]<-[P](c1ccccc1)(c1ccccc1)c1ccccc1 cdxml fragment | NEt3->Pd CC[N](->[Pd])(CC)CC cdxml fragment | P(OMe)3->Rh CO[P](->[Rh])(OC)OC cdxml fragment | pyridine->Cu [Cu]<-[n]1ccccc1
+== an NHC's pair given to a dative bond comes back when unbond() breaks it (ligand loss): formula and export kept
+   bound: pairs 0 C5H8N2Pd CN1C=CN(C)[C]1->[Pd] | freed: pairs 1 C5H8N2Pd CN1[C]N(C)C=C1.[Pd] | validate OK
+   nitrene->Rh pairs 1, freed 2 C[N].[Rh]
+== an oxo atom's other O's sit on it while it has room: phosphate and phosphonate labels read; the anion rule's
+   guards keep an unreadable one unread (sulfinate SO2-, CO2 2-), not a charged centre or a peroxide
+   OPO3-2 COP(=O)([O-])[O-] | PO3-2 CP(=O)([O-])[O-] | OPO3H-1 COP(=O)([O-])O | PO3H2+0 CP(=O)(O)O | OP(O)(OH)2+0 COP(=O)(O)O | CO3-1 CC(=O)O[O-] | SO2-1 CS(=O)[O-] | CO2-2 [*-2]C
+== a pair into its own bond stays out of a bond angle under 180 deg (Ar-N=N-OH2+, N's pair into N=N), turned 0-180
+   pair inside the Ar-N=N angle: [False, False, False, False]
+== label_formula(): a D before an alkyl prefix is deuterium: {'NDiPr': 'C3H7DN', 'ODtBu': 'C4H9DO'}

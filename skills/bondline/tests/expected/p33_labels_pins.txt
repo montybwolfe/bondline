@@ -6,6 +6,7 @@ check:
   bonds at Atom(C) only 18 deg apart
 wedges=None: [(9, 10, 'wedge')]
 wedges='exo': [(9, 10, 'wedge')]
+OH pinned too: {None: [], 'exo': [(9, 10, 'wedge')]}
 (49.2, 61.2)
 check: OK
 flat ring fusion keeps its wedge: [(1, 0, 'hash')]

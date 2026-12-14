@@ -1,0 +1,4 @@
+== hydride_mid: shift 178 deg, tail 0.5, head 0.22 BU from Z, 1.06 from the group, loop False
+== hydride: shift 178 deg, tail 0.5, head 0.22 BU from Z, 1.06 from the group, loop False
+== methyl: shift 178 deg, tail 0.5, head 0.22 BU from Z, 1.06 from the group, loop False
+== ring: shift 188 deg, tail 0.5, head 0.22 BU from Z, 1.09 from the group, loop False

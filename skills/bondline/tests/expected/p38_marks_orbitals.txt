@@ -1,4 +1,4 @@
-== two or more lone pairs on one atom stand apart as pairs (120 deg for two, 90 for more), on the open side
+== two or more lone pairs on one atom stand apart as pairs (120 deg for two, 90 for more), on the open side; a pair an arrow leaves turns toward its target (water's 105 apart)
 (225.3, 66.4)
 check: OK
 notes (deliberate near reacting centres? confirm):

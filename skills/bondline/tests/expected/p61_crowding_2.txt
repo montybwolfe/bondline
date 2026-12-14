@@ -11,7 +11,7 @@ ATP O(17) to OH(22): 1.11 BU; check: OK
    it, so another layout is tried and taken when it is as even (a propyl silicate's methyl lay 0.12 BU from a
    catechol ring atom), and check() names it (humulene's methyls stand 0.50 BU apart inside its ring in every
    layout RDKit gives); di-tert-butyl ketone's methyls, 0.73 BU apart, and two ring corners are left alone
-silicate: closest bare end to another atom 1.21 BU
+silicate: closest bare end to another atom 1.02 BU
 humulene: 0.5 BU; Atom(C:0) and Atom(C:11) are not bonded but drawn 0.50 BU apart, where they read as touching: turn one of their groups away
 di-tert-butyl ketone: 0.73 BU; no contact named
 == check() measures a text running into a bond by its ink, 0.6 pt clear of the line, as texts overlapping are

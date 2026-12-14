@@ -1,0 +1,57 @@
+== protonation: 0 issue(s), 0 note(s)
+== protonation, arrow from H+: 1 issue(s), 0 note(s)
+   mol0: the arrow starts at H⁺, which has no electrons to give: curly arrows run from electrons, so draw it the other way, from the lone pair or pi bond that takes the proton to the H⁺
+   finding: issue ['Atom(H:h)'] [0]
+== SN2: 0 issue(s), 0 note(s)
+== SN2, no leaving-group arrow: 1 issue(s), 0 note(s)
+   mol0: after the arrows Atom(C:c) would have 10 electrons round it (5 bonds), more than an octet: an arrow into it needs another that takes a pair away in the same step (the bond to a leaving group, or a pi bond onto its other atom)
+   finding: issue ['Atom(C:c)'] [0]
+== SN2 attack alone (the C-Br arrow implied): 0 issue(s), 0 note(s)
+== SN2, bromide drawn neutral: 2 issue(s), 0 note(s)
+   valence: Atom(Br:br) uses 0, expected 1 (charge +0)
+   mol0 -> mol1+mol2: charge on Atom(Br:br): arrows give -1, next step shows +0
+   finding: issue ['Atom(Br:br)', 'Atom(Br:br)'] []
+== SN2 under ->> (several steps): not compared: 1 issue(s), 0 note(s)
+   valence: Atom(Br:br) uses 0, expected 1 (charge +0)
+== attack on ethane: 1 issue(s), 0 note(s)
+   mol0: an arrow ends at Atom(C:0), which has a full octet and no pi bond or leaving group to give up, so it cannot take the electrons: end the arrow at an atom or bond that can accept them
+   finding: issue ['Atom(C:0)'] [0]
+== arrow from a carbocation: 2 issue(s), 0 note(s)
+   curly #0 (Atom(C) -> Atom(O)): passes only 0.4 pt from bond Atom(C)-Atom(C) (keep at least 1 pt of clear space)
+   mol0: an arrow starts at Atom(C), which has no lone pair, negative charge or radical to give (a positive charge): an electron-poor atom accepts electrons; start the arrow at the lone pair or bond that gives them
+   finding: issue ['Atom(C)'] [0]
+== homolysis: 0 issue(s), 0 note(s)
+== homolysis, one fishhook: 1 issue(s), 0 note(s)
+   mol0: an odd number of electrons (1) moves out of Atom(Br:0)-Atom(Br:1): fishhooks come in pairs (a bond made or broken by single electrons needs one from each side)
+   finding: issue ['Atom(Br:0)', 'Atom(Br:1)'] [0]
+== OH to O with −H⁺ written: 0 issue(s), 0 note(s)
+== OH to O, nothing written: 0 issue(s), 1 note(s)
+   mol0 -> mol1: Atom(OH:o) loses a proton that no arrow moves and no reaction arrow names: draw the proton transfer, write H⁺ on the arrow, or mark the step S.partial()
+   finding: note ['Atom(OH:o)'] []
+== OH to O, step marked partial: 0 issue(s), 0 note(s)
+== a methyl vanishes: 1 issue(s), 1 note(s)
+   valence: Atom(O:3) uses 1, expected 2 (charge +0)
+   mol0 -> mol1: CH3 on Atom(O:3) is gone from the next step, but no arrow breaks its bond to Atom(O:3) and no reaction arrow names it: add the arrow, write it on the reaction arrow, or mark the step S.partial()
+   finding: note ['Atom(C:4)', 'Atom(O:3)'] []
+== a methyl vanishes, written on the arrow: 1 issue(s), 0 note(s)
+   valence: Atom(O:3) uses 1, expected 2 (charge +0)
+== a methyl vanishes, next step marked partial: 1 issue(s), 0 note(s)
+   valence: Atom(O:3) uses 1, expected 2 (charge +0)
+== read right to left: 0 issue(s), 0 note(s)
+== a dashed arrow (a path not taken) is not checked: 0 issue(s), 0 note(s)
+== a deprotonation shown alone (the C-H bond's arrow implied): 0 issue(s), 0 note(s)
+== SN2 with no leaving-group arrow, the step overridden: 0 issue(s), 0 note(s)
+== the same, the whole figure overridden: 0 issue(s), 0 note(s)
+check: OK
+chemistry: 1 finding silenced by override()
+== Suzuki cycle: 0 issue(s), 0 note(s)
+== Suzuki cycle, steps named the wrong way round: 2 issue(s), 0 note(s)
+   cycle: the step 'reductive elimination' goes from Pd(0) to Pd(II), but a reductive elimination lowers the metal's oxidation state by two: the step's name or a station's oxidation state is wrong
+   cycle: the step 'oxidative addition' goes from Pd(II) to Pd(0), but an oxidative addition raises the metal's oxidation state (by two; by one for a radical one): the step's name or a station's oxidation state is wrong
+   finding: issue [] []
+   finding: issue [] []
+== a station whose state cannot be read (Ni^IX) is skipped: 0 issue(s), 0 note(s)
+== SN2 with inversion: 0 issue(s), 0 note(s)
+== SN2 drawn with retention: 1 issue(s), 0 note(s)
+   mol0 -> mol1+mol2: SN2 at Atom(C:c): the nucleophile comes in opposite the leaving group, so the centre inverts, but the next step shows it retained (swap the wedge and hash, or draw the new group where the leaving group's opposite side was)
+   finding: issue ['Atom(C:c)', 'Atom(C:c)'] [0]

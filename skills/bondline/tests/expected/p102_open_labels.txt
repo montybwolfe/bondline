@@ -1,0 +1,62 @@
+== bonded labels (Me-label): to_rdkit; agreement rdkit/molfile/cdxml/formula()
+  (CH2)3OH     CCCCO                              C4H10O     yyyy
+  (CH2)2CO2Me  CCCC(=O)OC                         C5H10O2    yyyy
+  CH2(CH2)2OH  CCCCO                              C4H10O     yyyy
+  (CH2)4CH3    CCCCCC                             C6H14      yyyy
+  C6F5         Cc1c(F)c(F)c(F)c(F)c1F             C7H3F5     yyyy
+  OC6F5        COc1c(F)c(F)c(F)c(F)c1F            C7H3F5O    yyyy
+  ONO2         CO[N+](=O)[O-]                     CH3NO3     yyyy
+  CH2NO2       CC[N+](=O)[O-]                     C2H5NO2    yyyy
+  CO2-t-Bu     CC(=O)OC(C)(C)C                    C6H12O2    yyyy
+  (CF2)2CF3    CC(F)(F)C(F)(F)C(F)(F)F            C4H3F7     yyyy
+== lone labels
+  CO2-         O=[C][O-]                          CO2-       yyyy
+  SO3-         O=[S](=O)[O-]                      O3S-       yyyy
+  NO           [N]=O                              NO         yyyy
+  CF3          F[C](F)F                           CF3        yyyy
+  CO           [C-]#[O+]                          CO         yyyy
+  NO+          N#[O+]                             NO+        yyyy
+  MnO4-        [O]=[Mn](=[O])(=[O])[O-]           MnO4-      yyyy
+  CrO4^{2-}    [O]=[Cr](=[O])([O-])[O-]           CrO4-2     yyyy
+  OsO4         [O]=[Os](=[O])(=[O])=[O]           O4Os       yyyy
+  TiCl4        [Cl][Ti]([Cl])([Cl])[Cl]           Cl4Ti      yyyy
+  LiAlH4       [AlH4-].[Li+]                      H4AlLi     yyyy
+  NaBH4        [BH4-].[Na+]                       H4BNa      yyyy
+  Na2CO3       O=C([O-])[O-].[Na+].[Na+]          CNa2O3     yyyy
+  HCO2-        O=C[O-]                            CHO2-      yyyy
+  SO3          O=S(=O)=O                          O3S        yyyy
+== label_formula: a count after OMe, SMe, NHMe is its group's
+  SMe2 C2H6S, OMe2 C2H6O, NHMe2 C2H7N, OEt2 C4H10O, iPr2NEt C8H19N, SMe CH3S
+== dative acceptors: the borate (to_rdkit, to_molfile); the CDXML keeps the dative bond, B and its F's inside
+  BF3  C[N+](C)(C)[B-](F)(F)F     rdkit y molfile y formula C3H9BF3N +0 cdxml dative True nickname []
+  BF3  CC[O+](CC)[B-](F)(F)F      rdkit y molfile y formula C4H10BF3O +0 cdxml dative True nickname []
+  BH3  [BH3-][S+](C)C             rdkit y molfile y formula C2H9BS +0 cdxml dative True nickname []
+== the chain labels as drawn, both sides
+(743.1, 34.0)
+check: OK
+  stored ['(CH2)3OH', '(CH2)2CO2Me', 'OC6F5', 'ONO2']
+== text: S_RN1, Ad_E2, an italic o/m/p inside a formula, a counter-anion's charge before it
+  'SRN1' -> S_{RN}1
+  'AdE2' -> Ad_{E}2
+  'Ad' -> Ad
+  'C6H4-p-OMe' -> C_{6}H_{4}-<i>p</i>-OMe
+  'p-TsOH' -> <i>p</i>-TsOH
+  'Na+ −OEt' -> Na^{+} ^{−}OEt
+  'Bu4N+ -F' -> Bu_{4}N^{+} ^{−}F
+  'H+ −H2O' -> H^{+} −H_{2}O
+  '-H2O' -> −H_{2}O
+(85.1, 58.5)
+check: OK
+== check(): a wedge left on a planar carbocation (SN1 in steps) is noted; an orbital picture's is not
+check: OK
+notes (deliberate near reacting centres? confirm):
+  wedge at Atom(C:1): a three-coordinate cation is planar and keeps no configuration (attack on either face racemises, as in SN1): draw its bonds plain
+check: OK
+== a Newman projection exports its back carbon (butane, not ethane + methane)
+  to_rdkit CCCC C4H10 to_molfile CCCC formula() C4H10
+  eclipsed CC(C)C(C)Br
+== argument guards
+  TypeError: alkoxide: R is a group label ('Et', 'Me', 'tBu', 'R'), not 5
+  ValueError: halide('Xx'): F, Cl, Br, I or a generic symbol (X, Hal, A)
+  TypeError: attach: angle is in degrees (0 right, 90 up) or None for the standard direction, not 'up'
+  halide('A'), halide('Cl'): [Atom(A)] [Atom(Cl)]

@@ -1,10 +1,53 @@
-"""bondline engine: Scene methods, part 3 of 3."""
-# Part of the bondline engine (see __init__.py): the package's modules share one namespace, so names
-# defined in any of them are visible here at call time, as in a single module.
+"""bondline engine: Scene methods, part 3 of 3: pointers, orbitals, dipoles, wiggles, brackets and branched and
+cycle arrows as primitives, drawing and saving (_draw, save, save_pdf, zoom), the checks (check, balance,
+validate, continuity, review), and side_by_side and layout_hits."""
+# Part of the bondline engine (see __init__.py): every module sees the names of _core ... _chem, Scene and its
+# mixins at call time (_share()), as in a single module; other top-level names of a Scene-mixin module are its own.
 from ._core import *  # noqa: F401,F403
 from types import SimpleNamespace
+import json
 import matplotlib.path as _mpath
+from matplotlib.colors import to_rgba
 
+
+def _step(fn, s):
+    """A step given as a Mol, a list of Mols or row items (what row() returned: its structures): its Mols, as a list."""
+    out = []
+    for x in (s if isinstance(s, (list, tuple)) else [s]):
+        if isinstance(x, Group): out += list(x.mols)
+        elif isinstance(x, Mol): out.append(x)
+        else: raise TypeError(f"{fn}(): a step is a Mol or a list of them (or what row() returned, without its '+' and "
+                              f"arrows), not {type(x).__name__}" + (f" {x!r}" if isinstance(x, (str, int, float)) else ""))
+    return out
+
+
+def _label_subs(units, bo=1, onium=False):
+    """Substituents written into a label after its anchor (H3, Me2, Et, Boc, tBu, F3, R2 ...), or None if the
+    label holds anything else (O2 of CO2Me, a bracket), when its valence cannot be read from the label. A numbered
+    group (R¹ of NR¹R²) is one substituent, a counted one (R₂ of NR₂) is several."""
+    n = 0
+    for k, x in enumerate(units):
+        if k == 0: continue
+        if x == "MIDA": return None                    # (a chelate on B, like pin: not one substituent)
+        mm = re.fullmatch(r"(H|(?:tert|sec|iso|t|i|n|s|c)?(?:%s)|R|R'|X|F|Cl|Br|I)(\d*)" % _ABBR_RE, x)
+        if not mm: return None
+        n += 1 if r_ident(units, k, bo, onium) else int(mm.group(2) or 1)
+    return n
+
+
+
+def _chair_hint(g1, g2):
+    """Advice for two groups on neighbouring chair() atoms whose labels meet: their axial and equatorial (or two
+    equatorial) bonds converge in projection, so one longer and the other shorter parts them; names the better way."""
+    m = g1.mol; n1, n2 = m.nbrs(g1), m.nbrs(g2)
+    if g2.mol is not m or len(n1) != 1 or len(n2) != 1: return ""
+    p1, p2 = n1[0], n2[0]
+    if not (getattr(p1, "_tmpl", None) == getattr(p2, "_tmpl", None) == "chair") or m.find(p1, p2) is None: return ""
+    u1, u2 = unit(g1.xy - p1.xy), unit(g2.xy - p2.xy)
+    gap = lambda l1, l2: norm(p1.xy + u1 * l1 - p2.xy - u2 * l2)
+    x, y = (g1, g2) if gap(1.2, 0.85) >= gap(0.85, 1.2) else (g2, g1)
+    return (f": on a chair these two bonds converge; draw the one to {x} longer (length=1.2) and the one to {y} shorter "
+            f"(length=0.85), or put the ring on other chair atoms")
 
 class _SceneFinish:
     def _site_xy(self, a):
@@ -292,13 +335,18 @@ class _SceneFinish:
         for t in texts: pts += [np.array(t["box"][:2]), np.array(t["box"][2:])]
         P = np.array(pts, float); return {"prims": prims, "texts": texts, "box": (*P.min(0), *P.max(0))}
     def _dipole_prims(self, ex):
-        """The dipole arrow's shaft, head and crossbar (S.dipole): 0.8 of the bond long, 0.45 BU off it."""
+        """The dipole arrow's shaft, head and crossbar (S.dipole): 0.8 of the bond long, 0.45 BU off it (off the outer line
+        of a triple bond, or of a double bond whose second line is on that side)."""
         st = self.st; _, a, b, col, side = ex; A, B = self.P(a), self.P(b); u = unit(B - A); n = perp(u); L = norm(B - A)
         if side in ("left", "right"): sg = 1 if side == "left" else -1
         else:                                          # the side whose midpoint stands further from the other atoms
             pts = np.array([self.P(x) for x in a.mol.atoms if x is not a and x is not b and not x.hidden] or [[1e6, 1e6]])
             sg = max((1, -1), key=lambda k: float(np.hypot(*(pts - ((A + B) / 2 + n * k * 0.45 * st.bond)).T).min()))
-        o = n * sg * 0.45 * st.bond; tail, tip = A + u * 0.1 * L + o, A + u * 0.9 * L + o; col = col or st.ink
+        bd = a.mol.find(a, b); far = 0.0                # a triple bond's outer line, or a double's second line on this
+        if bd is not None and bd.style in ("plain", "bold") and (bd.order == 3 or bd.order == 2 and   # side: 0.45 BU from it
+                                                                 self._dside(bd) * (1 if bd.a is a else -1) == sg):
+            far = st.dbl
+        o = n * sg * (0.45 * st.bond + far); tail, tip = A + u * 0.1 * L + o, A + u * 0.9 * L + o; col = col or st.ink
         hd = self._head(tip, u, 0.5); hd = (hd[0], hd[1], col)
         c = tail + u * 0.16 * L; h = 0.11 * st.bond
         return [("line", [tail, tip - u * 0.5 * st.head_len * 0.5], st.lw, col, None, "butt"), hd,
@@ -492,7 +540,7 @@ class _SceneFinish:
         line is short and they don't fit on it, the other line past its end (on ->> a reagent joins the first arrow and a
         by-product leaves the second). Junctions stay on the line they join even when ok is False."""
         st = self.st; B = st.bond; hl = st.head_len; cs = self.CAP_SEP * B; k = it.kind; out, ok = {}, True
-        yoff = {"<=>": 0.09, "<=>>": 0.09, "<<=>": 0.09, "=>": 0.11, "<=": 0.11, "->>": 0.3}.get(k, 0.0) * B
+        yoff = {"<=>": 0.115, "<=>>": 0.115, "<<=>": 0.115, "=>": 0.11, "<=": 0.11, "->>": 0.3}.get(k, 0.0) * B
         wc = it.__dict__.setdefault("_bw", {})          # (label widths, measured once while _item_geo fits the arrow)
         wd = lambda lab: wc[id(lab)] if id(lab) in wc else wc.setdefault(id(lab), (lambda b: b[2] - b[0])(
             self._reagent_ext(lab)[1] if isinstance(lab, Mol) else self._rich_geo(lab, 0, 0, st.tsize)["box"]))
@@ -748,7 +796,37 @@ class _SceneFinish:
         if grid is not None:
             gx, gy, sx, sy = grid; snap = lambda x, y: (gx + round((x - gx) * sx) / sx, gy + round((y - gy) * sy) / sy)
             texts = [dict(t, runs=[(s_, *snap(x, y), sz, it, bd) for s_, x, y, sz, it, bd in t["runs"]]) for t in texts]
+        ink = {id(pr): k for k, m in enumerate(self.mols)
+               for pr in [q for b in m.bonds for q in getattr(b, "_prims", None) or []] + getattr(m, "_jprims", [])}
+        def outline(pr):                                   # a bond's butt-ended stroke (each dash) or join fill as
+            if id(pr) not in ink: return None              # closed outlines, anticlockwise
+            if pr[0] == "line" and len(pr[1]) == 2 and pr[5:6] == ("butt",) and (not pr[4] or len(pr[4]) == 2):
+                P = np.asarray(pr[1], float); L = norm(P[1] - P[0])
+                if not L: return None
+                u = (P[1] - P[0]) / L; n = perp(u) * pr[2] / 2; on, off = pr[4] or (L, 0.0)
+                if on <= 0 or on + off <= 0: return None
+                Qs = [np.array([P[0] + u * a - n, P[0] + u * min(a + on, L) - n, P[0] + u * min(a + on, L) + n, P[0] + u * a + n])
+                      for a in np.arange(0.0, L - 1e-9, on + off)]
+            elif pr[0] == "poly" and not (len(pr) > 3 and isinstance(pr[3], dict)) and len(pr[1]) > 2: Qs = [np.asarray(pr[1], float)]
+            else: return None
+            return [Q if np.sum(Q[:, 0] * np.roll(Q[:, 1], -1) - np.roll(Q[:, 0], -1) * Q[:, 1]) >= 0 else Q[::-1] for Q in Qs]
+        runs = {}                                          # a molecule's strokes and join fills, one colour: filled as
+        for pr in prims:                                   # one outline (nonzero), so where they meet nothing is drawn
+            Qs = outline(pr)                               # twice (darker) or split (a paler seam: a speck in the ink)
+            if Qs: runs.setdefault((ink[id(pr)], to_rgba(pr[3] if pr[0] == "line" else pr[2])), []).append((pr, Qs))
+        runs = {id(next((q for q, _ in r[::-1] if q[0] == "line"), r[-1][0])): r for r in runs.values() if len(r) > 1}
+        skip = {id(pr) for r in runs.values() for pr, _ in r} - set(runs)   # (drawn where its last line stands, as its
+                                                                            # lines were in turn: later bonds on top)
         for pr in prims:
+            if id(pr) in skip: continue
+            if id(pr) in runs:
+                r = runs[id(pr)]; pr = r[0][0]
+                Qs = [Q for _, q in r for Q in q]
+                ax.add_patch(PathPatch(_MPath(np.vstack([np.vstack([Q, Q[:1]]) for Q in Qs]),
+                                              np.hstack([[_MPath.MOVETO] + [_MPath.LINETO] * (len(Q) - 1) + [_MPath.CLOSEPOLY] for Q in Qs])),
+                                       fc=pr[3] if pr[0] == "line" else pr[2], ec="none", lw=0, snap=False,
+                                       zorder=2 if any(q[0] == "line" for q, _ in r) else 1))
+                continue
             if pr[0] == "line":
                 P = np.array(pr[1]); kw = {"dashes": pr[4]} if pr[4] else {}
                 cap = pr[5] if len(pr) > 5 else "round"
@@ -841,12 +919,23 @@ class _SceneFinish:
         return n
     DPI = 1200                    # default PNG resolution at the figure's true size: the line-art standard of ACS
     MAX_PX = 12000                # journals (the strictest major publisher); a huge figure is capped at this long edge
-    def save(self, path, dpi=None, pad=4.0, debug=False, px=None):
+    SAVE_EXT = (".png", ".svg", ".pdf", ".cdxml", ".jpg", ".jpeg", ".tif", ".tiff", ".webp", ".eps", ".ps")   # (raster ones beside PNG: rarely)
+    def save(self, path, dpi=None, pad=4.0, debug=False, px=None, layout=None):
         """Render at the fixed scale (1 data unit = 1 pt). Returns (width_pt, height_pt), plain floats to 0.1 pt. Never
         rescale afterwards.
         A PNG comes out at DPI (1200) pixels per inch of its true size, rounded up to whole pixels, sharp in print as
         well as on screen, with the long edge capped at MAX_PX; dpi= sets another resolution, px= an exact long edge in
-        pixels. SVG and PDF are vector and ignore both."""
+        pixels. SVG and PDF are vector and ignore both.
+        layout= a path: also write a layout map there (JSON), each drawn element's box as fractions of the saved image
+        from its left and top edges (see layout_hits()). A .cdxml path writes a ChemDraw document (save_cdxml)."""
+        ext = os.path.splitext(str(path))[1].lower()       # (before any work: a name matplotlib cannot write, or none,
+        if ext not in self.SAVE_EXT:                       # would fail deep in it or be saved under another name)
+            raise ValueError(f"save({str(path)!r}): name the file .png (the figure to deliver), .svg, .pdf or .cdxml (ChemDraw)")
+        if layout is not None and not isinstance(layout, (str, os.PathLike)): raise TypeError(f"save(): layout= is a file path ('fig.layout.json'), not {layout!r}")
+        if str(path).lower().endswith(".cdxml"):
+            txt, w, h = self._cdxml(pad)
+            with open(path, "w", encoding="utf-8", newline="\n") as fh: fh.write(txt)
+            return round(float(w), 1), round(float(h), 1)
         (x0, y0, x1, y1), prims, texts = self.bbox()
         x0 -= pad; y0 -= pad; x1 += pad; y1 += pad; w, h = x1 - x0, y1 - y0
         if px is not None: dpi = px * 72.0 / max(w, h) * (1 + 1e-9)        # a hair over, so the edge is exactly px
@@ -866,7 +955,80 @@ class _SceneFinish:
             kw = {".svg": {"metadata": {"Date": None}}, ".pdf": {"metadata": {"CreationDate": None}}}.get(ext, {})
             fig.savefig(path, dpi=dpi, **kw)
         self._last = (path, dpi, x0, y1)
+        if layout is not None:
+            with open(layout, "w") as f: json.dump(self._layout(path, x0, y1, W, H, dpi, ext), f, indent=1, sort_keys=True)
         return round(float(w), 1), round(float(h), 1)      # (not numpy's: the same text on every stack)
+    def _layout(self, path, x0, y1, W, H, dpi, ext):
+        """The layout map of the last build: atoms (by the debug overlay's ids, mol.name-or-index), their marks, bonds,
+        curly arrows (by their index in the order drawn), reaction arrows, free text and captions, each with its box
+        as [left, right] and [top, bottom] fractions of the image."""
+        prims, texts = self._build(); out = []; aid = {}
+        for mi, m in enumerate(self.mols):
+            for i, a in enumerate(m.atoms): aid[id(a)] = f"{mi}.{a.name if a.name is not None else i}"
+        def pbox(ps):
+            P = []
+            for pr in ps:
+                if pr[0] in ("line", "poly", "orb"):
+                    Q = np.asarray(pr[1], float); w = pr[2] / 2 if pr[0] == "line" else self.st.lw / 2 if pr[0] == "orb" else 0.0
+                    P += [Q.min(0) - w, Q.max(0) + w]                # (a lobe's outline and a circle's are stroked: half a line out)
+                else:
+                    w = pr[2] + ((pr[5] if len(pr) > 5 else 0.8 * self.st.lw) / 2 if pr[0] == "circle" else 0.0)
+                    P += [np.asarray(pr[1], float) - w, np.asarray(pr[1], float) + w]
+            return P
+        def tbox(runs):
+            P = []
+            for s_, x, y, sz, it, bd in runs:
+                if s_.strip(): e = self.F.path(s_, x, y, sz, it, bd).get_extents(); P += [np.array([e.x0, e.y0]), np.array([e.x1, e.y1])]
+            return P
+        def put(kind, P, **kw):
+            if not P: return
+            P = np.array(P); lo, hi = P.min(0), P.max(0)
+            f = lambda v: round(float(min(1.0, max(0.0, v))), 4)
+            kw.update(kind=kind, left=[f((lo[0] - x0) / W), f((hi[0] - x0) / W)], top=[f((y1 - hi[1]) / H), f((y1 - lo[1]) / H)])
+            out.append(kw)
+        def desc(x):
+            if isinstance(x, LP): return f"lone pair on {aid.get(id(x.atom), '?')}"
+            if isinstance(x, Mid): return f"between {aid.get(id(x.a), '?')} and {aid.get(id(x.b), '?')}"
+            if isinstance(x, (tuple, list)): return "bond " + "-".join(aid.get(id(y), "?") for y in x)
+            return aid.get(id(x), "?")
+        for mi, m in enumerate(self.mols):
+            for i, a in enumerate(m.atoms):
+                if a.hidden: continue
+                kw = dict(id=aid[id(a)], label=a.label, drawn=bool(a.drawn), mapno=getattr(a, "mapno", None))
+                put("atom", [q for g in (a._g or []) for q in tbox(g["runs"])] or
+                    ([self.P(a) - 0.1 * self.st.bond, self.P(a) + 0.1 * self.st.bond] if a.mol.nbrs(a) else []), **kw)
+                if a._chg: put("charge", [np.asarray(a._chg[0]) - a._chg[1] - self.st.lw, np.asarray(a._chg[0]) + a._chg[1] + self.st.lw], atom=aid[id(a)])
+                if a._rad: put("radical", [np.asarray(a._rad[0]) - a._rad[1], np.asarray(a._rad[0]) + a._rad[1]], atom=aid[id(a)])
+                for l, c, d1, d2 in a._lp:
+                    put("lone pair", [np.asarray(d) + o for d in (d1, d2) for o in (-self.st.lp_r, self.st.lp_r)], atom=aid[id(a)])
+            for b in m.bonds: put("bond", pbox(b._prims), id=f"{aid[id(b.a)]}-{aid[id(b.b)]}", order=b.order)
+        for k, c in enumerate(self.curlies):
+            Q = np.vstack([c._pts, c._head]); put("curly arrow", [Q.min(0) - self.st.alw / 2, Q.max(0) + self.st.alw / 2], index=k,
+                src=desc(c.src), dst=desc(c.dst), arrow=c.kind)
+        for k, it in enumerate(self.items):
+            if isinstance(it, Text): put("text", tbox(self._item_geo(it)["runs"]), text=it.s, item=k)
+            elif isinstance(it, RArrow):
+                g = self._item_geo(it); put("reaction arrow", pbox(g["prims"]), item=k, style=it.kind)
+                for t in g["texts"]: put("conditions", tbox(t["runs"]), item=k, text="".join(r[0] for r in t["runs"]).strip())
+        for t in texts:
+            if t.get("cap"): put("caption", tbox(t["runs"]), text=t["cap"][1] if isinstance(t["cap"][1], str) else str(t["cap"][1]))
+        for k, ex in enumerate(e for e in self.extras if e[0] == "profile"):   # an energy profile: its lines, each ΔG arrow
+            pf = ex[1]; put("energy profile", [q for P, _, _ in pf["lines"] for q in (np.min(P, 0), np.max(P, 0))], profile=k, style=pf["style"])
+            x0_, y0_, x1_, y1_ = pf["axes"]; w_ = self.st.head_w + self.st.lw   # (its axes, ticks and heads)
+            put("energy axes", [np.array([x0_ - 0.25 * self.st.bond - self.st.lw, y0_ - w_]), np.array([x1_ + self.st.lw, y1_ + self.st.lw])], profile=k)
+            for g in pf["dgeo"]: put("energy arrow", [np.array([g["x"] - self.st.head_w, g["a0"]]), np.array([g["x"] + self.st.head_w, g["a1"]])],
+                                     profile=k, points=[g["i"], g["j"]], **({"path": 2} if g.get("path") else {}))   # (path2's grey arrows)
+        for kind, kw, p0, p1, t0, t1 in self._lsrc:          # marks, notes, brackets, cycles ... as _build drew them
+            ex = {"on": [desc(x) for x in kw["on"]] if isinstance(kw.get("on"), list) else desc(kw["on"])} if kw.get("on") is not None else {}
+            if kw.get("text"): ex["text"] = str(kw["text"])
+            if "mol" in kw: ex["structure"] = next(i for i, x in enumerate(self.mols) if x is kw["mol"])
+            if kind == "catalytic cycle":                  # (its arcs and arrows; each branch label and step name apart)
+                for t in texts[t0:t1]: put("cycle label", tbox(t["runs"]), text="".join(r[0] for r in t["runs"]).strip())
+                t1 = t0
+            put(kind, pbox(prims[p0:p1]) + [q for t in texts[t0:t1] for q in tbox(t["runs"])], **ex)
+        size = None if ext in (".svg", ".pdf") else [int(round(W * dpi / 72)), int(round(H * dpi / 72))]
+        return {"image": os.path.basename(str(path)), "size_px": size, "units": "fractions of the image from its left and top edges",
+                "elements": out}
 
     # ---------- QA
     def check(self, quiet=False):
@@ -880,6 +1042,25 @@ class _SceneFinish:
             if D and _polys_dist(np.array(D, float), np.vstack([np.hstack([h, np.roll(h, -1, axis=0)]) for h in hs]),
                                  np.cumsum([0] + [len(h) for h in hs[:-1]]).astype(int)).min() < st.lp_r + 0.5:
                 issues.append(f"the electrons of the s orbital on {a} sit on its label's other letters: give the orbital another angle")
+        rxs = []                                           # a curly arrow between two structures with a reaction arrow
+        for it in self.items:                              # between them, arching over it or crossing it: electrons
+            if not isinstance(it, RArrow): continue        # drawn moving from one step into the next
+            P = [np.asarray(pr[1], float).reshape(-1, 2) for pr in self._item_geo(it)["prims"] if pr[0] in ("line", "poly")]
+            if not P: continue
+            lo, hi = np.vstack(P).min(0), np.vstack(P).max(0); md = (lo + hi) / 2
+            ax = 0 if hi[0] - lo[0] >= hi[1] - lo[1] else 1                  # (its long axis: across, or down)
+            rxs.append((ax, lo, hi, (np.array([lo[0], md[1]]), np.array([hi[0], md[1]])) if ax == 0 else
+                        (np.array([md[0], lo[1]]), np.array([md[0], hi[1]]))))
+        def over(Q, ax, lo, hi):                           # its ends either side of the whole arrow, passing within 1 BU
+            e = sorted((Q[0][ax], Q[-1][ax])); o = 1 - ax  # of its line
+            return e[0] <= lo[ax] and e[1] >= hi[ax] and Q[:, o].min() - st.bond <= (lo[o] + hi[o]) / 2 <= Q[:, o].max() + st.bond
+        for i, c in enumerate(self.curlies):
+            if len(self._owners(c)) < 2 or getattr(c, "_pts", None) is None or not rxs: continue
+            Q = np.vstack([c._pts, c._head])
+            if any(over(Q, ax, lo, hi) or any(_seg_x(Q[j], Q[j + 1], *sh) for j in range(len(Q) - 1)) for ax, lo, hi, sh in rxs):
+                issues.append(f"curly #{i} ({c.src!r} -> {c.dst!r}) runs across a reaction arrow, from one step into the next: "
+                              "a curly arrow moves electrons within one step, so draw it on that step's species (bring the "
+                              "partner in with attack() or dock(), or set it beside with '+')")
         react = set()
         for c in self.curlies:
             for x in (c.src, c.dst):
@@ -887,6 +1068,9 @@ class _SceneFinish:
                           else list(x) if isinstance(x, (tuple, list)) else []):
                     if isinstance(a, Atom): react.add(a.uid); react.update(n.uid for n in a.mol.nbrs(a))
         near_react = lambda a: a.uid in react or any(n.uid in react for n in a.mol.nbrs(a))
+        forming = [{c.dst.a.uid, c.dst.b.uid} for c in self.curlies if isinstance(c.dst, Mid) and c.dst.a.mol is c.dst.b.mol
+                   and c.dst.a.mol.find(c.dst.a, c.dst.b) is None]   # bonds a concerted step's arrows make (both ends of
+                                                                     # a dipole: its cycloaddition, as textbooks draw it)
         for mi, m in enumerate(self.mols):
             for b in m.bonds:
                 L = norm(b.b.xy - b.a.xy)
@@ -900,6 +1084,8 @@ class _SceneFinish:
                     hint = ": to connect two fragments use join(), which lays the new bond out at 1 BU" if b.b.uid not in seen else ""
                     if getattr(b, "_smiles", False) and hint:       # (from_smiles's own layout: join() does not apply)
                         hint = ": RDKit's layout of a crowded centre stretched it; pin the atoms round it with xy="
+                    elif getattr(b, "_molfile", False):             # (a molfile's own drawing: neither applies)
+                        hint = ": the molfile draws it so; move the atom"
                     issues.append(f"mol{mi}: bond {b.a}-{b.b} length {L:.2f} BU{hint} (flag free=True if intended)")
                 ez = getattr(b, "_ez", None)                       # from_smiles: the SMILES's E/Z (its two atoms trans for E)
                 if ez and b.order == 2 and all(x in m.nbrs(b.a) + m.nbrs(b.b) for x in ez[:2]):
@@ -912,7 +1098,8 @@ class _SceneFinish:
         vis = []
         for m, b in allb:
             if b.style != "plain" or b.order != 1 or b.free or (b.a.drawn == b.b.drawn): continue
-            p, q = b._prims[0][1]; U, L = (b.b, b.a) if b.a.drawn else (b.a, b.b)
+            if len(b._prims) == 1 and getattr(b, "_gaps", None): continue   # (behind a front bond up to its label: a
+            p, q = b._prims[0][1]; U, L = (b.b, b.a) if b.a.drawn else (b.a, b.b)   # chair's axial H, by depth)
             vis.append((max(0.0, float((q - p) @ unit(self.P(b.b) - self.P(b.a)))) + self._centred_trim(U, b, unit(self.P(L) - self.P(U))), b))
             # (a C=O's near line: not a stub; a bond cut back past its other end, by an s orbital's sphere, shows none)
         for v, b in vis:
@@ -1036,7 +1223,11 @@ class _SceneFinish:
                 f = x.b if getattr(x.b, "_float", None) else x.a if getattr(x.a, "_float", None) else None   # ring edge
                 if f is not None and {y.a.uid, y.b.uid} == {f._float[0].uid, f._float[1].uid}: return True
             return False
-        for (m1, b1), (m2, b2) in itertools.combinations(allb, 2):
+        E = np.array([np.r_[self.P(b.a), self.P(b.b)] for m, b in allb], float).reshape(-1, 4)
+        lo, hi = np.minimum(E[:, :2], E[:, 2:]) - 1e-3, np.maximum(E[:, :2], E[:, 2:]) + 1e-3
+        near = np.triu(((lo[:, None] <= hi[None]) & (lo[None] <= hi[:, None])).all(-1), 1)
+        for i, j in zip(*np.nonzero(near)):                # (pairs whose boxes overlap, in combinations() order: two
+            (m1, b1), (m2, b2) = allb[i], allb[j]          # segments apart cannot cross)
             if {b1.a.uid, b1.b.uid} & {b2.a.uid, b2.b.uid} or own_pi(b1, b2): continue
             if _seg_x(self.P(b1.a), self.P(b1.b), self.P(b2.a), self.P(b2.b)):
                 if any(g[2] is b2 for g in getattr(b1, "_gaps", [])) or any(g[2] is b1 for g in getattr(b2, "_gaps", [])):
@@ -1060,20 +1251,24 @@ class _SceneFinish:
                       for i in range(len(pr[1]) - 1) if b.style in ("plain", "bold", "dative")] + \
                      [(b, np.asarray(pr[3]["spine"][0], float), np.asarray(pr[3]["spine"][1], float)) for m, b in allb
                       for pr in b._prims if pr[0] == "poly" and len(pr) > 3 and isinstance(pr[3], dict)]  # perspective outlines
-        for (b1, p1, q1), (b2, p2, q2) in itertools.combinations(segs_drawn, 2):
+        E = np.array([np.r_[p_, q_] for _, p_, q_ in segs_drawn], float).reshape(-1, 4)
+        lo, hi = np.minimum(E[:, :2], E[:, 2:]) - 1e-3, np.maximum(E[:, :2], E[:, 2:]) + 1e-3
+        near = np.triu(((lo[:, None] <= hi[None]) & (lo[None] <= hi[:, None])).all(-1), 1)
+        for i, j in zip(*np.nonzero(near)):                # (as above: only segments whose boxes overlap can cross)
+            (b1, p1, q1), (b2, p2, q2) = segs_drawn[i], segs_drawn[j]
             if b1 is b2 or {b1.a.uid, b1.b.uid} & {b2.a.uid, b2.b.uid} or own_pi(b1, b2): continue
             if _seg_x(p1, q1, p2, q2): issues.append(f"bond {b1.a}-{b1.b} is drawn through bond {b2.a}-{b2.b}")
         boxes = [(g["box"], a) for m in self.mols for a in m.atoms for g in (a._g or [])]
         for (b1, a1), (b2, a2) in itertools.combinations(boxes, 2):
             if a1 is not a2 and b1[0] < b2[2] + 0.5 and b2[0] < b1[2] + 0.5 and b1[1] < b2[3] + 0.5 and b2[1] < b1[3] + 0.5:
-                issues.append(f"labels overlap: {a1} / {a2}")
+                issues.append(f"labels overlap: {a1} / {a2}" + _chair_hint(a1, a2))
         def hull_gap(H1, H2):
             return min(min(_hull_dist(p, H2) for p in H1), min(_hull_dist(p, H1) for p in H2))
         glyphs = [(h, a) for m in self.mols for a in m.atoms for g in (a._g or []) for h in g["hulls"]]
         for (h1, a1), (h2, a2) in itertools.combinations(glyphs, 2):
             if a1 is a2: continue
             if norm(h1.mean(0) - h2.mean(0)) > 4 * st.size: continue
-            if hull_gap(h1, h2) < 1.5: issues.append(f"labels of {a1} and {a2} are cramped (< 1.5 pt apart)")
+            if hull_gap(h1, h2) < 1.5: issues.append(f"labels of {a1} and {a2} are cramped (< 1.5 pt apart)" + _chair_hint(a1, a2))
         lbx = {}                                           # labels of two unbonded atoms side by side on one line, less
         for m in self.mols:                                # than a word space apart, read as one word (CH3CH3, OHS)
             for a in m.atoms:
@@ -1105,6 +1300,9 @@ class _SceneFinish:
                         (m.nbrs(a) or a.lps or a.uid in react):    # (a spectator ion's formula, Ru(bpy)3^{2+}, may carry it)
                     issues.append(f"charge written into the label '{a.label}' of {a}: set {a}.charge instead (it is placed "
                                   "clear of bonds and arrows and counted by validate())")
+                if not a.hidden and a.drawn and "•" in (a.label or ""):   # (Br•, CH3•, tBuO•: a text dot, read by no export)
+                    issues.append(f"radical written into the label '{a.label}' of {a}: set {a}.radical = True instead (its dot "
+                                  "is placed clear of bonds and the exports read it)")
         for m in self.mols:                                # a one-bond group (Me, OMe, Ph, R) on a vertex with more bonds
             for a in m.atoms:                              # is a label on the wrong atom
                 k = sum({"dash": 0.5, "dot": 0, "dative": 0}.get(b.style, 1) for b in m.bonds   # skeleton bonds: a TS's
@@ -1170,6 +1368,26 @@ class _SceneFinish:
                     dmin = float(_segs_dist(np.vstack(H), E).min()) - (st.lw / 2 if kind == "line" else 0.0)
                     if dmin < lim * st.bond / 14.4:
                         issues.append(f"arrow text '{''.join(r[0] for r in t['runs'])}' comes within {dmin:.1f} pt of its arrow")
+        for it in self.items:                              # nor do a reaction arrow and its text run into a structure's
+            if not isinstance(it, RArrow): continue        # bonds (its own reagent structures apart): 1 pt of white
+            own = {id(m) for m in it._mols + getattr(it, "_bmols", [])}
+            E = [(*q[i], *q[i + 1]) for m in self.mols if id(m) not in own for b in m.bonds for pr in b._prims
+                 if pr[0] == "line" for q in [np.asarray(pr[1], float)] for i in range(len(q) - 1)]
+            if not E: continue
+            E = np.array(E); g = self._item_geo(it); Q = []
+            for pr in g["prims"]:
+                if pr[0] not in ("line", "poly") or len(pr[1]) < 2: continue
+                P = np.asarray(pr[1], float); P = np.vstack([P, P[:1]]) if pr[0] == "poly" else P; seg = np.diff(P, axis=0)
+                Q += [P[k] + seg[k] * tt for k in range(len(seg)) for tt in np.linspace(0, 1, max(2, int(np.hypot(*seg[k]) / 0.4) + 1))]
+            for t in g["texts"]: Q += list(np.vstack(hulls_of(t["runs"]) or [np.zeros((0, 2))]))
+            Q = np.array(Q).reshape(-1, 2)
+            bb = (Q.min(0) - 3, Q.max(0) + 3) if len(Q) else None
+            if bb is None: continue
+            E = E[(np.maximum(E[:, 0], E[:, 2]) >= bb[0][0]) & (np.minimum(E[:, 0], E[:, 2]) <= bb[1][0])
+                  & (np.maximum(E[:, 1], E[:, 3]) >= bb[0][1]) & (np.minimum(E[:, 1], E[:, 3]) <= bb[1][1])]
+            if len(E) and float(_segs_dist(Q, E).min()) < st.lw + 1.0 * st.bond / 14.4:
+                issues.append("a reaction arrow or its text comes within 1 pt of a bond of a structure beside it: give the "
+                              "row more room (gap=) or move the structure")
         for t, ib in zip(texts_only, inkb):
             for bx, a in boxes:
                 if not ov(t, bx): continue                  # boxes are only a first sieve: a minus or a dot is far smaller
@@ -1184,6 +1402,7 @@ class _SceneFinish:
             LB = [(*G.min(0), *G.max(0)) for G in (np.vstack(hulls_of(l) or [np.zeros((0, 2))]) for l in ls) if len(G)]
             for m, b in allb:                               # (0.6 pt of white from its glyphs' ink: the line box's leading
                 for p0, p1, ex in self._bond_lines(b):      # is white, and so is the corner of a box over Ar^1's A)
+                    if box_gap((*np.minimum(p0, p1), *np.maximum(p0, p1)), ib) > st.lw / 2 + 0.6 + ex + 0.01: continue   # (far)
                     if any(box_dist(p, ib) < st.lw / 2 + 0.6 + ex for p in np.linspace(p0, p1, 14)) and \
                             (EH is None or any(box_dist(p, lb) == 0 for p in np.linspace(p0, p1, 30) for lb in LB) or   # (a word gap)
                              min(float(_segs_dist(np.vstack(H), np.array([[*p0, *p1]])).min()),
@@ -1226,6 +1445,7 @@ class _SceneFinish:
             for bx, a in boxes:
                 if a in (b.a, b.b): continue
                 for p0, p1, ex in self._bond_lines(b):
+                    if box_gap((*np.minimum(p0, p1), *np.maximum(p0, p1)), bx) > st.margin + 1.0 + ex + 0.01: continue   # (far)
                     pts = np.linspace(p0, p1, 24); d = min(box_dist(p, bx) for p in pts)
                     if d >= st.margin + 1.0 + ex: continue      # near: the white between the line and the letters
                     hs = [h for g in (a._g or []) for h in g["hulls"]]   # themselves, at least a bond end's own margin
@@ -1367,6 +1587,7 @@ class _SceneFinish:
                     "for flow() rows, frame the rows it returned, then call flow() again on the same list)"))
         issues += self._arrow_issues(); notes += self._arrow_notes
         issues += self._head_issues()
+        issues += self._profile_issues()
         issues += self._fragment_issues()
         metals = METALS | {"Tc", "L"}                     # (the one metal list: a ZrCl4 or a cis-ScCl2 is a metal centre too)
         for m in self.mols:
@@ -1405,17 +1626,48 @@ class _SceneFinish:
                                    for m2 in self.mols for x in m2.atoms)                        # leave the centre as drawn)
                         hint = (" (its H went to a partner: in that step, m.merge(m.release(H, centre)) then m.join(partner, "
                                 "H) redraws the centre)" if gone else " (release() redraws a centre it leaves like this)")
+                    opened = [n for n in nb if not m.ring_of(m.find(a, n)) and any(   # a ring another step has, opened here
+                        m2.ring_of(m2.find(a2, n2)) for m2 in self.mols if m2 is not m for a2 in m2.atoms if a2.uid == a.uid
+                        for n2 in m2.nbrs(a2) if n2.uid == n.uid)]          # by unbond(): release() refuses a ring bond
+                    if opened:                             # the turns that spread it: one branch, or two (the third
+                        dirs_ = {n.uid: ang(n.xy - a.xy) for n in nb}                          # stays), the smallest
+                        def even_(t):                                                          # first
+                            v = sorted(t.values()); return all(105 <= (v[(k + 1) % 3] - v[k]) % 360 <= 135 for k in range(3))
+                        def turn_(n, to): return 15 * round(adiff(to, dirs_[n.uid]) / 15)
+                        best = None
+                        for n in nb:
+                            for d_ in range(-180, 181, 15):
+                                t = dict(dirs_); t[n.uid] += d_
+                                if d_ and even_(t) and (best is None or (len(m.branch(n, a)), abs(d_)) < best[0]):
+                                    best = ((len(m.branch(n, a)), abs(d_)), [(n, d_)])
+                        if best is None:
+                            for k_ in nb:                  # k_ stays; the other two go 120 deg either side of it
+                                mv = [n for n in nb if n is not k_]
+                                for sg in (1, -1):
+                                    tw = [(n, turn_(n, dirs_[k_.uid] + sg * (120 if q == 0 else -120))) for q, n in enumerate(mv)]
+                                    cost = (sum(len(m.branch(n, a)) for n, _ in tw), sum(abs(d_) for _, d_ in tw))
+                                    if best is None or cost < best[0]: best = (cost, [x for x in tw if x[1]])
+                        if best and best[1]:               # (a is in no ring here, so swing() turns any branch)
+                            hint = (" (a ring opened with unbond() keeps its ring angle here: " + " and ".join(
+                                f"swing({n!r}, {a!r}, {d_:g})" for n, d_ in best[1]) + (" turns that branch" if len(best[1]) == 1
+                                else " turn those branches") + " out; release() does not break ring bonds)")
                     (notes if uneven and gs[0] >= 95 and gs[2] <= 145 and (near_react(a) or getattr(a, "deliberate", False))
                      else issues).append(f"the three bonds at {a} {shape} ({', '.join(f'{g:.0f}' for g in gs)} deg): draw a "
                                          f"three-bond centre with its bonds 120 deg apart" + hint)
                 if len(nb) == 2 and not inring and not any(e[0] == "orbital" and e[1] is a for e in self.extras):
                     # (an orbital picture's frame is in perspective: R2C: as 60 deg)
                     th = min(gaps); bs_ = [m.find(a, n) for n in nbs]; bo_ = sorted(b_.order for b_ in bs_)
-                    if all(b_.style in ("plain", "bold") for b_ in bs_) and (bo_ == [2, 2] or bo_[-1] == 3) and th < 172:
+                    dip = all(any(n.uid in k for k in forming) for n in nbs)   # a 1,3-dipole drawn bent for its
+                    if all(b_.style in ("plain", "bold") for b_ in bs_) and (bo_ == [2, 2] or bo_[-1] == 3) and th < 172 and not dip:
                         issues.append(f"{a} has {'a triple bond' if bo_[-1] == 3 else 'two double bonds'}: an sp centre is "
                                       f"straight (180 deg), drawn at {th:.0f} deg; turn one side through to 180 (swing())")
                     elif not (110 <= th <= 130 or th >= 172 or any(m.ring_of(b_, len(m.atoms)) for b_ in bs_)):   # (or a macrocycle's)
                         (notes if (100 <= th <= 140 and near_react(a)) else issues).append(f"bond angle at {a} is {th:.0f} deg (use 120 or 180)")
+                    elif (th >= 172 and not a.drawn and bo_ == [1, 1] and not (a.charge or a.radical) and
+                          bs_[0].style == bs_[1].style and bs_[0].style not in ("wedge", "hash", "wavy")):
+                        # (a bare vertex between two like single or partial bonds in a line: nothing shows it is there)
+                        issues.append(f"{a} is a bare vertex between two bonds in a straight line, so it reads as one bond "
+                                      "(as in a transition state's C): label it or draw its other groups")
         for m in self.mols:
             for a in m.atoms:
                 el = re.sub(r"[^A-Za-z].*", "", label_units(a.label)[0]) if a.drawn else "C"
@@ -1442,10 +1694,16 @@ class _SceneFinish:
                 if not sb or (a.drawn and re.sub(r"[^A-Za-z].*", "", label_units(a.label)[0]) in metals): continue   # (a
                 plain = [b for b in m.bonds if a in (b.a, b.b) and b not in sb and b.style not in ("dash", "dot")]   # metal's
                 # wedges show the perspective of its square plane or octahedron, not a stereocentre)
+                if len(sb) + len(plain) == 3 and (not a.drawn or a.label == "C") and (a.charge > 0 or a.radical) and \
+                        not any(e[0] == "orbital" and e[1] is a for e in getattr(self, "extras", [])):   # (its p orbital
+                                                                                                          # drawn: perspective)
+                    notes.append(f"{sb[0].style} at {a}: a three-coordinate {'cation' if a.charge > 0 else 'radical'} is "
+                                 f"planar and keeps no configuration (attack on either face racemises, as in SN1): draw its bonds plain")
                 if len(sb) + len(plain) == 4 and len(plain) == 3:
                     ds = sorted(ang((b.b if b.a is a else b.a).xy - a.xy) % 360 for b in plain)
                     gaps = [((ds[(i + 1) % 3] - ds[i]) % 360) for i in range(3)]
-                    if max(gaps) >= 180: issues.append(f"stereo at {a} is ambiguous: its three plain bonds lie within 180 deg")
+                    if max(gaps) >= 180 and not any(m.ring_of(b, 3) for b in plain):   # (a three-membered ring's 60 deg
+                        issues.append(f"stereo at {a} is ambiguous: its three plain bonds lie within 180 deg")   # forces it)
                 if len(sb) >= 2 and len(plain) + len(sb) == 4:
                     ds = [ang(b.b.xy - a.xy) for b in sb]
                     if any(abs(abs(adiff(x, y)) - 180) < 15 for x, y in itertools.combinations(ds, 2)) and len({b.style for b in sb}) == 1:
@@ -1484,6 +1742,8 @@ class _SceneFinish:
             for h in m.atoms:
                 if h.label != "H" or len(m.nbrs(h)) != 1: continue
                 x = m.nbrs(h)[0]; others = [n for n in m.nbrs(x) + m.nbrs(getattr(x, "_newman_pair", x)) if n is not h]   # (a
+                if getattr(x, "_ax", None) is not None and abs((ang(h.xy - x.xy) - x._ax + 180) % 360 - 180) < 1: continue
+                # (a chair's axial H stands where the chair puts it, beside the far ring atoms in projection only)
                 # Newman projection's other carbon too: its groups stand beside these by design, eclipsed)
                 near = [y for y in m.atoms if y is not h and y is not x and y not in m.nbrs(h) and not y.hidden   # (its own structure:
                         and y not in others and norm(y.xy - h.xy) < 0.85              # a neighbour in the row is spacing)
@@ -1505,20 +1765,9 @@ class _SceneFinish:
                     if tid is None: c = m.copy(keep_lps=True).tidy(); tid = {a.uid: len(c.nbrs(a)) for a in c.atoms}
                     if tid.get(X.uid) == len(m.nbrs(X)): continue          # only where tidy() folds it (not HO-H+ ...)
                     notes.append(f"explicit H on {X!r} with no arrow on it: fold it into the label (Mol.tidy()) unless it is shown on purpose")
-        val = {"C": 4, "N": 3, "O": 2, "S": 2, "B": 3, "Al": 3, "F": 1, "Cl": 1, "Br": 1, "I": 1, "H": 1, "P": 3}
-        VE = {"C": 4, "N": 5, "O": 6, "S": 6, "B": 3, "Al": 3, "F": 7, "Cl": 7, "Br": 7, "I": 7, "P": 5}   # valence electrons
+        val = {e: _VAL[e] for e in _VE}                # the elements whose valence check() reads (_VAL, _VE: _chem.py)
         orb = {id(e[1]) for e in getattr(self, "extras", []) if e[0] == "orbital"}
-        def subs(units, bo=1, onium=False):
-            """Substituents written into a label after its anchor (H3, Me2, Et, Boc, tBu, F3, R2 ...), or None if the
-            label holds anything else (O2 of CO2Me, a bracket), when its valence cannot be read from the label. A numbered
-            group (R¹ of NR¹R²) is one substituent, a counted one (R₂ of NR₂) is several."""
-            n = 0
-            for k, x in enumerate(units):
-                if k == 0: continue
-                mm = re.fullmatch(r"(H|(?:tert|sec|iso|t|i|n|s|c)?(?:%s)|R|R'|X|F|Cl|Br|I)(\d*)" % _ABBR_RE, x)
-                if not mm: return None
-                n += 1 if r_ident(units, k, bo, onium) else int(mm.group(2) or 1)
-            return n
+        subs = _label_subs
         for m in self.mols:
             for a in m.atoms:
                 if a.hidden or not a.drawn or re.search(r"[_^<]", a.label): continue
@@ -1541,6 +1790,8 @@ class _SceneFinish:
                 u = label_units(a.label) if not re.search(r"[_^<]", a.label) else ["?"]
                 el = re.sub(r"\d", "", u[0]); hs = 0
                 if el not in val: continue
+                if not m.nbrs(a) and not a.charge and len(u) > 1 and label_mol(_QSIGN.sub("", _lone_label(m, a)), 0, _label_q(a, a.label)) is not None:
+                    continue                                   # (a lone species the reader fills: Bu4NF, NH4Cl are salts)
                 bo = sum({"dative": 0, "dash": 0, "dot": 0}.get(b.style, 1.5 if b.style == "partial" else b.order)
                          for b in m.bonds if a in (b.a, b.b))   # a dashed bond is
                                                                        # a partial one (a transition state's), not a full bond
@@ -1550,15 +1801,15 @@ class _SceneFinish:
                     if hs is None: continue
                 if any(re.sub(r"[^A-Za-z].*", "", n.label) in (METALS - {"B"}) | {"L"} for n in m.nbrs(a)): continue
                 if re.fullmatch(r"[A-Z][a-z]?\d+", u[0]): continue   # N2Cl, N3: the anchor is several atoms (an ion pair)
-                v = val[el] + (a.charge if el in ("N", "O", "S", "P", "F", "Cl", "Br", "I") else -a.charge if el in ("B", "Al")
-                               else -abs(a.charge)) - (1 if a.radical else 0)   # R2Cl+ two bonds, BH4- and AlCl4- four
-                if el == "C": v -= 2 * max(0, len(a.lps) + bool(getattr(a, "ambi", False)) - (1 if a.charge < 0 else 0))   # a
+                v = val[el] + (a.charge if el in ("N", "O", "S", "Se", "Te", "P", "As", "F", "Cl", "Br", "I") else -a.charge
+                               if el in ("B", "Al") else -abs(a.charge)) - (1 if a.radical else 0)   # R2Cl+ two bonds, BH4- four
+                if el in ("C", "Si", "Ge", "Sn"): v -= 2 * max(0, len(a.lps) + bool(getattr(a, "ambi", False)) - (1 if a.charge < 0 else 0))   # a
                                                                        # carbene's pair (:CH2, :CCl2, or its + -)
                 xn = 2 * max(0, len(a.lps) - 1 + a.charge) if el in ("N", "P") else 0   # a nitrene's pair (R-N with two;
                 if xn and bo + hs == v - xn: v -= xn                                   # a stray pair is the pair check's)
                 plain = not any(b.style in ("dative", "dash", "dot", "partial") for b in m.bonds if a in (b.a, b.b)) and id(a) not in orb
-                if a.drawn and a.lps and el in VE and plain:   # the drawn pairs fit the electrons left by bonds and charge
-                    room = VE[el] - a.charge - (1 if a.radical else 0) - (bo + hs)
+                if a.drawn and a.lps and el != "H" and plain:   # the drawn pairs fit the electrons left by bonds and charge
+                    room = _VE[el] - a.charge - (1 if a.radical else 0) - (bo + hs)
                     if 2 * len(a.lps) > room:
                         issues.append(f"{a} has {len(a.lps)} lone pair{'s' * (len(a.lps) > 1)} drawn, but its bonds and charge "
                                       f"leave room for {max(0, room) // 2}: one is on the wrong atom")
@@ -1572,11 +1823,16 @@ class _SceneFinish:
                         issues.append(f"{k} on {a}: its bonds and its {h0[0]} H (from the SMILES) leave no room for it; it is on "
                                       f"the wrong atom, or write the {'carbanion or carbene' if a.lps else 'radical'} in the SMILES "
                                       f"({'[CH-], [C]' if a.lps else '[CH], [C]'})")
-                elif bo + hs != v and not (el in "SP" and bo + hs > v) and bo + hs + pz.get(id(a), 0) != v and \
+                elif bo + hs != v and not (el in ("S", "P", "Se", "Te", "As") and bo + hs > v) and bo + hs + pz.get(id(a), 0) != v and \
+                        not (el in ("Si", "Ge", "Sn") and a.charge < 0 and bo + hs == val[el] - a.charge) and \
+                        not (el in ("Ge", "Sn") and not a.charge and bo + hs == 2) and \
                         not (el in ("Cl", "Br", "I") and a.charge == 1 and bo + hs == 0) and \
+                        not (el in ("Cl", "Br", "I") and bo + hs > v and (bo + hs - v) % 2 == 0) and \
                         all(abs(bo + hs + t * sum(1 for b in m.bonds if a in (b.a, b.b) and b.style in ("dash", "dot")) - v) > 1e-6
                             for t in (0.5, 1)):                # partial bonds: a transition state's halves (B in a four-centred
-                                                               # TS, the H of O...H...A), or coordination either way (O...Li)
+                                                               # TS, the H of O...H...A), or coordination either way (O...Li);
+                                                               # a halogen by twos past one: I(III), I(V) (PhI(OAc)2, DMP,
+                                                               # IBX), Cl(VII) (HClO4)
                     issues.append(f"valence: {a} uses {bo + hs:g}, expected {v} (charge {a.charge:+d})")
         for m in self.mols:                                # a charge or radical belongs right by its atom: one pushed
             for a in m.atoms:                              # out by crowding reads as floating free
@@ -1590,31 +1846,746 @@ class _SceneFinish:
                     if g > lim:
                         issues.append(f"the {nm} on {a} sits {g:.1f} pt from it (at most {lim:.1f} pt): crowding pushed it out; give it "
                                       f"a clearer side ({nm}_at=deg) or more room round the atom")
+        mi_, mw_ = self._mechanism(); issues += mi_
         if not quiet:
             print("check: OK" if not issues else "check:\n  " + "\n  ".join(dict.fromkeys(issues)))
             if notes: print("notes (deliberate near reacting centres? confirm):\n  " + "\n  ".join(dict.fromkeys(notes)))
+            if mw_: print("chemistry notes (conventions vary; confirm):\n  " + "\n  ".join(dict.fromkeys(mw_)))
+            if self._silenced: print(f"chemistry: {self._silenced} finding{'s' * (self._silenced > 1)} silenced by override()")
         return list(dict.fromkeys(issues))
+    def partial(self, *steps):
+        """Mark mechanism steps drawn partially on purpose (each a Mol or a list of Mols, as validate() takes a step):
+        a by-product or counter-ion left out, a reagent written only over the arrow, a step that skips intermediates.
+        check() then leaves out that step's comparisons with the steps either side of it (atom and charge balance,
+        bonds, charges and radicals) and the octet count at the arrows' ends; the arrows' own sources and fishhook
+        pairing are still checked. Returns the scene."""
+        mk = self.__dict__.setdefault("_partial", [])
+        for st_ in steps:
+            for m in (st_ if isinstance(st_, (list, tuple)) else [st_]):
+                if not isinstance(m, Mol): raise ValueError(f"partial(): {type(m).__name__}: give the step's Mol, or a list of them")
+                if not any(m is x for x in mk): mk.append(m)
+        return self
+    def override(self, *steps):
+        """The user's chemistry stands: check() reports none of its chemistry findings (the curly-arrow and balance
+        checks of _mechanism) for these steps (each a Mol or a list of Mols, the step or its next one), or, with no
+        steps, for the whole figure. A cycle or energy profile (what S.cycle() or S.profile() returned) silences its own
+        findings, its stations drawn as text included. Drawing, layout and arrow-geometry checks are unchanged; check() says in one line how
+        many findings were silenced. Returns the scene."""
+        ov = self.__dict__.setdefault("_override", [])
+        if not steps: self._override = []; self._override_all = True; return self
+        for st_ in steps:
+            for m in (st_ if isinstance(st_, (list, tuple)) else [st_]):
+                if not isinstance(m, Mol) and not (isinstance(m, dict) and ("stations" in m or "pts" in m)):
+                    raise ValueError(f"override(): {type(m).__name__}: give the step's Mol, or a list of them (or what cycle() or "
+                                     "profile() returned)")
+                if not any(m is x for x in ov): ov.append(m)
+        return self
+    findings = ()                                          # check()'s chemistry findings, as dicts (severity "issue" or
+                                                           # "note", text, step, atoms, arrows): set by check()
+    @staticmethod
+    def _step_dox(name):
+        """The sign of the change in a metal's oxidation state that a catalytic step's name implies: +1 (oxidative
+        addition), -1 (reductive elimination), 0 (transmetalation, ligand exchange, insertion, beta-hydride elimination,
+        coordination, dissociation), or None for any other name (a single-electron step, a photo-excitation, a name
+        not recognised)."""
+        n = name.lower()
+        if re.fullmatch(r"(?:oxidative addition|oa)", n): return 1
+        if re.fullmatch(r"(?:reductive elimination|re)", n): return -1
+        if re.fullmatch(r"(?:transmetall?ation|tm|ligand (?:exchange|substitution)|(?:migratory |1,2-)?insertion|"
+                        r"(?:β|beta)[- ]hydride elimination|(?:alkene |ligand )?(?:coordination|association|dissociation))", n): return 0
+        return None
+    def _oxstate(self, it, counted=False):
+        """(metal, oxidation state) written on a cycle station (text or structure): Pd^0, Pd^{II}, Pd(II), Pd⁰; None
+        unless exactly one metal and one state are written. counted=True: a structure with none written gives the
+        state its drawn ligands make (as _metal_count counts it), where every ligand can be read."""
+        if counted and isinstance(it, Mol) and self._oxstate(it) is None:
+            v = self._metal_count(it); return None if v is None else (v[0], v[2])
+        if isinstance(it, Mol): txt = " ".join(a.label for a in it.atoms if a.drawn and a.label)
+        elif isinstance(it, Text): txt = " ".join(self._lines(it.s))
+        else: return None
+        rom = {"0": 0, "I": 1, "II": 2, "III": 3, "IV": 4, "V": 5, "VI": 6, "VII": 7, "VIII": 8, "⁰": 0}
+        txt = re.sub(r"<[^>]*>", "", txt)
+        got = {(m_.group(1), rom[next(g for g in m_.groups()[1:] if g)])
+               for m_ in re.finditer(r"([A-Z][a-z]?)(?:\^\{([IVX0-8]+)\}|\^([IVX0-8]+)(?![A-Za-z])|\(([IVX0]+)\)|(⁰))", txt)
+               if m_.group(1) in METALS - {"B", "Al", "Li", "Na", "K", "Cs", "Mg", "Ca", "Zn"} and
+               next(g for g in m_.groups()[1:] if g) in rom}
+        return next(iter(got)) if len(got) == 1 else None
+    @staticmethod
+    def _handed(a, order):
+        """Handedness (+1 or -1) of tetrahedral atom a from its drawn wedges and hashes, its neighbours taken in the
+        order of their uids `order` (an implicit fourth H behind them); 0 when not drawn as a stereocentre (no wedge or
+        hash with its narrow end at a, a neighbour missing, or flat)."""
+        m = a.mol; nb = {n.uid: n for n in m.nbrs(a)}
+        if len(order) not in (3, 4) or any(u not in nb for u in order) or len(nb) != len(order): return 0
+        if any(b.order != 1 or b.style in ("dash", "dot", "partial", "dative", "wavy") for b in m.bonds if a in (b.a, b.b)): return 0
+        P = []
+        for u in order:
+            n = nb[u]; b = m.find(a, n)
+            z = (1 if b.style == "wedge" else -1 if b.style == "hash" else 0) if b.a is a else 0
+            P.append(np.array([*(np.asarray(n.xy, float) - np.asarray(a.xy, float)) / max(1e-9, norm(np.asarray(n.xy, float) - np.asarray(a.xy, float))), z]))
+        if not any(p[2] for p in P): return 0
+        d = np.linalg.det(np.array(P[:3])) if len(P) == 3 else np.linalg.det(np.array([P[1] - P[0], P[2] - P[0], P[3] - P[0]]))
+        return 0 if abs(d) < 0.05 else (1 if d > 0 else -1)
+    _REAGENT_EL = {"LDA": "LiNCH", "DBU": "CHN", "DBN": "CHN", "DMAP": "CHN", "NBS": "BrNOCH", "NIS": "INOCH", "mCPBA": "ClOCH",
+                   "MCPBA": "ClOCH", "DIBAL": "AlCH", "DIBAL-H": "AlCH", "TBAF": "FNCH", "PCC": "CrClNOCH", "PDC": "CrNOCH",
+                   "DMP": "IOCH", "DCC": "NCH", "EDC": "NCH", "HOBt": "NOCH", "DIAD": "NOCH", "DEAD": "NOCH", "TEMPO": "NOCH",
+                   "AIBN": "NCH", "DDQ": "ClNOCH", "CSA": "SOCH", "PPTS": "SONCH", "TFA": "FOCH", "TFAA": "FOCH", "THF": "OCH",
+                   "DMF": "NOCH", "DMSO": "SOCH", "DCM": "ClCH", "HMPA": "PNOCH", "TMEDA": "NCH", "KHMDS": "KNSiCH",
+                   "NaHMDS": "NaNSiCH", "LiHMDS": "LiNSiCH", "LHMDS": "LiNSiCH", "BINAP": "PCH", "dppf": "PFeCH", "dppe": "PCH",
+                   "dba": "OCH", "acac": "OCH", "cod": "CH", "COD": "CH", "NMO": "NOCH", "TPAP": "RuNOCH", "IBX": "IOCH",
+                   "NCS": "ClNOCH", "TBHP": "OCH", "CDI": "NOCH", "DIC": "NCH", "CSI": "ClSNOC", "HATU": "NOPFCH",   # (these
+                   "HBTU": "NOPFCH", "BOP": "NOPFCH", "TBAI": "INCH", "TBAB": "BrNCH", "NHS": "NOCH", "DHP": "OCH",
+                   "T3P": "POCH", "HFIP": "FOCH", "TFE": "FOCH", "DIPEA": "NCH", "DABCO": "NCH", "DME": "OCH", "NMP": "NOCH",
+                   "MTBE": "OCH", "DCE": "ClCH", "PyBOP": "NOPFCH", "DPPA": "NOPCH", "LiTMP": "LiNCH", "XPhos": "PCH",
+                   "SPhos": "POCH", "RuPhos": "POCH", "Xantphos": "POCH", "dppp": "PCH", "DMPU": "NOCH"}  # read as
+                                                       # element strings, T and D as hydrogen, so they must come first)
+    _CONDITIONS = set("h hr hrs min s d rt RT r t reflux heat heating then and or aq sat conc dil dry cat equiv eq mol mmol atm "
+                      "bar psi M mM N light hv uv UV mw MW sonication workup work up quench i n s t tert sec iso o m p".split())
+    @staticmethod
+    def _and(xs): return ", ".join(xs[:-1]) + " and " + xs[-1] if len(xs) > 1 else xs[0]
+    def _supply(self, items, lenient=False):
+        """The elements (symbols, H included) a list of structures and condition texts brings, or None when any part
+        cannot be read: a generic group (R, Ar, X: anything), a name that is not a formula or a known reagent (base, Grubbs
+        II, Swern), a label that does not parse whole, a bold compound label (<b>B</b>). lenient: what can be read, the
+        rest left out (never None)."""
+        syms = sorted(set(GROUPS) | ELEMENTS | {"D", "T"}, key=len, reverse=True)
+        def whole(tok):                                    # every letter of tok is an element symbol or an abbreviation
+            i = 0
+            while i < len(tok):
+                if tok[i] in "()0123456789": i += 1; continue
+                hit = next((y for y in syms if tok.startswith(y, i) and not (len(y) == 1 and tok[i + 1:i + 2].islower()
+                            and tok[i:i + 2] not in ELEMENTS and not any(tok.startswith(z, i) for z in syms if len(z) > 1))), None)
+                if hit is None: return False
+                i += len(hit)
+            return True
+        def els(c):
+            if any(k in GENERIC for k in c) or any(k not in ELEMENTS and k not in ("D", "T") for k in c): return None
+            return {("H" if k in ("D", "T") else k) for k, v in c.items() if v > 0}
+        out = set()
+        def one(it):                                       # the elements of one item, or None
+            got = set()
+            if isinstance(it, Mol):
+                for a in it.atoms:
+                    if a.hidden: continue
+                    if not a.drawn: got.add("C"); continue
+                    lab = re.sub(r"<[^>]*>|\^\{[^}]*\}|\^[^A-Z]*$|[_{}]", "", a.label)
+                    if getattr(a, "generic", False) or (lab not in self._REAGENT_EL and not whole(lab)): return None
+                    e = els(label_formula(a.label)) if lab not in self._REAGENT_EL else set(re.findall(r"[A-Z][a-z]?", self._REAGENT_EL[lab]))
+                    if e is None: return None
+                    got |= e
+                return got
+            raw = it.s if isinstance(it, Text) else it
+            if not isinstance(raw, (str, list, tuple)): return None
+            txt = " ".join(self._lines(raw))
+            if "<b>" in txt: return None                   # (a compound named by its bold number or letter)
+            t = re.sub(r"<[^>]*>|[_^{}]", "", txt).translate(str.maketrans("₀₁₂₃₄₅₆₇₈₉", "0123456789"))
+            if re.search(r"\b(aq|conc)\b|\d\s*[MN]\b", t) and not re.search(r"\bin\s+[A-Za-z]", t):
+                got |= {"H", "O"}                          # (aq. HCl, conc. HCl, 6 M HCl: a water solution)
+            for w in re.findall(r"[A-Za-z][A-Za-z0-9()\-]*|\d+[A-Za-z][A-Za-z0-9()]*", t):
+                w = re.sub(r"^\d+", "", w).strip("-")
+                for x in ([w] if w in self._REAGENT_EL else [x for x in w.split("-") if x]):
+                    if x in self._REAGENT_EL: got |= set(re.findall(r"[A-Z][a-z]?", self._REAGENT_EL[x])); continue
+                    if x in self._CONDITIONS or re.fullmatch(r"[a-z]", x): continue
+                    if not re.search(r"[A-Z]", x) or not whole(x):
+                        if lenient: continue
+                        return None
+                    e = els(label_formula(x))
+                    if e is None:
+                        if lenient: continue
+                        return None
+                    got |= e
+            return got
+        for it in items:
+            e = one(it)
+            if e is None:
+                if lenient: continue
+                return None
+            out |= e
+        return out
+    _GROUP_E = {"Sc": 3, "Y": 3, "La": 3, "Ti": 4, "Zr": 4, "Hf": 4, "V": 5, "Nb": 5, "Ta": 5, "Cr": 6, "Mo": 6, "W": 6, "Mn": 7,
+                "Re": 7, "Fe": 8, "Ru": 8, "Os": 8, "Co": 9, "Rh": 9, "Ir": 9, "Ni": 10, "Pd": 10, "Pt": 10, "Cu": 11, "Ag": 11,
+                "Au": 11}
+    def _metal_count(self, m):
+        """A cycle station drawn as a structure with one transition metal, every ligand drawn: (metal, valence electrons
+        (covalent count: the group's electrons, 2 per neutral donor, 1 per X ligand, n per eta-n ligand, less the
+        complex's charge), oxidation state the ligands give, oxidation state written on it or None); None when any part
+        cannot be counted (a ligand written into the metal's label, L_n, a bridging or partial bond, a label not read)."""
+        ms = [a for a in m.atoms if a.drawn and Mol._elem(a) in self._GROUP_E]
+        if len(ms) != 1: return None
+        M = ms[0]; el = Mol._elem(M)
+        lab = re.sub(r"<[^>]*>|\^\{?(?:0|[IVX]+|\d*[+−-])\}?|\((?:0|[IVX]+)\)|[⁰*]", "", M.label)
+        mm = re.fullmatch(r"(?:L_?\{?(\d)\}?)?%s(?:L_?\{?(\d)\}?)?" % el, lab)
+        if not mm: return None
+        ne = self._GROUP_E[el] + 2 * int(mm.group(1) or mm.group(2) or 0); ox = 0
+        for b in [b for b in m.bonds if M in (b.a, b.b)]:
+            n = b.b if b.a is M else b.a
+            if b.style in ("dash", "dot", "partial", "wavy") or b.order != 1: return None
+            if any(Mol._elem(z) in self._GROUP_E for z in m.nbrs(n) if z is not M): return None     # (bridging)
+            if getattr(n, "_eta", None):
+                k = len(n._eta); ne += k; ox += k % 2; continue
+            if n.hidden: return None
+            if b.style == "dative": ne += 2; continue
+            if any(z is not M and M in m.nbrs(z) and m.find(n, z).order > 1 for z in m.nbrs(n)):
+                ne += 1; continue                          # (eta-2 drawn as two lines to a C=C kept double: 2 e for the pair)
+            t3 = [x.b if x.a is n else x.a for x in m.bonds if n in (x.a, x.b) and x.order == 3]
+            if Mol._elem(n) == "C" and t3 and (Mol._elem(t3[0]) == "O" or Mol._elem(t3[0]) == "N" and len(m.nbrs(t3[0])) > 1):
+                ne += 2; continue                          # (M-C≡O, M-C≡NR: a neutral donor; cyanide and alkynyl are X)
+            if not n.drawn:
+                if sum(x.order for x in m.bonds if n in (x.a, x.b) and x is not b) > 3: return None
+                zs = [x for x in m.bonds if n in (x.a, x.b) and x is not b]
+                if Mol._elem(n) == "C" and len(zs) == 2 and all(x.order == 1 for x in zs) and \
+                        sorted(Mol._elem(x.b if x.a is n else x.a) for x in zs) in (["N", "N"], ["N", "S"]):
+                    ne += 2; continue                      # (an NHC drawn with a plain bond, IPr-CuCl: a neutral donor)
+                ne += 1; ox += 1; continue
+            g0 = re.sub(r"<[^>]*>|[_{}]", "", n.label); g = re.sub(r"['′″\d]+$", "", g0)    # (L1, Ar': a numbered generic;
+            if g == "L": ne += 2; continue                                                   # OH2, SMe2: counted, donors)
+            if g in ("X", "Ar", "R", "Nu", "Hal") or g0 in GROUPS: ne += 1; ox += 1; continue   # (Ph, Me, Ac, Ts: one bond)
+            if getattr(n, "generic", False) or g in GENERIC: return None
+            e_ = Mol._elem(n); val = {"C": 4, "N": 3, "O": 2, "S": 2, "P": 3, "B": 3, "Si": 4, "H": 1, "F": 1, "Cl": 1,
+                                       "Br": 1, "I": 1}.get(e_)
+            if val is None: return None
+            u = label_units(n.label); other = sum(x.order for x in m.bonds if n in (x.a, x.b) and x is not b)
+            hs = _label_subs(u, other + 1, (n.charge or 0) > 0) if len(u) > 1 else 0
+            if hs is None: return None
+            q = n.charge or 0
+            rem = val + (q if e_ in ("N", "O", "S", "P") else -abs(q)) - hs - other
+            if e_ in ("N", "O", "S", "P") and any(x.order > 1 for x in m.bonds if n in (x.a, x.b)): rem = 0   # (C=N-M, O=C:
+            if rem == 1: ne += 1; ox += 1                                                                 # a neutral donor)
+            elif rem == 0: ne += 2
+            else: return None
+        Q = sum((a.charge or 0) for a in m.atoms)
+        w = self._oxstate(m)
+        return el, ne - Q, ox + Q, (w[1] if w and w[0] == el else None)
+    def _e2_alkene(self, Ca, Cb, H, LG, A, where, add, arrows_):
+        """The alkene an anti-periplanar E2 must give from a substrate whose two centres are drawn (wedges, or a Newman
+        projection), against the next step's C=C: which substituents end cis. Chains only (a ring fixes the isomer)."""
+        m = Ca.mol; b0 = m.find(Ca, Cb)
+        if b0 is None or (not b0._endon and len(m.ring_of(b0) or ()) >= 3): return
+        aat = {a.uid: a for x in A for a in x.atoms}; A1, B1 = aat.get(Ca.uid), aat.get(Cb.uid)
+        if A1 is None or B1 is None or A1.mol is not B1.mol: return
+        nb = A1.mol.find(A1, B1)
+        if nb is None or nb.order != 2 or len(A1.mol.ring_of(nb) or ()) >= 3: return
+        sa = [n for n in m.nbrs(Ca) if n is not Cb and n is not H]; sb = [n for n in m.nbrs(Cb) if n is not Ca and n is not LG]
+        if not 1 <= len(sa) <= 2 or not 1 <= len(sb) <= 2: return
+        if b0._endon:                                      # a Newman projection: the angles round the end-on bond as drawn
+            c = np.asarray(Ca.xy, float); a0 = ang(np.asarray(H.xy, float) - c)
+            az = lambda x: (ang(np.asarray(x.xy, float) - c) - a0) % 360
+            za, zb = az(sa[0]), az(sb[0])
+        else:                                              # wedges: each centre's handedness against an ideal tetrahedron
+            t = math.radians(109.47)                       # with the C-C along x, H at azimuth 0 and the leaving group at 180
+            d = lambda x0, a_: np.array([x0 * math.cos(t), math.sin(t) * math.cos(math.radians(a_)), math.sin(t) * math.sin(math.radians(a_))])
+            def hd(P):
+                return np.sign(np.linalg.det(np.array(P[:3])) if len(P) == 3 else np.linalg.det(np.array([P[1] - P[0], P[2] - P[0], P[3] - P[0]])))
+            ha = self._handed(Ca, [Cb.uid, H.uid] + [x.uid for x in sa]); hb = self._handed(Cb, [Ca.uid, LG.uid] + [x.uid for x in sb])
+            if not ha or not hb: return
+            ia = hd([np.array([1.0, 0, 0]), d(1, 0)] + [d(1, a_) for a_ in (120, 240)[:len(sa)]])
+            ib = hd([np.array([-1.0, 0, 0]), d(-1, 180)] + [d(-1, a_) for a_ in (60, 300)[:len(sb)]])
+            za = 120 if ha == ia else 240; zb = 60 if hb == ib else 300
+        sa1, sb1 = aat.get(sa[0].uid), aat.get(sb[0].uid)
+        if sa1 is None or sb1 is None or sa1 not in A1.mol.nbrs(A1) or sb1 not in A1.mol.nbrs(B1): return
+        if abs(math.sin(math.radians(za))) < 0.3 or abs(math.sin(math.radians(zb))) < 0.3: return
+        want = math.sin(math.radians(za)) * math.sin(math.radians(zb)) > 0
+        u = np.asarray(B1.xy, float) - A1.xy; cr = lambda v: u[0] * v[1] - u[1] * v[0]
+        s1, s2 = cr(np.asarray(sa1.xy, float) - A1.xy), cr(np.asarray(sb1.xy, float) - B1.xy)
+        if abs(s1) < 1e-6 or abs(s2) < 1e-6: return
+        if (s1 * s2 > 0) != want:
+            add("issue", f"{where}: E2 at {Ca}-{Cb}: through the anti-periplanar conformation this stereoisomer puts {sa[0]} and "
+                         f"{sb[0]} {'cis' if want else 'trans'} on the new C=C, but the product has them "
+                         f"{'trans' if want else 'cis'}: the alkene is the wrong isomer for this starting material",
+                [sa1, sb1, A1, B1], arrows_)
+    def _geometry(self, arrows, A, where, add):
+        """Stereochemical geometry of a step's arrows: an E2 (a base takes an H, the C-H bond becomes the pi bond, the
+        leaving group goes) needs the H and the leaving group anti-periplanar, read from a Newman projection, a chair
+        (both axial) or wedges and hashes on both (cis on a ring cannot be); a concerted addition of one reagent across a
+        C=C (both new bonds in one step) puts both groups on one face, so on a ring the product has them cis."""
+        conn = lambda m, x, y: y.uid in {z.uid for z in m.frag(x)}
+        for c3 in arrows:
+            if not (isinstance(c3.src, (tuple, list)) and isinstance(c3.dst, Atom) and c3.dst in c3.src): continue
+            LG = c3.dst; Cb = next(z for z in c3.src if z is not LG)
+            if Mol._elem(Cb) != "C": continue
+            m = Cb.mol
+            for c2 in arrows:
+                s2, d2 = c2.src, (c2.dst.a, c2.dst.b) if isinstance(c2.dst, Mid) else c2.dst
+                if not (isinstance(s2, (tuple, list)) and isinstance(d2, (tuple, list)) and Cb in d2): continue
+                Ca = next((z for z in d2 if z is not Cb), None)
+                if Ca is None or Ca not in s2 or Mol._elem(Ca) != "C": continue
+                H = next((z for z in s2 if z is not Ca), None)
+                if H is None or H.label != "H" or m.find(Ca, Cb) is None: continue
+                base = [c1 for c1 in arrows if c1.dst is H and isinstance(c1.src, (LP, Atom))]
+                if not base: continue
+                bz = base[0].src.atom if isinstance(base[0].src, LP) else base[0].src
+                if bz.mol is m and conn(m, bz, Ca): continue           # (a base within the molecule: Ei, Cope; syn by design)
+                b0 = m.find(Ca, Cb); bH, bL = m.find(Ca, H), m.find(Cb, LG)
+                if bH is None or bL is None: continue
+                vh, vl = np.asarray(H.xy, float) - Ca.xy, np.asarray(LG.xy, float) - Cb.xy
+                ang_ = lambda u, v: math.degrees(math.acos(max(-1.0, min(1.0, float(u @ v) / (norm(u) * norm(v) + 1e-12)))))
+                flag = []
+                if b0._endon:
+                    t = ang_(vh, vl)
+                    if t < 150:
+                        flag.append(1)
+                        add("issue", f"{where}: E2 at {Ca}-{Cb}: the H and the leaving group {LG} are {t:.0f} deg apart in the Newman "
+                                     "projection, but an E2 needs them anti-periplanar (180 deg): turn the back carbon", [H, LG], [c2, c3])
+                elif getattr(Ca, "_tmpl", None) == "chair" and getattr(Cb, "_tmpl", None) == "chair":
+                    flag.append(0)                             # (no alkene isomer read from a chair: the ring fixes it)
+                    ax = lambda v, c: abs(float(v @ dirv(getattr(c, "_ax", 90.0)))) > 0.95 * norm(v)   # (along the chair's axial
+                    eqs = [nm for nm, v, c in (("the H", vh, Ca), (f"the leaving group {LG}", vl, Cb)) if not ax(v, c)]   # direction,
+                    if eqs:                                    # turned with the Mol)
+                        which = " and ".join(eqs) + (" are" if len(eqs) > 1 else " is")
+                        add("issue", f"{where}: E2 at {Ca}-{Cb} on a chair: {which} equatorial, but an E2 on a cyclohexane "
+                                     "needs the H and the leaving group both axial (trans-diaxial): take an axial H or flip the "
+                                     "chair", [H, LG], [c2, c3])
+                else:
+                    st = lambda bb, c0: (1 if bb.style == "wedge" else -1 if bb.style == "hash" else 0) if bb.a is c0 else 0
+                    zh, zl = st(bH, Ca), st(bL, Cb)
+                    ax_ = np.asarray(Cb.xy, float) - Ca.xy
+                    side = lambda v: float(np.sign(ax_[0] * v[1] - ax_[1] * v[0]))
+                    if zh and zl and side(vh) == side(vl) and zh == zl:
+                        ring = len(m.ring_of(b0) or ()) >= 3; flag.append(1)
+                        add("issue" if ring else "note",
+                            f"{where}: E2 at {Ca}-{Cb}: the H and the leaving group {LG} are drawn syn ("
+                            + ("cis on the ring, so they can never be anti-periplanar: this H cannot be lost by E2; take the "
+                               "H trans to the leaving group)" if ring else "both wedged or both hashed on one side), but an E2 "
+                               "goes through the anti-periplanar conformation: draw that one, one wedge and one hash"),
+                            [H, LG], [c2, c3])
+                if A and not flag: self._e2_alkene(Ca, Cb, H, LG, A, where, add, [c2, c3])
+        if not A: return
+        aat = {a.uid: a for mm_ in A for a in mm_.atoms}
+        seen = set()
+        for c in arrows:                                       # a concerted addition across a C=C
+            s_ = c.src
+            if not (isinstance(s_, (tuple, list)) and len(s_) == 2 and all(isinstance(z, Atom) for z in s_)): continue
+            Ca, Cb = s_; m = Ca.mol; b = m.find(Ca, Cb)
+            if b is None or b.order != 2 or Mol._elem(Ca) != "C" or Mol._elem(Cb) != "C" or id(b) in seen: continue
+            seen.add(id(b))
+            A1, A2 = aat.get(Ca.uid), aat.get(Cb.uid)
+            if A1 is None or A2 is None or A1.mol is not A2.mol: continue
+            n_ = A1.mol; nb_ = n_.find(A1, A2)
+            if nb_ is None or nb_.order != 1: continue
+            new = lambda X, C0: [z for z in n_.nbrs(X) if z.uid not in {w.uid for w in C0.mol.nbrs(C0)} and z.uid not in (Ca.uid, Cb.uid)]
+            y1, y2 = new(A1, Ca), new(A2, Cb)
+            if len(y1) != 1 or len(y2) != 1 or y1[0].uid == y2[0].uid: continue
+            Y1 = next((z for mm_ in [Ca.mol] for z in mm_.atoms if z.uid == y1[0].uid), None)
+            Y2 = next((z for mm_ in [Ca.mol] for z in mm_.atoms if z.uid == y2[0].uid), None)
+            if Y1 is None or Y2 is None or conn(m, Y1, Ca) or not conn(m, Y1, Y2): continue   # (one reagent, not the alkene's)
+            if len(n_.ring_of(nb_) or ()) < 4: continue            # (a ring of the adding atoms with the C-C, or none: skip
+            if any(len(n_.ring_of(n_.find(A1, y1[0])) or ()) >= 3 for _ in [0]): continue   # an epoxide, a cycloadduct)
+            st = lambda X, Y: (lambda bb: (1 if bb.style == "wedge" else -1 if bb.style == "hash" else 0) if bb.a is X else 0)(n_.find(X, Y))
+            z1, z2 = st(A1, y1[0]), st(A2, y2[0])
+            if z1 and z2 and z1 != z2:
+                add("issue", f"{where}: {Y1} and {Y2} add across {Ca}={Cb} in one step, so they go onto the same face (syn), but "
+                             "the product has them trans on the ring: draw them cis (both wedged or both hashed), or add "
+                             "them in two steps if the addition is anti", [A1, A2, y1[0], y2[0]], [c])
+    MECH_VE = {"C": 4, "N": 5, "O": 6, "F": 7, "B": 3, "H": 1, "S": 6, "P": 5, "Cl": 7, "Br": 7, "I": 7, "Se": 6, "Si": 4}
+    def _electrons(self, a):
+        """Electron count of atom a as drawn: (nonbonding electrons, bonds counted for its octet), or None where it
+        cannot be read (a metal or partial bond on it, a delocalised ring, a label whose valence is not written out)."""
+        m = a.mol; el = Mol._elem(a)
+        if a.hidden or getattr(a, "generic", False) or el not in self.MECH_VE or re.search(r"[_^<]", a.label): return None
+        if any(id(a) in {id(x) for x in d["atoms"]} for d in getattr(m, "_deloc", [])): return None
+        bs = [b for b in m.bonds if a in (b.a, b.b)]
+        if any(b.style in ("dash", "dot", "partial", "wavy") for b in bs): return None
+        if any(re.sub(r"[^A-Za-z].*", "", n.label) in METALS | {"L", "M"} for n in m.nbrs(a) if n.drawn): return None
+        cov = sum(b.order for b in bs if b.style != "dative"); dat = [b for b in bs if b.style == "dative"]
+        if a.drawn:
+            u = label_units(a.label)
+            if re.fullmatch(r"[A-Z][a-z]?\d+", u[0]): return None          # N3, an ion pair: no single anchor atom
+            if any(re.match(r"(?:F|Cl|Br|I|O(?:Ts|Ms|Tf|Ns|Bs))(?:\d|$)", x) for x in u[1:]): return None   # CH3Br: its
+                                                                     # leaving group is in the label, with no arrow of its own
+            hs = _label_subs(u, cov, a.charge > 0) if len(u) > 1 else 0
+            if hs is None: return None
+            nb = self.MECH_VE[el] - a.charge - (cov + hs) - 2 * sum(1 for b in dat if b.a is a)
+            return (nb, cov + hs + len(dat)) if nb >= 0 else None
+        nb = (2 if a.charge < 0 else 0) + (1 if a.radical else 0) + (2 * len(a.lps) if a.charge == 0 and a.lps and not a.radical else 0)
+        h = max(0, 4 - cov - abs(a.charge) - (1 if a.radical else 0) - (2 if nb == 2 and a.charge == 0 else 0))
+        return nb, cov + h + len(dat)
+    def _mechanism(self):
+        """check()'s chemistry of the curly arrows, step by step: (issues, warnings). A step is the structures its
+        arrows join; the next step holds, for each of their atoms, the first later structure with that atom (uid, as
+        copy() keeps it). Per arrow: a source with electrons (a lone pair, a bond, an anion or a radical); per step: no
+        atom over its octet (duet for H) once the arrows have moved, no bond losing more electrons than it has,
+        fishhooks in pairs; against the next step (unless partial()): bonds, charges and radicals as the arrows give
+        them, and the atoms and charge balanced, or the difference written on a reaction arrow (a warning)."""
+        issues, warns, found, cur = [], [], [], {"step": []}
+        def add(sev, text, atoms=(), arrows=()):          # a finding: its text in check()'s list, and a record with the
+            (issues if sev == "issue" else warns).append(text)   # step, atoms and arrows it is about (S.findings)
+            if not atoms:                                 # (atoms named in the text, where the name is unique in the step)
+                pool = [z for m in cur["step"] for z in m.atoms]
+                atoms = [z for z in pool if repr(z) in text
+                         and len({w.uid for w in pool if repr(w) == repr(z)}) == 1]   # (one atom, in one or both steps)
+            found.append({"severity": sev, "text": text, "step": list(cur["step"]), "atoms": list(atoms), "arrows": list(arrows),
+                          "_of": cur.get("of")})                # (the cycle or profile it is about: override(c))
+        def metal(a):                                        # a metal or a metal placeholder ([M], ML_n): organometallic arrows
+            el = re.match(r"[A-Z][a-z]?", a.label) if a.drawn else None   # (oxidative addition, insertion, SET: a step
+            return a.label.startswith("[") or (el is not None and el.group(0) in (METALS - {"B", "Al"}) | {"M"})   # with one
+                                                                                                     # is not counted here)
+        def ok(c):                                           # (free ends: check() reports them; dashed: a path not taken)
+            return not c.dashed and all(self._xatoms(x) and (not isinstance(x, (tuple, list)) or all(isinstance(y, Atom) for y in x))
+                                        for x in (c.src, c.dst))
+        cs = [c for c in self.curlies if ok(c)]
+        self.findings, self._silenced = [], 0
+        mols = self.mols; pos = {id(m): k for k, m in enumerate(mols)}
+        on_arrow = {id(m) for it in self.items if isinstance(it, RArrow) for m in it._mols}
+        tsb = {id(m) for e in getattr(self, "extras", []) if e[0] == "brackets" and e[2] == "‡" for m in e[1]}   # drawn TSs
+        par = {}
+        def root(k):
+            while par.get(k, k) != k: k = par[k]
+            return k
+        for c in cs:
+            ks = [pos[id(a.mol)] for x in (c.src, c.dst) for a in self._xatoms(x) if id(a.mol) in pos]
+            for k in ks[1:]: par[root(k)] = root(ks[0])
+        stages = {}
+        for c in cs:
+            ks = [pos[id(a.mol)] for a in self._xatoms(c.src) if id(a.mol) in pos]
+            if ks: stages.setdefault(root(ks[0]), []).append(c)
+        part = [id(m) for m in getattr(self, "_partial", [])]
+        arrow_text = [str(t) for it in self.items if isinstance(it, RArrow) for side in (it.above, it.below)
+                      for t in (side if isinstance(side, (list, tuple)) else [side]) if t is not None and not isinstance(t, Mol)]
+        name = lambda ks: "+".join(f"mol{k}" for k in sorted(ks))
+        for r, arrows in sorted(stages.items()):
+            ks = sorted(k for k in range(len(mols)) if root(k) == r); B = [mols[k] for k in ks]
+            if any(metal(a) for c in arrows for x in (c.src, c.dst) for a in self._xatoms(x)): continue
+            batoms = {a.uid: a for m in B for a in m.atoms}; where = name(ks); n0_ = len(issues); cur["step"] = B; cur["of"] = None
+            kf = len(found)
+            into = lambda *zs: [c for c in arrows if {id(z) for z in zs} <= {id(w) for x in (c.src, c.dst) for w in self._xatoms(x)}]
+            for c in arrows:                                  # sources: electrons to move
+                s = c.src
+                if isinstance(s, Atom) and s.label == "H" and not s.radical and (s.charge or 0) >= 0 and not (s.charge and not s.mol.nbrs(s)):
+                    issues.append(None)  ; continue             # (the arrow checks report an arrow from an H atom)
+                if isinstance(s, (LP, Atom)):
+                    a = s.atom if isinstance(s, LP) else s; E = self._electrons(a)
+                    if E is None: continue
+                    need = 2 if c.kind == "full" else 1
+                    if a.charge < 0 or E[0] >= need: continue
+                    if E[0] >= 1 and c.kind == "full" and a.radical: continue     # (validate's: use fish())
+                    what = "positive charge" if a.charge > 0 else "radical" if a.radical else "atom"
+                    hplus = Mol._elem(a) == "H" and a.charge > 0 and not a.mol.nbrs(a)
+                    add("issue", f"{where}: the arrow starts at H⁺, which has no electrons to give: curly arrows run from "
+                                 "electrons, so draw it the other way, from the lone pair or pi bond that takes the proton to the H⁺"
+                        if hplus else f"{where}: an arrow starts at {a!r}, which has no lone pair, negative charge or radical to "
+                                      f"give (a {what}): an electron-poor atom accepts electrons; start the arrow at the lone pair "
+                                      "or bond that gives them", [a], [c])
+            # the next step, as the figure reads: in each row or flow holding this step, the reaction arrow beside it that
+            # points away from it (an equilibrium or resonance arrow if none does) and the structures past that arrow, up
+            # to the next one. A step placed by hand, in no row: the structures added after it, first come first, none
+            # holding an atom twice.
+            cands = []; inseq = False
+            for sq in getattr(self, "_seqs", []):
+                gi = [i for i, it in enumerate(sq) if isinstance(it, Group) and any(m is x for m in it.mols for x in B)]
+                if not gi: continue
+                inseq = True
+                for d in (1, -1):
+                    i = gi[-1] if d > 0 else gi[0]; i += d
+                    while 0 <= i < len(sq) and not isinstance(sq[i], RArrow): i += d
+                    if not 0 <= i < len(sq): continue
+                    it = sq[i]; way = {"->": 1, "<-": -1, "<=>": 0, "<->": 0, "<=>>": 0, "<<=>": 0}.get(it.kind)   # (not ->>,
+                                                                     # several steps; -/->, none; =>, a retrosynthesis)
+                    if way is None or way == -d or (way == 0 and d < 0): continue    # (an equilibrium reads left to right)
+                    while True:                    # (a transition state in brackets with ‡ between: the arrows lead
+                        seg = []; i += d           # through it, to the structures past the next arrow the same way)
+                        while 0 <= i < len(sq) and not isinstance(sq[i], RArrow):
+                            if isinstance(sq[i], Group): seg += [m for m in sq[i].mols if m.atoms]
+                            i += d
+                        if not (seg and all(id(m) in tsb for m in seg) and 0 <= i < len(sq) and sq[i].kind == it.kind): break
+                    X = [m for m in mols if any(m is x for x in seg)]
+                    if any(a.uid in batoms for m in X for a in m.atoms): cands.append((2 if way else 1, X))
+            if not inseq:
+                X, got = [], set()
+                for m in mols[ks[-1] + 1:]:
+                    if id(m) in on_arrow or id(m) in tsb or any(m is x for x in B): continue
+                    us = {a.uid for a in m.atoms}
+                    if us & set(batoms) and not us & got: X.append(m); got |= us
+                if X: cands.append((2, X))
+            if cands:
+                top_ = max(c_[0] for c_ in cands); cands = [c_[1] for c_ in cands if c_[0] == top_]
+                cost = [len([x for x in self.validate(B, X, quiet=True, _arrows=arrows) if x.startswith(("bond ", "charge on", "radical on"))])
+                        for X in cands]
+                A = cands[cost.index(min(cost))]
+            else: A = []
+            after = {a.uid: k for k, m in enumerate(mols) if any(m is x for x in A) for a in m.atoms}
+            partial_ = any(i in part for i in map(id, B + A)); cur["step"] = B + A   # (either side marked: a by-product
+                                                                    # left out of the next step is that step's partial()
+            for f in found[kf:]: f["step"] = list(B + A)       # (override(next step) silences the sources' findings too)
+            pre = []; dN, dE = self._replay(arrows, {a.uid: a for m in A for a in m.atoms}, pre)   # (the next step says which
+                                                                    # end of a pi bond an attack bonds, not distance)
+            for x in pre:
+                if "fishhook from a lone pair" in x: add("note", f"{where}: {x} (unless one electron moves, an electron transfer)")
+                elif "two-electron arrow" in x or "no bond is drawn" in x: add("issue", f"{where}: {x}")
+            seen = set()
+            for k_, v in dE.items():                           # bonds: no more electrons out than in, fishhooks paired
+                x, y = (batoms.get(u) for u in sorted(k_))
+                if x is None or y is None: continue
+                b = x.mol.find(x, y) if x.mol is y.mol else None
+                o = 0 if b is None else b.order if b.style in ("plain", "wedge", "hash", "bold", "wavy") else None
+                if v % 2:
+                    add("issue", f"{where}: an odd number of electrons ({abs(v)}) moves {'into' if v > 0 else 'out of'} {x}-{y}: "
+                                  "fishhooks come in pairs (a bond made or broken by single electrons needs one from each side)", [x, y], into(x, y))
+                elif o is not None and o + v / 2 < -1e-6:
+                    add("issue", f"{where}: the arrows take {-v // 2} pairs out of {x}-{y}, which has {o:g}", [x, y], into(x, y))
+                seen.update(k_)
+            for u in sorted(set(dN) | seen, key=lambda u: list(batoms).index(u) if u in batoms else 0) if len(issues) == n0_ and not partial_ else ():
+                a = batoms.get(u)
+                if a is None: continue
+                E = self._electrons(a)
+                if E is None: continue
+                nb, nbd = E; el = Mol._elem(a)
+                if el not in ("C", "N", "O", "F", "B", "H"): continue      # (third-row atoms expand their octets)
+                db = sum(v for k_, v in dE.items() if u in k_) / 2
+                n0 = nb + 2 * nbd; n1 = nb + dN.get(u, 0) + 2 * (nbd + db); cap = 2 if el == "H" else 8
+                if n1 > max(cap, n0) + 1e-6 and not A:    # no next step drawn: one arrow may show where an attack goes,
+                    m_ = a.mol                            # the pi bond or leaving group's arrow left implied; only an atom with
+                    out = el == "H" or any(b.order > 1 or b.style == "dative" for b in m_.bonds if a in (b.a, b.b)) or a.charge > 0 or \
+                        any(Mol._elem(n) not in ("C", "H") or n.charge > 0 for n in m_.nbrs(a)) or \
+                        any(len(m_.ring_of(b, 3) or ()) == 3 for b in m_.bonds if a in (b.a, b.b))   # nothing to give up
+                    if not out:                           # cannot take the pair at all (a methyl's or an ether O's)
+                        add("issue", f"{where}: an arrow ends at {a}, which has a full {'shell' if el == 'H' else 'octet'} and "
+                                      "no pi bond or leaving group to give up, so it cannot take the electrons: end the arrow at "
+                                      "an atom or bond that can accept them", [a], into(a))
+                elif n1 > max(cap, n0) + 1e-6:
+                    add("issue", f"{where}: after the arrows {a} would have {n1:g} electrons round it ({nbd + db:g} bonds), "
+                                  f"more than {'the duet of H' if el == 'H' else 'an octet'}: an arrow into it needs another "
+                                  "that takes a pair away in the same step (the bond to a leaving group, or a pi bond onto its other atom)", [a], into(a))
+            if len(issues) == n0_: self._geometry(arrows, A, f"{where}" + (f" -> {name(set(after.values()))}" if A else ""), add)
+            if len(issues) > n0_ or partial_ or not A: continue   # (a fault above: comparing only repeats it)
+            aat = {a.uid: a for m in A for a in m.atoms}
+            if set(aat) == set(batoms) and all(x.charge == aat[u].charge and bool(x.radical) == bool(aat[u].radical) for u, x in batoms.items()) \
+                    and all((lambda f: f is not None and f.order == b.order)(aat[b.a.uid].mol.find(aat[b.a.uid], aat[b.b.uid]))
+                            for m in B for b in m.bonds) and sum(len(m.bonds) for m in A) == sum(len(m.bonds) for m in B):
+                continue                                     # (the same structure drawn again, not the step's product)
+            n1_ = len(issues); aat = {a.uid: a for m in A for a in m.atoms}
+            for c in arrows:                               # SN2 at a stereocentre drawn in both steps: the nucleophile comes in
+                C = c.dst                                  # opposite the leaving group, so the centre inverts
+                if not isinstance(C, Atom) or Mol._elem(C) != "C" or C.uid not in aat: continue
+                s_ = (c.src.a, c.src.b) if isinstance(c.src, Mid) else c.src     # (from a pi bond, an enolate's C=C: the
+                if isinstance(s_, (LP, Atom)): nus = [(s_.atom if isinstance(s_, LP) else s_).uid]   # end that bonds to C)
+                elif isinstance(s_, (tuple, list)) and C not in s_: nus = [z.uid for z in s_]
+                else: continue
+                lg = [x for d in arrows if isinstance(d.src, (tuple, list)) and C in d.src and isinstance(d.dst, Atom)
+                      and d.dst in d.src and d.dst is not C for x in [d.dst.uid]]
+                C2 = aat[C.uid]; nb = [n.uid for n in C.mol.nbrs(C)]; nb2 = [n.uid for n in C2.mol.nbrs(C2)]
+                nus = [u for u in nus if u not in nb and u in nb2 and u != C.uid]
+                if len(lg) != 1 or len(nus) != 1: continue
+                nu = nus[0]
+                if lg[0] not in nb or lg[0] in nb2: continue
+                order = nb; order2 = [nu if u == lg[0] else u for u in nb]
+                if sorted(order2) != sorted(nb2): continue
+                h1, h2 = self._handed(C, order), self._handed(C2, order2)
+                if h1 and h2 and h1 == h2:
+                    add("issue", f"{where} -> {name(set(after.values()))}: SN2 at {C}: the nucleophile comes in opposite the "
+                        "leaving group, so the centre inverts, but the next step shows it retained (swap the wedge and hash, "
+                        "or draw the new group where the leaving group's opposite side was)", [C, C2], [c])
+                elif h1 and not any(b.style in ("wedge", "hash", "wavy") for b in C2.mol.bonds if C2 in (b.a, b.b)):
+                    add("note", f"{where} -> {name(set(after.values()))}: SN2 at {C}: drawn as a stereocentre, but the next "
+                        "step draws it with no wedge or hash, so the inversion is lost (release() then join() gives the "
+                        "nucleophile the leaving group's place on the other face; unbond() does not)", [C, C2], [c])
+            hq = {}; fold = {}; mq = {}                    # protons on or off an atom with no arrow (H+ shorthand): the H
+            for u, x in batoms.items():                    # folded into its label or implied on carbon, or an explicit H that
+                X = aat.get(u)                             # tidy() folded in or unfold() drew out (not in the other step)
+                if X is None or Mol._elem(x) == "H": continue
+                fh = formula(X.mol, only={u})[0].get("H", 0) - formula(x.mol, only={u})[0].get("H", 0); fold[u] = fh
+                dh = fh + sum(1 for n in X.mol.nbrs(X) if n.label == "H" and n.uid not in batoms) - \
+                    sum(1 for n in x.mol.nbrs(x) if n.label == "H" and n.uid not in aat)
+                if dh: hq[u] = dh
+                mc = lambda z: sum(v for k_, v in label_formula(z.label).items() if k_ in ("Li", "Na", "K", "Cs", "Mg", "Zn")) if z.drawn else 0
+                if mc(X) != mc(x): mq[u] = mc(X) - mc(x)     # a counter-ion written into the label (O-Li+ as OLi): an ion pair
+            vb = lambda q: [x for x in self.validate(B, A, quiet=True, _arrows=arrows, _hq=q) if x.startswith(("bond ", "charge on", "radical on"))]
+            bad = vb(None)
+            if mq and bad: bad = min(bad, vb(mq), key=len)
+            if hq and bad:
+                bad2 = vb({u: hq.get(u, 0) + mq.get(u, 0) for u in set(hq) | set(mq)})
+                if len(bad2) < len(bad):
+                    if not any(re.search(r"H(?:_?3O)?\^?\{?\s*[+⁺⊕]", t) or re.search(r"\b(?:H2O|HF|HCl|HBr|HI|HCN|H2SO4|HNO3|"
+                               r"H3PO4|TsOH|AcOH|HOAc|TFA|CSA|PPTS|NH4Cl)\b|(?i:acid|work-?up)", re.sub(r"[_{}$]", "", t))
+                               for t in arrow_text):     # (an acid named on the arrow gives the proton: HCN, aq. HCl)
+                        ws = [repr(batoms[u]) for u in hq]
+                        add("note", f"{where} -> {name(set(after.values()))}: {', '.join(ws)} {'gains' if sum(hq.values()) > 0 else 'loses'} "
+                                     "a proton that no arrow moves and no reaction arrow names: draw the proton transfer, write "
+                                     "H⁺ on the arrow, or mark the step S.partial()")
+                    bad = bad2
+            near_m = {repr(z) for m in B + A for z in m.atoms if metal(z) or any(metal(n) for n in m.nbrs(z))}
+            for x in bad:                                  # (bonds to a metal and ion pairs drawn as bonds, O-Li: not counted)
+                if not any(r_ + ":" in x or r_ + "-" in x or x.endswith(r_) for r_ in near_m):
+                    add("issue", f"{where} -> {name(set(after.values()))}: {x}")
+            # atoms that come or go with no arrow to account for them: one that is gone although the arrows leave its bond
+            # to a remaining atom in place, or one that is new and bonded to an atom of this step with no arrow making
+            # that bond, unless a reaction arrow names it (-H2O, H3O+). A by-product an arrow released and left undrawn,
+            # a spectator dropped, or a partner drawn alongside for the next step (a second aldehyde) is the drawing's
+            # choice, not a fault.
+            aat = {a.uid: a for m in A for a in m.atoms}
+            written = [f for it in self.items if isinstance(it, RArrow) for side in (it.above, it.below)
+                       for t in (side if isinstance(side, (list, tuple)) else [side]) if t is not None
+                       for f in ([formula(t)[0]] if isinstance(t, Mol) else formulas_in(t) if t else [])]
+            said = lambda c: any(all(f.get(k, 0) >= v for k, v in c.items()) for f in written)
+            def frag(m, x, keep):                          # the atoms of x's fragment in m that pass keep
+                seen_, todo = {x.uid}, [x]
+                while todo:
+                    y = todo.pop()
+                    for z in m.nbrs(y):
+                        if z.uid not in seen_ and keep(z): seen_.add(z.uid); todo.append(z)
+                return seen_
+            nm = f"{where} -> {name(set(after.values()))}"; done_ = set()
+            for u, a in batoms.items():                    # gone, its bond to a kept atom still whole after the arrows
+                if u in aat or u in done_: continue
+                kept = [n for n in a.mol.nbrs(a) if n.uid in aat and (lambda b: b.style in ("plain", "wedge", "hash", "bold", "wavy")
+                        and b.order + dE.get(frozenset((u, n.uid)), 0) / 2 > 1e-6)(a.mol.find(a, n))]
+                if not kept: continue
+                fr = frag(a.mol, a, lambda z: z.uid not in aat); done_ |= fr
+                if a.label == "H" and len(fr) == 1 and fold.get(kept[0].uid, 0) > 0: continue    # (folded by tidy())
+                f, q = formula(a.mol, only=fr)
+                if not said(f):
+                    add("note", f"{nm}: {hill(f)}{'+' * q if q > 0 else '-' * -q} on {kept[0]} is gone from the next step, but no "
+                                 f"arrow breaks its bond to {kept[0]} and no reaction arrow names it: add the arrow, write it on the "
+                                 "reaction arrow, or mark the step S.partial()", [z for z in a.mol.atoms if z.uid in fr] + [kept[0]])
+            made = {frozenset(map(lambda z: z.uid, self._xatoms(c.dst) + self._xatoms(c.src))) for c in arrows}
+            for u, a in aat.items():                       # new, bonded to an atom of this step with no arrow making the bond
+                if u in batoms or u in done_: continue
+                to = [n for n in a.mol.nbrs(a) if n.uid in batoms and not any(n.uid in k and len(k) > 1 for k in made)]
+                if not to: continue
+                fr = frag(a.mol, a, lambda z: z.uid not in batoms); done_ |= fr
+                if a.label == "H" and len(fr) == 1 and fold.get(to[0].uid, 0) < 0: continue      # (drawn out by unfold())
+                f, q = formula(a.mol, only=fr)
+                if not said(f):
+                    add("note", f"{nm}: {hill(f)}{'+' * q if q > 0 else '-' * -q} on {to[0]} is new in the next step, but no arrow "
+                                 "brings it and no reaction arrow names it: draw the reagent with its arrow, write it on the "
+                                 "reaction arrow, or mark the step S.partial()", [z for z in a.mol.atoms if z.uid in fr] + [to[0]])
+            if len(issues) == n1_ and not hq and set(aat) == set(batoms) and formula(B)[0] == formula(A)[0] and formula(B)[1] != formula(A)[1]:
+                add("issue", f"{nm}: the total charge goes from {formula(B)[1]:+d} to {formula(A)[1]:+d} with no atom gained or lost")
+        for e in getattr(self, "extras", []):          # catalytic cycles: each named step against the oxidation states
+            if e[0] != "cycle": continue               # written on its two stations
+            cyc = e[1]; st_ = cyc["stations"]; n = len(st_); cur["of"] = cyc
+            cur["step"] = [it for it, _ in st_ if isinstance(it, Mol)]
+            for i, lab, _, _ in cyc.get("steps", []):
+                if isinstance(lab, Mol): continue
+                nm_ = re.sub(r"\s+", " ", re.sub(r"<[^>]*>", "", " ".join(self._lines(lab)))).strip()
+                want = self._step_dox(nm_); o1, o2 = self._oxstate(st_[i][0], counted=True), self._oxstate(st_[(i + 1) % n][0], counted=True)
+                if want is None or o1 is None or o2 is None or o1[0] != o2[0]: continue
+                d = o2[1] - o1[1]
+                if (want > 0 and d > 0) or (want < 0 and d < 0) or (want == 0 and d == 0): continue
+                rn = lambda k: "0" if k == 0 else ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"][k - 1]
+                add("issue", f"cycle: the step '{nm_}' goes from {o1[0]}({rn(o1[1])}) to {o1[0]}({rn(o2[1])}), but "
+                    + ("an oxidative addition raises the metal's oxidation state (by two; by one for a radical one)" if want > 0 else
+                       "a reductive elimination lowers the metal's oxidation state by two" if want < 0 else
+                       "this step leaves the metal's oxidation state unchanged")
+                    + ": the step's name or a station's oxidation state is wrong")
+        for e in getattr(self, "extras", []):          # catalytic cycles: each station's metal (drawn as a structure) at
+            if e[0] != "cycle": continue               # most 18 electrons and its written oxidation state the one its
+            cyc = e[1]; cur["of"] = cyc                # ligands give; nothing coming out that no input brings in
+            for k, (it, _) in enumerate(cyc["stations"]):
+                if not isinstance(it, Mol): continue
+                cur["step"] = [it]; v = self._metal_count(it)
+                if v is None: continue
+                M, ne, ox, wr = v; rn = lambda k_: "0" if k_ == 0 else ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"][k_ - 1] if 0 < k_ <= 8 else str(k_)
+                if ne > 18:
+                    add("issue", f"cycle: station {k} has {ne} electrons round {M} (its group's electrons, 2 per neutral "
+                                 "donor, 1 per X ligand, n per eta-n ligand, less the charge): more than 18, so a ligand must "
+                                 "leave first or one is drawn too many", [a for a in it.atoms if a.drawn and Mol._elem(a) == M])
+                elif wr is not None and ox > wr:      # (fewer X drawn than the state needs: ligands left out, as usual)
+                    add("issue", f"cycle: station {k} is written {M}({rn(wr)}), but its ligands make it {M}({rn(ox)}) (one "
+                                 "per X ligand such as Ar, halide or H, none per neutral donor, plus the charge): a ligand or "
+                                 "the oxidation state is wrong", [a for a in it.atoms if a.drawn and Mol._elem(a) == M])
+            cur["step"] = [it for it, _ in cyc["stations"] if isinstance(it, Mol)]
+            ins = [br[1] for br in cyc["branches"] if br[2] == "in"] + [f[1] for f in cyc.get("feeds", [])]
+            outs = [br[1] for br in cyc["branches"] if br[2] == "out"]
+            si, so = self._supply(ins), self._supply(outs)
+            if si is not None:                         # (what the stations show came in too: a reagent drawn only there)
+                si = si | self._supply([it for it, _ in cyc["stations"]], lenient=True)
+            if ins and outs and si is not None and so is not None:
+                miss = sorted(x for x in so if x not in si and x != "H")
+                if miss:
+                    add("note", f"cycle: {self._and(miss)} come{'s' if len(miss) == 1 else ''} out of the cycle (in {', '.join(self._lines(o)[0] if not isinstance(o, Mol) else hill(formula(o)[0]) for o in outs)}) "
+                                "but no reagent going in brings it: a reagent is missing or a product is wrong")
+        for e in getattr(self, "extras", []):          # energy profiles entered by hand: a point given as a transition state
+            if e[0] != "profile" or "calc" in e[1]: continue   # lies above both neighbours (profile_calc checks its own)
+            pf = e[1]; cur["step"] = []; cur["of"] = pf
+            for pts, labs, nm2, sk in ((pf["pts"], pf["labs"], "", None), (pf["pts2"], pf["labs2"], " of the second pathway", pf.get("skip2"))):
+                G = [q[1] if q else pf["pts"][k][1] for k, q in enumerate(pts)]
+                L = [x if q else pf["labs"][k] for k, (x, q) in enumerate(zip(labs, pts))]   # (a shared point: the main one's)
+                nm = lambda k: f"point {k}" + (f" ({L[k].s})" if isinstance(L[k], Text) and L[k].s.strip() else "")
+                on = [k for k in range(len(pts)) if not (sk and sk[k])]      # (its neighbours across a point it skips)
+                for i_, k in enumerate(on):
+                    q = pts[k]
+                    if not q or q[2] != "ts": continue
+                    j = next((j for j in (on[i_ - 1] if i_ else -1, on[i_ + 1] if i_ + 1 < len(on) else -1) if j >= 0 and G[j] > G[k]), None)
+                    if j is not None:
+                        add("issue", f"energy profile{nm2}: {nm(k)} is a transition state but lies below {nm(j)}: a transition "
+                                     "state is the highest point between its two neighbours (a submerged barrier hides a minimum "
+                                     "between them: add it), or the energy or kind is wrong")
+        mech = {id(a.mol) for c in self.curlies for x in (c.src, c.dst) for a in self._xatoms(x)}
+        for sq in getattr(self, "_seqs", []):          # schemes: an element in a product that neither its starting material
+            for i, it in enumerate(sq):                # nor the reagents written on the arrow bring (steps with curly arrows
+                if not isinstance(it, RArrow) or it.kind not in ("->", "<-", "->>"): continue   # are the mechanism's)
+                d = 1 if it.kind != "<-" else -1
+                def seg(j, dd, text=False):
+                    out = []
+                    while 0 <= j < len(sq) and not isinstance(sq[j], RArrow):
+                        if isinstance(sq[j], Group): out += [m for m in sq[j].mols if m.atoms]
+                        elif isinstance(sq[j], Mol): out.append(sq[j])
+                        elif text and isinstance(sq[j], Text) and not getattr(sq[j], "_made", False): out.append(sq[j])
+                        j += dd
+                    return out
+                L, R = seg(i - d, -d, True), seg(i + d, d)[:1]   # (the product: the structure next to the arrow; what
+                                                                 # follows a + may be the next step's reagent)
+                txt = [t for side in (it.above, it.below) for t in (side if isinstance(side, (list, tuple)) else [side]) if t is not None]
+                txt += [br[0] for br in getattr(it, "branches", []) if br[1] == "in"]
+                if not txt or not [m for m in L if isinstance(m, Mol)] or not R or any(id(m) in mech for m in L + R): continue   # (no
+                                                                 # reagent written: the arrow claims nothing about what is used)
+                sl, sr = self._supply(L + txt), self._supply(R)
+                if sl is None or sr is None or not self._supply(txt): continue   # (conditions alone, heat or hv, name
+                                                                 # no reagent: as good as a bare arrow)
+                miss = sorted(x for x in sr if x not in sl and x != "H")
+                if miss:
+                    cur["step"] = L + R; cur["of"] = None
+                    add("note", f"scheme: {self._and(miss)} {'is' if len(miss) == 1 else 'are'} in the product ({', '.join(hill(formula(m)[0]) for m in R)}) but "
+                                "neither the starting material nor the reagents on its arrow bring it: write the reagent on the "
+                                "arrow, or check the product", [a for m in R for a in m.atoms if a.drawn and Mol._elem(a) in miss])
+        ov = getattr(self, "_override", None)         # override(): the user's call stands; nothing is reported for it
+        hide = lambda f: getattr(self, "_override_all", False) or any(m is x for m in f["step"] + [f["_of"]] for x in ov or ())
+        self.findings = [{k: v for k, v in f.items() if k != "_of"} for f in found if not hide(f)]
+        self._silenced = len(found) - len(self.findings)
+        keep = {f["text"] for f in self.findings}
+        return [x for x in issues if x is not None and x in keep], [x for x in warns if x in keep]
     def balance(self, before, after, quiet=False):
         """Mass balance between two steps (each a Mol or list of Mols): the atoms gained and lost as Hill formulas, and
         the net charge before and after. A loss or gain that no arrow text in the scene mentions is flagged, so a
         by-product dropped from the drawing (-H2O, -HBr) never vanishes silently. Returns {'lost', 'gained', 'charge'}."""
-        fb, qb = formula(before); fa, qa = formula(after)
+        fb, qb = formula(_step("balance", before)); fa, qa = formula(_step("balance", after))
         lost, gained = fb - fa, fa - fb
-        written = [f for it in self.items if isinstance(it, RArrow) for side in (it.above, it.below)
-                   for t in (side if isinstance(side, (list, tuple)) else [side]) if t is not None
-                   for f in ([formula(t)[0]] if isinstance(t, Mol) else formulas_in(t) if t else [])]
-        said = lambda c: not c or any(+f == +c for f in written)
+        texts = [t for it in self.items if isinstance(it, RArrow) for side in (it.above, it.below, [b[0] for b in it.branches])
+                 for t in (side if isinstance(side, (list, tuple)) else [side]) if t is not None]
+        texts += [b[1] for kind, cy in self.extras if kind == "cycle" for b in cy["branches"] if b[2] != "step"]
+        written = [f for t in texts for f in ([formula(t)[0]] if isinstance(t, Mol) else formulas_in(t) if t else [])]
+        net = {k: fa[k] - fb[k] for k in set(fa) | set(fb) if fa[k] != fb[k]}
+        said = lambda c: not c or any(+f == +c for f in written) or self._sums_to(net, written)
         lines = []
         if lost: lines.append(f"lost {hill(lost)}" + ("" if said(lost) else " (no arrow mentions it)"))
         if gained: lines.append(f"gained {hill(gained)}" + ("" if said(gained) else " (no arrow mentions it)"))
         if qb != qa: lines.append(f"charge {qb:+d} before, {qa:+d} after")
         if not quiet: print("balance: " + ("; ".join(lines) if lines else "OK"))
         return {"lost": hill(lost), "gained": hill(gained), "charge": (qb, qa)}
-    def validate(self, before, after, quiet=False):
+    @staticmethod
+    def _sums_to(net, written, most=10):
+        """Whether some of the written formulas, each taken in (+1) or given off (-1) at most once, add up to the net
+        change net ({element: count}): MeOH in and H2O out make an ester's CH2."""
+        fs = list({tuple(sorted((+f).items())) for f in written if +f})
+        if not net or len(fs) > most: return False
+        goal = tuple(sorted(net.items())); reach = {()}
+        for f in fs:
+            new = set()
+            for r in reach:
+                d = dict(r)
+                for sg in (1, -1):
+                    e = dict(d)
+                    for k, v in f: e[k] = e.get(k, 0) + sg * v
+                    new.add(tuple(sorted((k, v) for k, v in e.items() if v)))
+            reach |= new
+            if goal in reach: return True
+        return False
+    def validate(self, before, after, quiet=False, _arrows=None, _hq=None):
         """Replay the curly arrows drawn on `before` (Mol or list of Mols) and compare the predicted bonds,
-        formal charges and radicals with `after`, atom by atom (atoms matched by uid via Mol.copy)."""
-        B = before if isinstance(before, (list, tuple)) else [before]
-        A = after if isinstance(after, (list, tuple)) else [after]
+        formal charges and radicals with `after`, atom by atom (atoms matched by uid via Mol.copy). (_arrows: check()'s
+        own selection of the step's arrows; its free ends are check()'s to report. _hq: charge to add per atom uid, for
+        protons the next step shows gained or lost with no arrow, as H+ written on the reaction arrow.)"""
+        B, A = _step("validate", before), _step("validate", after)
         batoms = {a.uid: a for m in B for a in m.atoms}; aatoms = {a.uid: a for m in A for a in m.atoms}
         def inb(x):
             if isinstance(x, LP): return x.atom.uid in batoms and batoms[x.atom.uid] is x.atom
@@ -1622,49 +2593,14 @@ class _SceneFinish:
             if isinstance(x, Mid): return inb(x.a) and inb(x.b)
             if isinstance(x, (tuple, list)): return all(inb(y) for y in x)
             return False
-        arrows = [c for c in self.curlies if inb(c.src) and inb(c.dst)]
-        dN, dE, issues = {}, {}, []
+        arrows = [c for c in self.curlies if inb(c.src) and inb(c.dst)] if _arrows is None else _arrows
+        issues = []
         free = lambda x: not (isinstance(x, (LP, Atom, Mid)) or isinstance(x, (tuple, list)) and any(isinstance(y, Atom) for y in x))
         end = lambda x: f"({float(x[0]):g}, {float(x[1]):g})" if free(x) else repr(x)
-        for c in self.curlies:                     # an arrow with a free end (a point) moves no electrons: say it went unchecked
+        for c in self.curlies if _arrows is None else ():   # an arrow with a free end (a point) moves no electrons: unchecked
             if (free(c.src) and inb(c.dst)) or (inb(c.src) and free(c.dst)):
                 issues.append(f"arrow {end(c.src)} -> {end(c.dst)} has a free end (a point): it moves no electrons, so it was not checked")
-        key = lambda x, y: frozenset((x.uid, y.uid))
-        def addN(a, v): dN[a.uid] = dN.get(a.uid, 0) + v
-        def addE(x, y, v): dE[key(x, y)] = dE.get(key(x, y), 0) + v
-        hit = {}                                   # atoms each arrow attacks (its target atom, or the ends of a forming bond)
-        for c in arrows: hit[id(c)] = {y.uid for y in self._hit(c)}
-        for c in arrows:
-            n = 2 if c.kind == "full" else 1; s, d = c.src, c.dst; srcatoms = []
-            if isinstance(s, Mid): s = (s.a, s.b)              # a bond's electrons, the arrow drawn from its middle
-            if isinstance(s, LP):
-                if c.kind == "fish": issues.append(f"fishhook from a lone pair on {s.atom}: use a full arrow")
-                addN(s.atom, -n); srcatoms = [s.atom]
-            elif isinstance(s, Atom):
-                if c.kind == "full" and s.radical and s.charge >= 0: issues.append(f"two-electron arrow from radical {s}: use fish()")
-                addN(s, -n); srcatoms = [s]
-            elif isinstance(s, (tuple, list)):
-                if s[0].mol.find(*s) is None: issues.append(f"arrow tail on {s[0]}-{s[1]} but no bond is drawn there")
-                addE(s[0], s[1], -n); srcatoms = list(s)
-            else: issues.append("arrow tail must be a lone pair, atom or bond"); continue
-            if isinstance(d, Atom):
-                if isinstance(s, (tuple, list)) and d in s: addN(d, n)
-                elif isinstance(s, (tuple, list)):
-                    # a bond's electrons onto an atom bonded to one of its ends: a 1,2-shift, the group at the other end moving
-                    # with them (C2-R onto C1+ makes R-C1); if another arrow takes that group (a base removing the H), they
-                    # stay behind and make the double bond instead (E1). Otherwise the end the next step bonds to d (a pi
-                    # bond attacking an electrophile), or if that does not tell, the nearer one (distances mean nothing
-                    # across items, and can mislead inside one: the Breslow C2=Ca onto PhCHO).
-                    others = set().union(*[hit[id(x)] for x in arrows if x is not c])
-                    e = self._shift_end(s, d); w = self._migrant(s, d, others) or (e[0] if e else None)
-                    if w is None:
-                        X = [z for z in s if z.uid in aatoms and d.uid in aatoms and aatoms[z.uid].mol is aatoms[d.uid].mol
-                             and aatoms[z.uid].mol.find(aatoms[z.uid], aatoms[d.uid]) is not None]
-                        w = X[0] if len(X) == 1 else None
-                    w = w or min(s, key=lambda z: norm(z.xy - d.xy)); addE(w, d, n)
-                else: addE(srcatoms[0], d, n)
-            elif isinstance(d, Mid): addE(d.a, d.b, n)
-            elif isinstance(d, (tuple, list)): addE(d[0], d[1], n)
+        dN, dE = self._replay(arrows, aatoms, issues)
         bo = lambda m, x, y: (lambda b: 0 if b is None or b.style in ("dot",) else (0.5 if b.style == "dash" else b.order))(m.find(x, y))
         common = [u for u in batoms if u in aatoms]
         used = {a.uid: a for c in arrows for x in (c.src, c.dst) for a in self._xatoms(x)}
@@ -1711,13 +2647,58 @@ class _SceneFinish:
         for u in common:
             x, X = batoms[u], aatoms[u]
             eb = sum(share(u, k, v) for k, v in dE.items() if u in k)
-            dfc = -dN.get(u, 0) - eb
+            dfc = -dN.get(u, 0) - eb + (_hq or {}).get(u, 0)
             if abs(x.charge + dfc - X.charge) > 1e-6:
                 issues.append(f"charge on {x}: arrows give {x.charge + dfc:+g}, next step shows {X.charge:+d}")
             rad = bool(x.radical) ^ bool(dN.get(u, 0) % 2)
             if rad != bool(X.radical): issues.append(f"radical on {x}: arrows give {'a radical' if rad else 'none'}, next step shows {'a radical' if X.radical else 'none'}")
         if not quiet: print("validate: OK" if not issues else "validate:\n  " + "\n  ".join(dict.fromkeys(issues)))
         return list(dict.fromkeys(issues))
+    def _replay(self, arrows, aatoms, issues):
+        """The electrons the arrows move: (dN, dE), lone electrons gained per atom uid and electrons gained per bond
+        (frozenset of two uids). aatoms: the next step's atoms by uid, which tell where a pi bond's electrons go (empty
+        when there is none). Faults in the arrows themselves go into issues."""
+        dN, dE = {}, {}
+        key = lambda x, y: frozenset((x.uid, y.uid))
+        def addN(a, v): dN[a.uid] = dN.get(a.uid, 0) + v
+        def addE(x, y, v): dE[key(x, y)] = dE.get(key(x, y), 0) + v
+        hit = {}                                   # atoms each arrow attacks (its target atom, or the ends of a forming bond)
+        for c in arrows: hit[id(c)] = {y.uid for y in self._hit(c)}
+        for c in arrows:
+            n = 2 if c.kind == "full" else 1; s, d = c.src, c.dst; srcatoms = []
+            if isinstance(s, Mid): s = (s.a, s.b)              # a bond's electrons, the arrow drawn from its middle
+            if isinstance(s, LP):
+                if c.kind == "fish": issues.append(f"fishhook from a lone pair on {s.atom}: use a full arrow")
+                addN(s.atom, -n); srcatoms = [s.atom]
+            elif isinstance(s, Atom):
+                if c.kind == "full" and s.radical and s.charge >= 0: issues.append(f"two-electron arrow from radical {s}: use fish()")
+                addN(s, -n); srcatoms = [s]
+            elif isinstance(s, (tuple, list)):
+                if s[0].mol.find(*s) is None: issues.append(f"arrow tail on {s[0]}-{s[1]} but no bond is drawn there")
+                addE(s[0], s[1], -n); srcatoms = list(s)
+            else: issues.append("arrow tail must be a lone pair, atom or bond"); continue
+            if isinstance(d, Atom):
+                if isinstance(s, (tuple, list)) and d in s: addN(d, n)
+                elif isinstance(s, (tuple, list)):
+                    # a bond's electrons onto an atom bonded to one of its ends: a 1,2-shift, the group at the other end moving
+                    # with them (C2-R onto C1+ makes R-C1); if another arrow takes that group (a base removing the H), they
+                    # stay behind and make the double bond instead (E1). Otherwise the end the next step bonds to d (a pi
+                    # bond attacking an electrophile), or if that does not tell, the nearer one (distances mean nothing
+                    # across items, and can mislead inside one: the Breslow C2=Ca onto PhCHO).
+                    others = set().union(*[hit[id(x)] for x in arrows if x is not c])
+                    e = self._shift_end(s, d); w = self._migrant(s, d, others) or (e[0] if e else None)
+                    if w is None:
+                        X = [z for z in s if z.uid in aatoms and d.uid in aatoms and aatoms[z.uid].mol is aatoms[d.uid].mol
+                             and aatoms[z.uid].mol.find(aatoms[z.uid], aatoms[d.uid]) is not None]
+                        w = X[0] if len(X) == 1 else None
+                    if w is None and s[0].mol.find(*s) is not None and s[0].mol.find(*s).order == 1 and \
+                            [z.label for z in s].count("H") == 1:   # a sigma bond's H goes over (a hydride shift)
+                        w = next(z for z in s if z.label == "H")
+                    w = w or min(s, key=lambda z: norm(z.xy - d.xy)); addE(w, d, n)
+                else: addE(srcatoms[0], d, n)
+            elif isinstance(d, Mid): addE(d.a, d.b, n)
+            elif isinstance(d, (tuple, list)): addE(d[0], d[1], n)
+        return dN, dE
     @staticmethod
     def continuity(*steps, tol=0.25, quiet=False):
         """Atoms that persist between consecutive steps (same uid via Mol.copy) but move relative to the
@@ -1725,8 +2706,8 @@ class _SceneFinish:
         not reported: atoms laid out by join(), swung by swing() or placed by dock()-style helpers (deprotonate,
         protonate, attack) in either of the two steps."""
         out = []
-        def atoms(s): return {a.uid: a for m in (s if isinstance(s, (list, tuple)) else [s]) for a in m.atoms}
-        def mols(s): return s if isinstance(s, (list, tuple)) else [s]
+        def mols(s): return _step("continuity", s)
+        def atoms(s): return {a.uid: a for m in mols(s) for a in m.atoms}
         for i in range(len(steps) - 1):
             A, B = atoms(steps[i]), atoms(steps[i + 1]); common = [u for u in A if u in B]
             if not common: out.append(f"step {i + 1}->{i + 2}: the steps share no atoms (build each step from the last with copy())")
@@ -1767,6 +2748,20 @@ class _SceneFinish:
             for k, (lab, t) in enumerate(tiles):
                 x, y = (k % cols) * W + 10, (k // cols) * 560 + 30; sheet.paste(t, (x, y), t); d.text((x, y - 22), lab, fill="blue")
         sheet.save(out, None if ext else "PNG"); return out
+
+
+def layout_hits(layout, left, top):
+    """The elements of a layout map (save(layout=...): a path or the loaded dict) whose boxes overlap a region given as
+    percentages from the image's left and top edges, as a figure comment gives it: left=(40, 53), top=(69, 92). Returns
+    the elements, each with "inside" (the share of its box within the region), most inside first."""
+    d = json.load(open(layout)) if isinstance(layout, (str, os.PathLike)) else layout
+    (l0, l1), (t0, t1) = sorted(v / 100.0 for v in left), sorted(v / 100.0 for v in top); hits = []
+    for k, e in enumerate(d["elements"]):
+        w = max(0.0, min(l1, e["left"][1]) - max(l0, e["left"][0])); h = max(0.0, min(t1, e["top"][1]) - max(t0, e["top"][0]))
+        if w > 0 and h > 0:
+            a = max(1e-9, (e["left"][1] - e["left"][0]) * (e["top"][1] - e["top"][0]))
+            hits.append((-round(min(1.0, w * h / a), 3), k, dict(e, inside=round(min(1.0, w * h / a), 3))))
+    return [x[2] for x in sorted(hits, key=lambda x: (x[0], x[1]))]
 
 
 def side_by_side(original, drawn, out="compare.png", crop=None, height=1000, gap=40):

@@ -1,0 +1,3 @@
+favorskii: hint [] -> angles at the centre after it: [120, 120, 120]
+epoxide: hint [] -> angles at the centre after it: [120, 120, 120]
+oxetane: hint [] -> angles at the centre after it: [120, 120, 120]

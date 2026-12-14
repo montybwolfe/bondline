@@ -1,0 +1,21 @@
+== API guards
+attach(style='bold-ish'): bond style 'bold-ish': one of plain, wedge, hash, bold, dash, dot, dative, partial, wavy; atoms 2
+pointer(side='up'), wiggle(at=1.5): ['pointer()', 'wiggle()']
+rotate(90) turns protonate()'s direction: 330 -> 60 deg
+== protonate(): the acceptor's standard direction blocked by its own chain
+acid H at 0 deg from the O
+(109.5, 103.2)
+check: OK
+notes (deliberate near reacting centres? confirm):
+  explicit H on Atom(O) with no arrow on it: fold it into the label (Mol.tidy()) unless it is shown on purpose
+== text and labels: X2, primes
+text: X_{2} | R′ | Ar′ | R^{1}′ | CO_{2}R′ | NR′_{2} | R′CHO | CO_{2}R′ | p<i>K</i>_{a}′ | Clayden's | 5'-OH
+(206.2, 22.2)
+check:
+  Atom(C) is a bare vertex between two bonds in a straight line, so it reads as one bond (as in a transition state's C): label it or draw its other groups
+== isotope labels bonded from the mass number's side (a bare vertex above)
+(110.8, 38.5)
+bond lengths: ['1.41', '1.42', '1.00']
+check:
+  bond Atom(C)-Atom(18O) shows only 0.0 pt between labels (stub); its mass number stands up and to the left of the element, in the bond's way: let the bond meet the label from the right or from below (mirror the drawing; from_smiles without align= turns isotope labels clear itself)
+  bond Atom(C)-Atom(C) runs into label Atom(18O)

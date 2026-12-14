@@ -1,0 +1,55 @@
+aspirin: OK
+menthol: OK
+testosterone: OK
+  template | 0 | structure 0: template gonane used
+ethinylestradiol: OK
+  template | 0 | structure 0: template gonane used
+strychnine: OK
+  template | 0 | structure 0: template strychnos used
+camphor: OK
+  template | 0 | structure 0: template bornane used
+cocaine: OK
+  template | 0 | structure 0: template tropane used
+morphine: OK
+  template | 0 | structure 0: template epoxymorphinan used
+hydroxydicyclopentadiene: OK
+  template | 0 | structure 0: template norbornane5 used
+floating R: OK
+both lines short: 
+  empty vertex | 0.1 | 0.1 (C): no stroke reaches it (plain to 0.0 ends 2.0 lw short, plain to 0.2 ends 2.0 lw short)
+one line short: 
+  short end | 0.1 | 0.1 (C): the plain bond to 0.3 ends 1.0 lw short of it
+  butt shows | 0.1 | 0.1 (C): the butt end of the plain line to 0.0 shows (0.45 lw of its 1.0 lw, one side)
+  butt shows | 0.1 | 0.1 (C): the butt end of the plain line to 0.2 shows (0.45 lw of its 1.0 lw, one side)
+  butt shows | 0.1 | 0.1 (C): the butt end of the plain line to 0.3 shows (0.94 lw of its 1.0 lw, both sides)
+join without its fill: 
+  butt shows | 0.1 | 0.1 (C): the butt end of the plain line to 0.0 shows (0.45 lw of its 1.0 lw, one side)
+  butt shows | 0.1 | 0.1 (C): the butt end of the plain line to 0.2 shows (0.45 lw of its 1.0 lw, one side)
+line past the vertex: 
+  butt shows | 0.1 | 0.1 (C): the butt end of the plain line to 0.0 shows (0.94 lw of its 1.0 lw, both sides)
+wedge alone: 
+  stub | 0.0 | 0.0 (C): a wedge's narrow end with no other bond or label there
+cross: 
+  collinear wedge | 0.0 | 0.0 (C): the wedge to 0.4 is 178 deg from the bond to 0.2, the other two 92 and 88 deg from it, 2 deg off level or upright: four bonds in a cross, read as a Fischer projection
+cross turned 24 deg: OK
+wedge between two centres: 
+  ambiguous wedge | 0.1 | 0.1 (C): the wedge to 0.3 joins two stereocentres and 0.3 has no stereobond of its own: it can be read as 0.3's
+O on a bond: 
+  close atoms | 0.0 | 0.0 (OH) and 0.3 (C) are 0.48 BU apart
+  label on bond | 0.0 | 0.0 (OH): its label touches the bond 0.2-0.3
+  label on bond | 0.0 | 0.0 (OH): its label touches the bond 0.3-0.4
+O on O: 
+  label on bond | 0.3 | 0.3 (OH): its label touches the bond 1.1-1.3
+  label overlap | 0.3 | 0.3 (OH)'s label overlaps 1.3 (OH)'s
+wedge through CH3: 
+  close atoms | 0.1 | 0.1 (CH3) and 0.4 (C) are 0.43 BU apart
+  label on bond | 0.1 | 0.1 (CH3): its label touches the wedge 0.0-0.4
+two bonds crossing: 
+  crossing | 0.0-0.1 | bonds 0.0-0.1 and 1.0-1.1 cross with neither broken
+square ring: corner fills 4 of only level and upright edges: 4
+square ring, fills snapped: 
+  pixel step | 0.0 | 0.0 (C): drawn at 300 dpi, 4 pixel(s) of the join differ from its outline's coverage by up to 45% of full ink: a step or seam where the strokes meet
+  pixel step | 0.1 | 0.1 (C): drawn at 300 dpi, 4 pixel(s) of the join differ from its outline's coverage by up to 33% of full ink: a step or seam where the strokes meet
+  pixel step | 0.2 | 0.2 (C): drawn at 300 dpi, 4 pixel(s) of the join differ from its outline's coverage by up to 45% of full ink: a step or seam where the strokes meet
+  pixel step | 0.3 | 0.3 (C): drawn at 300 dpi, 5 pixel(s) of the join differ from its outline's coverage by up to 45% of full ink: a step or seam where the strokes meet
+square ring, as the engine draws it: OK

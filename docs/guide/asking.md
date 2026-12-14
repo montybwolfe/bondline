@@ -1,0 +1,97 @@
+# Asking for figures
+
+You don't call bondline yourself. You ask Claude for a chemistry figure in plain words, and the skill does the drawing. Here's how to ask so you get what you want first time, and what to do when you don't.
+
+- [Describing what you want](#describing-what-you-want)
+- [Redrawing a sketch, photo or slide](#redrawing-a-sketch-photo-or-slide)
+- [Giving your own mechanism step by step](#giving-your-own-mechanism-step-by-step)
+- [Fixing a figure](#fixing-a-figure)
+- [Getting the script](#getting-the-script)
+
+## Describing what you want
+
+You don't need to spell out the steps. Ask for the reaction or the compound by name and Claude works out the species, arrows and conditions itself. All of these work as they are:
+
+> Draw morphine.
+
+> Show the mechanism of the Robinson annulation with hydroxide in water.
+
+> Draw a three-step synthesis of (−)-menthol from myrcene with the reagents on the arrows.
+
+If there's something you care about, mention it. Otherwise Claude makes a sensible choice. The things people most often specify are:
+
+- Stereochemistry or a specific isomer: "(*S*)-ibuprofen", "the *endo* adduct", "*trans*-decalin".
+- Reagents and conditions if you have particular ones in mind: "LDA in THF at −78 °C, then MeI".
+- Which steps to show: "just the rate-determining step", "include the proton transfers".
+- The layout: "put the products underneath", "draw it as a cycle", "one row per step".
+- What it's for: a lecture slide, a thesis or a journal. For a journal, ask for strict ACS line weights (0.6 pt).
+
+For named compounds, Claude looks the structure up on PubChem or ChEMBL where it can, then checks every stereocentre against the known configuration before drawing. If you already have a SMILES or a molfile, give it that and it'll skip the lookup.
+
+## Redrawing a sketch, photo or slide
+
+Attach the image and ask:
+
+> Redraw this in proper house style. Keep the layout.
+
+Claude reads the image region by region and writes down every species, arrow, charge, lone pair and annotation before drawing anything. It only asks you about something when there are two readings that would change the chemistry, such as an arrow that could start at either of two bonds. Obvious slips (a five-bonded carbon, an arrow starting on an H atom instead of its bond, a missing charge) get fixed, and Claude tells you which. It keeps the original's arrangement where that reads well, but hand-drawn angles become proper ones.
+
+Then it puts the redraw beside the original at the same height and goes through them piece by piece to make sure nothing has quietly gone missing.
+
+The same works for a textbook page, a journal figure or a lecture slide, including teaching marks such as nucleophile and electrophile dots, dashed pointer arrows with notes, and coloured bonds. See [Teaching figures](teaching.md).
+
+## Giving your own mechanism step by step
+
+If you want a mechanism drawn exactly your way, ask for a numbered reference drawing first:
+
+> Number the atoms of ethyl propanoate and a generic base, so I can give you my own mechanism.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/montybwolfe/bondline/main/docs/images/guide/numbered-dark.png">
+    <img src="https://raw.githubusercontent.com/montybwolfe/bondline/main/docs/images/guide/numbered.png" alt="Ethyl propanoate with every atom numbered 1 to 6 and a generic base numbered 7" width="19%">
+  </picture>
+</p>
+
+Then write the arrows using the numbers:
+
+> lp on 7 → H6; C1–H6 bond → C1–C2; C2=O3 → O3.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/montybwolfe/bondline/main/docs/images/guide/numbered-steps-dark.png">
+    <img src="https://raw.githubusercontent.com/montybwolfe/bondline/main/docs/images/guide/numbered-steps.png" alt="Enolate formation drawn from the step list: the base takes H6, the C1–H6 bond becomes the C1=C2 bond and the C=O electrons go onto O3" width="36%">
+  </picture>
+</p>
+
+Claude follows your list exactly, even where it would have drawn the step differently. If it disagrees, it says so once, in chemical terms. The numbers stay with the atoms through every later step, and you can carry straight on ("step 2: lp on O3 → …") without a new reference drawing. They don't appear in the finished figure.
+
+If you'd rather write SMILES, put atom-map numbers in it and refer to those instead: `[OH-:1]` and `C[C@@H:2]([Br:3])CC`, then "lp on 1 → C2, C2–Br3 → Br3". See [Atom-map numbers](highlighting.md#atom-map-numbers).
+
+Script: [numbered.py](../showcase/guide/numbered.py)
+
+## Fixing a figure
+
+If something is wrong, say so in a sentence:
+
+> The arrow from the enolate should start on the C=C, not the oxygen.
+
+> The OMe is crowding the ring. Can it point the other way?
+
+> That's the wrong diastereomer: the two Me groups should be *cis*.
+
+If the chemistry is wrong, Claude fixes that figure. If it's a drawing problem (a clash, an odd angle, an arrow ending in the wrong place), the fix goes into bondline itself, and later figures of the same kind come out right as well. Claude adds a test for it, runs the whole test suite and gives you an updated plugin zip to upload.
+
+With [Claude Science](claude-science.md) turned on you can draw a box on the part of the figure you mean instead of describing where it is.
+
+## Getting the script
+
+Every figure is a short Python script. Ask for it if you want to keep it, rerun it or change it yourself:
+
+> Give me the script for that figure.
+
+The same script always gives the same image. The scripts behind every figure in this guide are in [docs/showcase](../showcase).
+
+---
+
+[Contents](../../README.md#contents) · Next: [Structures and stereochemistry](structures.md)

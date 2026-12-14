@@ -1,0 +1,15 @@
+== CAS suffix alkyls and POMe2: to_rdkit SMILES, formula()/RDKit formula of CH3-label
+OBu-t COC(C)(C)C C5H12O/C5H12O | Bu-t CC(C)(C)C C5H12/C5H12 | OPr-i COC(C)C C4H10O/C4H10O | Bu-s CCC(C)C C5H12/C5H12 | SiMe2Bu-t CC(C)(C)[Si](C)(C)C C7H18Si/C7H18Si | P(Bu-t)2 CP(C(C)(C)C)C(C)(C)C C9H21P/C9H21P
+POMe2 CP(C)(C)=O C3H9OP/C3H9OP | POEt2 CCP(C)(=O)CC C5H13OP/C5H13OP | SOMe CS(C)=O C2H6OS/C2H6OS | SeOMe C[Se](C)=O C2H6OSe/C2H6OSe | P(OMe)2 COP(C)OC C3H9O2P/C3H9O2P | POM CCOC(=O)C(C)(C)C C7H14O2/C7H14O2 | OPOM COCOC(=O)C(C)(C)C C7H14O3/C7H14O3
+units: ['O', 'Si', 'Me2', 'Bu-t'] ['P', 'O', 'Me2'] ['O', 'POM']
+== read leftwards (bond from the right) and rightwards
+Me2PO Me2P(O) P(O)Me2 | POMe2 Me2PO POMe2 | (EtO)2P(O) (EtO)2P(O) P(O)(OEt)2 | PO(OEt)2 (EtO)2PO PO(OEt)2 | PhS(O) PhS(O) S(O)Ph | PhS(O)2 PhS(O)2 S(O)2Ph | MeSO2 MeO2S SO2Me | OBu-t `t-BuO OBu-`t | P(Bu-t)2 (`t-Bu)2P P(Bu-`t)2
+(273.3, 26.4)
+check: OK
+== a sign typed on a label: formula() and to_rdkit() agree
+  OH-    .charge +0: formula -1, to_rdkit -1
+  Ca2+   .charge +0: formula +2, to_rdkit +2
+  NH4+   .charge +0: formula +1, to_rdkit +1
+  Cl-    .charge +0: formula -1, to_rdkit -1
+  OH-    .charge -1: formula -1, to_rdkit -1
+  NMe3+  .charge +0: formula +1, to_rdkit +1

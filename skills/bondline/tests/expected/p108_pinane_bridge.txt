@@ -1,0 +1,9 @@
+(284.1, 60.2)
+check: OK
+(+)-alpha-pinene: stereo = CIP True, C7 bonds ['plain', 'plain'] at 130 deg, bridgehead marks ['wedge C6', 'wedge C6'], farthest pinane atom 0.00 pt from a stroke
+(-)-alpha-pinene: stereo = CIP True, C7 bonds ['plain', 'plain'] at 130 deg, bridgehead marks ['wedge C6', 'wedge C6'], farthest pinane atom 0.00 pt from a stroke
+(-)-beta-pinene: stereo = CIP True, C7 bonds ['plain', 'plain'] at 130 deg, bridgehead marks ['wedge C6', 'wedge C6'], farthest pinane atom 1.37 pt from a stroke
+verbenone: stereo = CIP True, C7 bonds ['plain', 'plain'] at 130 deg, bridgehead marks ['wedge C6', 'wedge C6'], farthest pinane atom 1.37 pt from a stroke
+2,10-epoxypinane: stereo = CIP True, C7 bonds ['plain', 'plain'] at 130 deg, bridgehead marks ['wedge C6', 'wedge C6'], farthest pinane atom 0.00 pt from a stroke, oxirane bonds [1.0, 1.0, 1.0]
+check: OK
+camphor: back bridge {4: 0.0, 5: 0.0} | hashes end [2.67, 2.67] pt short of the back bridge

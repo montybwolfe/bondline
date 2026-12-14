@@ -14,6 +14,7 @@ aspartame NH(12) to O(19): 3.61 BU
 check: OK
 Heck substrate bonds: 1.0 BU shortest
 its benzyl analogue's bonds: 1.0 BU shortest
+its dibenzyl ester's bonds: 1.0 BU shortest
 glutathione's Glu end left of its Gly end: True
 like= cages (cage atoms, shortest bond off the cage, room at a cage atom with a group in deg): {'codeine': (8, 0.9, 237), 'adamantanol': (10, 1.0, 218), 'cubane acid': (8, 1.0, 228), 'methylcubane': (8, 1.0, 228), 'borneol': (5, 1.0, 275)}
 check: OK

@@ -1,0 +1,17 @@
+== reader
+gas-phase opt+freq: solvent: [False, False]
+SCRF=(SMD,Solvent=Water) opt+freq: solvent: True
+species count changes in the gas phase: issues: []
+a minimum with a -12 cm-1 mode: ([('A + B', 0.0, 'min'), ('TS', 223.2, 'ts'), ('C_{2}H_{6}', -105.0, 'min')], ['point 2 (soft) has a small imaginary frequency (-12 cm⁻¹): taken as a minimum (a mode this small is usually a loose optimisation or numerical noise: tighten it, or give the kind)'])
+a TS with a small second mode: ('TS', 223.2, 'ts')
+counterpoise job: E -536.1987, charge -1
+ORCA charge from the input line: charge -1, Cl
+an MP2 job: E -75.002282, level MP2/6-31G(d)
+a CCSD(T) job: E -75.017760, level CCSD(T)/6-31G(d)
+a CCSD job (it prints its MP2 first): EXC ValueError read_calc(): c.log: a correlated energy bondline doesn't read (it reads SCF, MP2, CCSD(T), double hybrids and Gaussian's thermochemistry): give this energy by hand
+ORCA thermochemistry at two temperatures: T 450.0, G -40.49, notes ['its thermochemistry is given at 2 temperatures (298, 450 K): the last, 450 K, is used']
+== profiles
+barrier either way round: ['Δ<i>G</i>^‡ = 96 kJ mol^{−1}', 'Δ<i>G</i>^‡ = 96 kJ mol^{−1}', 'Δ<i>G</i>^‡ = 171 kJ mol^{−1}', 'Δ<i>G</i>^‡ = 171 kJ mol^{−1}']
+two TSs: ['ΔΔ<i>G</i>^‡ = −16']
+an arrow with no clean place: width 12.5 BU over 4 gaps (start 2.8 each; 41.4 before), arrow clean False; check names it: True
+profile_calc decimals=0: [('R', 0, 'min'), ('TS', 223, 'ts'), ('C_{2}H_{6}', -105, 'min')], ['0', '223', '−105'], Δ<i>G</i>^‡ = 223

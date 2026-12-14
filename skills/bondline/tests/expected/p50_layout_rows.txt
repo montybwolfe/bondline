@@ -1,12 +1,12 @@
 scene-build-1: after a build, moved structure drawn higher: True | relabel drawn: True | lone-pair dots 0 -> 4 | row again with gap=4, width (pt): 72.1 -> 121.1
 scene-build-1: a lone species relabelled after a build is drawn as written: OH -> HO | deloc() after a build, prims: 15 -> 13 | on a ring of single bonds: 12 -> 13
-(98.3, 48.0)
+(98.6, 48.0)
 check: OK
 lead-1: structures in the figure after merge(): 1 | the emptied Mol left out: True
 frame round a mechanism: arrows after the build are the ones drawn: True
 (154.1, 218.5)
 check: OK
-(140.4, 122.4)
+(140.4, 121.7)
 check: OK
 scene-build-3: white under a dropped caption stack (row_gap 18.7 pt): under= 18.7 | flow() 18.7 | above a via= arrow (0.3 BU = 4.3 pt): 4.3 | the same, a row-mate's curly arrow setting the line: 5.4
 (222.2, 73.2)
@@ -19,7 +19,7 @@ scene-build-11: joint heading's white above its members' headings (pt): 5.0
 check: OK
 check: OK
 scene-build-12: joint caption under the acid between its structures, white below the acid's caption (pt): 4.0 | heading over the ends, white above the tall middle (pt): 5.0
-(208.0, 44.2)
+(208.0, 43.5)
 check: OK
 scene-build-12: white between a joint caption and the conditions between its members (pt): below 3.0 | above 5.0 | under the curly arrow of the structure between them: 3.0
 (297.5, 49.6)

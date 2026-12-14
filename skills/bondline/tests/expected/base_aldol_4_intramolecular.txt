@@ -4,10 +4,10 @@ validate: OK
 validate: OK
 validate: OK
 continuity: OK
-(460.0, 202.9)
+(461.4, 204.3)
 check: OK
 notes (deliberate near reacting centres? confirm):
-  the three bonds at Atom(C:C2) are spread unevenly (100, 120, 140 deg): draw a three-bond centre with its bonds 120 deg apart
+  the three bonds at Atom(C:C2) are spread unevenly (100, 120, 140 deg): draw a three-bond centre with its bonds 120 deg apart (a ring opened with unbond() keeps its ring angle here: swing(Atom(C:C1), Atom(C:C2), -15) turns that branch out; release() does not break ring bonds)
   bond angle at Atom(C:C5) is 130 deg (use 120 or 180)
   explicit H on Atom(O:Ob) with no arrow on it: fold it into the label (Mol.tidy()) unless it is shown on purpose
   explicit H on Atom(O:Ow) with no arrow on it: fold it into the label (Mol.tidy()) unless it is shown on purpose

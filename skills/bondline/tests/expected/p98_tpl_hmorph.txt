@@ -1,0 +1,10 @@
+oxycodone stereo = CIP: True | C14-O mark, nearest other atom, C14->N deg: ('wedge', 1.29, 36)
+(125.0, 85.5)
+check: OK
+naloxone stereo = CIP: True | C14-O mark, nearest other atom, C14->N deg: ('wedge', 1.29, 36)
+(143.0, 88.8)
+check: OK
+nalbuphine stereo = CIP: True | C14-O mark, nearest other atom, C14->N deg: ('wedge', 1.29, 36)
+(151.4, 85.5)
+check: OK
+morphine C14->N deg 20 bond C9-N 1.35

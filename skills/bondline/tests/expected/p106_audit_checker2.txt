@@ -1,0 +1,42 @@
+== scheme with NCS: none
+== scheme with CDI: none
+== scheme with TBHP, CuI: none
+== scheme with CSI: none
+== scheme with Cl_2, AlCl_3: note
+   scheme: Br is in the product (C6H5Br) but neither the starting material nor the reagents on its arrow bring it: write the reagent on the arrow, or check the product
+== scheme with Cl_2: note
+   scheme: Br and N are in the product (C7H4BrN) but neither the starting material nor the reagents on its arrow bring it: write the reagent on the arrow, or check the product
+Pd(II) station, Ph, Br, PPh3 and OH2: ('Pd', 16, 2, 2)
+Pd(II) station, Ph, Br, PPh3 and NH3: ('Pd', 16, 2, 2)
+Pd(II) station, Ph, Br, PPh3 and SMe2: ('Pd', 16, 2, 2)
+Pd(II) station, Ph, Br, PPh3 and OEt2: ('Pd', 16, 2, 2)
+Pd(II) station, Ph, Br, PPh3 and PPh3: ('Pd', 16, 2, 2)
+Pd(II) station, Ph, Br, PPh3 and OMe: ('Pd', 15, 3, 2)
+Pd(II) station, Ph, Br, PPh3 and Cl: ('Pd', 15, 3, 2)
+Pd(II) with M-C≡O drawn as atoms: ('Pd', 16, 2, 2)
+Pd(II) with M-C≡N drawn as atoms: ('Pd', 15, 3, 2)
+Pd(II) with M-C≡C drawn as atoms: ('Pd', 15, 3, 2)
+Pd(0) with an alkene drawn by two lines: ('Pd', 16, 0, 0)
+== cycle: Pd(0) written, two Cl and OH2: issue
+   cycle: station 1 is written Pd(0), but its ligands make it Pd(II) (one per X ligand such as Ar, halide or H, none per neutral donor, plus the charge): a ligand or the oxidation state is wrong
+E2 on a chair turned 0 deg, Br axial: none
+E2 on a chair turned 90 deg, Br axial: none
+E2 on a chair turned 30 deg, Br axial: none
+E2 on a chair turned 30 deg, Br equatorial: ['issue: chair: E2 at Atom(C)-Atom(C) on a chair: the leaving group Atom(Br) is equatorial, but an E2 on a cyclohexane needs the H and the leaving group both axial (trans-diaxial): take an axial H or flip the chair']
+(CH2)3OH: stored ['(CH2)3OH', '(CH2)3OH'], exports OCCCc1ccc(CCCO)cc1
+(CH2)_3OH: stored ['(CH2)_3OH', '(CH2)_3OH'], exports OCCCc1ccc(CCCO)cc1
+(CH_2)_{3}OH: stored ['(CH_2)_{3}OH', '(CH_2)_{3}OH'], exports OCCCc1ccc(CCCO)cc1
+== cycle overridden, scheme kept: note
+   scheme: Br is in the product (C6H5Br) but neither the starting material nor the reagents on its arrow bring it: write the reagent on the arrow, or check the product
+silenced: 1
+== profile with a submerged TS, overridden: none
+silenced: 1
+  'Et3NH+ −OAc' -> Et_{3}NH^{+} ^{−}OAc
+  'NH4+ −OAc' -> NH_{4}^{+} ^{−}OAc
+  'R3NH+ −O2CR' -> R_{3}NH^{+} ^{−}O_{2}CR
+  'Bu4N+ −F' -> Bu_{4}N^{+} ^{−}F
+  'H3O+ −CO2' -> H_{3}O^{+} −CO_{2}
+  'Et3N, −HCl' -> Et_{3}N, −HCl
+  "SN2'" -> S_{N}2′
+  "(SN2')" -> (S_{N}2′)
+  "SN1' or SN2" -> S_{N}1′ or S_{N}2

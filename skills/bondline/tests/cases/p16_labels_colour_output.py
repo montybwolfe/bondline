@@ -24,7 +24,8 @@ k3 = Mol(); pd = k3.atom("Pd", (0, 0)); k3.attach(pd, 0, "PAr3", length=1.3, fre
 S.row([k1, k2, k3]); S.check(); S.save("labels.png")
 print("  " + "  ".join(shown(a, S) for m in (k1, k2, k3) for a in m.atoms if a.drawn))
 
-print("== a bond leaving R3 between 0 and 90 deg: up to about 57 deg it starts past the 3, steeper the 3 moves aside")
+print("== a bond leaving R3 between 0 and 90 deg: up to about 57 deg it starts past the 3, a little steeper the 3 moves aside,"
+      " and from 75 deg the bond clears it")
 S = Scene(); ms = []
 for t in (0, 15, 30, 45, 54, 60, 75, 90):
     m = Mol(); c = m.atom("C", (0, 0)); r = m.attach(c, t + 180, "R3"); m.attach(c, t + 60); ms.append(m)

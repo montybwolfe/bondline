@@ -2,8 +2,8 @@
 text (_formula_markup, _formula_units, _formula_out, _chemtext, _typo and their helpers: LOOKALIKE, _suspended,
 _salt, _PEEL, _DESCR, _NNLOC, _NAMEPRE); label parsing and anchoring (ABBR ... unit_runs, anchor_first, _anchor,
 SIDED) and the element and metal sets labels are read with (ELEMENTS, VALENCE, METALS_T, HETMET, METALS)."""
-# Part of the bondline engine (see __init__.py): the package's modules share one namespace, so names
-# defined in any of them are visible here at call time, as in a single module.
+# Part of the bondline engine (see __init__.py): every module sees the names of _core ... _chem, Scene and its
+# mixins at call time (_share()), as in a single module; other top-level names of a Scene-mixin module are its own.
 from ._core import *  # noqa: F401,F403
 
 
@@ -15,8 +15,9 @@ SIGNS = "+−"                      # drawn as bars no lighter than the charge m
 _SSPLIT = re.compile("([" + "".join(VGLYPH) + re.escape(SIGNS) + "])")
 SUPCH = dict(zip("⁺⁻⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ", "+−0123456789n")); SUBCH = dict(zip("₀₁₂₃₄₅₆₇₈₉₊₋", "0123456789+−"))
 
-NONROUND = set("ILTYJ17ijlrft")    # letters far narrower than their cell: bonds and marks clear their real outline,
-                                    # not the cap-height circle (which leaves a gap beside I, L, the t of Et)
+NONROUND = set("ILTYJ17ijlrft)")   # letters far narrower than their cell: bonds and marks clear their real outline,
+                                    # not the cap-height circle (which leaves a gap beside I, L, the t of Et, the ) of
+                                    # Me2P(O))
 GREEK = re.compile("[\u0370-\u03ff\u1f00-\u1fff]+")
 GREEK_FONTS = ("Liberation Serif", "Times New Roman", "Times", "Nimbus Roman", "DejaVu Serif")
 class Fonts:
@@ -265,7 +266,7 @@ def _formula_units(tok):
             units += [("o", "("), ("x", re.sub(r"^([omp])-", r"<i>\1</i>-", mo.group(1))), ("c", ")")]; i += mo.end(); continue
         if c in "([": units.append(("o", c)); i += 1; continue
         if c in ")]": units.append(("c", c)); i += 1; continue
-        if c in "'": units.append(("'", c)); i += 1; continue
+        if c in "'′": units.append(("'", c)); i += 1; continue
         if c in "0123456789":                                   # (ASCII digits only: H₂O typed with its own
             j = i                                               # subscript is kept as typed)
             while j < n and tok[j] in "0123456789": j += 1
@@ -293,7 +294,8 @@ def _formula_units(tok):
         units.append(hit); i += len(hit[1])
     return units
 def _formula_out(units, atoms):
-    if len(atoms) == 1 and units[0][0] == "u" and units[0][1] == "C" and len(units) == 2 and units[1][0] == "d": return None   # C1, C2: locants
+    if len(atoms) == 1 and units[0][0] == "u" and units[0][1] == "C" and len(units) in (2, 3) and units[1][0] == "d" and \
+            units[2:] in ([], [("'", "′")], [("'", "'")]): return None   # C1, C2, C3′: locants
     numbered = sum(1 for j, (k, v) in enumerate(units[:-1]) if k == "g" and units[j + 1][0] == "d") > 1
     out, j = [], 0
     while j < len(units):
@@ -307,7 +309,8 @@ def _formula_out(units, atoms):
             if pk == "x" and pv == ".": out.append(v); j += 1; continue   # MgSO4.7H2O: a coefficient
             if j == len(units) - 2 and units[j + 1][0] == "q":    # digits before a closing charge: Fe2+, SO42−, [..]2+, NH4+
                 if pk == "c" and pv == "]" or len(atoms) == 1 and pk == "u" and len(units) == 3 and \
-                        not (pv in ("N", "I", "Br") and v == "3"):         # N3-, I3-: azide, triiodide (N_3^-)
+                        not (pv in ("N", "I", "Br") and v == "3" or pv == "N" and v == "2"):   # N3-, I3-, N2+: azide,
+                                                                   # triiodide, diazonium (N_3^-, ArN_2^+; no N²⁺ exists)
                     out.append("^{" + v + units[j + 1][1] + "}"); j += 2; continue
                 if len(v) == 2 and pk in ("u", "c", "g"):
                     out.append("_{" + v[0] + "}^{" + v[1] + units[j + 1][1] + "}"); j += 2; continue
@@ -317,11 +320,12 @@ def _formula_out(units, atoms):
             elif v == "1" and pk != "c": return None                # nobody writes a count of one: not a formula (C1-C2)
             else: out.append("_{" + v + "}")
         elif k in ("q", "os"): out.append("^{" + v + "}")
+        elif k == "'": out.append("′")                          # R′, CO₂R′: a prime, not an apostrophe
         else: out.append(v)
         j += 1
     return "".join(out)
 METALS_T = set("Li Na K Cs Mg Ca B Al Sc Ti Zr Hf V Nb Ta Cr Mo W Mn Re Fe Ru Os Co Rh Ir Ni Pd Pt Cu Ag Au Zn Cd Hg Sn Pb Bi La Ce Sm Yb".split())
-_SN = re.compile(r"(?<![A-Za-z])S([NE])(1|2|i|Ar)(?=$|[^A-Za-z0-9])")
+_SN = re.compile(r"(?<![A-Za-z])S([NE]|RN)(1|2|i|Ar)(?=$|[^A-Za-z0-9])")
 # a word: a tag (<c=#..>) stays inside it, as do the commas of (R,R)-, (1R,2S)-, N,N- (word()'s helpers: end of file)
 _DI = r"(?:\d+[a-z]?)?(?:RS|SR|a[RS]|[RS][ap]|[RSEZ])\*?"          # one descriptor: R, 1R, 4aR, R*, RS (racemic), aR, Rp
 _WORD = re.compile(r"(?:<[^<>]*>|\(%s(?:[,/]%s)+\)|(?<![A-Za-z])[EZRS]/[EZRS]-(?=[a-z])|[NOSCP]['′]*(?:,[NOSCP]['′]*)+-(?=[A-Za-z(])|[^\s,;/:·=<])+"
@@ -372,11 +376,16 @@ def _chemtext(s):
         if mc and 1 < int(mc.group(0)) <= (99 if re.match(r"H(?![a-z])", w[mc.end():]) else 10) and (f := _formula_markup(w[mc.end():])):
             return mc.group(0) + f
         sg = re.match(r"^([-−+])(?=\d*[A-Z])", w)                 # -H2O, +H2O, -2H2O: a species lost or gained
+        cat = re.search(r"(?<![A-Za-z])([A-Z][a-z]?|[A-Za-z0-9]*NH?\d?)(?:\d?\+|⁺|\^\{\d?\+\})\s+$", m.string[:m.start()])
+        if sg and sg.group(1) in "-−" and cat and (cat.group(1) in METALS_T or re.search(r"NH?\d?$", cat.group(1))):
+            return "^{−}" + word(re.match(r".*", w[1:]))          # Na+ −OEt, Bu4N+ −F, Et3NH+ −OAc, NH4+ −OAc: the anion's charge
         if sg: return ("−" if sg.group(1) in "-−" else "+") + word(re.match(r".*", w[1:]))
         if w[:1] in "([" and re.fullmatch(r"(?:Hal|[A-Z][a-z]?)\d+'?", w[1:]): return w[0] + W(w[1:])   # (X2 = Cl), (R2 = Me)
         if re.fullmatch(r"E[12]'?", w): return w                  # E1 and E2 eliminations
         if numx and re.fullmatch(r"(?:X|Hal)\d+'?", w): return re.sub(r"\d+", r"^{\g<0>}", w)   # X1 = Cl, X2 = Br
         w = _SN.sub(lambda q: "S_{" + q.group(1) + "}" + q.group(2), w)
+        w = re.sub(r"(S_\{(?:N|E|RN)\}(?:1|2|i))'", "\\1′", w)  # SN2', SN1': a prime, as R′
+        w = re.sub(r"^Ad([EN])([23])$", r"Ad_{\1}\2", w)           # AdE2, AdN2: as S_N2 (not adamantyl's E2)
         if "_{" in w: return w
         w = re.sub(r"^E1c([Bb])$", r"E1_{c\1}", w)
         if "_{" in w: return w
@@ -393,6 +402,8 @@ def _chemtext(s):
                    r"|([EZR]|[EZRS]/[EZRS])-(?=(?:alken|olefin|isomer|enol|enantiomer|epimer|diastereomer|configur|geometr|selectiv)%s))"
                    % (e, e, e, e), lambda q: "<i>" + (q.group(1) or q.group(2) or q.group(3) or q.group(4)) + "</i>-", w)
         w = _NAMEPRE.sub(r"<i>\1</i>-", w)   # n-hexane, tert-butyl
+        if re.fullmatch(r"\(([A-Z]{2,}[A-Z0-9]*)\)(\d)[A-Z]{2,}", w): return re.sub(r"\)(\d)", r")_{\1}", w, 1)   # (DHQ)2PHAL: a
+                                                                                     # ligand's count lowered
         if w.startswith("<i>") and re.match(r"<i>[NOSCP]</i>-[A-Z]", w): w = re.sub(r"^<i>([NOSCP])</i>", r"\1", w)   # C-H, N-H: bonds
         head = re.match(r"^((?:<i>[^<]*</i>-)?)(.*)$", w); pre, body = head.group(1), head.group(2)
         if susp and body: return pre + W(body[:-1]) + "-"           # Pd- and Ni-
@@ -402,11 +413,17 @@ def _chemtext(s):
         f = _formula_markup(body) if "-" in body else None          # NaOt-Bu, P(o-tolyl)3: a formula holding a
         if f is not None: return pre + f                             # hyphen, tried whole before splitting there
         parts = re.split(r"([-–])", body); out = []
-        for p in parts:
+        for k, p in enumerate(parts):
             if p in ("-", "–") or not p: out.append(p); continue
-            f = _formula_markup(p); out.append(f if f is not None else p)
+            if p in ("o", "m", "p") and 0 < k < len(parts) - 2 and parts[k + 2][:1].isupper():
+                out.append("<i>" + p + "</i>"); continue             # C6H4-p-OMe: the prefix italic, as p-TsOH's
+            if re.fullmatch(r"d\d+", p) and k > 1 and parts[k - 1] == "-" and parts[k - 2]:
+                out.append("<i>d</i>_{" + p[1:] + "}"); continue     # DMSO-d6, toluene-d8: d italic, its count lowered
+            f = _formula_markup(p)
+            if f is None and "'" in p and any(k == "'" for k, _ in _formula_units(p) or ()): f = p.replace("'", "′")   # R', Ar'
+            out.append(f if f is not None else p)
         return pre + "".join(out)
-    return _WORD.sub(word, s)
+    return re.sub(r"(?<=[(\[])([omp])-(?=[A-Za-z]{2})", r"<i>\1</i>-", _WORD.sub(word, s))   # (p-cymene), (o-tolyl)
 
 def _typo(s, F=None, minus=True, chem=False):
     """Typographic clean-up of text: unicode super/subscripts become ^{..}/_{..} runs (the house font lacks several of
@@ -427,7 +444,8 @@ def _typo(s, F=None, minus=True, chem=False):
 
 ABBR = sorted(("TBDMS TBDPS TIPS TBS TMS TES Fmoc Boc Cbz Troc Alloc Teoc PMP PMB DMB DMAP Base Hal Mes Tol Piv Ph "
                "Me Et Pr Bu Pent Hex Hept Oct Dec Bn Bz Ac Ar Het Ts Ms Tf Ns Nf Cy Py Nu LG PG FG DG EWG EDG THP MOM "
-               "MEM SEM BOM DBS PNB POM LA LB Ad Np Tr Xyl dppf dppe dppp acac Cp Cp* IMes SIMes IPr SIPr").split(),
+               "MEM SEM BOM DBS PNB POM LA LB Ad Np Tr Xyl dppf dppe dppp acac Cp Cp* IMes SIMes IPr SIPr "
+               "MIDA DMTr DMT MMTr MMT DNB TDS").split(),
               key=len, reverse=True)
 _ABBR_RE = "|".join(map(re.escape, ABBR))                  # (Cp*: its star is not a regex's)
 ELEM2 = set(("He Li Be Ne Na Mg Al Si Cl Ca Sc Ti Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr Rb Sr Zr Nb "
@@ -439,19 +457,21 @@ LOWER_UNITS = ("pin", "cat", "dan", "neop", "mida", "dba", "cod", "nbd", "acac",
 _MARK = re.compile(r"[\^_](?:\{(?:[^{}]|\{[^{}]*\})*\}|[^{])")     # one ^{..} / _{..} (one level of nesting) or ^x / _x
 
 def _alkyl_at(lbl, i):
-    """The prefixed alkyl group starting at i (tBu, iPr, nBu, cHex, nC6H13; t-Bu, sec-Bu as ACS writes them), or None:
-    a prefix only before an alkyl."""
+    """The prefixed alkyl group starting at i (tBu, iPr, nBu, cHex, nC6H13; t-Bu, sec-Bu as ACS writes them, Bu-t, Pr-i
+    as CAS does), or None: a prefix only before an alkyl."""
     for p in PREFIX:
         if lbl.startswith(p, i):
             k = i + len(p) + (lbl[i + len(p):i + len(p) + 1] == "-")
             for a in ALKYL:
                 if lbl.startswith(a, k): return lbl[i:k] + a
             if lbl.startswith("C", k) and lbl[k + 1:k + 2].isdigit(): return lbl[i:k] + "C"
-    return None
+    m = re.match(r"(?:%s)-(?:%s)(?![a-z])" % ("|".join(ALKYL), "|".join(PREFIX)), lbl[i:])
+    return m.group() if m else None
 
 def _group(lbl, i):
-    for a in ABBR:
-        if lbl.startswith(a, i): return a
+    for a in ABBR:                                         # (not an acronym whose last capital starts a symbol: the
+        if lbl.startswith(a, i) and not (len(a) > 1 and a[-1].isupper() and lbl[i + len(a):i + len(a) + 1].islower()):
+            return a                                       # POM of POMe2, which is P, O, Me2)
     if lbl[i].isupper() and lbl[i:i + 2] in ELEM2:
         m = re.match(r"([NPBOS])([tinsc]-?(?:%s))(\d*)" % "|".join(ALKYL), lbl[i:])  # NiPr2, Pt-Bu3, OiPr: N(iPr)2, P(t-Bu)3
         if not (m and int(m.group(3) or 1) <= (3 if m.group(1) in "NPB" else 1)):   # and O-iPr, but SnBu3, SiPr3 and
@@ -468,8 +488,9 @@ def _label_style(lbl):
     return lbl, it, bd
 
 def _ucore(u):
-    """A label unit without its markup, count and primes: Pd^{II} -> Pd, ^{13}C -> C, L_n -> L, Ln -> L, Me2 -> Me."""
-    u = _MARK.sub("", u)
+    """A label unit without its markup, count, primes and oxidation state: Pd^{II} -> Pd, Pd(0) -> Pd, ^{13}C -> C, L_n -> L,
+    Ln -> L, Me2 -> Me."""
+    u = re.sub(r"(?<=[A-Za-z])\((?:0|I{1,3}|IV|VI{0,3}|V)\)$", "", _MARK.sub("", u))   # (Pd(0), Ni(II): the metal)
     return re.sub(r"(?<=[L)\]])n$", "", re.sub(r"[\d']+$", "", u))
 
 WHOLE = {"C6H5", "C6F5"}                                    # formula labels read as one block either way (never H5C6)
@@ -484,7 +505,9 @@ def _label_units(lbl):
     whole-label <b>/<i> is set aside."""
     lbl = _label_style(lbl)[0]
     if lbl in WHOLE or lbl in ACRONYMS or "<" in lbl or lbl.startswith("\\"): return (lbl,)
-    fa = re.fullmatch(r"C(\d+)([HF])(\d+)", lbl)                # C6H13, C5H11, C6F13: an alkyl formula reads as written
+    if re.match(r"(?:\d+(?:,\d+)*|[omp])-[A-Z(]", lbl): return (lbl,)   # a name with its locants (2-Py, 4-MeOC6H4,
+                                                                      # 3,5-(CF3)2C6H3): one block, as typed either way
+    fa = re.fullmatch(r"(?:(?:n|i|s|t|sec|tert|iso)-?)?C(\d+)([HF])(\d+)", lbl)   # C6H13, n-C6H13, C6F13: an alkyl formula reads as written
     if fa and int(fa.group(1)) >= 2 and int(fa.group(3)) == 2 * int(fa.group(1)) + 1: return (lbl,)   # (CH3 flips: H3C)
     units, i, n, pre = [], 0, len(lbl), ""
     while i < n:
@@ -565,20 +588,27 @@ def unit_runs(u, first=True, ident=False):
     """Runs of one label unit. Digits are subscripts (counts) except: the number of a lone R-group label (R1, X2, Ar1),
     an R-group number inside a condensed label (ident=True, see r_ident), and an oxidation state of zero (Pd0, Ni0):
     those are superscripts. The n of Ln or (CH2)n is a count too; markup in the unit (Pd^{II}, L_n) is set as written."""
-    runs, prev, i = [], "", 0
+    runs, prev, i = [], "", 0; loc = (re.match(r"\d+(?:,\d+)+-", u) or re.match("", u)).end()
     for seg in _MARK.split(u) if not _MARK.search(u) else re.split("(" + _MARK.pattern + ")", u):
         if not seg: continue
         if seg[0] in "^_" and _MARK.fullmatch(seg): runs += parse_rich(seg); prev = seg; i += 1; continue
-        for mt in re.finditer(r"\(\d+\)|\[\d+\]|\d+|L(?=n(?![a-z]))|(?<=[L)\]])n(?![a-z])|[A-Z][a-z]*|[a-z]+|.", seg):   # Pd(0) as typed
+        for mt in re.finditer(r"\(\d+\)|\[\d+\]|\d+|L(?=n(?![a-z]))|(?<=[L)\]])n(?![a-z])|[A-Z](?=[tinsc](?:%s)(?![a-z]))|[A-Z][a-z]*|[a-z]+|."
+                              % "|".join(ALKYL), seg):   # Pd(0) as typed; (OiPr)4: O, then the italic i
             tok = mt.group()
-            if tok.isdigit() and i == 0: runs.append((tok, 1.0, 0.0, False, False))   # nothing before it to count (2-Py)
+            if tok.isdigit() and prev == "·": runs.append((tok, 1.0, 0.0, False, False)); prev = tok; i += 1; continue   # CeCl3·7H2O:
+                                                           # a hydrate's figure is a coefficient, on the line
+            if tok == "d" and seg[mt.start() - 1:mt.start()] == "-" and re.match(r"\d", seg[mt.end():]):   # DMSO-d6: the
+                runs.append((tok, 1.0, 0.0, True, False)); prev = tok; i += 1; continue                   # deuterium d italic
+            if tok.isdigit() and (i == 0 or mt.end() <= loc): runs.append((tok, 1.0, 0.0, False, False))   # nothing before
+                                                           # it to count (2-Py), or a locant (3,5-(CF3)2C6H3)
             elif tok.isdigit():
                 sup = (i == 1 and (ident or (first and prev in ("R", "X", "Z", "Ar", "L", "E")))) or (tok == "0" and prev[:1].isalpha())
                 runs.append((tok, SUBF, SUPY if sup else -0.25, False, False))
             elif tok == "n" and prev[-1:] in ("L", ")", "]"): runs.append((tok, SUBF, -0.25, False, False))   # Lₙ
-            elif tok in PREFIX and seg[mt.end():mt.end() + 1] == "-": runs.append((tok, 1.0, 0.0, True, False))   # t-Bu
+            elif tok in PREFIX and "-" in (seg[mt.end():mt.end() + 1], seg[mt.start() - 1:mt.start()]):   # t-Bu, Bu-t
+                runs.append((tok, 1.0, 0.0, True, False))
             elif tok in PREFIX: runs.append((tok, SUBF, SUPY, True, False))
-            else: runs.append((tok, 1.0, 0.0, False, False))
+            else: runs.append(("′" if tok == "'" else tok, 1.0, 0.0, False, False))   # Ar′: a prime, not an apostrophe
             prev = tok; i += 1
     return runs
 
@@ -591,12 +621,23 @@ def anchor_first(lbl):
     """A label typed the way it reads with its bond coming from the right (HO, H2N, H3C, MeO, EtO, AcO, TsO, Me2N,
     BocHN, BrMg, F3C ...) rewritten anchor-first (OH, NH2, CH3, OMe, OEt, OAc, OTs, NMe2, NHBoc, MgBr, CF3), so bonds,
     charges and lone pairs attach to the bonded atom. Returns (label, was_reversed). Rich labels are left alone."""
-    if not lbl or re.search(r"[\^<]", lbl): return lbl, False
+    if not lbl or re.search(r"[<]|\^(?!\{\d+\}[A-Z])", lbl): return lbl, False
     plain = re.sub(r"_\{?(\d+)\}?", r"\1", lbl) if re.fullmatch(r"(?:[A-Za-z()']+(?:_\{?\d+\}?)?)+", lbl) else lbl
     if "_" in plain: return lbl, False
-    m = re.fullmatch(r"H(\d*)([A-Z][a-z]?)", plain)
-    if m and (m.group(2) in HETMET or m.group(2) in ("C", "F", "Cl", "Br", "I", "X", "Y", "Z", "Nu", "A", "E")):
-        return m.group(2) + "H" + m.group(1), True       # (HY, HX, HNu: the generic H-Y bonds through Y)
+    m = re.fullmatch(r"([HDT])(\d*)([A-Z][a-z]?)", plain)
+    if m and (m.group(3) in HETMET or m.group(3) in ("C", "F", "Cl", "Br", "I", "X", "Y", "Z", "Nu", "A", "E")) and \
+            (m.group(1) == "H" or m.group(3) in ("C", "N", "O", "S")):
+        return m.group(3) + m.group(1) + m.group(2), True   # (HY, HX, HNu: the generic H-Y bonds through Y; D3C, DO: CD3, OD)
+    m = re.fullmatch(r"([HF])(\d+)C(\d+)", plain)                # H5C2, F5C2: C2H5, C2F5 (an ethyl, a perfluoroethyl)
+    if m and int(m.group(2)) == 2 * int(m.group(3)) + 1: return "C" + m.group(3) + m.group(1) + m.group(2), True
+    mi = re.findall(r"\^\{(\d+)\}([A-Z][a-z]?)", lbl); bare = re.sub(r"\^\{\d+\}(?=[A-Z])", "", lbl)
+    if mi and not re.search(r"[\^<]", bare):                       # mass numbers (N^{13}C, O2^{15}N): the label reversed
+        out, rev = anchor_first(bare)                               # without them, each put back on its element
+        for n, el in mi:
+            hit = list(re.finditer(el + "(?![a-z])", out))
+            if not rev or len(hit) != 1: return lbl, False
+            out = out[:hit[0].start()] + "^{" + n + "}" + out[hit[0].start():]
+        return out, rev
     m = re.fullmatch(r"(F|Cl|Br|I)(\d+)(C|Si)", plain)
     if m: return m.group(3) + m.group(1) + m.group(2), True
     m = re.fullmatch(r"(F|Cl|Br|I)([A-Z][a-z]?)", plain)
@@ -610,10 +651,14 @@ def anchor_first(lbl):
     if m and m.group(1) != "H": return "C" + (m.group(3) or "") + m.group(1) + m.group(2), True
     m = re.fullmatch(r"(?:HO(H\d*)C|HOC(H\d*))", plain)              # HOH2C, HOCH2 -> CH2OH
     if m: return "C" + (m.group(1) or m.group(2)) + "OH", True
+    m = re.fullmatch(r"(Li|Na|K|Rb|Cs)(?:(O|S)|O(2C|3S))", plain)     # NaO, KS, NaO2C, NaO3S -> ONa, SK, CO2Na, SO3Na
+    if m: return (m.group(2) + m.group(1)) if m.group(2) else m.group(3)[::-1].replace("2", "O2").replace("3", "O3") + m.group(1), True
     m = re.fullmatch(r"((?:%s|R)'*)(\d*)SO2" % _ABBR_RE, plain)   # PhSO2, MeSO2 -> SO2Ph, SO2Me
     if m: return "SO2" + m.group(1) + m.group(2), True
     REV = {"O2N": "NO2", "NC": "CN", "OHC": "CHO", "HOOC": "COOH", "H3CO": "OCH3", "H3CS": "SCH3", "F3CO": "OCF3",
-           "(HO)2B": "B(OH)2", "pinB": "Bpin", "H3CN": "NCH3", "PhthN": "NPhth", "CF3CH2O": "OCH2CF3"}    # (Phth: two bonds to its N)
+           "(HO)2B": "B(OH)2", "pinB": "Bpin", "H3CN": "NCH3", "PhthN": "NPhth", "CF3CH2O": "OCH2CF3",    # (Phth: two bonds to its N)
+           "H2C=CH": "CH=CH2", "CH2=CH": "CH=CH2", "HC≡C": "C≡CH", "H2C=CHCH2": "CH2CH=CH2",   # (vinyl, ethynyl, allyl)
+           "H2C=HC": "CH=CH2", "O=C=N": "N=C=O", "S=C=N": "N=C=S", "O=N": "N=O", "ON": "NO", "O2NO": "ONO2", "KF3B": "BF3K"}
     if plain in REV: return REV[plain], True
     return lbl, False
 
@@ -635,11 +680,20 @@ def _anchor(lbl):
     L2(Ph)Pd^{II}, LnM) is anchored on the metal and reads that way leftwards; a heteroatom or metal written between
     groups (EtOH, MeNH2, iPr2NEt, PhSH, L2Pd(Br)Ph, LnPdX) is anchored where it stands, its left part stored last:
     pivot is the number of units drawn to the anchor's left, in the order typed."""
+    ml = re.fullmatch(r"\^\{(\d*[+\-−])\}([A-Z][^\^<\\]*)", lbl or "")   # a sign typed first (−O2C, +H3N, 2−O3PO, −O): a
+    if ml:                                                           # left-hand ion read leftwards, its sign kept last
+        mo = re.fullmatch(r"O(\d*)(C|S|P)(O?)", ml.group(2))         # (the O's of CO2, SO3, OPO3 typed before their atom)
+        lab, rev = (mo.group(3) + mo.group(2) + "O" + mo.group(1), True) if mo else _anchor(ml.group(2))[:2]
+        if rev or len(label_units(lab)) == 1: return lab + "^{" + ml.group(1) + "}", True, 0
+    mq = re.fullmatch(r"([^\^<\\]+)(\^\{\d*[+\-−]\})", lbl or "")    # a sign typed at the end (Ph3P+, Me3N+): the
+    if mq:                                                           # label anchored without it, the sign kept last
+        lab, rev, piv = _anchor(mq.group(1))
+        if rev: return lab + mq.group(2), rev, piv
     lab, rev = anchor_first(lbl)
     if rev or not lbl or "<" in lbl or lbl.startswith("\\"): return lab, rev, 0
     units = label_units(lbl)
-    if len(units) < 2: return lbl, False, 0
-    cores = [_ucore(u) for u in units]
+    if len(units) < 2 or re.fullmatch(r"\(C[HDF]2\)[\dn]*", re.sub(r"[_{}]", "", units[0])): return lbl, False, 0   # ((CH2)3OH, (CH2)_3OH:
+    cores = [_ucore(u) for u in units]                                                        # a chain, bonded at its first CH2)
     k = next((i for i, c in enumerate(cores) if i and (c in METALS_T or c == "M")), None)
     if k and {"F", "Cl", "Br", "I", "X"} & set(cores[:k]) and not all(re.fullmatch(r"H\d*", u) or _sub_unit(u) for u in units[k + 1:]):
         k = None                                           # (BrMgO, IZnCH2: a chain, bonded at its far end)

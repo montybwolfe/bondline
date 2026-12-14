@@ -1,0 +1,9 @@
+paclitaxel stereo = CIP: True | C15 methyls, nearest other atom, marks into C15: (['hash', 'wedge'], 1.17, []) | ring B bonds 1.32-1.46 BU
+(183.6, 138.5)
+check: OK
+baccatin III stereo = CIP: True | C15 methyls, nearest other atom, marks into C15: (['hash', 'wedge'], 1.17, []) | ring B bonds 1.32-1.46 BU
+(121.2, 151.2)
+check: OK
+taxadiene stereo = CIP: True | C15 methyls, nearest other atom, marks into C15: (['hash', 'wedge'], 1.17, []) | ring B bonds 1.32-1.46 BU
+(94.0, 71.2)
+check: OK

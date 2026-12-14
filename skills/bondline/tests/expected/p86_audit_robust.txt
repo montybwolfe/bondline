@@ -1,0 +1,50 @@
+== from_smiles()
+  None: TypeError: from_smiles: give a SMILES string ('CC(=O)O'), not NoneType
+  a Mol: TypeError: from_smiles: give a SMILES string ('CC(=O)O'), not Mol (this is a drawn molecule already: use it, or its copy())
+  empty: ValueError: from_smiles: the SMILES is empty
+  five-valent C: ValueError: from_smiles: RDKit cannot parse 'C(C)(C)(C)(C)C': Explicit valence for atom # 0 C, 5, is greater than permitted
+  unclosed ring: ValueError: from_smiles: RDKit cannot parse 'C1CC': a syntax error (an unclosed ring or bracket, an unknown element)
+  align='up': ValueError: from_smiles: align='up': give (i, j, deg) or (i, j, deg, k), atom indices i, j in SMILES order
+  rotate='90': TypeError: from_smiles: rotate= is an angle in degrees, not '90'
+  like='CC': TypeError: from_smiles: like= takes a drawn molecule (a Mol from from_smiles()), not str
+== Mol building
+  bond to another Mol's atom: ValueError: bond(): Atom(NH2:1) belongs to another molecule: merge() that molecule into this one first (or join() the two fragments, attack() or dock() a reagent)
+  attach to another Mol's atom: ValueError: attach(): Atom(NH2:1) belongs to another molecule: merge() that molecule into this one first (or join() the two fragments, attack() or dock() a reagent)
+  bond an atom to itself: ValueError: bond(): Atom(C:0) cannot bond to itself
+  order 5: ValueError: bond order 5: 1, 2 or 3 (a partial or forming bond is style='dash' or 'dot'; an aromatic ring is drawn Kekulé, ring(..., kekule=True), or with deloc())
+  order '2': ValueError: bond order '2': 1, 2 or 3 (a partial or forming bond is style='dash' or 'dot'; an aromatic ring is drawn Kekulé, ring(..., kekule=True), or with deloc())
+  ring(2): ValueError: ring(n=2): n is the ring size, a whole number from 3
+  colour 'reddish': ValueError: colour 'reddish': a hex code ('#E8261A') or a colour name ('red', 'tab:blue'); None for black
+  bond.color: ValueError: colour 'notacolour': a hex code ('#E8261A') or a colour name ('red', 'tab:blue'); None for black
+  label 5: TypeError: an atom's label is text ('C', 'OMe', 'R1'), not 5
+  unchanged: 3 atoms, [(1, None), (1, None)]
+  order 2.0 reads as 2
+== Scene layout
+  row(a Mol): TypeError: row(): give a list of items, [m1, S.arrow(), m2], not Mol
+  row([5]): TypeError: row(), flow(), cycle(): 5 is not an item: give a structure (Mol), S.arrow(), '+' or text
+  cycle([]): ValueError: cycle(): give two or more stations as (species, angle in deg) pairs: [(pd0, 90), (oa, -30), (tm, 210)]
+  cycle without angles: ValueError: cycle(): give two or more stations as (species, angle in deg) pairs: [(pd0, 90), (oa, -30), (tm, 210)]
+  scope: R1 with no site: ValueError: scope(): entry 1 gives R1, but the core has no such site (it has none): mark each with [*:1], [*:2] ... in core=
+  scope: R3 not in core: ValueError: scope(): entry 1 gives R3, but the core has no such site (its sites: R1, R2): mark each with [*:1], [*:2] ... in core=
+  scope cols=0: ValueError: scope(): cols=0: a whole number from 1
+  dot('C'): TypeError: dot(): give an atom (m[3], m['C2']), not 'C'
+  dipole(atom): TypeError: dipole(): give the bond as (a, b), its two atoms, not Atom(C:0)
+  wiggle(unbonded): ValueError: wiggle(): Atom(C:0) and Atom(Cl:3) are not bonded
+  text(at='top'): TypeError: text(): at= is a point (x, y) in BU, not 'top'
+== save()
+  no extension: ValueError: save('figure'): name the file .png (the figure to deliver), .svg, .pdf or .cdxml (ChemDraw)
+  .xyz: ValueError: save('figure.xyz'): name the file .png (the figure to deliver), .svg, .pdf or .cdxml (ChemDraw)
+  layout=5: TypeError: save(): layout= is a file path ('fig.layout.json'), not 5
+  to_molfile(5): TypeError: give a drawn molecule (a Mol, e.g. from_smiles('CCO')), not int 5
+  stereo_report('CCO'): TypeError: give a drawn molecule (a Mol, e.g. from_smiles('CCO')), not str 'CCO'
+  .PNG: (36.4, 36.7)
+  to_molfile(Mol()): ValueError: to_molfile(): the molecule has no atoms
+== validate(), balance(), continuity(): a step as row items
+  validate(row with '+'): TypeError: validate(): a step is a Mol or a list of them (or what row() returned, without its '+' and arrows), not Text
+  balance('x'): TypeError: balance(): a step is a Mol or a list of them (or what row() returned, without its '+' and arrows), not str 'x'
+  continuity(atoms): TypeError: continuity(): a step is a Mol or a list of them (or what row() returned, without its '+' and arrows), not Atom
+  validate(row structures): ['bond Atom(O:1)-Atom(C:0): arrows give order 1, next step shows 0', 'bond Atom(C:0)-Atom(Br:1): arrows give order 0, next step shows 1', 'charge on Atom(O:1): arrows give +0, next step shows -1', 'charge on Atom(Br:1): arrows give -1, next step shows +0']
+== check(): a curly arrow across a reaction arrow
+check:
+  curly #0 (Atom(O:1) -> Atom(C:0)) runs across a reaction arrow, from one step into the next: a curly arrow moves electrons within one step, so draw it on that step's species (bring the partner in with attack() or dock(), or set it beside with '+')
+check: OK

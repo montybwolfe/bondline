@@ -1,0 +1,9 @@
+== lone reagents: 43, rdkit/molfile/cdxml/formula() off for 0
+== bonded: Ar-I(OAc)2, Ar-IO2, COCHN2 I(OAc)2 yyyy IO2 yyyy COCHN2 yyyy CHN2 yyyy 
+== read as no structure (unread, '*'): ['*', '*', '*', '*', '*']
+== formula(): ['CeCl3H14O7', 'CuH10O9S', 'BH3THF', 'T3P']
+== formulas_in: ['', 'H2', 'Pd', 'CeCl3', 'H2O', 'D2O']
+check: OK
+== runs: [('-', False), ('d', True), ('6', False)] [('7', 1.0)] [('(', False), ('O', False), ('i', True)] DMSO-<i>d</i>_{6}, toluene-<i>d</i>_{8} (DHQ)_{2}PHAL
+(197.1, 134.1)
+check: OK

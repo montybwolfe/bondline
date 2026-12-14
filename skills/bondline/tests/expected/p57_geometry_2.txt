@@ -17,6 +17,7 @@ acid first at 30 deg; again after rotate(90), flip(), flip(vertical=True): [120,
 ['Me', 'H', 'H']: front [1.15, 1.15, 1.15], back [1.55, 1.4, 1.55]
 ['Br', 'Me', 'H']: front [1.15, 1.15, 1.15], back [1.7, 1.35, 1.15]
 [None, None, None]: front [1.15, 1.15, 1.15], back [1.15, 1.15, 1.15]
+Br/Me/H by bare back bonds: turned [35, 35, 35] deg, back [1.15, 1.15, 1.15]
 staggered partner: front [1.15, 1.15, 1.15] back [1.15, 1.15, 1.15]
 15 deg off eclipsed takes the eclipsed path (back labels clear): front 1.9 back [2.65, 2.25, 2.35]
 Br/Me/H +20 deg off eclipsed: front 1.75 back [2.2, 2.0, 2.15] check() []

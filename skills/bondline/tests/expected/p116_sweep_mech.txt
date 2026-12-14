@@ -1,0 +1,10 @@
+join onto CO2: angles at its centre [120, 120, 120]
+join onto acylium: angles at its centre [120, 120, 120]
+join onto isocyanate: angles at its centre [120, 120, 120]
+join onto ketene: angles at its centre [120, 120, 120]
+validate: OK
+Friedel-Crafts: OK
+validate: OK
+allylic H abstraction: OK
+radical on a CH2: ['radical on Atom(C:1): its bonds and its 2 H (from the SMILES) leave no room for it; it is on the wrong atom, or write the radical in the SMILES ([CH], [C])']
+ozone, pi bond onto the far O: ['mol0: after the arrows Atom(O:oc) would have 10 electrons round it (2 ']

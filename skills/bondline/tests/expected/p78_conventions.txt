@@ -1,0 +1,11 @@
+(113.3, 34.3)
+check: OK
+== equilibrium halves (BU): tail, tip, barb from the shaft centre; centres apart; a full head's half-width
+  tail x 2.447 tip x 4.932 barb 0.191
+  tail x 4.817 tip x 2.332 barb 0.191
+  centres apart 0.230, head half-width 0.191
+  cdxml ['301']
+(339.5, 24.7)
+check: OK
+== lone ion labels: charge before (left of) or after the anchor letter
+  OMe before, OR before, CN before, OAc before, MeO after, NMe4 after, BF4 after, MgBr after, Base after

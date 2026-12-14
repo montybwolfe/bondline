@@ -13,5 +13,5 @@ FC(F)(F)S(=O)(=O)Oc1ccccc1 -> ['OTf']
 CC(C)[Si](C(C)C)(C(C)C)OCC=C -> ['OTIPS']
 Cc1ccc(cc1)S(=O)(=O)N1CC=CC1 -> ['N', 'Ts']
 abbrev=False: ['N', 'O', 'O']
-(409.8, 60.6)
+(409.3, 60.6)
 check: OK

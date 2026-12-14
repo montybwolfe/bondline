@@ -36,11 +36,16 @@ print("determinism-3: the first scene after the second:", S1.save("first.png", d
 
 # lead-25: three reagent and by-product branches inside a four-station cycle
 def text_box(S, s): return next(t["box"] for t in S._build()[1] if "".join(r[0] for r in t["runs"]) == s)
-S = Scene(Style())
-cy = S.cycle([("L_{n}Pd^{0}", 90), ("L_{n}Pd^{II}(Ar)X", 0), ("L_{n}Pd^{II}(Ar)(OR)", 270), ("L_{n}Pd^{II}(Ar)R", 180)], radius=3)
-S.branch(cy, 0, "ArX", kind="in", side="in"); S.branch(cy, 1, "NaOR", kind="in", side="in"); S.branch(cy, 2, "R–B(OH)2", kind="in", side="in")
-S.save("cycle_inside_branches.png", dpi=150)
+def suzuki():
+    S = Scene(Style())
+    cy = S.cycle([("L_{n}Pd^{0}", 90), ("L_{n}Pd^{II}(Ar)X", 0), ("L_{n}Pd^{II}(Ar)(OR)", 270), ("L_{n}Pd^{II}(Ar)R", 180)], radius=3)
+    S.branch(cy, 0, "ArX", kind="in", side="in"); S.branch(cy, 1, "NaOR", kind="in", side="in"); S.branch(cy, 2, "R–B(OH)2", kind="in", side="in")
+    return S, cy
+S, cy = suzuki(); S.save("cycle_inside_branches.png", dpi=150)
 print(f"lead-25: radius {cy['rfit']:.2f} BU fitted, {cy['r']:.2f} drawn | check:", S.check(quiet=True))
+#    the next build starts again from the fit: with smaller text the grown cycle shrinks to what a fresh Scene draws
+S.st.tsize = 7; S.check(quiet=True); F, fy = suzuki(); F.st.tsize = 7; F.check(quiet=True)
+print(f"lead-25: rebuilt with 7 pt text: radius {cy['r']:.2f} BU, a fresh Scene {fy['r']:.2f}")
 
 # lead-26: 'transmetalation' between 'MX' and 'R–M' moves inside the cycle; names forced inside a small cycle fit
 S = Scene(Style())

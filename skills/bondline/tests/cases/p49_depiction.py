@@ -67,6 +67,10 @@ hk = from_smiles("C=CC[C@H]1CCCC[C@]1(O)C#CCC(CC(=C)Br)(C(=O)OCC)C(=O)OCC", abbr
 print("Heck substrate bonds:", round(min(float(norm(b.a.xy - b.b.xy)) for b in hk.bonds), 2), "BU shortest")
 hb = from_smiles("C=CC[C@H]1CCCC[C@]1(O)C#CCC(Cc2ccccc2)(C(=O)OCC)C(=O)OCC", abbrev=True)
 print("its benzyl analogue's bonds:", round(min(float(norm(b.a.xy - b.b.xy)) for b in hb.bonds), 2), "BU shortest")
+#    (that is the guard on RDKit's sampled layouts; the one on its first layout alone keeps the Heck substrate's
+#    dibenzyl ester even: without it that layout, with a 0.81 BU bond, is taken)
+hd = from_smiles("C=CCC1CCCCC1(O)C#CCC(CC(=C)Br)(C(=O)OCc2ccccc2)C(=O)OCc2ccccc2", abbrev=True)
+print("its dibenzyl ester's bonds:", round(min(float(norm(b.a.xy - b.b.xy)) for b in hd.bonds), 2), "BU shortest")
 #    and in a molecule with one ring or none only a stacked H's hit calls for it, so a reactant whose only hit is a
 #    label on a label keeps CoordGen's way round (glutathione came out C to N)
 gsh = from_smiles("N[C@@H](CCC(=O)N[C@@H](CS)C(=O)NCC(=O)O)C(=O)O")
@@ -130,9 +134,10 @@ S.row(list(ms.values()), gap=1.2); S.save("steroids.png", dpi=200); S.check()
 #    side chain RDKit lays onto the C18 methyl is flipped over its C17-C20 bond or turned off it (budesonide: C18 on the
 #    C20=O bond, 0.03 BU; triamcinolone acetonide written from C1: C18 0.24 BU from the C20=O centre line, which
 #    check() measures from its second line, 0.05 BU), but a spiro ring is not flipped (spironolactone's lactone, which
-#    an unchecked turn left on ring D); the turn aims for check()'s own TOUCH (0.55 BU), not half a bond (budesonide's
-#    C18 0.54 BU from C21, spironolactone's 0.51 from the lactone's CH2, both named by check()); printed: the closest
-#    non-bonded atoms, and the closest atom to a double bond, in BU
+#    an unchecked turn left on ring D); the turn aims for check()'s own TOUCH (0.55 BU), not half a bond (which left
+#    budesonide's C18 0.54 BU from C21 and spironolactone's 0.51 from the lactone's CH2, both named by check(); now
+#    every one is at least 0.55 and check() is OK); printed: the closest non-bonded atoms, and the closest atom to a
+#    double bond, in BU
 st2 = {"levonorgestrel": "CC[C@]12CC[C@H]3[C@H]([C@@H]1CC[C@]2(C#C)O)CCC4=CC(=O)CC[C@H]34",
        "budesonide": "CCC[C@@H]1O[C@@H]2C[C@H]3[C@@H]4CCC5=CC(=O)C=C[C@@]5([C@H]4[C@H](C[C@@]3([C@@]2(O1)C(=O)CO)C)O)C",
        "TA": "C1=C2CC[C@H]3[C@@H]4C[C@H]5OC(C)(C)O[C@@]5(C(=O)CO)[C@@]4(C)C[C@H](O)[C@]3(F)[C@@]2(C)C=CC1=O",
