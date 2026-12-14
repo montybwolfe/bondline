@@ -1,6 +1,8 @@
 # Claude Science
 
-bondline works best with Claude Science turned on, but everything except these extras works without it. Claude Science needs a paid plan. Claude Science adds two things: you can comment on part of a figure by drawing a box on it, and structures come with 3D models you can rotate in the chat.
+bondline works best with Claude Science\* turned on, but everything except these extras works without it. Claude Science adds two things: you can comment on part of a figure by drawing a box on it, and structures come with 3D models you can rotate in the chat.
+
+<sub>\*Claude Science needs a paid plan.</sub>
 
 - [Commenting on part of a figure](#commenting-on-part-of-a-figure)
 - [3D models](#3d-models)
