@@ -11,7 +11,7 @@ A natural-language chemistry engine for Claude.
 
 Ask Claude for a molecule, a mechanism or a whole synthesis, and it draws it with bondline in one consistent style, much like ChemDraw with its ACS 1996 settings. It also does catalytic cycles, substrate-scope tables and reaction energy profiles, which it can build straight from Gaussian or ORCA output, and it reads and writes ChemDraw files. Every figure is checked before you see it: valences and charges, stereocentres against their CIP labels, and whether each curly arrow moves electrons from somewhere sensible to somewhere else sensible.
 
-It works best with Claude Science turned on, and everything except the Claude Science extras works without it. Claude Science needs a paid plan.
+It works best with Claude Science turned on, but everything except the Claude Science extras works without it. Claude Science needs a paid plan.
 
 ## Installation
 
