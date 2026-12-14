@@ -1,0 +1,22 @@
+validate: OK
+validate: OK
+validate: OK
+validate: OK
+validate: OK
+validate: OK
+validate: OK
+continuity:
+  step 1->2: Atom(C:me) moved 1.00 BU
+  step 4->5: Atom(C:c) moved 0.47 BU
+  step 4->5: Atom(C:m) moved 0.80 BU
+  step 4->5: Atom(O:o3) moved 0.76 BU
+  step 4->5: Atom(O:o2) moved 0.52 BU
+(452.9, 314.1)
+check: OK
+notes (deliberate near reacting centres? confirm):
+  bond angle at Atom(C:a) is 130 deg (use 120 or 180)
+  substituent Atom(O:o2) on ring atom Atom(C:k2) is 30 deg off the exterior bisector
+  gem substituents on Atom(C:q) not symmetric about the exterior bisector
+  explicit H on Atom(O:Ob) with no arrow on it: fold it into the label (Mol.tidy()) unless it is shown on purpose
+  explicit H on Atom(O:Ox) with no arrow on it: fold it into the label (Mol.tidy()) unless it is shown on purpose
+Michael arrow past the ring methyl: white gap 2.5 pt; at least 2.4: True

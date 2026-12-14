@@ -67,10 +67,10 @@
   "da.png": "826dd11f348b8e257b0aa6fbb684ac5a1bc3262f3e865748941ccb57019f8329",
   "e2.png": "5ebca4f2872feb4522240e3e112d3cf39aed948f6873fa45769e423d59f78db6",
   "eas.png": "135fa0b24b7fed11ca55bb9b63af6c9d5abc4e37abdda6a859f22fce9b49d6a0",
-  "ester.png": "fb1ae3e56e93fbe132640d8599f571164ed1949f0b34b75f09b86f5cb6341522",
+  "ester.png": "d73379946161516f3159dda46f73340ec56ab80b1b4900df9b01b55a4912015d",
   "radical.png": "1716e15cc318df68046b8aa7f612591345fe4f2df60b1b0a30bb5dcc75ef087e",
   "smiles.png": "4b144083a2d9e368a4dc6bf4d610a00efda012ca913f68bb9d7bcaab29f6dbc8",
-  "sn2.png": "77dcfcbc3a2f3601f9effe35b18a93cce3ed9f324cee68959e7c7bd379f9d34a"
+  "sn2.png": "dcaf743906e1b30352a4c479f80dd18715aa803e7ea2c0150fe17ef183b4189a"
  },
  "base_repro_3_metrics": {
   "arrowtext.png": "5f2ee7a17853dd4dab8adb1bf2c82f8939a0aedf97edd3571678699339273f49",
@@ -272,6 +272,9 @@
  "p141_cdxml_import": {
   "imported.png": "574e911378bc0efa7e5421a8729e602983270d8d69a2782975ae0aa21201e469"
  },
+ "p142_arrow_clearance": {
+  "mechanism.png": "1baf9a677da37df008c7e364dec3595edce50336a79c45595f248e4ff3d16778"
+ },
  "p14_row_centring": {
   "captions.png": "9ca81c3deeb7b31c3d2fb0cd08d18c0a16cba427f5327b7df9f618d69dfa553d",
   "docked.png": "d0facd26cd8af7dd19b765893cd3933cfae5ad4f781a1fa413a83535231803e2"
@@ -315,7 +318,7 @@
   "molfile.png": "ddbfb173002ba94d85c652fca7b4dd9ecf7bb824ffc60451a90f27a65edd1873",
   "organometallics.png": "a66108735e4499064a01e623e4243c0abcdde2a32a59a0156f9600d164aae16f",
   "radical_chain.png": "cbaa5971a2af8fc404d93ed937a3e0f69ddc0cb6a63bc10dea1efc5ba98f0166",
-  "saponification.png": "c68ab2f9f82f6bb93b8bc57dd0af577ce6fd9d043a77214d5d1dd85b34d544f5",
+  "saponification.png": "df66a505255f71717fcb394e69e7c1239edc75b1d0abc2b17ad5cde5b8eba78a",
   "scheme.png": "4fddb592f77278a94ad2361ad72057496cfcfaf070dabe3ab01d18d02581074b",
   "stereo.png": "6ab7833c44c5f74556da52b08c7bbfe1ed8f4e353035cc86113fc0e38f535fe5",
   "suzuki_cycle.png": "d35b36b099c503e71360f4aa85f178c9d2e8ad738bdb33f296ca76e611731399"
@@ -358,7 +361,7 @@
   "steps.png": "d97965a55aa1276862008ea057240cef1a97c638ed292f113d4732bc8e7910c8"
  },
  "p28_sketch_chloromethylation": {
-  "chloromethylation.png": "a34af264969721a76ea40dad84d99ec226be8df703a5e496d594dc037b48c9a2"
+  "chloromethylation.png": "837ac3bfb73b82177e8b85f5af5638587d63f403750b192813064dfde4e64679"
  },
  "p29_scheme_conventions": {
   "gem_like.png": "63875c6d0a035bad075756a434cd4577c5f95c343edde7f3b089541aba20f930",
@@ -458,7 +461,7 @@
   "slim.png": "423de7dc4c7a84f1225212dffb88b322da27c5d1127d696b5716d14d981cfb47"
  },
  "p42_review_fixes": {
-  "callout_curly.png": "cb8ffac8ed09fd79524cf0aef53b84f7617a36b70182b40199df6bbd5b833ede",
+  "callout_curly.png": "d675ee1340ba4f540d371bf33f1f63a7fed051ec8e64480127bddfca6713173d",
   "centred_co.png": "bcf861ff56bd66ae98c2d0d10b98c691f3a6bf9a2876ef9a9b4f8812259fdcea",
   "cycle_ends.png": "650ddb865743862a6a6c010f0408cbca90746f4f27e430b6eb1cd7be0d48ad64",
   "lobe_letter.png": "99af3573aa426917eb6e9ba83ec8f8926335ace13e94af277b5515533bc41f9c",
@@ -668,7 +671,7 @@
  },
  "p63_scene_mol": {
   "enolate.png": "c9276953bedd988789746f9ac5ca0212e6ec12ac56a35facbaa69011c36e971d",
-  "enolate_inter.png": "ec7d483494178f8f80509f85e6539598ba6c7943686a282a50b512878917537b",
+  "enolate_inter.png": "3ec9b11733ec12ced896adb93ced077e4d642983e869f6d7373259f590a9dd75",
   "enolate_res.png": "af7373fdde1b6092648ac452573a2605387e89f15c01104b54bb742231233edb",
   "enolate_sweep.png": "ba8365472ce54c20322d18890cbc71cae98314490124c6096b32d8181e7c04a9",
   "ez_steps.png": "7565f6d15dc176a4a51112f8dbc45f76e92fb64c98f8310086c017c2ef176b32",
@@ -691,7 +694,7 @@
   "addition.png": "cc9cb82c795ceb8a88a5635cdb303584979cd67474b5e0e0baef670c00bf335e"
  },
  "p66_cdxml": {
-  "mechanism.png": "5a0c7db1c526626d807bae1a953ebccbfc48a7e484a6975f582fa5d031f909e4",
+  "mechanism.png": "a2a1c7da154088ccebd161eac7d65b12c9de3523f8249aa84c53ef062cdec1c7",
   "radicals.png": "0f292b3bbd17b93057826703a16030a52a613cdf9085ccb3c3115e7e9c94ab01",
   "scheme.png": "ad3b1492413c16a90966b63ca12407ea84aabca88ac5e1e76901862f83c96e69"
  },

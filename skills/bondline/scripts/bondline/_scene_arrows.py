@@ -377,7 +377,7 @@ class _SceneArrows:
         seg = np.hypot(*np.diff(SH, axis=1).transpose(2, 0, 1)); TZ = np.concatenate([np.zeros((N, 1)), np.cumsum(seg, 1)], 1) < 2.5
         allp = np.vstack([SH.reshape(-1, 2), HD.reshape(-1, 2)]); O = self._osub(O, allp.min(0) - 6.0, allp.max(0) + 6.0)
         fam = [f for f in self._arrow_req(c, O) if len(f[1])]
-        V = np.zeros(N); CS = np.zeros(N); CH = np.zeros(N)
+        V = np.zeros(N); CS = np.zeros(N); CH = np.zeros(N); gw = self.ARROW_GAP_W if self._aclass(c) == "inter" and c.kind == "full" else 0.0
         for i0 in range(0, N, 48):
             n = min(N, i0 + 48) - i0; Qs = SH[i0:i0 + n].reshape(-1, 2); tz = TZ[i0:i0 + n].reshape(-1); Qh = HD[i0:i0 + n].reshape(-1, 2)
             ms = np.full(len(Qs), 99.0); mh = np.full(len(Qh), 99.0); vs = np.zeros(len(Qs)); vh = np.zeros(len(Qh))
@@ -386,7 +386,8 @@ class _SceneArrows:
                 vs += (np.minimum(sl, 0) ** 2).sum(1); ms = np.minimum(ms, sl.min(1))
                 sl = dist(Qh) - rh[None, :]; vh += (np.minimum(sl, 0) ** 2).sum(1); mh = np.minimum(mh, sl.min(1))
             V[i0:i0 + n] = vs.reshape(n, ns).sum(1) + 2.0 * vh.reshape(n, nh).sum(1) + 4.0 * self._crossings(SH[i0:i0 + n], O["HS"])
-            CS[i0:i0 + n] = (np.maximum(0, self.ARROW_CLEAR - ms) ** 2).reshape(n, ns).mean(1)
+            CS[i0:i0 + n] = (np.maximum(0, self.ARROW_CLEAR - ms) ** 2).reshape(n, ns).mean(1) \
+                + gw * np.maximum(0, self.ARROW_GAP - ms.reshape(n, ns)[:, ns // 5:].min(1)) ** 2
             CH[i0:i0 + n] = (np.maximum(0, 1.5 - mh) ** 2).reshape(n, nh).mean(1)
         ring = np.zeros(N)
         lp = getattr(self, "_loopinfo", {}).get(id(c))       # (a 6-centre or larger array's side is _loop_pen's call: there
@@ -456,6 +457,10 @@ class _SceneArrows:
                                                                # neighbouring group: a touch reads better than a detour)
         self._finish(c, k); c._class = cls; c._ok = ok
     ARROW_CLEAR, ARROW_RMIN, ARROW_RW = 2.0, 0.22, 3.0
+    ARROW_GAP, ARROW_GAP_W = 3.0, 0.3   # (1.2.1) an 'inter' curly arrow (not a fishhook), past the first fifth of its shaft,
+                                        # keeps ARROW_GAP pt from other ink or pays for its closest pass: one near miss (an
+                                        # arc grazing a methyl's end) counted in full, not averaged away over the shaft as
+                                        # CS is. Hooks and arrows between neighbouring bonds live close to their own bonds
     ARROW_CENTRE = 12.0     # cost per unit of a bond end's distance from the middle of the line (REFERENCE: where curly arrows
                             # start and end); a head off-centre towards the far atom counts half as much again (_tips)
     FREE_DEP = {"lp": (0, 8, -8, 15, -15),    "bond": (0, 25, -25, 50, -50), "atom": (0, 30, -30, 60, -60, 90, -90)}

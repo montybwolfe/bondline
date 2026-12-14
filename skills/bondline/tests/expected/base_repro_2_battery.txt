@@ -40,7 +40,7 @@ check: OK
 check: OK
 ===== ester
 validate: OK
-(145.2, 124.8)
+(146.0, 124.8)
 check:
   bond angle at Atom(O:Om) is 90 deg (use 120 or 180)
 notes (deliberate near reacting centres? confirm):

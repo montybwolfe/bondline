@@ -38,43 +38,7 @@ On older versions of Claude Code:
 
 Or clone the repo and run `claude --plugin-dir path/to/bondline`.
 
-### Updates
-
-Sync automatically can take a few hours to pick up a new release. To update straight away:
-
-- claude.ai and the desktop app: on the Plugins page, update (sync) the bondline marketplace.
-- Uploaded zip: download the new zip from [Releases](https://github.com/montybwolfe/bondline/releases) and upload it again.
-- Claude Code: run `claude plugin marketplace update bondline`, then `claude plugin update bondline@bondline`, then `/reload-plugins`.
-
-To see which version you have, ask Claude which version of bondline it's using. In Claude Code, `claude plugin list` shows it too. If a new release breaks something for you, every earlier version is on [Releases](https://github.com/montybwolfe/bondline/releases) as a zip you can upload instead.
-
-#### Update notices
-
-bondline can tell you when a new release is out. This is off by default.
-
-- claude.ai and the desktop app: ask Claude to check for bondline updates. It checks once in that chat and tells you if there's a newer version. Settings can't be stored for a plugin here, so ask again in a later chat when you want to know.
-- Claude Code: set `BONDLINE_UPDATE_CHECK=1` and Claude checks at the start of every session. Put it in `~/.claude/settings.json`:
-
-  ```json
-  { "env": { "BONDLINE_UPDATE_CHECK": "1" } }
-  ```
-
-  or add `export BONDLINE_UPDATE_CHECK=1` to your shell profile (`~/.zshrc` or `~/.bashrc`).
-
-The check asks GitHub for bondline's list of releases, at most once a day on the same machine. Nothing about you or your figures is sent.
-
-#### If you change bondline yourself
-
-When Claude fixes a drawing fault for you, it makes a new copy of bondline with a higher version number and gives it to you as a zip. Only keep one copy installed, or Claude will see two bondline skills:
-
-- claude.ai and the desktop app: upload the zip under Plugins, then turn off or remove the marketplace copy. Your copy stops getting updates. When a later release comes out, switch back to the marketplace copy (and check your fix made it in).
-- Claude Code: an update replaces the installed files, so edits made inside the plugin folder are lost. Keep your copy in its own folder and run `claude --plugin-dir path/to/bondline`, or fork the repo and add your fork as the marketplace.
-
-Fixes that would help everyone are welcome as an [issue or pull request](https://github.com/montybwolfe/bondline/issues), so they end up in the next release.
-
-#### Uninstalling
-
-Remove bondline on the Plugins page, or with `claude plugin uninstall bondline@bondline` in Claude Code. In Claude Code, also delete the `bondline.pth` file it left in your Python's site-packages (`python3 -c "import site; print(site.getsitepackages()[0])"` prints where that is).
+Updating, update notices, using your own changed copy and uninstalling are covered under [Updates](#updates).
 
 ## Quick start
 
@@ -92,77 +56,129 @@ Once it's installed, ask Claude in plain words. For example:
 ## Contents
 
 <!-- contents -->
-- [Asking for figures](docs/guide/asking.md)
-  - [Describing what you want](docs/guide/asking.md#describing-what-you-want)
-  - [Redrawing a sketch, photo or slide](docs/guide/asking.md#redrawing-a-sketch-photo-or-slide)
-  - [Giving your own mechanism step by step](docs/guide/asking.md#giving-your-own-mechanism-step-by-step)
-  - [Fixing a figure](docs/guide/asking.md#fixing-a-figure)
-  - [Getting the script](docs/guide/asking.md#getting-the-script)
-- [Structures and stereochemistry](docs/guide/structures.md)
-  - [From a name, SMILES or molfile](docs/guide/structures.md#from-a-name-smiles-or-molfile)
-  - [Stereochemistry](docs/guide/structures.md#stereochemistry)
-  - [Labels and abbreviations](docs/guide/structures.md#labels-and-abbreviations)
-  - [Bridged and caged skeletons](docs/guide/structures.md#bridged-and-caged-skeletons)
-  - [Organometallics](docs/guide/structures.md#organometallics)
-  - [Limits](docs/guide/structures.md#limits)
-- [Mechanisms](docs/guide/mechanisms.md)
-  - [Polar mechanisms](docs/guide/mechanisms.md#polar-mechanisms)
-  - [Stereospecific steps](docs/guide/mechanisms.md#stereospecific-steps)
-  - [Pericyclic reactions](docs/guide/mechanisms.md#pericyclic-reactions)
-  - [Radical reactions](docs/guide/mechanisms.md#radical-reactions)
-  - [Resonance](docs/guide/mechanisms.md#resonance)
-  - [Where arrows start and end](docs/guide/mechanisms.md#where-arrows-start-and-end)
-  - [What gets checked](docs/guide/mechanisms.md#what-gets-checked)
-- [Schemes and syntheses](docs/guide/schemes.md)
-  - [Multistep syntheses](docs/guide/schemes.md#multistep-syntheses)
-  - [Reagents and conditions](docs/guide/schemes.md#reagents-and-conditions)
-  - [Layout](docs/guide/schemes.md#layout)
-  - [Retrosynthesis](docs/guide/schemes.md#retrosynthesis)
-- [Catalytic cycles](docs/guide/cycles.md)
-  - [Drawing a cycle](docs/guide/cycles.md#drawing-a-cycle)
-  - [Options](docs/guide/cycles.md#options)
-- [Substrate-scope tables](docs/guide/scope-tables.md)
-  - [From a CSV or a list](docs/guide/scope-tables.md#from-a-csv-or-a-list)
-  - [Columns](docs/guide/scope-tables.md#columns)
-  - [R groups](docs/guide/scope-tables.md#r-groups)
-  - [Options](docs/guide/scope-tables.md#options)
-- [Energy profiles](docs/guide/energy-profiles.md)
-  - [Textbook profiles](docs/guide/energy-profiles.md#textbook-profiles)
-  - [Two pathways on one set of axes](docs/guide/energy-profiles.md#two-pathways-on-one-set-of-axes)
-  - [From Gaussian or ORCA output](docs/guide/energy-profiles.md#from-gaussian-or-orca-output)
-  - [Options](docs/guide/energy-profiles.md#options)
-  - [What gets checked](docs/guide/energy-profiles.md#what-gets-checked)
-- [Conformations, orbitals and teaching marks](docs/guide/teaching.md)
-  - [Chairs and Newman projections](docs/guide/teaching.md#chairs-and-newman-projections)
-  - [Orbitals](docs/guide/teaching.md#orbitals)
-  - [Teaching marks](docs/guide/teaching.md#teaching-marks)
-- [Highlighting and atom maps](docs/guide/highlighting.md)
-  - [Highlighting by substructure](docs/guide/highlighting.md#highlighting-by-substructure)
-  - [Atom-map numbers](docs/guide/highlighting.md#atom-map-numbers)
-- [Exporting to ChemDraw and other formats](docs/guide/export.md)
-  - [Image formats](docs/guide/export.md#image-formats)
-  - [ChemDraw documents (CDXML)](docs/guide/export.md#chemdraw-documents-cdxml)
-  - [Molfiles](docs/guide/export.md#molfiles)
-  - [3D models](docs/guide/export.md#3d-models)
-- [Claude Science](docs/guide/claude-science.md)
-  - [Commenting on part of a figure](docs/guide/claude-science.md#commenting-on-part-of-a-figure)
-  - [3D models](docs/guide/claude-science.md#3d-models)
-  - [Conformations](docs/guide/claude-science.md#conformations)
-  - [Without Claude Science](docs/guide/claude-science.md#without-claude-science)
-- [Chemistry checks](docs/guide/checks.md)
-  - [An example](docs/guide/checks.md#an-example)
-  - [What's checked](docs/guide/checks.md#whats-checked)
-  - [Drawing it your way](docs/guide/checks.md#drawing-it-your-way)
-  - [What isn't checked](docs/guide/checks.md#what-isnt-checked)
-- [Limits and troubleshooting](docs/guide/limits.md)
-  - [Known limits](docs/guide/limits.md#known-limits)
-  - [Troubleshooting](docs/guide/limits.md#troubleshooting)
-  - [Reporting a problem](docs/guide/limits.md#reporting-a-problem)
+<details>
+<summary><a href="docs/guide/asking.md">Asking for figures</a></summary>
+
+- [Describing what you want](docs/guide/asking.md#describing-what-you-want)
+- [Redrawing a sketch, photo or slide](docs/guide/asking.md#redrawing-a-sketch-photo-or-slide)
+- [Giving your own mechanism step by step](docs/guide/asking.md#giving-your-own-mechanism-step-by-step)
+- [Fixing a figure](docs/guide/asking.md#fixing-a-figure)
+- [Getting the script](docs/guide/asking.md#getting-the-script)
+
+</details>
+<details>
+<summary><a href="docs/guide/structures.md">Structures and stereochemistry</a></summary>
+
+- [From a name, SMILES or molfile](docs/guide/structures.md#from-a-name-smiles-or-molfile)
+- [Stereochemistry](docs/guide/structures.md#stereochemistry)
+- [Labels and abbreviations](docs/guide/structures.md#labels-and-abbreviations)
+- [Bridged and caged skeletons](docs/guide/structures.md#bridged-and-caged-skeletons)
+- [Organometallics](docs/guide/structures.md#organometallics)
+- [Limits](docs/guide/structures.md#limits)
+
+</details>
+<details>
+<summary><a href="docs/guide/mechanisms.md">Mechanisms</a></summary>
+
+- [Polar mechanisms](docs/guide/mechanisms.md#polar-mechanisms)
+- [Stereospecific steps](docs/guide/mechanisms.md#stereospecific-steps)
+- [Pericyclic reactions](docs/guide/mechanisms.md#pericyclic-reactions)
+- [Radical reactions](docs/guide/mechanisms.md#radical-reactions)
+- [Resonance](docs/guide/mechanisms.md#resonance)
+- [Where arrows start and end](docs/guide/mechanisms.md#where-arrows-start-and-end)
+- [What gets checked](docs/guide/mechanisms.md#what-gets-checked)
+
+</details>
+<details>
+<summary><a href="docs/guide/schemes.md">Schemes and syntheses</a></summary>
+
+- [Multistep syntheses](docs/guide/schemes.md#multistep-syntheses)
+- [Reagents and conditions](docs/guide/schemes.md#reagents-and-conditions)
+- [Layout](docs/guide/schemes.md#layout)
+- [Retrosynthesis](docs/guide/schemes.md#retrosynthesis)
+
+</details>
+<details>
+<summary><a href="docs/guide/cycles.md">Catalytic cycles</a></summary>
+
+- [Drawing a cycle](docs/guide/cycles.md#drawing-a-cycle)
+- [Options](docs/guide/cycles.md#options)
+
+</details>
+<details>
+<summary><a href="docs/guide/scope-tables.md">Substrate-scope tables</a></summary>
+
+- [From a CSV or a list](docs/guide/scope-tables.md#from-a-csv-or-a-list)
+- [Columns](docs/guide/scope-tables.md#columns)
+- [R groups](docs/guide/scope-tables.md#r-groups)
+- [Options](docs/guide/scope-tables.md#options)
+
+</details>
+<details>
+<summary><a href="docs/guide/energy-profiles.md">Energy profiles</a></summary>
+
+- [Textbook profiles](docs/guide/energy-profiles.md#textbook-profiles)
+- [Two pathways on one set of axes](docs/guide/energy-profiles.md#two-pathways-on-one-set-of-axes)
+- [From Gaussian or ORCA output](docs/guide/energy-profiles.md#from-gaussian-or-orca-output)
+- [Options](docs/guide/energy-profiles.md#options)
+- [What gets checked](docs/guide/energy-profiles.md#what-gets-checked)
+
+</details>
+<details>
+<summary><a href="docs/guide/teaching.md">Conformations, orbitals and teaching marks</a></summary>
+
+- [Chairs and Newman projections](docs/guide/teaching.md#chairs-and-newman-projections)
+- [Orbitals](docs/guide/teaching.md#orbitals)
+- [Teaching marks](docs/guide/teaching.md#teaching-marks)
+
+</details>
+<details>
+<summary><a href="docs/guide/highlighting.md">Highlighting and atom maps</a></summary>
+
+- [Highlighting by substructure](docs/guide/highlighting.md#highlighting-by-substructure)
+- [Atom-map numbers](docs/guide/highlighting.md#atom-map-numbers)
+
+</details>
+<details>
+<summary><a href="docs/guide/export.md">Exporting to ChemDraw and other formats</a></summary>
+
+- [Image formats](docs/guide/export.md#image-formats)
+- [ChemDraw documents (CDXML)](docs/guide/export.md#chemdraw-documents-cdxml)
+- [Molfiles](docs/guide/export.md#molfiles)
+- [3D models](docs/guide/export.md#3d-models)
+
+</details>
+<details>
+<summary><a href="docs/guide/claude-science.md">Claude Science</a></summary>
+
+- [Commenting on part of a figure](docs/guide/claude-science.md#commenting-on-part-of-a-figure)
+- [3D models](docs/guide/claude-science.md#3d-models)
+- [Conformations](docs/guide/claude-science.md#conformations)
+- [Without Claude Science](docs/guide/claude-science.md#without-claude-science)
+
+</details>
+<details>
+<summary><a href="docs/guide/checks.md">Chemistry checks</a></summary>
+
+- [An example](docs/guide/checks.md#an-example)
+- [What's checked](docs/guide/checks.md#whats-checked)
+- [Drawing it your way](docs/guide/checks.md#drawing-it-your-way)
+- [What isn't checked](docs/guide/checks.md#what-isnt-checked)
+
+</details>
+<details>
+<summary><a href="docs/guide/limits.md">Limits and troubleshooting</a></summary>
+
+- [Known limits](docs/guide/limits.md#known-limits)
+- [Troubleshooting](docs/guide/limits.md#troubleshooting)
+- [Reporting a problem](docs/guide/limits.md#reporting-a-problem)
+
+</details>
 <!-- /contents -->
 
 ## Gallery
 
-Each of these came from the request above it. The scripts behind them are in [docs/showcase](docs/showcase).
+Each figure is shown with the prompt that asks for it.
 
 ### Mechanisms
 
@@ -293,17 +309,22 @@ More in [Conformations, orbitals and teaching marks](docs/guide/teaching.md) and
 
 > Export that mechanism to ChemDraw so I can tweak it.
 
-Any figure can be saved as a ChemDraw file you can edit. The structures are real structures, the arrows stay attached to their atoms, and the text and conditions can be changed. It hasn't been tested in ChemDraw itself yet.
+Any figure can be saved as a ChemDraw file you can edit. The structures are real structures, the arrows stay attached to their atoms, and the text and conditions can be changed.
 
-It works the other way too, for molecules: give Claude a ChemDraw file and it reads each structure in it, keeping your layout, wedges and abbreviations. Only the molecules are read for now. Arrows, text and whole reaction schemes aren't, and are planned for a later release. If something comes out wrong, please [open an issue](https://github.com/montybwolfe/bondline/issues). More in [Exporting to ChemDraw and other formats](docs/guide/export.md).
+It works the other way too, for molecules: give Claude a ChemDraw file and it reads each structure in it, keeping your layout, wedges and abbreviations. Only the molecules are read for now. Arrows, text and whole reaction schemes aren't, and are planned for a later release.
 
-## New in 1.2.1
+I haven't been able to test these files in ChemDraw itself yet, since my licence expired. They're checked with RDKit and Indigo instead. If you use ChemDraw, I'd like to hear how they open: please [open an issue](https://github.com/montybwolfe/bondline/issues). More in [Exporting to ChemDraw and other formats](docs/guide/export.md).
+
+## ✨ New in 1.2.1
 
 - Molecules read from ChemDraw files ([Reading ChemDraw files](docs/guide/export.md#reading-chemdraw-files)).
 - Optional update notices ([Update notices](#update-notices)).
+- Long curly arrows keep clear of the groups they pass over.
 - Small by-products such as H–B are drawn left to right.
+- A shorter README: collapsible contents, and updating and uninstalling moved to the end.
 
-## New in 1.2.0
+<details>
+<summary>1.2.0</summary>
 
 - Curly arrows start and end where textbooks put them ([Mechanisms](docs/guide/mechanisms.md#where-arrows-start-and-end)).
 - Chemistry checks on every mechanism, as suggestions you can override ([Chemistry checks](docs/guide/checks.md)).
@@ -315,6 +336,34 @@ It works the other way too, for molecules: give Claude a ChemDraw file and it re
 - Textbook drawings for more bridged skeletons: taxanes, tropanes, cephems and carbapenems, orvinols, ergolines, pinanes, lupanes, epibatidine and the tetracyclines ([Structures](docs/guide/structures.md#bridged-and-caged-skeletons)).
 - SN2 steps drawn with the inversion, and homolysis fishhooks as mirror-image arches.
 
+</details>
+
+<details>
+<summary>1.1.1</summary>
+
+- A full bug-fix and consistency pass over every part of the engine.
+- Common mistakes in a script now stop with a clear message instead of drawing something wrong.
+- Carbenes and nitrenes drawn from SMILES get their non-bonding pairs.
+
+</details>
+
+<details>
+<summary>1.1.0</summary>
+
+- Curly arrows that can't fit as a simple arc swing round whatever is in the way.
+- Bonds between two labels (O–H, H–Cl) are the same length everywhere, and text is drawn at its true weight in PNGs.
+- Rows of a scheme sit further apart, so captions no longer crowd the conditions below.
+- New figures: ferrocene, a Suzuki cycle with real aryl groups, and a gallery of orbitals, chairs and Newman projections.
+
+</details>
+
+<details>
+<summary>1.0.0</summary>
+
+- First release: structures, curly-arrow mechanisms, schemes, catalytic cycles and stereochemistry in one house style, each checked before you see it.
+
+</details>
+
 The full list is in [CHANGES.md](https://github.com/montybwolfe/bondline/blob/main/skills/bondline/CHANGES.md).
 
 ## Requirements
@@ -324,6 +373,50 @@ On claude.ai and in the desktop app there's nothing to set up: Claude installs w
 In Claude Code, bondline runs on your machine. It needs Python 3 with matplotlib and RDKit, and installs them with pip the first time if they're missing. It also puts a `bondline.pth` file in site-packages so `import bondline` works from your own scripts too.
 
 Drawing happens offline. Claude goes online only to look a compound up on PubChem or ChEMBL when it wants to confirm a structure, and for the update check if you've turned it on. See [PRIVACY.md](PRIVACY.md).
+
+## Updates
+
+Sync automatically can take a few hours to pick up a new release. To update straight away:
+
+- claude.ai and the desktop app: on the Plugins page, update (sync) the bondline marketplace.
+- Uploaded zip: download the new zip from [Releases](https://github.com/montybwolfe/bondline/releases) and upload it again.
+- Claude Code: run `claude plugin marketplace update bondline`, then `claude plugin update bondline@bondline`, then `/reload-plugins`.
+
+To see which version you have, ask Claude which version of bondline it's using. In Claude Code, `claude plugin list` shows it too. If a new release breaks something for you, every earlier version is on [Releases](https://github.com/montybwolfe/bondline/releases) as a zip you can upload instead.
+
+### Update notices
+
+bondline can tell you when a new release is out. This is off by default.
+
+- claude.ai and the desktop app: ask Claude to check for bondline updates. It checks once in that chat and tells you if there's a newer version. claude.ai doesn't keep plugin settings between chats, so ask again whenever you want to check.
+- Claude Code: set `BONDLINE_UPDATE_CHECK=1` and Claude checks at the start of every session. Put it in `~/.claude/settings.json`:
+
+  ```json
+  { "env": { "BONDLINE_UPDATE_CHECK": "1" } }
+  ```
+
+  or add `export BONDLINE_UPDATE_CHECK=1` to your shell profile (`~/.zshrc` or `~/.bashrc`).
+
+The check asks GitHub for bondline's list of releases, at most once a day on the same machine. Nothing about you or your figures is sent.
+
+### If you change bondline yourself
+
+When Claude fixes a drawing fault for you, it makes a new copy of bondline with a higher version number and gives it to you as a zip. Only keep one copy installed, or Claude will see two bondline skills:
+
+- claude.ai and the desktop app: upload the zip under Plugins, then turn off or remove the marketplace copy. Your copy stops getting updates. When a later release comes out, switch back to the marketplace copy (and check your fix made it in).
+- Claude Code: an update replaces the installed files, so edits made inside the plugin folder are lost. Keep your copy in its own folder and run `claude --plugin-dir path/to/bondline`, or fork the repo and add your fork as the marketplace.
+
+Fixes that would help everyone are welcome as an [issue or pull request](https://github.com/montybwolfe/bondline/issues), so they end up in the next release.
+
+### Uninstalling
+
+Remove bondline on the Plugins page, or with `claude plugin uninstall bondline@bondline` in Claude Code. In Claude Code, also delete the `bondline.pth` file it left in your Python's site-packages (`python3 -c "import site; print(site.getsitepackages()[0])"` prints where that is).
+
+## Planned
+
+- Textbook drawings for more bridged and caged skeletons, so more natural products draw cleanly from their names.
+- Reading whole reactions from ChemDraw files: arrows, conditions and the layout of the scheme.
+- More chemistry checks, such as arrows onto metals and syn or anti addition across open chains.
 
 ## Tests
 

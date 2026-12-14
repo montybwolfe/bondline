@@ -1,7 +1,7 @@
 == consistency: SN2 by the same rule on three substrates gives the same placement and the same arrows
-  Br /H : nucleophile at 180 deg, 2.00 BU; sweeps [65, 180]; issues 0
-  I  /Me: nucleophile at 180 deg, 2.00 BU; sweeps [65, 200]; issues 0
-  OTs/Et: nucleophile at 180 deg, 2.00 BU; sweeps [65, 190]; issues 0
+  Br /H : nucleophile at 180 deg, 2.00 BU; sweeps [50, 180]; issues 0
+  I  /Me: nucleophile at 180 deg, 2.00 BU; sweeps [50, 200]; issues 0
+  OTs/Et: nucleophile at 180 deg, 2.00 BU; sweeps [50, 190]; issues 0
 == consistency: deprotonation by HO-, EtO- and Et3N places each base the same way
   OH   : 270 deg from H, 2.00 BU; base arrow sweep 29; issues 0
   OEt  : 270 deg from H, 2.00 BU; base arrow sweep 29; issues 0

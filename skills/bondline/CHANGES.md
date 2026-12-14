@@ -13,9 +13,13 @@ bondline can now tell you when a new release is out, and it reads molecules from
   layout of a whole scheme are skipped; reading whole reactions is planned.
 - A two-atom by-product split off in a mechanism (H–B, H–Cl, H–Br) is drawn left to right with the H first. It used to
   keep the angle the H had during the proton transfer, so it often stood on end.
+- A curly arrow that jumps from one group to another keeps a clear gap from the bonds it passes over. In the README's
+  Robinson mechanism the Michael arrow used to come within about 1 pt of the ring's methyl. Hooks and fishhooks are
+  unchanged.
 - README and guide: how to update for each install route, how to turn update notices on, what happens if you change
   bondline yourself, uninstalling and reporting problems. The requirements now say what claude.ai and Claude Code each
-  need, and "Claude Science" is written in full.
+  need, and "Claude Science" is written in full. The README's contents and its list of earlier releases fold away,
+  updating and uninstalling moved below the gallery, and a short "Planned" section lists what's coming.
 - The 1.2.0 entry below now has its release date.
 
 ## 1.2.0 (2026-12-14)
