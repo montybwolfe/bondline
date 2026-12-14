@@ -1,5 +1,18 @@
 # bondline changes
 
+## 1.2.7 (2026-12-15)
+
+- Claude offers to change bondline itself much less often: only when a drawing was actually wrong in a way no setting
+  fixes, or when you've made the same tweak a few times and it could become the default. Style tweaks such as bigger
+  reagent text are just made, with no offer.
+- When an offer is made, it says what you'd see and what saying yes involves ("Would you like larger reagent text to be
+  the default from now on? I'd update your copy of bondline and give you a file to install."), not what changes in the
+  code.
+- A wrong request is drawn as one step from the start to the product you named, with no intermediate added.
+  Mechanisms and step-by-step schemes are unchanged.
+- A correct single structure comes with no commentary, or one sentence when a drawing choice needs explaining. No
+  offers of variants unrelated to that, and no mention of the 3D model in the reply (its card is enough).
+
 ## 1.2.6 (2026-12-15)
 
 - claude.ai shows shared files after the reply text, so replies no longer point to the figure as "above" or "below".

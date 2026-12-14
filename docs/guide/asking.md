@@ -93,7 +93,7 @@ If something is wrong, say so in a sentence:
 
 > That's the wrong diastereomer: the two Me groups should be *cis*.
 
-Claude redraws the figure with the change and tells you what it changed. If the fault was bondline's own (a clash, an arrow ending in the wrong place) and would turn up in other figures too, it offers once to fix bondline itself. Say yes and you get an updated plugin zip with the steps to install it, so later figures of the same kind come out right as well. A change bondline has no option for, such as one label in a bigger font, gets a one-line explanation instead of a half-done figure.
+Claude redraws the figure with the change and tells you what it changed. Style tweaks such as bigger text or more space are simply made. Claude offers to change bondline itself only in two cases: the drawing was actually wrong (a clash, an arrow ending in the wrong place) in a way that would turn up in other figures too, or you've made the same tweak a few times and it could become the default. Say yes and you get an updated plugin zip with the steps to install it.
 
 With [Claude Science](claude-science.md) turned on you can draw a box on the part of the figure you mean instead of describing where it is.
 
