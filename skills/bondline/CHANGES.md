@@ -1,5 +1,11 @@
 # bondline changes
 
+## 1.2.4 (2026-12-15)
+
+- Replies are short again. In a live chat, 1.2.3 still wrote a plan before the figure and a long paragraph after it.
+  The reply limits now sit at the top of SKILL.md as hard rules, with a good and a bad example: nothing before the
+  figure, two sentences after it (three when there are several issues), then one offer.
+
 ## 1.2.3 (2026-12-15)
 
 Changes to how Claude behaves in a chat once the first figure is out.
