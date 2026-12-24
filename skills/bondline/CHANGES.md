@@ -7,7 +7,9 @@ for carbonic acid could come out with CO2 upright or level, water as H2O, OH2 or
 different places. Molecules now stand the way a textbook draws them, and the reactants in a mechanism face each other,
 side by side.
 
-Everything below is a change from 1.2.10.
+This release replaces 1.2.11, which came out earlier the same day and has been withdrawn. It was consistent, but it laid
+out longer mechanisms too rigidly, and hydroxide could be written as OH in one step and O–H in the next. Everything
+below is a change from 1.2.10.
 
 ### Scripts that may need a change
 
