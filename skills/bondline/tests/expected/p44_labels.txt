@@ -158,10 +158,10 @@ check: OK
   only where the label reads back as the molecule (to_rdkit round trip):
     C[Mg]Br              ['MgBrMe'] 0 bonds, same: True
     COS(=O)(=O)C(F)(F)F  ['OTfMe'] 0 bonds, same: True
-    C[Si](C)(C)C         ['SiMe3', 'C'] 1 bonds, same: True
+    C[Si](C)(C)C         ['SiMe3', 'CH3'] 1 bonds, same: True
     C[N+](=O)[O-]        ['MeNO2'] 0 bonds, same: True
     CC#N                 ['MeCN'] 0 bonds, same: True
-    CC(=O)OC             ['C', 'CO2Me'] 1 bonds, same: True
-    CN(C)C               ['NMe2', 'C'] 1 bonds, same: True
-    C[Sn](C)(C)C         ['SnMe3', 'C'] 1 bonds, same: True
-    COC                  ['OMe', 'C'] 1 bonds, same: True
+    CC(=O)OC             ['CH3', 'CO2Me'] 1 bonds, same: True
+    CN(C)C               ['NMe2', 'CH3'] 1 bonds, same: True
+    C[Sn](C)(C)C         ['SnMe3', 'CH3'] 1 bonds, same: True
+    COC                  ['OMe', 'CH3'] 1 bonds, same: True

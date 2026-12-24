@@ -1,4 +1,4 @@
-# Sweep 2, lecture corpus regression check (1.1.1 -> 1.2.0):
+# Sweep 2 regression check (1.1.1 -> 1.2.0):
 # 1. a homolysis drawn as two fishhooks from an aryl C-X bond: no clean mirror pair fits on either side (the ring C end
 #    has no room to turn back onto its atom), and the pair was left with the C arrow looping 246 deg across a ring bond;
 #    the two are now placed alone, as any other fishhook (one each side, from the middle of the bond)

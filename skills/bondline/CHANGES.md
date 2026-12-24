@@ -1,8 +1,77 @@
 # bondline changes
 
+## 1.2.11 (2026-12-25)
+
+Ask for the same figure in two different chats and you should now get the same drawing. In 1.2.10 the mechanism for
+carbonic acid could come out with CO2 upright or level, water as H2O, OH2 or drawn out, the partners in different
+places and only one lone pair showing. bondline now makes those choices itself, in the way a textbook would, and
+Claude has a short house guide for the few that are left.
+
+### Scripts that may need a change
+
+- `from_smiles()` turns a molecule to a standard orientation, so most structures drawn without `align=` stand
+  differently from 1.2.10. How the SMILES is written no longer matters: `CC(C)=O` and `O=C(C)C` give the same drawing.
+  `align=`, `rotate=`, `flip=`, `xy=` and `like=` still override it. A script that places an arrow by a fixed angle or
+  side may need a new value.
+- A carbon alone beside one heteroatom is written out: H3C–OH and H3C–Br, where 1.2.10 drew a bare line end.
+- A neutral O, S or Se whose lone pair is used by an arrow shows both pairs. `Style(lone_pairs="used")` gives the old
+  single pair. Anions, N and the halogens still show only the pair in use.
+
+### New
+
+- `S.mechanism(species, step, step, ...)` draws a mechanism from its starting materials and its curly arrows, written
+  as text: `S.mechanism("C[C:1](=[O:2])[O:3]C.[OH-:4]", "4>1; 1=2>2", "2>2-1; 1-3>3")`. It works out each
+  intermediate with its charges, lone pairs and by-products, places the partners, checks every step and lays out the
+  row. An arrow whose electrons don't add up raises ValueError and is named. Ring-closing steps (Diels–Alder, Cope,
+  Claisen, an intramolecular attack) are drawn round the ring they make, and so are steps that pass an H round a ring
+  (mCPBA epoxidation, the ene reaction, decarboxylation). `kind="<->"` gives resonance forms in one pair of brackets.
+  A ring that closes with wedges or hashes drawn, and bridged products, still have to be built by hand.
+- `S.scheme("O=Cc1ccccc1", "NaBH4", "OCc1ccccc1")` draws a reaction scheme from SMILES and conditions, with every
+  structure turned to match the others.
+- `S.profile(["reactants", "TS", "products"])` draws a textbook energy profile when you have no energies. The heights
+  are only a sketch, so the ΔG arrows carry no values. `numbers=False` does the same with heights you choose.
+- `S.cycle([catalyst, next, ...])` spaces its stations evenly, clockwise from the top. Angles are optional.
+- `check()` reads the faces of a C=C in a one-step addition. If hydroboration, OsO4, an epoxidation or a cycloaddition is
+  drawn giving the wrong diastereomer, it says so, on open chains as well as rings.
+- `check()` points out SN2 drawn at a C=C, aromatic or tertiary carbon, and hydroxide or an alkoxide leaving without
+  being protonated first. As before, you still get the drawing you asked for.
+- `newman(..., dihedral="anti")` sets the conformation by name (anti, gauche, eclipsed, fully eclipsed) or in degrees.
+
+### How Claude chooses
+
+- With no conditions given, Claude draws the usual textbook route. If a request can be read two ways it draws the
+  likelier one and says in a sentence what it assumed. It asks first only when the readings would give different
+  chemistry and neither is the obvious one.
+- A change to a figure leaves everything else where it was, and a molecule already drawn in the chat keeps its
+  orientation in later figures.
+- Claude looks at each figure as a chemist would before sending it. If bondline still draws something badly after a
+  reasonable try, such as a crowded cage or a large macrocycle, Claude says so.
+
+### Fixes
+
+- `sdf()` writes the same 3D model for a compound however its SMILES is written.
+- A carbonyl that is attacked and then re-formed goes back to its original angles.
+- Diphosphates and triphosphates (ATP, NAD⁺) run straight through each P, with no labels on top of one another.
+- Peptides run level from the N end to the C end, and a sugar on a steroid (digoxin, ouabain) stands with its ring O at
+  the top.
+- The H on a protonated amine (a drug salt, say) is written clear of the bonds around it.
+- A curly arrow no longer loops round an atom to reach a lone pair that its charge has pushed to the far side.
+- `read_calc()` no longer takes a Gaussian opt+freq job that stopped during its frequency step as finished, and it finds
+  the solvent when Gaussian has split the keyword across two lines.
+- `save("fig.cdxml", layout=...)` says that a layout map needs a picture. It used to skip the map without a word.
+- A square-planar metal with a methyl group stays square when two of its labels are close.
+
+### Style decisions
+
+- The standard orientation follows ordinary textbook practice: C=O up, chains level, the ring at the left of its chain,
+  OH and NH2 to the right, CO2 and other linear molecules level (in mechanisms too), a ring N at the bottom, and a
+  sugar's ring O at the top with the anomeric carbon on the right.
+- These are defaults. Claude departs from one when the chemistry or the clarity of a figure needs it.
+- Captions and colour are added only when you ask for them, or where structures are being compared.
+
 ## 1.2.10 (2026-12-15)
 
-The 1.2 release. It replaces the 1.2.0 to 1.2.6 releases made earlier the same week, which have been withdrawn, and
+The 1.2 release. It replaces the 1.2.0 to 1.2.3 releases made earlier the same week, which have been withdrawn, and
 everything they added is listed here.
 
 Curly arrows now start and end where textbooks put them. There are new helpers for building mechanisms, and bondline

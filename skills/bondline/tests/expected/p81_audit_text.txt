@@ -39,7 +39,7 @@ check:
   'CO2, C60'       -> CO_{2}, C60
   'BMIDA, Pd(II)'  -> BMIDA, Pd(II)
 == dipole arrows keep 0.45 BU from the bond's outer line on their side (pt from the bond's centre line)
-(132.6, 42.3)
+(158.9, 38.1)
 check: OK
   3-bond, side None: 9.22
   2-bond, side right: 9.22

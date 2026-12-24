@@ -1,4 +1,4 @@
-# Conventions as ChemDraw, the lecture slides and Clayden draw them. (1) An equilibrium arrow's halves: each barb as
+# Conventions as ChemDraw and Clayden draw them. (1) An equilibrium arrow's halves: each barb as
 # far from its shaft's centre as a full head's (ChemDraw's half head; it was 1.6 times that), the shafts 0.23 bond apart
 # (ChemDraw's 300 % of the line width; was 0.18) and staggered 0.115 bond, each half starting that far in from the
 # other's head; save_cdxml() exports that spacing. (2) A lone ion typed anchor first (OMe, OR, CN, OAc) carries its

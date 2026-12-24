@@ -1,0 +1,70 @@
+== two O's on one reagent, E, wedge and wedge:
+   none
+== hydroboration, E, wedge and wedge:
+   none
+== two O's on one reagent, E, wedge and hash:
+   mol0 -> mol1: both new bonds to Atom(C:1)=Atom(C:2) form in one step, so they go onto the same face (syn) and groups cis on the C=C stay cis, but the product's wedges and hashes show the other diastereomer: swap the wedge and hash on one of the two carbons, or add in two steps if the addition is anti
+== hydroboration, E, wedge and hash:
+   mol0 -> mol1: both new bonds to Atom(C:1)=Atom(C:2) form in one step, so they go onto the same face (syn) and groups cis on the C=C stay cis, but the product's wedges and hashes show the other diastereomer: swap the wedge and hash on one of the two carbons, or add in two steps if the addition is anti
+== two O's on one reagent, Z, wedge and wedge:
+   none
+== hydroboration, Z, wedge and wedge:
+   none
+== two O's on one reagent, Z, wedge and hash:
+   mol0 -> mol1: both new bonds to Atom(C:1)=Atom(C:2) form in one step, so they go onto the same face (syn) and groups cis on the C=C stay cis, but the product's wedges and hashes show the other diastereomer: swap the wedge and hash on one of the two carbons, or add in two steps if the addition is anti
+== hydroboration, Z, wedge and hash:
+   mol0 -> mol1: both new bonds to Atom(C:1)=Atom(C:2) form in one step, so they go onto the same face (syn) and groups cis on the C=C stay cis, but the product's wedges and hashes show the other diastereomer: swap the wedge and hash on one of the two carbons, or add in two steps if the addition is anti
+== hydroboration, ring, wedge and wedge:
+   none
+== hydroboration, ring, wedge and hash:
+   mol0 -> mol1: Atom(BH3:0') and Atom(H) add across Atom(C:0)=Atom(C:1) in one step, so they go onto the same face (syn), but the product has them trans on the ring: draw them cis (both wedged or both hashed), or add them in two steps if the addition is anti
+== hydroboration, three groups, wedge and wedge:
+   none
+== hydroboration, three groups, wedge and hash:
+   mol0 -> mol1: both new bonds to Atom(C:2)=Atom(C:4) form in one step, so they go onto the same face (syn) and groups cis on the C=C stay cis, but the product's wedges and hashes show the other diastereomer: swap the wedge and hash on one of the two carbons, or add in two steps if the addition is anti
+== bromine in one attack, trans product: False
+validate: OK
+== SN2 at a vinyl carbon:
+   mol0 -> mol1+mol2: Atom(Br:2) leaves Atom(C:1) as Atom(OH:3) attacks it, but SN2 doesn't happen at a C=C or aromatic carbon (an activated ring goes by addition, then elimination: two steps)
+validate: OK
+== SN2 at an aryl carbon:
+   mol0 -> mol1+mol2: Atom(Br:6) leaves Atom(C:5) as Atom(OH:7) attacks it, but SN2 doesn't happen at a C=C or aromatic carbon (an activated ring goes by addition, then elimination: two steps)
+validate: OK
+== SN2 at a tertiary carbon:
+   mol0 -> mol1+mol2: Atom(Br:3) leaves Atom(C:2) as Atom(OH:5) attacks it, but a carbon with three carbons on it is too crowded for SN2: let the leaving group go first (SN1), or show E2
+validate: OK
+== hydroxide leaving:
+   mol0 -> mol1+mol2: Atom(OH:2) leaves Atom(C:1) as Atom(Br:3) attacks it, but hydroxide and alkoxides are too basic to leave like this: protonate the O first, or make it a tosylate
+validate: OK
+== methoxide leaving, nothing to drive it:
+   mol0 -> mol1+mol2: Atom(O:4) leaves Atom(C:2), but hydroxide and alkoxides are too basic to leave like this: protonate the O first, or make it a tosylate
+validate: OK
+== water leaving:
+   none
+validate: OK
+== a tertiary bromide ionising:
+   none
+validate: OK
+== an epoxide opening:
+   none
+validate: OK
+== a tosylate-like group leaving:
+   none
+validate: OK
+== E1cB:
+   none
+validate: OK
+== a hydride lost:
+   none
+validate: OK
+validate: OK
+== polyene closing:
+   none
+validate: OK
+== a tertiary amine closing:
+   none
+validate: OK
+== closing at CMe2Br:
+   none
+refused: mechanism: a step is its arrows as text, or (arrows, text or dict for its reaction arrow), not ('3>1', 'x', 2)
+refused: mechanism: a step is its arrows as text, or (arrows, text or dict for its reaction arrow), not 7

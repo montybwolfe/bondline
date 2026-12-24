@@ -220,8 +220,8 @@ named = [i for i in S.check(quiet=True) if "frame A and frame B" in i and "row(i
 S2 = Scene(Style()); r = S2.row([from_smiles("CCO"), S2.arrow(), from_smiles("CC=O"), from_smiles("CC(=O)O"), S2.arrow(), from_smiles("CC(=O)OC")])
 S2.frame(r[:3], label="A"); S2.frame(r[3:], label="B"); side = [i for i in S2.check(quiet=True) if "wider gap=" in i]
 S3 = Scene(Style()); L = [from_smiles("CCO"), S3.arrow(above="PCC"), from_smiles("CC=O"), S3.arrow(above="NaClO2"), from_smiles("CC(=O)O")]
-for k, r in enumerate(S3.flow(L, width_cm=7)): S3.frame(r, label="AB"[k])
-fl = [i for i in S3.check(quiet=True) if "call flow() again" in i]; S3.flow(L, width_cm=7)
+for k, r in enumerate(S3.flow(L, width_cm=6)): S3.frame(r, label="AB"[k])
+fl = [i for i in S3.check(quiet=True) if "call flow() again" in i]; S3.flow(L, width_cm=6)
 print("scene-build-6: white between stacked frames declared before their rows (pt):", before, "| frame B declared after its row:",
       frames_gap(S), "pt, named by check():", len(named), "| frames side by side in one row named:", len(side),
       "| flow() rows framed: named", len(fl), "then, flow() again:", frames_gap(S3), "pt")

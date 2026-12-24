@@ -35,6 +35,13 @@ soft = glog("soft.log", "C2H6", 0, -79.73, 0.05, freqs=[-12.3])
 run("gas-phase opt+freq: solvent", lambda: [read_calc(f).solvent for f in (a, ab)])
 run("SCRF=(SMD,Solvent=Water) opt+freq: solvent", lambda: read_calc(glog("S.log", "C2H4", 0, -78.5, 0.03,
     route="B3LYP/6-31G(d) Opt Freq SCRF=(SMD,Solvent=Water)")).solvent)
+def wrapped():                                 # (Gaussian prints its route 70 characters to a line: scrf split over two)
+    r = "#p B3LYP/6-31G(d,p) Opt Freq Int=UltraFine EmpiricalDispersion=GD3BJ SCRF=(SMD,Solvent=Water)"
+    return read_calc(glog("W.log", "C2H4", 0, -78.5, 0.03, route=(r[:70] + "\n " + r[70:])[3:])).solvent
+run("the same with its route wrapped inside the word", wrapped)
+def killed():
+    s = open(glog("K.log", "C2H4", 0, -78.5, 0.03)).read(); open("K.log", "w").write(s[:s.index(" Harmonic frequencies")]); return read_calc("K.log").normal
+run("opt+freq stopped in its freq step: ended normally", killed)
 run("species count changes in the gas phase: issues", lambda: calc_energies([("A + B", [a, b]), (None, ts), (None, ab)])[1])
 run("a minimum with a -12 cm-1 mode", lambda: calc_energies([("A + B", [a, b]), (None, ts), (None, soft)])[:2])
 run("a TS with a small second mode", lambda: calc_energies([("A + B", [a, b]), (None, glog("TS2.log", "C2H6", 0, -79.6, 0.045,

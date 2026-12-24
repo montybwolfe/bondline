@@ -1,4 +1,4 @@
-(337.6, 80.1)
+(321.0, 80.3)
 check: OK
 imipenem: 11 joined vertices, 25 line ends | end corners out of the outline 0, open corners 0, fill corners inside a line 0
 cubane: 8 joined vertices, 23 line ends | end corners out of the outline 0, open corners 0, fill corners inside a line 0

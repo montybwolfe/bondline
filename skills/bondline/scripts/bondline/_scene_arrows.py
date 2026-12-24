@@ -4,6 +4,7 @@ reaction arrows and text geometry (_item_geo), and the build (_build, _build_)."
 # Part of the bondline engine (see __init__.py): every module sees the names of _core ... _chem, Scene and its
 # mixins at call time (_share()), as in a single module; other top-level names of a Scene-mixin module are its own.
 from ._core import *  # noqa: F401,F403
+from collections import Counter
 
 
 class _SceneArrows:
@@ -685,14 +686,17 @@ class _SceneArrows:
             d = {id(a) for a in self._xatoms(c.dst)}
             nxt[i] = [j for j, e in enumerate(cs) if j != i and d & {id(a) for a in self._xatoms(e.src)}]
         out = {}
+        def round_(path):                                   # each atom in two arrows at most: mCPBA's O, in three, is not on
+            n = Counter(id(a) for k in path for a in {id(a): a for a in self._xatoms(cs[k].src) + self._xatoms(cs[k].dst)}.values())
+            if max(n.values()) > 2: return None             # one ring of electrons (whichever arrow was written first)
+            for j in nxt[path[-1]]:
+                if j == path[0] and len(path) > 1: return path
+                p = round_(path + [j]) if j not in path and id(cs[j]) not in out else None
+                if p: return p
         for i0 in range(len(cs)):
-            path, i = [i0], i0; seen = {i0}
-            while nxt[i]:
-                j = nxt[i][0]
-                if j == i0: break
-                if j in seen: path = None; break
-                path.append(j); seen.add(j); i = j
-            if path is None or not nxt[i] or nxt[i][0] != i0 or len(path) < 2 or any(id(cs[k]) in out for k in path): continue
+            if id(cs[i0]) in out: continue
+            path = round_([i0])
+            if path is None: continue
             ats = {}
             for k in path:
                 for a in self._xatoms(cs[k].src) + self._xatoms(cs[k].dst): ats[id(a)] = a
@@ -1615,10 +1619,13 @@ class _SceneArrows:
         it = self._wrap(item); b = self._ibox(it)
         self._imove(it, at[0] * self.st.bond - (b[0] + b[2]) / 2, at[1] * self.st.bond - (b[1] + b[3]) / 2); return it
     def cycle(self, stations, center=(0, 0), radius=4.0, cw=True, gap=0.3):
-        """Catalytic cycle: stations [(item, angle_deg)], each centred on the circle; arcs join them in order.
+        """Catalytic cycle: stations [item, ...] or [(item, angle_deg), ...], each centred on the circle; arcs join them
+        in order. Without angles the first (the active catalyst) stands at the top and the rest follow clockwise, evenly.
         The radius grows automatically until stations are >= 1 BU apart and every arc shows enough free length
         (2 BU, plus 1.6 BU for each reagent/by-product branch later added with branch()), and further, 0.25 BU at a time
         (3 BU at most), while a step name or a branch inside the cycle finds no clean place when the figure is built."""
+        if isinstance(stations, (list, tuple)) and len(stations) > 1 and all(isinstance(e, (str, Mol, Text, Group)) for e in stations):
+            stations = [(e, 90.0 - (1 if cw else -1) * 360.0 * k / len(stations)) for k, e in enumerate(stations)]
         if not isinstance(stations, (list, tuple)) or len(stations) < 2 or not all(
                 isinstance(e, (list, tuple)) and len(e) == 2 and isinstance(e[1], (int, float, np.integer, np.floating)) for e in stations):
             raise ValueError("cycle(): give two or more stations as (species, angle in deg) pairs: [(pd0, 90), (oa, -30), (tm, 210)]")

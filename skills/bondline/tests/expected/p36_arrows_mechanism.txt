@@ -1,7 +1,7 @@
 validate: OK
 validate: OK
 validate: OK
-(208.4, 74.6)
+(208.4, 77.5)
 check: OK
 SN2: HO- at 165 deg (Br at 0, Et at 200: the straight run in clears Et)
 hydride shift: shift | tail on the C1 side: True | curls over the top: True | methyl shift: shift | E1: shift

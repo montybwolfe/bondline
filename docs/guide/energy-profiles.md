@@ -21,6 +21,8 @@ By default you get the textbook curve: one smooth line with a short flat at each
 
 Labels can be text ("TS1", "Int") or structures, as here.
 
+You don't need numbers. Ask for "an energy profile for an SN1 reaction" and you get the shape with ΔG‡ and ΔG° marked but no values, since Claude won't make any up unless you ask it to.
+
 Script: [profile.py](../showcase/profile.py)
 
 ## Two pathways on one set of axes

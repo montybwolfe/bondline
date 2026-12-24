@@ -20,3 +20,4 @@
    <=>> vertical: same True [(40.0, 75.78), (47.7, 64.77)]
    <<=> level: same True [(63.04, 98.82), (74.06, 91.12)]
    <<=> vertical: same True [(40.0, 75.78), (51.02, 68.08)]
+a layout map of a .cdxml: save(): a layout map gives places in a picture, so save the .png with layout= and the .cdxml without it

@@ -1,0 +1,22 @@
+ATP                       12.6 x  4.4 BU; stereo kept: True ; other spellings the same: True
+ADP                       10.9 x  4.7 BU; stereo kept: True ; other spellings the same: True
+IPP                        6.9 x  2.0 BU; stereo kept: True ; other spellings the same: True
+cAMP                       8.6 x  3.6 BU; stereo kept: True ; other spellings the same: True
+GSH                       10.4 x  3.0 BU; stereo kept: True ; other spellings the same: True
+AlaPhe                     6.1 x  4.5 BU; stereo kept: True ; other spellings the same: True
+aspartame                  6.9 x  6.0 BU; stereo kept: True ; other spellings the same: True
+LeuEnk                    13.9 x  8.0 BU; stereo kept: True ; other spellings the same: True
+KWK                       10.4 x  8.9 BU; stereo kept: True ; other spellings the same: True
+BocAlaOMe                  6.9 x  2.5 BU; stereo kept: True ; other spellings the same: True
+Asp                        4.3 x  2.5 BU; stereo kept: True ; other spellings the same: True
+Asn                        4.3 x  2.5 BU; stereo kept: True ; other spellings the same: True
+theobromine                4.1 x  4.0 BU; stereo kept: True ; other spellings the same: True
+thymine                    3.5 x  3.0 BU; stereo kept: True ; other spellings the same: True
+digitoxigenin glycoside   11.7 x  6.6 BU; stereo kept: True ; other spellings the same: True
+ouabain                   11.7 x  7.2 BU; stereo kept: True ; other spellings the same: True
+(664.9, 501.7)
+check:
+  substituent Atom(OH:36) on ring atom Atom(C:10) is 60 deg off the exterior bisector
+[['CH3', 'Li'], ['MgBrMe'], ['SiMe3', 'CH3']]
+(115.5, 65.1)
+check: OK

@@ -5,7 +5,7 @@ A natural-language chemistry engine for Claude.
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/montybwolfe/bondline/main/docs/images/guide/named-dark.png">
-    <img src="https://raw.githubusercontent.com/montybwolfe/bondline/main/docs/images/guide/named.png" alt="Paclitaxel, imipenem and cocaine, each drawn from its name" width="560">
+    <img src="https://raw.githubusercontent.com/montybwolfe/bondline/main/docs/images/guide/named.png" alt="Paclitaxel, imipenem and cocaine, each drawn from its name" width="570">
   </picture>
 </p>
 
@@ -217,7 +217,7 @@ More in [Schemes and syntheses](docs/guide/schemes.md).
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/montybwolfe/bondline/main/docs/images/cycle-dark.png">
-    <img src="https://raw.githubusercontent.com/montybwolfe/bondline/main/docs/images/cycle.png" alt="Suzuki coupling of 4-bromoanisole and phenylboronic acid, catalysed by Pd(PPh3)2, each PPh3 drawn in full" width="72%">
+    <img src="https://raw.githubusercontent.com/montybwolfe/bondline/main/docs/images/cycle.png" alt="Suzuki coupling of 4-bromoanisole and phenylboronic acid, catalysed by Pd(PPh3)2, each PPh3 drawn in full" width="75%">
   </picture>
 </p>
 
@@ -230,7 +230,7 @@ More in [Catalytic cycles](docs/guide/cycles.md).
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/montybwolfe/bondline/main/docs/images/scope-dark.png">
-    <img src="https://raw.githubusercontent.com/montybwolfe/bondline/main/docs/images/scope.png" alt="Substrate-scope table for the asymmetric transfer hydrogenation of aryl and heteroaryl methyl ketones" width="88%">
+    <img src="https://raw.githubusercontent.com/montybwolfe/bondline/main/docs/images/scope.png" alt="Substrate-scope table for the asymmetric transfer hydrogenation of aryl and heteroaryl methyl ketones" width="79%">
   </picture>
 </p>
 
@@ -319,7 +319,18 @@ It works the other way too, for molecules: give Claude a ChemDraw file and it re
 
 I haven't been able to test these files in ChemDraw itself yet, since my licence expired. They're checked with RDKit and Indigo instead. If you use ChemDraw, I'd like to hear how they open: please [open an issue](https://github.com/montybwolfe/bondline/issues). More in [Importing and exporting](docs/guide/import-export.md).
 
-## ✨ New in 1.2.10
+## ✨ New in 1.2.11
+
+- Ask for the same figure in two different chats and you should get the same drawing. bondline now picks the orientation, layout and lone pairs itself, the way a textbook would.
+- Mechanisms are built from the starting materials and the curly arrows. bondline works out the intermediates, charges and by-products, and checks each step ([Mechanisms](docs/guide/mechanisms.md)).
+- If you don't give conditions, Claude draws the usual textbook route and tells you if it had to assume something ([Asking for figures](docs/guide/asking.md)).
+- When you change part of a figure, everything else stays where it was.
+- Textbook energy profiles don't need any energies ([Energy profiles](docs/guide/energy-profiles.md)).
+- Two more chemistry checks: additions drawn with the wrong stereochemistry, and SN2 at a carbon where it doesn't happen ([Chemistry checks](docs/guide/checks.md)).
+- ATP, peptides and steroid glycosides are laid out properly.
+
+<details>
+<summary>1.2.10</summary>
 
 - Every reply has the same shape: the figure, a sentence or two on the chemistry that matters, and one offer at most ([What Claude says back](docs/guide/asking.md#what-claude-says-back)).
 - A chemically wrong request is drawn as asked, with a short note and an offer of the corrected version.
@@ -334,6 +345,8 @@ I haven't been able to test these files in ChemDraw itself yet, since my licence
 - Textbook drawings for more bridged skeletons: taxanes, tropanes, cephems and carbapenems, orvinols, ergolines, pinanes, lupanes, epibatidine and the tetracyclines ([Structures](docs/guide/structures.md#bridged-and-caged-skeletons)).
 - SN2 steps drawn with the inversion, homolysis fishhooks as mirror-image arches, and small by-products such as H–B drawn flat.
 - Optional update notices ([Update notices](#update-notices)).
+
+</details>
 
 <details>
 <summary>1.1.1</summary>
@@ -379,7 +392,7 @@ Sync automatically can take a few hours to pick up a new release. To update stra
 - Uploaded zip: download the new zip from [Releases](https://github.com/montybwolfe/bondline/releases) and upload it again.
 - Claude Code: run `claude plugin marketplace update bondline`, then `claude plugin update bondline@bondline`, then `/reload-plugins`.
 
-To see which version you have, ask Claude which version of bondline it's using. In Claude Code, `claude plugin list` shows it too. If a new release breaks something for you, every earlier version is on [Releases](https://github.com/montybwolfe/bondline/releases) as a zip you can upload instead.
+To see which version you have, ask Claude which version of bondline it's using. In Claude Code, `claude plugin list` shows it too. If a new release breaks something for you, you can upload an older zip from [Releases](https://github.com/montybwolfe/bondline/releases) instead.
 
 ### Update notices
 
@@ -413,7 +426,7 @@ Remove bondline on the Plugins page, or with `claude plugin uninstall bondline@b
 
 - Textbook drawings for more bridged and caged skeletons, so more natural products draw cleanly from their names.
 - Reading whole reactions from ChemDraw files: arrows, conditions and the layout of the scheme.
-- More chemistry checks, such as arrows onto metals and syn or anti addition across open chains.
+- More chemistry checks, such as arrows onto metals.
 
 ## Tests
 

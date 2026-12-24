@@ -1,12 +1,12 @@
 ['C6H5'] ['C6F5']
 labels: ['O', 'NH', 'C6H5']
-(102.5, 44.6)
+(102.5, 44.7)
 check:
   bond Atom(C)-Atom(C) runs into label Atom(CH3)
   bonds at Atom(C) only 18 deg apart
 wedges=None: [(9, 10, 'wedge')]
 wedges='exo': [(9, 10, 'wedge')]
 OH pinned too: {None: [], 'exo': [(9, 10, 'wedge')]}
-(49.2, 61.2)
+(51.9, 61.2)
 check: OK
-flat ring fusion keeps its wedge: [(1, 0, 'hash')]
+flat ring fusion keeps its wedge: [(1, 0, 'wedge')]

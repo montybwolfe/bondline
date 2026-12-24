@@ -10,7 +10,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/montybwolfe/bondline/main/docs/images/cycle-dark.png">
-    <img src="https://raw.githubusercontent.com/montybwolfe/bondline/main/docs/images/cycle.png" alt="Suzuki cycle: Pd(0) undergoes oxidative addition of 4-bromoanisole, transmetallation with phenylboronic acid and K2CO3, and reductive elimination of 4-methoxybiphenyl" width="72%">
+    <img src="https://raw.githubusercontent.com/montybwolfe/bondline/main/docs/images/cycle.png" alt="Suzuki cycle: Pd(0) undergoes oxidative addition of 4-bromoanisole, transmetallation with phenylboronic acid and K2CO3, and reductive elimination of 4-methoxybiphenyl" width="75%">
   </picture>
 </p>
 

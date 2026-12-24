@@ -1,0 +1,82 @@
+== carbonic_acid
+validate: OK
+validate: OK
+validate: OK
+(349.8, 120.3)
+check: OK
+rewritten, the same picture: True
+== saponification
+validate: OK
+validate: OK
+validate: OK
+(422.3, 82.8)
+check: OK
+rewritten, the same picture: True
+== sn1
+validate: OK
+validate: OK
+validate: OK
+(437.8, 74.7)
+check: OK
+rewritten, the same picture: True
+== bromination
+validate: OK
+validate: OK
+(258.2, 71.3)
+check: OK
+rewritten, the same picture: True
+== nitration
+validate: OK
+validate: OK
+(364.1, 78.8)
+check: OK
+rewritten, the same picture: True
+== diels_alder
+validate: OK
+(196.6, 58.3)
+check: OK
+rewritten, the same picture: True
+== claisen
+validate: OK
+(119.9, 38.1)
+check: OK
+rewritten, the same picture: True
+== dieckmann
+validate: OK
+validate: OK
+validate: OK
+(396.7, 185.4)
+check: OK
+rewritten, the same picture: True
+== chlorination
+validate: OK
+(191.2, 29.1)
+check: OK
+rewritten, the same picture: True
+== enolate
+validate: OK
+(128.6, 47.4)
+check: OK
+rewritten, the same picture: True
+== phenoxide
+validate: OK
+validate: OK
+(269.5, 53.4)
+check: OK
+rewritten, the same picture: True
+== lone pairs
+validate: OK
+validate: OK
+validate: OK
+lone_pairs='used': pairs drawn in the first step: 1 | by default: validate: OK
+validate: OK
+validate: OK
+2
+== what it says when the arrows are wrong
+  ValueError: mechanism: step '3>1' puts 10 electrons round atom 1 (C). An arrow into it needs another taking a pair away in the same step, or an earlier arrow was meant the other way 
+  ValueError: mechanism: arrow '1=2>9': no atom is numbered 9 in the SMILES
+  ValueError: mechanism: cannot read the arrow '3->1': write tail>head with atom numbers, '4>2' (lone pair of 4 onto 2), '2=3>3' (the bond's electrons onto 3), 'H4-4>4'
+  ValueError: mechanism: no arrow uses the species NH3: leave it out, or write it over a reaction arrow
+  ValueError: mechanism: arrow '1>3': atom 1 (C) has no lone pair at this step
+  ValueError: mechanism: step 1 closes a ring that is not laid out here (drawn stereochemistry, an E alkene the ring would show Z, or a bridged product): build it by hand (REFERENCE.md
+  ValueError: mechanism: step 1 closes a ring that is not laid out here (drawn stereochemistry, an E alkene the ring would show Z, or a bridged product): build it by hand (REFERENCE.md

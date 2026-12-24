@@ -240,6 +240,11 @@ class Mol:
         if len(Chem.GetMolFrags(rd)) > 1: return None      # (a salt or ions: ETKDG puts every piece on the same spot)
         try: Chem.SanitizeMol(rd); _stereo_2d(rd, set(idx.values()))   # (E/Z too, as drawn: the embedding keeps it)
         except Exception: return None
+        ps = Chem.SmilesParserParams(); ps.removeHs = False; c = Chem.MolFromSmiles(Chem.MolToSmiles(rd), ps)
+        if c is not None:                                  # (one compound, one model, however its structure was written)
+            to = {i: k for k, i in enumerate(map(int, re.findall(r"\d+", rd.GetProp("_smilesAtomOutputOrder"))))}
+            rd, idx = c, {u: to[i] for u, i in idx.items()}
+        else: to = {i: i for i in range(rd.GetNumAtoms())}
         rd.RemoveAllConformers(); h = Chem.AddHs(rd)
         if not AllChem.MMFFHasAllMoleculeParams(h): return None
         def at(a):
@@ -256,7 +261,7 @@ class Mol:
         if not cids: return None
         best = _conf_best(h, cids, variants)
         if best is None: raise ValueError(f"sdf: none of {len(cids)} conformers takes that conformation with this structure's stereo")
-        e, out = best
+        e, out = best; out = Chem.RenumberAtoms(out, [to[i] for i in range(len(to))] + list(range(len(to), out.GetNumAtoms())))
         if not hydrogens: out = Chem.RemoveHs(out)
         out.SetProp("_Name", name or ""); out.SetProp("MMFF94_energy_kcal_mol", f"{e:.2f}")
         w = Chem.SDWriter(path); w.write(out); w.close()
@@ -606,13 +611,17 @@ class Mol:
         """The ring-flipped chair (chair(flip=True)): a substituent axial on atom i in chair() is equatorial on atom i
         here, on the same face of the ring, and vice versa."""
         return self.chair(origin, flip=True)
-    def newman(self, front, back, front_rot=90.0, back_rot=30.0, at=(0, 0), r=0.42):
+    def newman(self, front, back, front_rot=90.0, back_rot=30.0, at=(0, 0), r=0.42, dihedral=None):
         """Newman projection: front=[3 labels] on bonds from the centre, back=[3 labels] from the circle edge (None: a
         bare bond). An eclipsed conformation (back_rot = front_rot, mod 120) has its back bonds turned 25 deg (up to 40
         where a back bond would pass a front label), so both sets show, and is drawn at the staggered size, a back bond
-        longer only where its label needs room (the front bonds too where no turn and length clear the labels). Returns
-        (front C, back C, front atoms, back atoms); the C-C bond between the two carbons, seen end on, is there but not
+        longer only where its label needs room (the front bonds too where no turn and length clear the labels).
+        dihedral= sets back_rot from the angle between the first front and first back groups: degrees, or "anti",
+        "gauche", "eclipsed", "fully eclipsed" (list the largest group first on each carbon). Returns (front C, back C, front atoms, back atoms); the C-C bond between the two carbons, seen end on, is there but not
         drawn, for curly arrows (an E2: (back C, H) into (front C, back C)) and validate()."""
+        if dihedral is not None:
+            if isinstance(dihedral, str) and dihedral.lower() not in _TORSION: raise ValueError(f"newman: unknown dihedral {dihedral!r}; one of {', '.join(_TORSION)} or degrees")
+            back_rot = front_rot - (_TORSION[dihedral.lower()] if isinstance(dihedral, str) else dihedral)
         c = np.array(at, float); f = self.atom("C", c); bk = self.atom("C", c, hidden=True); bk.clear = None
         self._newman = getattr(self, "_newman", []) + [(f, r)]
         L = 1.15                                                   # a little longer than 1, for room between the labels
@@ -1242,6 +1251,10 @@ class Mol:
         if auto and ends[0] is not lgc: ends = ends[::-1]  # (its narrow end on the centre)
         bd = self.bond(*ends, order, style, free=abs(length - 1) > 1e-9)
         self._moved = getattr(self, "_moved", set()) | {x.uid for x in fb}
+        for x in fa + fb:                                  # the H3C- of a lone CH3-OH is a plain vertex once in a chain
+            if getattr(x, "_pairc", False) and sum(y.label != "H" for y in fa + fb) > 2:
+                x._pairc = False
+                if len(self.nbrs(x)) > 0 and not any(y.label == "H" for y in self.nbrs(x)): x.label = "C"; x.show = False
         if order == 1: a._jn, b._jn = b.uid, a.uid      # (an SN2 drawn join() first: release() turns the rest over)
         if order == 1 and style == "plain" and getattr(a, "_ubs", None) is not None: self._inverted(a, b)   # (unbond() first;
         a._ubs = None                                                                     # a style asked for is kept)
@@ -1341,9 +1354,10 @@ class Mol:
             u = label_units(fr[0].label); el = self._elem(fr[0])   # anchor last (MeO-, H2O, Et3N: the charge by O, N)
             if len(u) > 1 and (el in ("O", "S") or (el == "N" and any(not re.fullmatch(r"H\d*", x) for x in u[1:]))):
                 fr[0]._face = "left"
-        if len(fr) == 2:                                     # a lone diatomic shows its carbon (C≡N-, C≡O), never a bare
-            for x in fr:                                     # line end; with its H (H3C-O-, H3C-Cl), not a bare C
-                if x.label == "C": x.label = _lone_c(x, _bsum(new, x)); x.show = True
+        for m2 in (new, self):                               # a lone diatomic shows its carbon (C≡N-, C≡O), never a bare
+            if len(m2.atoms) == 2 and m2.bonds:              # line end; with its H (H3C-O-, H3C-Cl), not a bare C
+                for x in m2.atoms:
+                    if x.label == "C": x.label = _lone_c(x, _bsum(m2, x)); x.show = x._pairc = True
         hv = [x for x in fr if self._elem(x) != "H"]           # and lies flat, H first, as a by-product is written (H-B,
         if len(fr) == 2 or (len(hv) == 2 and new.find(*hv) is not None):   # H-Cl); two heavy atoms with Hs (MeOH, which
             p, q = sorted(fr if len(fr) == 2 else hv, key=lambda x: (self._elem(x) != "H", x.xy[0]))   # tidy() folds to HO-Me)
@@ -1370,6 +1384,13 @@ class Mol:
         possible, weighed by their size (a small =O or Cl turns, not the rest of the molecule). Nothing in a ring moves."""
         nb = self.nbrs(x)
         if len(nb) != 3 or not (force or self._lopsided(x)): return
+        fl = getattr(x, "_flat", None); x._flat = None; kept = [n for n in nb if n.uid in fl] if fl and force else []
+        if len(kept) == 2:                                 # a tetrahedral intermediate collapsing: its two old groups go
+            tg = {n: ang(n.xy - x.xy) + fl[n.uid] for n in kept}; t1, t2 = tg.values()   # back to where they stood before
+            if abs(abs(adiff(t1, t2)) - 120.0) < 2.0:      # the attack (a C=O upright again), the new one between them
+                tg[next(n for n in nb if n not in kept)] = ang(-(dirv(t1) + dirv(t2)))
+                pos = self._relay(x, tg)
+                if pos is not None: self._apply_pos(x, pos); return
         size = {id(n): len(self.branch(n, x)) for n in nb}; best = None
         for k in range(3):                                 # keep one bond, put the other two at +-120 deg from it
             t0 = ang(nb[k].xy - x.xy); rest = [n for i, n in enumerate(nb) if i != k]
@@ -1555,7 +1576,9 @@ def _gem(m, x, lab, length=1.0):
     rb = [n for n in m.nbrs(x) if m.ring_of(m.find(x, n))]; ex = [n for n in m.nbrs(x) if n not in rb]
     if len(rb) == 2 and len(ex) == 1: return m._ring_gem(x, rb, ex[0], lab, length)
     plan = m._cross_plan(x); pos = m._relay(x, plan[0]) if plan else None
-    if pos is not None: m._apply_pos(x, pos); x._cross = True; return plan[1]
+    if pos is not None:                                    # (how each group is turned: undone when the centre is flat again)
+        x._flat = {n.uid: adiff(ang(n.xy - x.xy), t) for n, t in plan[0].items()}
+        m._apply_pos(x, pos); x._cross = True; return plan[1]
 
 
 # Mol bookkeeping

@@ -3,6 +3,7 @@
 You don't need to call bondline yourself. Ask Claude for a chemistry figure in plain words and it does the drawing. Here's how to ask so you get what you want first time, and what to do when you don't.
 
 - [Describing what you want](#describing-what-you-want)
+- [Getting the same figure each time](#getting-the-same-figure-each-time)
 - [What Claude says back](#what-claude-says-back)
 - [Redrawing a sketch, photo or slide](#redrawing-a-sketch-photo-or-slide)
 - [Giving your own mechanism step by step](#giving-your-own-mechanism-step-by-step)
@@ -28,6 +29,14 @@ If there's something you care about, mention it. Otherwise Claude makes a sensib
 - What it's for: a lecture slide, a thesis or a journal. For a journal, ask for strict ACS line weights (0.6 pt).
 
 For named compounds, Claude looks the structure up on PubChem or ChEMBL where it can, then checks every stereocentre against the known configuration before drawing. If you already have a SMILES or a molfile, give it that and it'll skip the lookup.
+
+## Getting the same figure each time
+
+The same request should give you the same figure, in any chat and on anyone's account. Every structure has one standard orientation, the one you'd expect in a textbook: C=O pointing up, CO2 lying flat, chains level. Mechanisms, schemes, energy profiles and catalytic cycles have standard layouts too. Claude still writes the script fresh each time, so expect the odd small difference.
+
+If you don't give conditions, you get the usual textbook route. If your request could mean two things, Claude draws the likelier one and tells you what it assumed. It asks first only when the chemistry would be different and neither reading is the obvious one.
+
+None of this is fixed. Say "turn the ring so the nitrogen is at the top", "show only the lone pair that reacts" or "put the nucleophile on the right" and Claude does it that way. Later figures in the same chat keep the orientation you chose.
 
 ## What Claude says back
 

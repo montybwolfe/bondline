@@ -33,14 +33,14 @@ release() of a ring bond: release: the bond is in a ring; use unbond() (and swin
 transfer(): OK | dock(): OK
 == a salt's counter-ion comes with the ion a helper places; partners in one molecule are refused
 Atom(Na:3') nearest atom 2.0 BU | Atom(Li:7) nearest atom 1.73 BU
-merge() then deprotonate(): Atom(Na:3') nearest atom 2.0 BU, ethoxide O 2.0 BU from the H at 30 deg | attack(NaCN): Atom(Na:2') 1.65 BU, CN- at 270 deg
+merge() then deprotonate(): Atom(Na:3') nearest atom 2.0 BU, ethoxide O 2.0 BU from the H at 150 deg | attack(NaCN): Atom(Na:2') 1.88 BU, CN- at 270 deg
 protonate(pyH+ Cl-): Atom(Cl:6) 2.0 BU | dock(KOtBu): Atom(K:5) 1.88 BU | attack(NaCp): Atom(Na) 1.71 BU
-(305.2, 206.6)
+(317.8, 232.5)
 check: OK
 merged, then placed in the next step's copy: Atom(Na:3') nearest atom 2.0 BU
 placed once, a counter-ion docked afterwards moves alone: after deprotonate() 1 atom, after dock() 1 atom
 intramolecular attack(), dock(), deprotonate(): ['ValueError', 'ValueError', 'ValueError'] | atoms moved: 0
-against its own counter-ion an ion moves alone: attack() moves 1 (Br- at 270 deg), dock() moves 1
+against its own counter-ion an ion moves alone: attack() moves 1 (Br- at 0 deg), dock() moves 1
 an ethoxide removed and merged back (same uids) is placed without the Na+ of the old record: True
 ethoxide joined, then its Na+ docked: longest bond 1.0 BU | CaCl2, both Cl- docked: Ca-Cl 2.0 and 5.62 BU
 CaCl2, attack(Cl1) then dock(Cl2): Ca moved 0.0 BU, Ca-Cl1 2.0 BU

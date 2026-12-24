@@ -1,8 +1,8 @@
 == a bare carbanion's arrow into its own bond: the charge stays outside the bend, the tail leaves the charge
-CC(=O)[CH-]C at 0 deg: charge outside the bend, tail 0.65 BU from the vertex, 0.11 BU off the charge, 0 check() issues
-CC(=O)[CH-]C at 90 deg: charge outside the bend, tail 0.68 BU from the vertex, 0.11 BU off the charge, 0 check() issues
+CC(=O)[CH-]C at 0 deg: charge outside the bend, tail 0.62 BU from the vertex, 0.11 BU off the charge, 0 check() issues
+CC(=O)[CH-]C at 90 deg: charge outside the bend, tail 0.69 BU from the vertex, 0.11 BU off the charge, 0 check() issues
 CC(=O)[CH-]C turned 0-330 deg in 30 deg steps: tail at the charge 12/12, check() OK 12/12
-[CH2-]C(=O)C at 90 deg onto O=CC: charge at 30 deg, tail 0.36 BU from the vertex
+[CH2-]C(=O)C at 90 deg onto O=CC: charge at 30 deg, tail 0.34 BU from the vertex
 == a cycle grown for its inside branches: the same radius, built quickly
 four stations, three branches inside: r 4.75 (fit 3.50), save under 2.5 s True, check []
 == protonate() and deprotonate() with D and T: placed as H is

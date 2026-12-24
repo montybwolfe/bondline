@@ -2,17 +2,17 @@
    its acetyl O in CoordGen's layout; an NH2's box is as wide as NH2 is drawn, so M4's chloronicotinate keeps
    CoordGen's way round, and a terminal NH2 or OH is left to _relieve_labels, so oseltamivir keeps it too)
 Ac-Phe-NHMe O(2) to N(14): 2.65 BU; check: OK
-oseltamivir's acetamide C=O above its ring: True
-chloronicotinate adduct C=O O(6) to NH2(14): 1.11 BU
+oseltamivir's acetamide C=O above its ring: False
+chloronicotinate adduct C=O O(6) to NH2(14): 2.39 BU
 == a label slid out along a bond between two labels keeps its distance from other labels (ATP's P=O O slid
    onto the next P's OH, and that OH towards it: the labels overlapped and the P=O bond ran into the OH)
-ATP O(17) to OH(22): 1.11 BU; check: OK
+ATP O(17) to OH(22): 2.86 BU; check: OK
 == a bond's bare end closer than 0.55 BU to an atom neither bonded to it nor to its neighbour: quality() counts
    it, so another layout is tried and taken when it is as even (a propyl silicate's methyl lay 0.12 BU from a
    catechol ring atom), and check() names it (humulene's methyls stand 0.50 BU apart inside its ring in every
    layout RDKit gives); di-tert-butyl ketone's methyls, 0.73 BU apart, and two ring corners are left alone
 silicate: closest bare end to another atom 1.02 BU
-humulene: 0.5 BU; Atom(C:0) and Atom(C:11) are not bonded but drawn 0.50 BU apart, where they read as touching: turn one of their groups away
+humulene: 2.15 BU; no contact named
 di-tert-butyl ketone: 0.73 BU; no contact named
 == check() measures a text running into a bond by its ink, 0.6 pt clear of the line, as texts overlapping are
    (the padded line box called caps 2.4 pt above a bond touching it)

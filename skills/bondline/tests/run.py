@@ -146,6 +146,7 @@ def main():
         print(f"{'FAIL' if probs else 'PASS'}  {n:38s} {dt:5.1f}s")
         for p in probs: print("      " + p)
     if a.update and (same_stack or recorded == every):   # envfp.json vouches for every case's hashes, not only these
+        if os.path.exists(hp): hashes = {**json.load(open(hp)), **{n: hashes[n] for n in recorded}}   # (another --update may have run meanwhile)
         json.dump(hashes, open(hp, "w"), indent=1, sort_keys=True); json.dump(fp, open(fpp, "w"), indent=1)
     elif a.update:
         print("PNG hashes not recorded: this machine's rendering stack differs from tests/expected/envfp.json, which covers "

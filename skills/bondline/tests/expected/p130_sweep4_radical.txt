@@ -1,1 +1,1 @@
-beta plain: check OK; heads off the C-O line (pt) [1.6, -3.0]; radical fishhook turns 169 deg
+beta plain: check OK; heads off the C-O line (pt) [1.6, -3.1]; radical fishhook turns 169 deg

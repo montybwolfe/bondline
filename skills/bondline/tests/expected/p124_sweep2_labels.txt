@@ -18,5 +18,5 @@ check:
 check:
   charge written into the label 'SO2^{−}' of Atom(SO2^{−}): set Atom(SO2^{−}).charge instead (it is placed clear of bonds and arrows and counted by validate())
   isoproterenol HCl: HCl right of the cation True on its line True
-(148.6, 58.5)
+(148.6, 58.3)
 check: OK

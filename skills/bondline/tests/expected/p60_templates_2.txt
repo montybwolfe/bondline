@@ -15,7 +15,7 @@ cholesterol C17 marks: [(8, 1, 'wedge')] stereo RRSRSSRS
 check: OK
 oleanolic acid: shortest bond 1.0 stereo RSRRRSSS
 check: OK
-glycyrrhetinic acid (PubChem): C3 lower left [-3.7 -2. ]
+glycyrrhetinic acid (PubChem): C3 lower left [-3.6 -2. ]
 check: OK
 camphorsultam: cage atoms 5 longest bond off the cage 1.01 stereo RSS
 check: OK

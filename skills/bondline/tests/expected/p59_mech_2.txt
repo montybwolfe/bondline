@@ -1,6 +1,6 @@
 == check()'s bend= note follows the arrow as drawn: benzene's Kekule arrows are placed alike, overriding bend=
-bend=150 on one of three: turns 92 92 92 deg, noted True
-bend=100 on one of three: turns 92 92 92 deg, noted False
+bend=190 on one of three: turns 120 120 120 deg, noted True
+bend=100 on one of three: turns 120 120 120 deg, noted False
 == bad arguments are refused when given
 pointer side='up': ValueError: pointer(): side 'up': use 'below', 'above', 'left' or 'right', or an angle in degrees
 pointer side=None: ValueError: pointer(): side None: use 'below', 'above', 'left' or 'right', or an angle in degrees
@@ -23,8 +23,8 @@ validate:
   Atom(OH:B), Atom(H:H) of the arrows are not in the next step, whose H2O is made afresh: split() the by-product off a copy() so it is compared (or leave it out: balance() weighs it)
 only arrows with a free end:
 validate:
-  arrow (0.5, 1) -> Atom(C:0) has a free end (a point): it moves no electrons, so it was not checked
-  arrow (Atom(C:0), Atom(Br:1)) -> (3, 0) has a free end (a point): it moves no electrons, so it was not checked
+  arrow (0.5, 1) -> Atom(CH3:0) has a free end (a point): it moves no electrons, so it was not checked
+  arrow (Atom(CH3:0), Atom(Br:1)) -> (3, 0) has a free end (a point): it moves no electrons, so it was not checked
 pyridine's resonance forms built afresh:
 validate:
   the steps share no atoms (the next one is not built from this one with copy()): nothing was compared; they have the same atoms: make the next one with copy() of this one and change its bonds and charges
@@ -33,14 +33,14 @@ validate:
   the steps share no atoms (the next one is not built from this one with copy()): nothing was compared
 == an arrow from a mark with no room facing its target starts on the mark's free side and goes round the outside
 pyridine N's pair, CH3I 170 deg round: mark 65 deg off the free side, check OK
-tBu-, CH3I 160 deg round: mark 105 deg off the free side, check OK
+tBu-, CH3I 160 deg round: mark 135 deg off the free side, check OK
 == E2 into a Newman projection's C-C bond when the anti C-H bond lies across the page: a short arc into the centre
 front_rot=0, back_rot=60: C-H at 180 deg, turns 136 deg, head inside the circle True, check OK
 front_rot=180, back_rot=120: C-H at 0 deg, turns 136 deg, head inside the circle True, check OK
 == attack() keeps a wide nucleophile label off the text line of the C=O's O (it read as 'OiPr2NH')
-di-tert-butyl ketone + iPr2NH: N 35 deg from C, 2.7 BU; check OK
-di-tert-butyl ketone + Et2NH: N 155 deg from C, 2.7 BU; check OK
-di-tert-butyl ketone + Me2NH: N 35 deg from C, 2.7 BU; check OK
+di-tert-butyl ketone + iPr2NH: N 145 deg from C, 2.7 BU; check OK
+di-tert-butyl ketone + Et2NH: N 25 deg from C, 2.7 BU; check OK
+di-tert-butyl ketone + Me2NH: N 145 deg from C, 2.7 BU; check OK
 di-tert-butyl ketone + Et3N: N 30 deg from C, 2.2 BU; check OK
 == ... and a narrow label as narrow: SOCl2 on an acid's OH stays beside it, with one Cl on the OH's line
 acid OH + SOCl2: S at (1.73, 1.00) from the O, Cl at (1.73, 0.00) and (0.87, 1.50); check OK

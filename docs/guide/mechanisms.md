@@ -24,7 +24,7 @@ Each step is drawn from the one before it by moving the electrons exactly as its
 Things you can ask for:
 
 - "Label each arrow with the step name" (as above), or "number the steps".
-- "Show the lone pairs that react", or "all lone pairs on the oxygens".
+- "Show only the lone pair that reacts", or "all lone pairs on the oxygens". A neutral oxygen that uses a pair normally shows both.
 - "Use B:⁻ for the base" or "use H–A for the acid", for a generic mechanism.
 - "Put the by-product on a curved arrow off the reaction arrow."
 - "Draw the minor pathway dashed."

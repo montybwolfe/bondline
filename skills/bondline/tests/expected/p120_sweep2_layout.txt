@@ -2,8 +2,7 @@ oxo ester: bonds 1.00-1.00, labels [], check() issues 0
 hydroxy ester: bonds 1.00-1.00, labels ['OH'], check() issues 1
     substituent Atom(OH:11) on ring atom Atom(C:10) is 14 deg off the exterior bisector
 BnOTIPS: bonds 1.00-1.00, labels ['OTIPS'], check() issues 0
-nifedipine: bonds 1.00-1.00, labels ['NH', 'NO2'], check() issues 2
-    the three bonds at Atom(C:8) are spread unevenly (105, 120, 135 deg): draw a three-bond centre with its bonds 
+nifedipine: bonds 1.00-1.00, labels ['NH', 'NO2'], check() issues 1
     substituent Atom(NO2:18) on ring atom Atom(C:17) is 15 deg off the exterior bisector
 BINAP: bonds 1.00-1.01, labels ['PPh2', 'PPh2'], check() issues 0
 XPhos: bonds 0.99-1.00, labels ['PCy2'], check() issues 0
@@ -17,4 +16,4 @@ doxycycline: bonds 0.90-1.00, labels ['H', 'H', 'NH2', 'OH', 'OH', 'OH', 'OH', '
 PPh3 abbrev=['PPh2']: ['P']
 tolyl-PPh2 abbrev=['PPh2']: ['PPh2']
 templates: ['naphthacene', 'azabicycloheptane']
-row: check() issues 2 (nifedipine's)
+row: check() issues 1 (nifedipine's)

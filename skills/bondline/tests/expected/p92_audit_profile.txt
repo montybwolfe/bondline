@@ -1,6 +1,8 @@
 == reader
 gas-phase opt+freq: solvent: [False, False]
 SCRF=(SMD,Solvent=Water) opt+freq: solvent: True
+the same with its route wrapped inside the word: True
+opt+freq stopped in its freq step: ended normally: False
 species count changes in the gas phase: issues: []
 a minimum with a -12 cm-1 mode: ([('A + B', 0.0, 'min'), ('TS', 223.2, 'ts'), ('C_{2}H_{6}', -105.0, 'min')], ['point 2 (soft) has a small imaginary frequency (-12 cm⁻¹): taken as a minimum (a mode this small is usually a loose optimisation or numerical noise: tighten it, or give the kind)'])
 a TS with a small second mode: ('TS', 223.2, 'ts')

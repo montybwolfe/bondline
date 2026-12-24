@@ -1,0 +1,101 @@
+== mcpba
+validate: OK
+(312.9, 81.3)
+check: OK
+notes (deliberate near reacting centres? confirm):
+  bond angle at Atom(O:15) is 108 deg (use 120 or 180)
+  bond angle at Atom(O:16) is 108 deg (use 120 or 180)
+validate: OK
+written another way, the same picture: True
+== ene
+validate: OK
+(196.6, 58.3)
+check: OK
+validate: OK
+written another way, the same picture: True
+== decarboxylation
+validate: OK
+(207.0, 54.7)
+check: OK
+validate: OK
+written another way, the same picture: True
+== cope_elimination
+validate: OK
+(197.2, 72.0)
+check: OK
+validate: OK
+written another way, the same picture: True
+== mpv
+validate: OK
+(210.7, 47.6)
+check: OK
+validate: OK
+written another way, the same picture: True
+== lactam
+validate: OK
+validate: OK
+validate: OK
+(350.8, 135.5)
+check: OK
+== boc
+validate: OK
+validate: OK
+validate: OK
+(437.5, 197.1)
+check: OK
+== wittig
+validate: OK
+validate: OK
+validate: OK
+(400.0, 83.4)
+check: OK
+== wittig_ylene
+validate: OK
+validate: OK
+(308.0, 40.6)
+check: OK
+== appel
+validate: OK
+validate: OK
+validate: OK
+(401.2, 138.1)
+check: OK
+== grignard
+validate: OK
+(192.0, 76.6)
+check: OK
+validate: OK
+written another way, the same picture: True
+== acylium
+validate: OK
+validate: OK
+validate: OK
+(376.9, 66.0)
+check: OK
+== methylation
+validate: OK
+(147.5, 72.3)
+check: OK
+validate: OK
+written another way, the same picture: True
+== ring_ether
+validate: OK
+(191.1, 70.2)
+check: OK
+validate: OK
+written another way, the same picture: True
+== aromatic_claisen
+validate: OK
+(144.8, 59.7)
+check: OK
+validate: OK
+written another way, the same picture: True
+== refusals
+ValueError: mechanism: step 1 hands an H to an atom next door in the same molecule, a ring of 4 with no room for its arrows. Write it as two steps through the wat
+ValueError: mechanism: step '2-H2>H1' puts 4 electrons round an H of atom 1. Its old bond has to break in the same step ('5>H4; H4-4>4': 5 takes the H from 4, the
+== PPh3 in a scheme
+(250.2, 27.6)
+check: OK
+== an ammonium's H
+(212.9, 55.4)
+check: OK

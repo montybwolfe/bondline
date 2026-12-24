@@ -37,7 +37,8 @@ In a mechanism, Claude replays each step's arrows and compares the result with t
 - In a [catalytic cycle](cycles.md) with named steps, oxidation states on the metal that move the wrong way: up for an oxidative addition, down for a reductive elimination, unchanged for transmetallation, migratory insertion and β-hydride elimination.
 - A cycle station drawn as a structure with more than 18 electrons round its metal, or more X-type ligands than its written oxidation state allows.
 - An E2 whose H and leaving group aren't anti-periplanar: less than 150° apart in a Newman projection, either one equatorial on a chair, or *cis* on a ring. On a chain with both centres wedged, or drawn as a Newman projection, a product alkene of the wrong geometry is caught too.
-- A one-step (concerted) addition across a ring C=C drawn with the two new groups *trans*.
+- A one-step (concerted) addition to a C=C that gives the wrong diastereomer. Both new bonds form on the same face, so on a ring the new groups are *cis*, and on a chain the *E* and *Z* alkenes give different products.
+- SN2 at a C=C, aromatic or tertiary carbon, and hydroxide or an alkoxide leaving without being protonated first.
 
 These are only notes, because conventions vary:
 
@@ -62,7 +63,7 @@ Claude won't bring it up again in that chat. Nothing is ever corrected unless yo
 - Steps where an arrow touches a metal. Organometallic electron counting is too varied for a rule-based check.
 - Dashed arrows (steps that don't happen) and multistep arrows.
 - For the element check: arrows with no reagents or only conditions (Δ, hν), and reagents it can't read as a formula (Grubbs II, a generic R or X).
-- Whether a reaction is plausible at all. The checks only cover electron bookkeeping. A step can pass them and still never happen in a flask.
+- Whether a reaction is plausible in general. Apart from the SN2, E2 and addition rules above, the checks cover electron bookkeeping, so a step can pass them and still never happen in a flask.
 
 ---
 

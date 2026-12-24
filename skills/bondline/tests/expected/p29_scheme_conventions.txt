@@ -7,8 +7,8 @@ raised: from_smiles align: atom 3 is part of an abbreviation here (CO2Me); name 
 (313.3, 76.6)
 check: OK
 == Michael addition at a substituted ring carbon: the product's gem pair is symmetric (like=)
-exocyclic bonds at the quaternary carbon: [60, 336]
-(177.2, 78.3)
+exocyclic bonds at the quaternary carbon: [120, 204]
+(190.9, 63.2)
 check: OK
 == steroids: ring-fusion H up or down when the drawing is level; letters in the rings; coloured caption
 fusion H atoms: 3 directions [90, 270, 270] styles ['hash', 'hash', 'wedge']

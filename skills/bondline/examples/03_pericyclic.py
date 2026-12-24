@@ -1,4 +1,5 @@
-# Pericyclic reaction (Diels-Alder). Draw the product ring first and make the reactants as a copy with the two new
+# Pericyclic reaction (Diels-Alder), built by hand (S.mechanism() draws a plain one from its arrows; drawn stereochemistry
+# or a bridged product needs this). Draw the product ring first and make the reactants as a copy with the two new
 # sigma bonds removed, so no atom moves between the two structures. The three arrows form one cyclic array: each starts
 # on a pi bond and ends on the bond it makes (Mid for a new sigma bond), all turning the same way round the ring.
 from bondline import *

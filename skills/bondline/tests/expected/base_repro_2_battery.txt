@@ -33,14 +33,14 @@ check:
   mol1: bond Atom(H:H)-Atom(Cl:Cl) length 2.20 BU: to connect two fragments use join(), which lays the new bond out at 1 BU (flag free=True if intended)
   Atom(CH3:C) sits 1.00 BU from Atom(H:H) but no bond or curly arrow joins them (split() a departing group off as its own item, or keep it with its arrow)
 ===== smiles
-(232.5, 145.3)
+(232.4, 145.3)
 check: OK
 ===== chairs
 (177.8, 56.9)
 check: OK
 ===== ester
 validate: OK
-(146.0, 124.8)
+(146.3, 128.0)
 check:
   bond angle at Atom(O:Om) is 90 deg (use 120 or 180)
 notes (deliberate near reacting centres? confirm):

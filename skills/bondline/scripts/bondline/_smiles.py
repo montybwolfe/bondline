@@ -131,6 +131,43 @@ def _layout_bad(rm, skip=(), lim=55, fixed=()):
                                                             # not a cyclic allene or alkyne: its ring bends it)
     return any(_seg_x(P[i], P[j], P[k], P[l]) for (i, j), (k, l) in itertools.combinations(E, 2)
                if not {i, j} & {k, l} and not (own(i, j) and own(k, l)))
+def _laid(rm, k):
+    """A copy of rm laid out with its atoms taken in another order (k = 1 to 8), or None where that gives no layout."""
+    from rdkit import Chem
+    from rdkit.Chem import rdDepictor
+    n = rm.GetNumAtoms(); o = [(n * k // 9 + i) % n for i in range(n)][::-1 if k % 2 else 1]; t = Chem.RenumberAtoms(rm, o)
+    rdDepictor.Compute2DCoords(t); P = t.GetConformer().GetPositions(); out = Chem.Mol(rm)
+    if not np.isfinite(P).all(): return None
+    for i, x in enumerate(o): out.GetConformer().SetAtomPosition(x, [float(v) for v in P[i]])
+    return out
+def _odd_turns(rm, skip=(), cage=False):
+    """How many places an RDKit layout turns a bond as no chemist would: a one-bond group on a ring atom pointing into the
+    ring, two bonds under 58 deg apart outside a three-ring, or a one-bond O, N or halogen within 0.4 of a bond length of a
+    bond it is not on. The second number: such narrow angles at an atom with five or more bonds (periodinanes). A cage's
+    sharp angles and a methyl of its bridge inside it (camphor's) are its perspective: not counted."""
+    P = rm.GetConformer().GetPositions()[:, :2]; ri = rm.GetRingInfo(); n = n5 = 0
+    E = [(b.GetBeginAtomIdx(), b.GetEndAtomIdx()) for b in rm.GetBonds() if not {b.GetBeginAtomIdx(), b.GetEndAtomIdx()} & set(skip)]
+    med = float(np.median([norm(P[i] - P[j]) for i, j in E])) if E else 1.0
+    for A in rm.GetAtoms():
+        c = A.GetIdx()
+        if c in skip or A.GetDegree() != 1 or A.GetSymbol() == "C": continue
+        for i, j in E:
+            if c in (i, j): continue
+            v = P[j] - P[i]; t = min(1.0, max(0.0, float((P[c] - P[i]) @ v) / max(float(v @ v), 1e-9)))
+            n += norm(P[i] + t * v - P[c]) < 0.4 * med
+    for A in rm.GetAtoms():
+        c = A.GetIdx(); ns = [x.GetIdx() for x in A.GetNeighbors() if x.GetIdx() not in skip]
+        if c in skip: continue
+        ts = sorted((ang(P[k] - P[c]) % 360, k) for k in ns)
+        k_ = sum((ts[(i + 1) % len(ts)][0] - t) % 360 < 58 and not ri.AreAtomsInSameRingOfSize(k, ts[(i + 1) % len(ts)][1], 3)
+                 and not (ri.NumAtomRings(c) > 1) for i, (t, k) in enumerate(ts)) if len(ts) > 1 and not cage else 0
+        if len(ns) > 4: n5 += k_
+        else: n += k_
+        for r in ri.AtomRings():
+            if c in r and len(r) < 9:
+                u = unit(P[list(r)].mean(0) - P[c]); n += sum(k not in r and rm.GetAtomWithIdx(k).GetDegree() == 1 and
+                                                                         not (cage and rm.GetAtomWithIdx(k).GetSymbol() == "C") and unit(P[k] - P[c]) @ u > 0.7 for k in ns)
+    return n, n5
 def _fit_layout(rm, alt, target):
     """rm's conformer set to alt's layout turned (and mirrored, if that fits better) onto target {index: (x, y)}."""
     Q = alt.GetConformer().GetPositions()[:, :2]; ks = sorted(target)
@@ -505,6 +542,214 @@ def _members(rm, c, drop):
         for n in rm.GetAtomWithIdx(x).GetNeighbors():
             if n.GetIdx() in drop and n.GetIdx() not in seen: seen.add(n.GetIdx()); todo.append(n.GetIdx())
     return seen
+def _house_order(rm):
+    """(rm with its atoms in canonical order, the old index of each new atom), so that CC(C)=O and O=C(C)C are laid out as
+    one molecule. A salt keeps its parts in the order written, each part canonical inside."""
+    from rdkit import Chem
+    fr = Chem.GetMolFrags(rm); parts, order = [], []
+    for f in fr:
+        parts.append(Chem.MolFragmentToSmiles(rm, f)); order += [int(i) for i in rm.GetProp("_smilesAtomOutputOrder").strip("[],").split(",")]
+    ps = Chem.SmilesParserParams(); ps.removeHs = False; out = Chem.MolFromSmiles(".".join(parts), ps)
+    if out is None or sorted(order) != list(range(rm.GetNumAtoms())) or out.GetNumAtoms() != len(order) or \
+            Chem.MolToSmiles(out) != Chem.MolToSmiles(rm): return rm, list(range(rm.GetNumAtoms()))
+    return out, order
+def _straight_cations(rm):
+    """An acylium or vinyl cation, R-C+=O: its C is sp, so its two bonds are in line (CoordGen bends them)."""
+    for A in rm.GetAtoms():
+        nb = [n.GetIdx() for n in A.GetNeighbors()]
+        if A.GetSymbol() != "C" or A.GetFormalCharge() != 1 or A.GetTotalNumHs() or len(nb) != 2 or A.IsInRing() or \
+                sum(b.GetBondTypeAsDouble() for b in A.GetBonds()) != 3: continue
+        i, j = sorted(nb, key=lambda k: rm.GetAtomWithIdx(k).GetDegree()); cf = rm.GetConformer(); P = cf.GetPositions()[:, :2]; c = P[A.GetIdx()]
+        t = adiff(ang(c - P[j]), ang(P[i] - c)); side, todo = {i, A.GetIdx()}, [i]
+        while todo:
+            for n in rm.GetAtomWithIdx(todo.pop()).GetNeighbors():
+                if n.GetIdx() not in side: side.add(n.GetIdx()); todo.append(n.GetIdx())
+        for k in side - {A.GetIdx()}: x, y = c + rotv(P[k] - c, t); cf.SetAtomPosition(k, (float(x), float(y), 0.0))
+def _is_tm(z): return 21 <= z <= 30 or 39 <= z <= 48 or 57 <= z <= 80   # (a transition metal, by atomic number)
+def _sugars(rm, rings, het):
+    """Each sugar ring as (its O, its anomeric carbon, its atoms)."""
+    from rdkit import Chem
+    sug = []
+    for r in rings:
+        o = [i for i in r if het(i)]; exo = [i for i in r if i not in o and any(het(z.GetIdx()) and z.GetIdx() not in r for z in rm.GetAtomWithIdx(i).GetNeighbors())]
+        if len(r) in (5, 6) and len(o) == 1 and rm.GetAtomWithIdx(o[0]).GetSymbol() == "O" and len(exo) > 1 and \
+                all(rm.GetAtomWithIdx(i).GetHybridization() == Chem.HybridizationType.SP3 for i in r if i not in o):
+            an = [i for i in r if i in exo and rm.GetBondBetweenAtoms(i, o[0])]
+            if an: sug.append((o[0], an[0], list(r)))
+    return sug
+def _house_pose(rm, clab, drop, quality=None, aim=None, part=None):
+    """Turn (by 30 deg steps) and mirror the finished layout into the house orientation, so a molecule stands the same way
+    in every figure: bonds on the 30/90/150 deg grid (a linear molecule level), C=O up, ring-fusion bonds upright, the long axis level, the
+    heteroatoms on the right (a ring's own N, O or S low), as textbooks and journals draw them. Set before the wedges are
+    chosen, so a mirrored layout keeps its configurations. A ring system of five-rings has a side level. aim=(i, j, deg)
+    (align=) fixes the turn: the better of the two mirror images with the bond i->j along deg. part: one ion or molecule of a
+    salt, turned where it stands."""
+    from rdkit import Chem
+    cf = rm.GetConformer(); P0 = cf.GetPositions()[:, :2]; all_ = list(part or range(len(P0)))
+    on = [i for i in all_ if i not in drop]; E = [b for b in rm.GetBonds() if {b.GetBeginAtomIdx(), b.GetEndAtomIdx()} <= set(on)]
+    if len(on) < 2 or not E: return 0, 0.0
+    pairs = [(b.GetBeginAtomIdx(), b.GetEndAtomIdx()) for b in E]; ends = np.array(pairs)
+    mid = P0[on].mean(0); med = float(np.median(np.linalg.norm(P0[ends[:, 0]] - P0[ends[:, 1]], axis=1))); P0 = (P0 - mid) / med
+    het = lambda i: i in clab or rm.GetAtomWithIdx(i).GetSymbol() not in ("C", "H", "*")
+    ring = [i for i in on if het(i) and rm.GetAtomWithIdx(i).IsInRing()]; out = [i for i in on if het(i) and i not in ring]
+    exo = lambda c: any(het(z.GetIdx()) and not z.IsInRing() for z in rm.GetAtomWithIdx(c).GetNeighbors())
+    ring = [i for i in ring if not all(exo(z.GetIdx()) for z in rm.GetAtomWithIdx(i).GetNeighbors())] or ring   # (thymine's N1 goes low, not N3)
+    end = lambda i: het(i) and rm.GetAtomWithIdx(i).GetDegree() == 1
+    dbl = [(i, j) if end(j) else (j, i) for b, (i, j) in zip(E, pairs) if b.GetBondType() == Chem.BondType.DOUBLE and end(i) != end(j)]
+    wt = np.array([1.0 if rm.GetAtomWithIdx(i).GetSymbol() == "C" and rm.GetAtomWithIdx(i).GetDegree() == 2 else 1.6 for i, j in dbl])   # (an
+    chain = lambda i: rm.GetAtomWithIdx(i).GetSymbol() == "C" and not rm.GetAtomWithIdx(i).IsInRing()   # aldehyde with its H not
+    near = lambda i: [z for z in on if rm.GetBondBetweenAtoms(i, z)]; co = {i for i, _ in dbl}       # drawn ends a level chain)
+    alpha = [any(chain(z) and z not in co and any(end(y) for y in near(z)) for z in near(i)) for i, _ in dbl]; wt += 0.2 * np.array(alpha, float)
+    sec = [(i, j) for a, b in pairs for i, j in ((a, b), (b, a)) if end(j) and chain(i) and not co & set(near(i))
+           and rm.GetAtomWithIdx(i).GetDegree() > 2 and not any(het(z) and z != j for z in on if rm.GetBondBetweenAtoms(i, z))]
+    pep = [(m[1], m[5]) for m in rm.GetSubstructMatches(Chem.MolFromSmarts(_PEPTIDE[0]))   # (its straight residues)
+           if m[1] in on and norm(P0[m[5]] - P0[m[1]]) > 2.3]
+    cc = [i for b, (x, y) in zip(E, pairs) if b.GetBondType() == Chem.BondType.DOUBLE and not het(x) and not het(y) for i in (x, y)]
+    sq = [k for k, (x, y) in enumerate(pairs) if any(rm.GetAtomWithIdx(z).GetDegree() == 4 and not rm.GetAtomWithIdx(z).IsInRing()
+          and _is_tm(rm.GetAtomWithIdx(z).GetAtomicNum()) for z in (x, y))]
+    acyl = [(i, z) for i, j in dbl for z in on if z != j and rm.GetBondBetweenAtoms(i, z) and rm.GetAtomWithIdx(i).GetSymbol() == "C"
+            and rm.GetAtomWithIdx(z).GetSymbol() in ("O", "S", "F", "Cl", "Br", "I")]
+    rgr = [i for i in on if rm.GetAtomWithIdx(i).GetSymbol() == "*" and i not in clab and rm.GetAtomWithIdx(i).GetDegree() == 1]   # (R, Ar)
+    lin = np.linalg.svd(P0[on])[1][-1] < 0.05               # (every atom on one line)
+    rs = [r for r in rm.GetRingInfo().AtomRings() if r[0] in all_]; five = bool(rs) and all(len(r) == 5 for r in rs)
+    axis = [r for r in rs if len(ring) == 1 and ring[0] in r]
+    fuse = [k for k, b in enumerate(E) if rm.GetRingInfo().NumBondRings(b.GetIdx()) > 1]   # (fusion bonds upright)
+    rank = list(Chem.CanonicalRankAtoms(rm, breakTies=False)); sides = lambda r, i: [z for z in r if rm.GetBondBetweenAtoms(i, z)]
+    even = len(axis) == 1 and not fuse and len({rank[z] for z in sides(axis[0], ring[0])}) == 1 and \
+        all(rm.GetAtomWithIdx(z).GetDegree() > 2 for z in sides(axis[0], ring[0]))   # (nifedipine: the same groups on both sides)
+    sug = _sugars(rm, rs, het)
+    spiro = len(rs) == 2 and len(set(rs[0]) & set(rs[1])) == 1 and len(on) < 15   # (two spiro rings side by side, level)
+    rb = [k for k, b in enumerate(E) if b.IsInRing()]; v0 = P0[ends[:, 1]] - P0[ends[:, 0]]
+    base = np.degrees(np.arctan2(v0[:, 1], v0[:, 0])); C = []
+    for mir in (1, -1):
+        b0 = base if mir > 0 else 180 - base                # every turn that puts some bond on the 30 deg grid
+        ts = {round(float((30 * k - b) % 360), 1) % 360 for b in b0 for k in range(12)}
+        if aim and aim[0] in on and aim[1] in on: a0 = ang((P0[aim[1]] - P0[aim[0]]) * (mir, 1)); ts = {(aim[2] - a0) % 360}
+        for t in sorted(ts):
+            r = math.radians(t); P = P0 * (mir, 1) @ np.array([[math.cos(r), math.sin(r)], [-math.sin(r), math.cos(r)]])
+            g = b0 + t; lev = 90 - np.abs(g % 180 - 90)     # (off level; off the 30/90/150 grid)
+            grid = float(np.mean(lev)) if lin else float(np.mean(90 - lev[fuse])) if five and fuse else float(np.min(lev[rb])) if five else float(np.mean(np.abs(g % 60 - 30)))
+            if spiro: grid = (lambda a: min(a % 180, 180 - a % 180))(ang(P[list(rs[1])].mean(0) - P[list(rs[0])].mean(0)))
+            if sq: grid = float(np.mean(np.minimum(lev, 90 - lev)[sq]))
+            w, h = np.ptp(P[on], axis=0); s = -4.0 * grid / 30
+            if dbl and not lin:
+                y = [unit(P[j] - P[i])[1] for i, j in dbl]; s += float(np.mean(wt * y)) + 0.3 * float(np.mean(np.abs(y)))
+            if not rs or max(w, h) > 3.2: s += 0.5 * (w - h) / max(1.0, min(w, h))
+            if out: s += 0.6 * (P[out, 0].mean() - P[on, 0].mean()) / max(w, 1.0) + 0.3 * (P[out, 1].mean() - P[on, 1].mean()) / max(h, 1.0)
+            if sec: s += 0.6 * float(np.mean([unit(P[j] - P[i])[1] for i, j in sec]))
+            if pep: s += 3.0 * float(np.mean([unit(P[c] - P[a])[0] for a, c in pep]))   # (a peptide: N to C)
+            if cc: s += 0.1 * (P[cc, 0].mean() - P[on, 0].mean())
+            if not rs: s -= 0.1 * (P[on, 1].mean() - (P[on, 1].max() + P[on, 1].min()) / 2) / max(h, 1.0)   # (iPr+, tBu+: point up)
+            if acyl: s += 0.35 * float(np.mean([unit(P[z] - P[i])[0] for i, z in acyl]))
+            if fuse: s += float(np.mean(0.8 * np.abs(np.sin(np.radians(g[fuse]))) + 0.6 * (lev[fuse] > 89)))
+            if rgr and len(rgr) < len(on) - 1: s -= 0.4 * (P[rgr, 0].mean() - P[on, 0].mean()) / max(w, 1.0)
+            if sug:                                         # a sugar: its ring O at the top, its anomeric carbon on the right
+                s += float(np.mean([2.5 * unit(P[o] - P[r].mean(0))[1] + unit(P[c] - P[r].mean(0))[0] for o, c, r in sug]))
+            if len(axis) == 1 == len(rs) or even:           # a pyridine, a dihydropyridine: upright, N down, where the
+                x0 = P[list(axis[0]), 0].mean(); Q = P[on]; M = Q * (-1, 1) + (2 * x0, 0)   # two sides mirror each other
+                k = float(np.mean(np.abs(M[:, None] - Q[None]).max(-1).min(1) < 0.2)); k = 1.0 if even else k; s += 1.5 * (k > 0.6 and abs(P[ring[0], 0] - x0) < 0.1) * k * -np.sign(P[ring[0], 1] - P[on, 1].mean())
+            if ring and not sug: s -= 0.5 * (P[ring, 1].mean() - P[on, 1].mean()) / max(h, 1.0)
+            C.append(((round(s, 2), tuple(np.round(P[on].ravel(), 1) + 0.0)), P))
+    C.sort(key=lambda c: c[0], reverse=True); least = None  # the best; where a label then meets a bond or a label, the
+    for k, P in [c for c in C[:8] if c[0][0] > C[0][0][0] - (1.5 if pep else 2.5)]:   # next best that has fewer such places, if it
+        t = Chem.Mol(rm)                                    # stands about as well (a peptide stays level)
+        for i, (x, y) in enumerate(P * med): t.GetConformer().SetAtomPosition(i, (float(x), float(y), 0.0))
+        n = quality(t)[1] if quality else 0
+        if least is None or n < least: least = n; best = P; got = k[0]
+        if not n: break
+    for i in all_: cf.SetAtomPosition(i, (*(float(v) for v in best[i] * med + mid), 0.0))
+    return least, got
+_PEPTIDE = "[OX2,N,#6]-[CX3](=O)-[NX3]-[CX4]-[CX3](=O)-[N,O]", "[N]-[CX4]-[CX3](=O)-[NX3]-[CX4]-[CX3]=O"   # (N to C)
+def _straight_chains(rm, stay=None):
+    """A peptide's backbone zigzags straight on, its side chains off it, where the layout had taken a long side chain for
+    the main one. A phosphate's chain runs straight on through its P, the =O and OH above and below it, and zigzags at the
+    oxygens between (ATP, a diphosphate), where the layout had turned it off at a right angle or curled it up. With
+    `stay`, the atoms that keep their places, a glycoside's sugars instead: each stands with its ring O up."""
+    from rdkit import Chem
+    from rdkit.Geometry import Point3D
+    ps = [A.GetIdx() for A in rm.GetAtoms() if A.GetSymbol() == "P" and A.GetDegree() == 4 and not A.IsInRing()
+          and any(b.GetOtherAtom(A).GetSymbol() == "O" and b.GetBondTypeAsDouble() == 2 for b in A.GetBonds())]
+    cf = rm.GetConformer(); every = set(range(rm.GetNumAtoms())); pos = lambda: cf.GetPositions()[:, :2]
+    nbr = lambda i: [n.GetIdx() for n in rm.GetAtomWithIdx(i).GetNeighbors()]
+    side = lambda i, n: sorted(_members(rm, n, every - {i}))   # (what hangs on atom i through its neighbour n)
+    def put(Q):
+        for i, (x, y) in enumerate(Q): cf.SetAtomPosition(i, Point3D(float(x), float(y), 0.0))
+    pep = [[i for i in m if rm.GetAtomWithIdx(i).GetDegree() > 1 or i in (m[0], m[-1]) and rm.GetAtomWithIdx(i).GetSymbol() != "O"]
+           for q in _PEPTIDE for m in rm.GetSubstructMatches(Chem.MolFromSmarts(q))]
+    sug = _sugars(rm, rm.GetRingInfo().AtomRings(), lambda i: rm.GetAtomWithIdx(i).GetSymbol() not in ("C", "H", "*")) if stay is not None else []
+    if not (sug if stay is not None else ps or pep): return
+    L0 = float(np.median([norm(pos()[b.GetBeginAtomIdx()] - pos()[b.GetEndAtomIdx()]) for b in rm.GetBonds()]))
+    E = [(b.GetBeginAtomIdx(), b.GetEndAtomIdx()) for b in rm.GetBonds()]; bonded = {frozenset(e) for e in E}
+    nh = [A.GetIdx() for A in rm.GetAtoms() if A.GetSymbol() == "N" and A.GetDegree() == 2 and A.GetTotalNumHs() and not A.IsInRing()]
+    def bad():                                              # bonds that cross, atoms that meet (or an NH's stacked H)
+        P = pos(); D = np.linalg.norm(P[:, None] - P[None], axis=-1); near = np.argwhere(np.triu(D < 1.1 * L0, 1))
+        return sum(_seg_x(P[i], P[j], P[k], P[l]) for (i, j), (k, l) in itertools.combinations(E, 2) if not {i, j} & {k, l}) + \
+            sum(int((np.linalg.norm(P - (P[i] - 0.8 * L0 * unit(sum(unit(P[j] - P[i]) for j in nbr(i)))), axis=1) < 0.7 * L0).sum()) for i in nh) + \
+            sum(frozenset(map(int, x)) not in bonded and not set(ps) & set(nbr(int(x[0]))) & set(nbr(int(x[1]))) for x in near)
+    def turned(i, j, a=None):                               # the smaller side of the bond i-j (or a's), turned over about it
+        a, b = (a, i + j - a) if a is not None else sorted((i, j), key=lambda n: (len(side(i + j - n, n)), n)); P = pos(); e = unit(P[a] - P[b]); S = side(b, a)
+        v = P[S] - P[b]; P[S] = P[b] + 2 * (v @ e)[:, None] * e - v; return P
+    for o, c, ring in sug if len(rm.GetRingInfo().AtomRings()) > 1 else ():
+        for g in nbr(c):                                    # (through its glycosidic O, or on the aglycone's side of that)
+            if g in ring or len(nbr(g)) != 2 or rm.GetAtomWithIdx(g).IsInRing() or stay & set(side(g, c)): continue
+            up = lambda: unit(pos()[o] - pos()[ring].mean(0))[1]; P0, q0, u0 = pos(), bad(), up(); best = P0; x = next(n for n in nbr(g) if n != c)
+            for way in (((g, c, c),), ((x, g, g),), ((g, c, c), (x, g, g))):
+                put(P0)
+                for t in way: put(turned(*t))
+                if bad() <= q0 and up() > u0 + 0.4: best, u0 = pos(), up()
+            put(best)
+    if stay is not None: return
+    for a, b, c, d in sorted({q for m in pep for q in zip(m, m[1:], m[2:], m[3:])}):
+        P = pos(); q0 = bad(); x, u, v = P[c] - P[b], P[a] - P[b], P[d] - P[b]
+        if rm.GetBondBetweenAtoms(b, c).IsInRing() or (x[0] * u[1] - x[1] * u[0]) * (x[0] * v[1] - x[1] * v[0]) <= 0: continue
+        put(turned(b, c)); R = pos()                        # (a phenylalanine's ring then turned away from the next C=O)
+        for x, y in [(x, y) for x in (b, c) for y in nbr(x) if y not in (a, b, c, d) and len(nbr(y)) > 1 and not rm.GetBondBetweenAtoms(x, y).IsInRing()]:
+            if bad() > q0: put(turned(x, y))
+            if bad() > q0: put(R)
+        if bad() > q0: put(P)
+    for p in ps:
+        nb = nbr(p); run = [n for n in nb if rm.GetAtomWithIdx(n).GetDegree() > 1]
+        for i in [p] + [n for n in run if len(nbr(n)) == 2]:   # (its bonds one length)
+            for n in nbr(i):
+                P = pos(); v = P[n] - P[i]
+                if not rm.GetBondBetweenAtoms(i, n).IsInRing() and abs(norm(v) / L0 - 1) > 0.02: P[side(i, n)] += unit(v) * (L0 - norm(v)); put(P)
+        if len(run) != 2: continue
+        P = pos(); an = {n: ang(P[n] - P[p]) for n in nb}; q0 = bad(); far = min(run, key=lambda n: len(side(p, n)))
+        near = run[run[0] == far]; t = next((n for n in nb if n not in run and abs(abs(adiff(an[n], an[near])) - 180) < 15), None)
+        if t is None: continue                              # (straight already)
+        Q = P.copy(); S = side(p, far); d = adiff(an[t], an[far])
+        Q[S] = [P[p] + rotv(x - P[p], d) for x in P[S]]; Q[t] = P[p] + rotv(P[t] - P[p], -d); put(Q)
+        if bad() > q0: put(P)
+    link = sorted({o for p in ps for o in nbr(p) if len(nbr(o)) == 2 and not rm.GetAtomWithIdx(o).IsInRing()})
+    if not any(sum(n in ps for n in nbr(o)) > 1 for o in link): return
+    def span(o):                                            # (how far the phosphate chain through o reaches)
+        S = {o}
+        for _ in link: S |= {x for p in ps for x in nbr(p) + [p] if S & set(nbr(p) + [p])}
+        if any(o in c[:2] for c in runs): S = every          # (ATP's first: out from the sugar)
+        S |= {n for x in S if x in link for n in nbr(x)}; P = pos(); return max(norm(P[a] - P[b]) for a, b in itertools.combinations(sorted(S), 2)) / L0
+    def runs():                                             # a chain that ends in PO3, from the carbon it hangs on:
+        for o in link:                                      # C, O, P, O, P ...
+            r = [n for n in nbr(o) if n not in ps]; c = r + [o]
+            while len(r) == 1 and (n := next((n for n in nbr(c[-1]) if n not in c and (n in ps or n in link)), None)) is not None: c.append(n)
+            if len(c) > 4 and c[-1] in ps: yield c
+    runs = list(runs())
+    def zigzag(P):                                          # straight through each P, 120 deg at each O, the =O and OH square to
+        for c in runs:                                      # the chain: square to its own bonds, two neighbours' would meet
+            d = [P[c[1]] - P[c[0]], P[c[2]] - P[c[1]]]; d = [unit(x) for x in d]; a = unit(d[0] + d[1]); a = ang(a)
+            for k in range(3, len(c)): P[c[k]] = P[c[k - 1]] + L0 * d[(k // 2) % 2]
+            for k in range(2, len(c), 2):
+                e = [n for n in nbr(c[k]) if n not in c]; y = {n: ang(P[n] - P[c[k]]) for n in e}; u = d[(k // 2) % 2]
+                if len(e) == 3: end = max(e, key=lambda n: (rm.GetBondBetweenAtoms(c[k], n).GetBondType() == Chem.BondType.DOUBLE, n)); e.remove(end); P[end] = P[c[k]] + L0 * u
+                up = max(e, key=lambda n: (rm.GetBondBetweenAtoms(c[k], n).GetBondType() == Chem.BondType.DOUBLE, n))
+                for n in e: q = math.radians(a + (90 if n == up else -90) * math.copysign(1, math.cos(math.radians(a)))); P[n] = P[c[k]] + L0 * np.array([math.cos(q), math.sin(q)])
+        return P
+    P = pos(); q0 = bad(); put(zigzag(P.copy()))
+    if bad() > q0: put(P)
+    turn = link + [c[0] for c in runs if len(nbr(c[0])) == 2 and not rm.GetAtomWithIdx(c[0]).IsInRing()]
+    for o in turn * 2:                                      # each oxygen of a diphosphate, triphosphate: the smaller side
+        a, b = sorted(nbr(o), key=lambda n: len(side(o, n))); P = pos(); q0, w0 = bad(), span(o); S = side(o, a)   # turned to
+        e = unit(P[o] - P[b]); Q = P.copy(); v = P[S] - P[o]; Q[S] = P[o] + 2 * (v @ e)[:, None] * e - v; put(zigzag(Q))   # the
+        if (bad(), -span(o)) >= (q0, -w0 - 0.3): put(P)     # zigzag's other side, where that opens the chain
 def _square_metals(rm):
     """A transition metal with four bonds in no ring (cisplatin, PdCl2(PPh3)2, AuCl4-) drawn square, its bonds 90 deg
     apart as textbooks draw it, not as a carbon's sawhorse: cis or trans as an @SP1-3 tag in the SMILES says (U, 4, Z),
@@ -516,7 +761,7 @@ def _square_metals(rm):
     P = np.array([[cf.GetAtomPosition(i).x, cf.GetAtomPosition(i).y] for i in range(rm.GetNumAtoms())])
     for A in rm.GetAtoms():
         z, i = A.GetAtomicNum(), A.GetIdx()
-        if not (21 <= z <= 30 or 39 <= z <= 48 or 57 <= z <= 80) or A.GetDegree() != 4 or \
+        if not _is_tm(z) or A.GetDegree() != 4 or \
                 any(ri.NumBondRings(b.GetIdx()) for b in A.GetBonds()): continue
         nb = [b.GetOtherAtomIdx(i) for b in A.GetBonds()]
         seen = set()                                       # (a chelate, its ring closed by dative bonds RDKit's ring
@@ -671,6 +916,8 @@ def _relieve_labels(m, turn=True):
         if len(m.nbrs(c)) < 4: continue                       # only a four-bond centre (a cross) swings a group: at a
                                                               # trigonal centre any swing breaks its 120 deg (and a ring
                                                               # atom's lone substituent keeps its bisector)
+        if c.drawn and all(min(abs(adiff(t0, o)), abs(abs(adiff(t0, o)) - 180)) < 1 or abs(abs(adiff(t0, o)) - 90) < 1 for o in others): continue
+                                                              # (a square metal stays square: Me-Pd(PH2)2-Ph)
         best = None; mk = lambda x: m.find(c, x).style in ("wedge", "hash") and m.find(c, x).a is c
         st = others if mk(a) else [ang(x.xy - c.xy) for x in m.nbrs(c) if x is not a and mk(x)]   # (nor onto a line with
         for d in (15, -15, 30, -30, 45, -45, 60, -60):                                            # a mark: _open_marks)
@@ -1091,6 +1338,7 @@ def from_smiles(smi, rotate=0.0, flip=False, align=None, at=(0, 0), labels=None,
     if like is not None and not isinstance(like, Mol):
         raise TypeError(f"from_smiles: like= takes a drawn molecule (a Mol from from_smiles()), not {type(like).__name__}")
     pins = {int(k): v for k, v in xy.items()} if xy else None
+    given = (smi, rotate, flip, align, at, labels, explicit_h, abbrev, like, pins, wedges)   # (indices as the user gave them)
     rdDepictor.SetPreferCoordGen(True)
     if not (isinstance(explicit_h, (bool, np.bool_)) or (isinstance(explicit_h, str) and explicit_h == "CHO")):
         raise ValueError("from_smiles: explicit_h is True, False or 'CHO'")   # (1 == True: not let through as False)
@@ -1116,6 +1364,12 @@ def from_smiles(smi, rotate=0.0, flip=False, align=None, at=(0, 0), labels=None,
         bad = [i for i in labels if not 0 <= int(i) < rm.GetNumAtoms()]
         if bad: raise ValueError(f"from_smiles labels: no atom {bad[0]} (atom indices follow the SMILES string from 0; "
                                  f"this one has {rm.GetNumAtoms()} atoms, 0-{rm.GetNumAtoms() - 1})")
+    str_bd = [(b.GetBeginAtomIdx(), b.GetEndAtomIdx()) for b in rm.GetBonds()]
+    rm, str_ix = _house_order(rm); new_ix = {o: k for k, o in enumerate(str_ix)}   # one atom order however the SMILES is written:
+    maps = {new_ix[i]: v for i, v in maps.items()}             # the layout is the molecule's, not the string's. Atoms get
+    if labels: labels = {new_ix[int(i)]: v for i, v in labels.items()}   # the string's indices back as names at the end
+    if pins: pins = {new_ix.get(i, i): v for i, v in pins.items()}
+    if align: align = [new_ix.get(k, k) if n != 2 else k for n, k in enumerate(align)]
     clab, drop = _contract_plan(rm, abbrev, keep=set(labels or ()), handles=set(maps))   # (aromatic patterns match before kekulisation)
     cmap = _like_map(rm, like) if like is not None else None
     cage = set(pins) if pins else set()                     # atoms drawn as a picture has them (a template, pins): their
@@ -1244,25 +1498,42 @@ def from_smiles(smi, rotate=0.0, flip=False, align=None, at=(0, 0), labels=None,
                 if (len(nbs[i]) == 1 or len(nbs[j]) == 1) and norm(P[i] - P[j]) < TOUCH * med and \
                         j not in nbs[i] and not nbs[i] & nbs[j]: nc += 1   # (check() names a bare end's; a label's counts here too), last
             return (_ez_wrong(m), nx, round(float(L.max() / L.min()), 2) if len(L) and L.min() > 0 else 1.0, ns, nc)
-        q = quality(rm)                                      # ... but it can draw a medium ring's E alkene Z (trans-
+        q = quality(rm)
+        br_ = bool(_bridged_systems(rm))                     # (a cage's sharp angles are its perspective)
+        odd = lambda m, q: (lambda o: (q[0], q[1] + o[0], q[2], q[3], q[4] + o[1]))(_odd_turns(m, drop, br_))
+        rank = lambda m, q: (_layout_bad(m, drop), *odd(m, q))   # CoordGen's result hangs on
+        c0 = rank(rm, q)                                     # the order of the atoms: where the canonical one lays out
+        if (any(c0[:3]) or q[2] > 1.05 or q[4]) and rm.GetNumAtoms() > 4 and not br_:   # badly, eight others, the best of them kept
+            src = Chem.Mol(rm); quiet = rdBase.BlockLogs()
+            for k in range(1, 9):
+                alt = _laid(src, k)
+                if alt is None: continue
+                qa = quality(alt); ca = rank(alt, qa)
+                if ca < c0: rm, q, c0 = alt, qa, ca
+            del quiet
+                                                             # ... but it can draw a medium ring's E alkene Z (trans-
         nr = rm.GetRingInfo().NumRings()                     # cyclooctene), bonds uneven, a ring system crossed, and in a
         if q[0] or q[1] and (nr > 1 or q[3]) or q[2] > 1.05 or q[4]:   # chain a stacked H on a label or bond, or an
             alt = Chem.Mol(rm); rdDepictor.SetPreferCoordGen(False)   # NH or OH on a label, and anything crossed or a label on a label (aspartame's NH
                                                                       # on its acid's C=O): RDKit's own depiction is the second
             rdDepictor.Compute2DCoords(alt)                           # opinion (an E/Z the SMILES has counts first)
             qa = quality(alt)                                # (a label hit is not worth uneven bonds)
-            if qa < q and (qa[0] < q[0] or qa[2] <= max(q[2], 1.05)): rm, q = alt, qa
+            if odd(alt, qa) < odd(rm, q) and (qa[0] < q[0] or qa[2] <= max(q[2], 1.05)): rm, q = alt, qa
+            for k in (1, 2, 3, 4) if odd(rm, q)[4] else ():  # (RDKit's too hangs on the order: a periodinane)
+                alt = _laid(rm, k); qa = quality(alt)
+                if odd(alt, qa) < odd(rm, q) and qa[2] <= max(q[2], 1.05): rm, q = alt, qa
             for sd in (1, 2, 3, 4, 5, 6):                    # still crossed, a label on a label or bonds uneven: RDKit's
-                if not (q[1] or q[4] or q[2] > 1.05): break  # sampled layouts (seeded, so still deterministic)
+                if not (odd(rm, q)[1] or odd(rm, q)[4] or q[2] > 1.05): break  # sampled layouts (seeded, so still deterministic)
                 alt = Chem.Mol(rm); rdDepictor.Compute2DCoords(alt, nFlipsPerSample=1, nSample=12, sampleSeed=sd)
                 qa = quality(alt)                            # (for bonds uneven alone, one at least twice as even: a
-                if qa < q and (qa[0] < q[0] or qa[2] <= max(q[2] if q[1] or q[4] else (1 + q[2]) / 2, 1.05)): rm, q = alt, qa
+                if odd(alt, qa) < odd(rm, q) and (qa[0] < q[0] or qa[2] <= max(q[2] if q[1] or q[4] else (1 + q[2]) / 2, 1.05)): rm, q = alt, qa
             rdDepictor.SetPreferCoordGen(True)                   # sample a little less uneven can bring a label against
                                                                  # a bond, cannabidiol's HO onto its =CH2; amphotericin
                                                                  # B's 5.3 BU bond is worth it)
             if q[2] > 1.05 and not _bridged_systems(rm):     # (still uneven: a stretched link set back where it fits;
                 rm, q = _even_links(rm, quality, q, set(drop))   # a cage has its own perspective)
         rm, q = _square_rings(rm, quality, q, set(drop))     # (a ring or a branch turned 15 deg off square)
+        _straight_cations(rm)
         if rm.GetRingInfo().NumRings() > 1:
             sysb = _bridged_systems(rm)
             if sysb:                                         # a curated template for the cage, when RDKit has one,
@@ -1285,6 +1556,10 @@ def from_smiles(smi, rotate=0.0, flip=False, align=None, at=(0, 0), labels=None,
         _square_metals(rm)
         fr_ = Chem.GetMolFrags(rm)                           # a salt's parts RDKit sets under 1.6 BU apart (Et3O+ BF4-,
         if len(fr_) > 1:                                     # an ArN2+'s BF4- 0.8 BU off its N, PCC), or on one another:
+            br_ = set().union(*_bridged_systems(rm))         # (each turned as it would stand alone first)
+            if keep_ is None and not cage:
+                for f in fr_:
+                    if len(f) > 1 and not br_ & set(f): _house_pose(rm, clab, drop, part=f)
             P_ = rm.GetConformer().GetPositions()[:, :2]; fi = {i: k for k, f in enumerate(fr_) for i in f}   # side by side
             big = [i for i in range(len(P_)) if len(fr_[fi[i]]) > 3]   # (an ion of up to three atoms: _place_ions)
             hx = big and any(len(f) <= 3 and not sum(rm.GetAtomWithIdx(i).GetFormalCharge() for i in f) for f in fr_)
@@ -1294,6 +1569,16 @@ def from_smiles(smi, rotate=0.0, flip=False, align=None, at=(0, 0), labels=None,
                                                                                  # clear of an OH there)
         if keep_ is not None:
             rm = _unskeleton(full, rm, keep_); clab, drop = clab0, drop0; cage = {keep_[i] for i in cage}
+        if not cage and len(fr_) == 1 and not _bridged_systems(rm):
+            aim = align[:3] if align and len(align) == 3 else None; qf = quality if keep_ is None else None
+            _straight_chains(rm)
+            best = _house_pose(rm, clab, drop, qf, aim)
+            if qf and not rm.GetRingInfo().NumRings() and not any(_is_tm(A.GetAtomicNum()) for A in rm.GetAtoms()):
+                alt = Chem.Mol(rm); rdDepictor.SetPreferCoordGen(False); rdDepictor.Compute2DCoords(alt); rdDepictor.SetPreferCoordGen(True)
+                if rank(alt, quality(alt)) <= rank(rm, quality(rm)):   # an open chain: RDKit's own layout too, the one of
+                    _straight_chains(alt); got = _house_pose(alt, clab, drop, qf, aim)        # the two that stands better (an aldol's, level)
+                    if got[0] < best[0] or got[0] == best[0] and got[1] > best[1] + 0.05: rm = alt
+    if tpl or not cmap and keep_ is None: _straight_chains(rm, set(cmap or ()) | cage)
     # a stereocentre at a ring fusion (three ring bonds and an H) shows that H on the wedge or hash, pointing out of the
     # notch opposite the fusion bond on a shorter bond (the steroid convention), rather than wedging a ring bond
     fus0 = [A.GetIdx() for A in rm.GetAtoms() if A.GetChiralTag() != Chem.ChiralType.CHI_UNSPECIFIED and A.GetTotalNumHs() == 1
@@ -1360,7 +1645,7 @@ def from_smiles(smi, rotate=0.0, flip=False, align=None, at=(0, 0), labels=None,
             lab = labels[A.GetIdx()]; deg = sum(1 for x in A.GetNeighbors() if x.GetIdx() not in drop)
             if deg > 1 + (A.GetFormalCharge() > 0 and A.GetSymbol() in ("N", "O", "S", "P", "Se")) and lab in ONE_BOND:   # e.g.
                                                            # "Me" on a ring carbon: the index is off (indices follow
-                raise ValueError(f"labels={{{A.GetIdx()}: {lab!r}}}: atom {A.GetIdx()} ({A.GetSymbol()}) has {deg} bonds, "
+                raise ValueError(f"labels={{{str_ix[A.GetIdx()]}: {lab!r}}}: atom {str_ix[A.GetIdx()]} ({A.GetSymbol()}) has {deg} bonds, "
                                  f"but {lab} is a one-bond group; atom indices follow the SMILES string from 0")   # the SMILES)
         a = m.atom(lab, xy[A.GetIdx()], name=A.GetIdx()); amap[A.GetIdx()] = a
         if A.HasProp("_bl_turned"): a.deliberate = True             # (turned off its bisector to make room: _even_links)
@@ -1475,14 +1760,18 @@ def from_smiles(smi, rotate=0.0, flip=False, align=None, at=(0, 0), labels=None,
                     b.a is a and b.style in ("wedge", "hash", "wavy") for b in m.bonds): continue
             nb = [amap.get(B.GetOtherAtomIdx(k)) for B in A.GetBonds()]
             if None not in nb: a._ktag = (tuple(n.uid for n in nb), A.GetChiralTag() == CW_, A.GetTotalNumHs(), a.label)
+    for a in m.atoms:                                          # CH3OH, H2C=O, HC≡N, CO, CH3-MgBr: a carbon that is all there is beside
+        nb = m.nbrs(a)                                         # one label is written out, never a bare line end
+        if a.label == "C" and not a.show and a.name not in (labels or {}) and len(nb) == 1 and nb[0].drawn and nb[0].label != "H" \
+                and m.nbrs(nb[0]) == [a]: a.label = _lone_c(a, _bsum(m, a)); a.show = a._pairc = True
     for a in m.atoms: a.mapno = maps.get(a.name) if isinstance(a.name, int) else None   # (before the pinned return)
-    if pins and not (align or rotate or flip): return m      # (like= goes on: its fusion H's as the drawing it copies)
+    if pins and not (align or rotate or flip): return _string_order(m, str_ix, str_bd)   # (like= goes on: its fusion H's as the drawing it copies)
     if not cmap: _iso_face(m); _desc_face(m)                # (a ^{13}C label's bonds clear of its superscript, MgBr's of
                                                             # its g)
     if align:
         for k in (*align[:2], *align[3:4]):                # (a list as well as a tuple)
             if k not in amap:
-                raise ValueError(f"from_smiles align: atom {k} " + (f"is part of an abbreviation here ({clab[next(c for c in clab if k in _members(rm, c, drop))]})"
+                raise ValueError(f"from_smiles align: atom {str_ix[k] if 0 <= k < len(str_ix) else k} " + (f"is part of an abbreviation here ({clab[next(c for c in clab if k in _members(rm, c, drop))]})"
                                  if k in drop else "is not in the molecule") + "; name a drawn atom, or pass abbrev=False")
         i, j, deg = align[:3]; m.rotate(deg - ang(amap[j].xy - amap[i].xy))
         if len(align) > 3 and cross(dirv(deg), amap[align[3]].xy - amap[i].xy) < 0:   # atom k to the left of i->j
@@ -1504,7 +1793,7 @@ def from_smiles(smi, rotate=0.0, flip=False, align=None, at=(0, 0), labels=None,
             if all(norm(q - x.xy) >= 0.8 for x in m.atoms if x is not c and x not in m.nbrs(c)) and all(norm(q - p) >= 0.8 for p in hq):
                 ok.append(i); hq.append(q)                    # the H's already taken (two pointing into one ring)
         if ok:
-            return from_smiles(smi, rotate, flip, align, at, labels, explicit_h, abbrev, like, pins, wedges, _fh=set(ok))
+            return from_smiles(*given, _fh=set(ok))
     for k in fus_h:                                           # the ring-fusion H stands straight up or down, opposite the
         if k not in amap: continue                            # centre's most nearly vertical bond (the steroid drawing)
         h = amap[k]; c = m.nbrs(h)[0]; ns = [n for n in m.nbrs(c) if n is not h]
@@ -1519,7 +1808,17 @@ def from_smiles(smi, rotate=0.0, flip=False, align=None, at=(0, 0), labels=None,
         h.xy = c.xy + dirv(t) * FUSION_H; m.find(c, h).free = True   # shorter than a bond, so it fits inside a ring
     _place_ions(m); _relieve_labels(m, turn=like is None and not pins)
     for b in m.bonds: b._smiles = True                      # (check() then knows a stretched bond is RDKit's layout)
-    return m.move(*(np.array(at, float) - m.center()))
+    return _string_order(m, str_ix, str_bd).move(*(np.array(at, float) - m.center()))
+def _string_order(m, ix, bonds):
+    """Atoms named by their index in the SMILES as written; atoms and bonds listed (and plain bonds running) as there."""
+    for a in m.atoms:
+        if a.name < len(ix): a.name = ix[a.name]
+    m.atoms.sort(key=lambda a: a.name); at = {frozenset(e): (k, e[0]) for k, e in enumerate(bonds)}
+    m.bonds.sort(key=lambda b: at.get(frozenset((b.a.name, b.b.name)), (len(bonds),))[0])
+    for b in m.bonds:
+        e = at.get(frozenset((b.a.name, b.b.name)))
+        if e and b.a.name != e[1] and b.style == "plain" and b.side is None: b.a, b.b = b.b, b.a
+    return m
 FUSION_H = 0.9    # BU from a ring-fusion centre to its H: about half a bond shows past the H's letter
 
 
@@ -1770,14 +2069,16 @@ def _like_map1(rm, ref, rr, idx, ext=()):
                                for i, j in zip(*ab)), \
             sum(out_(rr, i, sa) and out_(rm, j, sb) for i, j in zip(a, b)), \
             -sum(out_(rm, j, sb) and not out_(rr, i, sa) for i, j in zip(a, b)), \
-            sum(i in gr and out_(rm, j, sb) for i, j in zip(a, b))
+            sum(i in gr and out_(rm, j, sb) for i, j in zip(a, b)), \
+            sum(rr.GetAtomWithIdx(i).GetTotalNumHs() == rm.GetAtomWithIdx(j).GetTotalNumHs() for i, j in zip(a, b))
                                                             # hidden one in the middle of the cube; a group swapped for
                                                             # another, PhBr to PhB(OH)2, stays where it was), then the
                                                             # one whose groups sit where the drawing has groups (a
                                                             # 4-MeO-biphenyl's OMe where 4-Me-biphenyl has its Me), the
                                                             # fewest where it has none (a scope core's bare phenyl on
                                                             # the product's phenyl, not on its anisyl), then on a ring
-                                                            # that has groups (a 3-Br on the 4-OMe drawing's ring too)
+                                                            # that has groups (a 3-Br on the 4-OMe drawing's ring too),
+                                                            # then CH3 on CH3 (ArCOMe like= ArCHMeCO2H)
     a, b = max(((a, b) for a in A_ for b in B_), key=key)
     out = {j: tuple(byuid[inv[i]].xy) for i, j in zip(a, b) if i in inv}
     # an atom that gains substituents up to four bonds (a ring carbon becoming a gem pair, a chain carbon a cross), or

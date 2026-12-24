@@ -17,11 +17,11 @@ stereo: Atom(C:1)=? (? depends on what the R or X group stands for)
 stereo: Atom(C:1)=? (? depends on what the R or X group stands for)
 stereo: Atom(C:1)=S
 {'OTIPS': 'C9H21OSi', 'OTBDPS': 'C16H19OSi', 'Bpin': 'C6H12BO2', 'ONf': 'C4F9O3S', 'OMOM': 'C2H5O2', 'OTHP': 'C5H9O2'}
-(162.2, 34.6)
+(139.7, 34.7)
 check: OK
 (191.3, 32.9)
 check: OK
-C drawn: [[2], [3], [2]] sides: [[0, 0], [0, 0], [-1, -1]]
+C drawn: [[2], [3], [2]] sides: [[0, 0], [0, 0], [1, 1]]
 ValueError: from_smiles labels: no atom 9 (atom indices follow the SMILES string from 0; this one has 7 atoms, 0-6)
 ValueError: from_smiles align: atom 2 is part of an abbreviation here (OtBu); name a drawn atom, or pass abbrev=False
 ValueError: from_smiles xy: RDKit cannot lay the molecule out around these pins; check the indices (they follow the SMILES string fr
@@ -36,18 +36,18 @@ check: OK
 ['hash', 'hash', 'wedge', 'wedge'] SS SS
 check: OK
 ['hash', 'hash', 'wedge', 'wedge'] SR SR
-(292.4, 73.4)
+(267.0, 84.2)
 check: OK
 [2, 2, 2]
-(346.7, 58.3)
+(331.8, 63.7)
 check: OK
-[210, 330] [30, 150] [75, 195] [165, 285] [90, 210]
+[90, 330] [30, 150] [15, 135] [105, 225] [90, 330]
 CC(C)(C)c1ccc(C(C)=O)cc1 ['tBu', 'Ac'] ['Ac', 'tBu']
 COc1ccccc1OCOC True ['OMOM', 'OMe']
 CN1CCC(CC1)C(=O)OC ['NMe', 'CO2Me'] ['CO2Me', 'NMe']
 CCCC1CCCCC1 ['Et'] []
 CCc1ccccc1 ['Et'] ['Et']
-(271.4, 55.4)
+(226.3, 66.4)
 check: OK
 formula NMe ring: C8H15NO2
 check: OK
@@ -63,19 +63,19 @@ check:
 check:
   Atom(N) has two double bonds: an sp centre is straight (180 deg), drawn at 120 deg; turn one side through to 180 (swing())
 check: OK
-vinyl end: same same | CF3 offset: [(2.6, -0.5), (2.6, -0.5)]
+vinyl end: same same | CF3 offset: [(2.6, 0.5), (2.6, 0.5)]
 like= bridged product bonds: 1.00-1.00 BU
 (68.5, 43.0)
 check: OK
 OH at 237 deg; bonds at [30, 162, 288]
 CCC/C=C/[C@H]1CC[C@@H](O)[C@@H]1C ['E'] RRR
 CCC/C=C\[C@H]1CC[C@@H](O)[C@@H]1C ['Z'] RRR
-(153.5, 62.5)
+(154.1, 81.1)
 check: OK
 [('Cl', 2.0)]
 [('O', 2.0)]
 [('C', 'plain'), ('OH', 'wedge'), ('C', 'plain')] S
-[('C', 'plain'), ('C', 'plain'), ('OTBS', 'wedge')] S
+[('C', 'plain'), ('OTBS', 'wedge'), ('C', 'plain')] S
 check: OK
 check:
   mol0: bond Atom(C:2)-Atom(C:3) length 1.30 BU: RDKit's layout of a crowded centre stretched it; pin the atoms round it with xy= (flag free=True if intended)

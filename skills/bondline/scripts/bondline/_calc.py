@@ -74,7 +74,8 @@ def _g_final(path, s):
 def _gaussian(path, s):
     c = Calc(path, "Gaussian")
     last_job = max(s.rfind(" Entering Link 1 "), 0)
-    c.normal = s.rfind("Normal termination of Gaussian") > max(last_job, s.rfind("Error termination"))
+    step = s.rfind("Proceeding to internal job step number")  # (opt+freq's second step: the first ended normally before it)
+    c.normal = s.rfind("Normal termination of Gaussian") > max(last_job, step, s.rfind("Error termination"))
     c._final = lambda: _g_final(path, s[last_job:])
     th = s.rfind("Sum of electronic and thermal Free Energies=")
     if th >= 0:
@@ -97,8 +98,9 @@ def _gaussian(path, s):
     c.level = level(s[:th] if th >= 0 else s); c._flevel = level(s[last_job:]) or level(s)
     c.charge = _last(r"Charge =\s*(-?\d+) Multiplicity = \d+(?! in fragment)(?!.*model system)", s, int)   # (the whole: not a
                                                                                        # counterpoise fragment, ONIOM model)
-    c.solvent = bool(re.search(r"^ #.*(?:\n .*){0,3}\bscrf\b(?!\s*=\s*\(?\s*check\b)", s, re.M | re.I))   # (not opt+freq's
-                                                         # own second step, SCRF=Check: there even in the gas phase)
+    routes = ["".join(ln[1:].ljust(70) for ln in t.split("\n")) for t in re.findall(r"^ #.*(?:\n (?!---).*){0,9}", s, re.M)]   # (wrapped
+    c.solvent = any(re.search(r"\bscrf\b(?!\s*=\s*\(?\s*check\b)", t, re.I) for t in routes)   # at column 70, mid-word too; not
+                                                         # opt+freq's own second step, SCRF=Check: there even in the gas phase)
     st = _last(r"^ Stoichiometry\s+(\S+)", s, str)
     if st: c.atoms = _formula_counts(st.split("(")[0])
     return c

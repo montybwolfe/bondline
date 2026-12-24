@@ -20,7 +20,7 @@ continuity: OK
 check: OK
 == negative: a leaving group left where it was, a stray by-product, and a head pointing at nothing
 check:
-  curly #0 (LP(Atom(O), 130.0) -> (3.0, 3.0)): ends 2.37 BU from the nearest atom or bond (points at nothing)
+  curly #0 (LP(Atom(O), 150.0) -> (3.0, 3.0)): ends 2.37 BU from the nearest atom or bond (points at nothing)
   Atom(C) sits 1.00 BU from Atom(Br) but no bond or curly arrow joins them (split() a departing group off as its own item, or keep it with its arrow)
   stray species: Atom(C) lies 3.6 BU from the rest of its molecule with no arrow (split() it off as its own item)
   stray species: Atom(O) lies 3.6 BU from the rest of its molecule with no arrow (split() it off as its own item)

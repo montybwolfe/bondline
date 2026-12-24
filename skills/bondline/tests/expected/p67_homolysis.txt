@@ -1,5 +1,5 @@
 == br2: #0 above 190 deg ccw; #1 above 190 deg cw
-== peroxide: #0 above 192 deg ccw; #1 above 208 deg cw
+== peroxide: #0 above 192 deg cw; #1 above 208 deg ccw
 == opposite: #0 below 190 deg cw; #1 above 190 deg cw
    fishhooks #0 and #1 (homolysis of Atom(Br:Br1)-Atom(Br:Br2)) sit on opposite sides of the bond: draw them as mirror images on one side
 == loop: #0 above 250 deg cw

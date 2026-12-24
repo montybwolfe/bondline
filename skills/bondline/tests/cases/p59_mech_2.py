@@ -28,7 +28,7 @@ def kekule(bend):
     S.row([m]); out = io.StringIO()
     with contextlib.redirect_stdout(out): S.check()
     return f"turns {' '.join(f'{c._sweep:.0f}' for c in cs)} deg, noted {'bend=' in out.getvalue()}"
-run("bend=150 on one of three", lambda: kekule(150))
+run("bend=190 on one of three", lambda: kekule(190))
 run("bend=100 on one of three", lambda: kekule(100))
 
 print("== bad arguments are refused when given")

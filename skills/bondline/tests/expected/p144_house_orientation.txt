@@ -1,0 +1,37 @@
+== each written five ways
+carbon dioxide: 1 drawing
+acetone: 1 drawing
+ethyl acetate: 1 drawing
+acetic acid: 1 drawing
+carbonic acid: 1 drawing
+benzaldehyde: 1 drawing
+aspirin: 1 drawing
+paracetamol: 1 drawing
+cyclohexanone: 1 drawing
+phenol: 1 drawing
+indole: 1 drawing
+caffeine: 1 drawing
+L-alanine: 1 drawing
+menthol: 1 drawing
+ibuprofen: 1 drawing
+methanol: 1 drawing
+bromomethane: 1 drawing
+(487.4, 275.4)
+check: OK
+== where things point (deg)
+O=C=O 0 | acetone C=O 90 | acetophenone C=O 90
+a lone carbon beside one heteroatom is written out: CH3 CH3 CH2 CH
+== the pose gives way to what is asked for
+align: 0 | rotate=90: 180 | flip mirrors: True
+== sugars, nucleotides, dihydropyridines, square metals as textbooks stand them
+ATP: 1 drawing
+glucose: 1 drawing
+sucrose: 1 drawing
+thymidine: 1 drawing
+nifedipine: 1 drawing
+Me-Pd(PH2)2-Ph: 1 drawing
+ring O: ['up'] ['up'] ['up', 'up'] ['up'] | dihydropyridine N: ['down']
+bonds at Pd: [0, 90, 180, 270]
+(427.3, 210.6)
+check:
+  substituent Atom(NO2:22) on ring atom Atom(C:21) is 15 deg off the exterior bisector

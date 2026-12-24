@@ -2,7 +2,7 @@
 floating R on the right: RRR
 floating R on the left: LLL
 a 4-MeO-biphenyl drawing: 3-Br, 2-Me on its ring too: RRR
-core only: the phenyl: ['up-right', 'up-right', 'up-right']
+core only: the phenyl: ['elsewhere', 'elsewhere', 'elsewhere']
 tabs (cells pasted from Excel): [('1', '4-MeOC6H4', '92%')]
 semicolons, decimal commas: [('1', '3,5-(CF3)2C6H3', '85.5%, 90.2% ee')]
 blank rows: [('1', '4-MeOC6H4', '92%')]
@@ -21,5 +21,5 @@ cycle: (['catalytic cycle', 'cycle label', 'text'], 'empty boxes', 0, 'uncovered
 profile: (['energy axes', 'energy profile', 'text'], 'empty boxes', 0, 'uncovered px', 0)
 the pointer and the site dot: [('site dot', '0.1', 'E'), ('pointer', ['0.2'], 'carbonyl O')]
 == a Grignard reagent's bond clear of the g
-CCCC[Mg]Br: (30, [])
-c1ccc(C)cc1[Mg]Br: (270, [])
+CCCC[Mg]Br: (210, [])
+c1ccc(C)cc1[Mg]Br: (210, [])

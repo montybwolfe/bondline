@@ -33,7 +33,7 @@ C=O at 90/135/135: ['the three bonds at Atom(C) are spread unevenly (90, 135, 13
 a vertex on another structure's bond: ['Atom(C) lies on bond Atom(C)-Atom(C) (0.00 BU from it): move one of them']
 == ligate(): a benzyl's ring turned off the PPh3 it would sit on (Heck); where it cannot turn, check() says so
 COC(=O)C(Cc1ccccc1)[Pd] | nearest carbon to a PPh3 (BU): 1.56 | check: []
-C(Cc1ccccc1)(Cc1ccccc1)[Pd] | nearest carbon to a PPh3 (BU): 0.43 | check: ['a bond ends 2.4 pt from the label of Atom(PPh_3) at Atom(C:7), where it reads as bonded to it (keep 2.9 pt): turn that branch, or move the label']
-cyclododecyl-Pd sites (deg): {'N': 90, 'S': 270, 'W': 180} | check: []
+C(Cc1ccccc1)(Cc1ccccc1)[Pd] | nearest carbon to a PPh3 (BU): 0.43 | check: ['a bond ends 2.4 pt from the label of Atom(PPh_3) at Atom(C:10), where it reads as bonded to it (keep 2.9 pt): turn that branch, or move the label']
+cyclododecyl-Pd sites (deg): {'N': 90, 'S': 270, 'W': 180} | check: ['a bond ends 1.8 pt from the label of Atom(PPh_3) at Atom(C:12), where it reads as bonded to it (keep 2.9 pt): turn that branch, or move the label']
 == a PNG is whole pixels, rounded up: no part-pixel row or column cut off its edge
-(200, 170) px for (199.97, 169.86)
+(200, 170) px for (199.97, 169.66)

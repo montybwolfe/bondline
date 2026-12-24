@@ -1,9 +1,9 @@
 == LDA drawn over the arrow, conditions under it; an aldehyde electrophile over the next arrow
-(366.2, 94.2)
+(365.7, 94.2)
 check: OK
 balance: gained C3H6O
 == arrow kinds: <- (with B:⊖ in text), -/-> (does not happen), <= (retrosynthesis, pointing left)
-(279.9, 37.9)
+(280.0, 37.9)
 check: OK
 raised: arrow kind '-->': use one of ->, <-, <=>, <->, =>, <=, -/->, <-/-, ->>, <=>>, <<=>
 == chemical typography in conditions and captions

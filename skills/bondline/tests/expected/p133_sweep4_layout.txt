@@ -3,17 +3,16 @@
   CC1=C=CCCCCCC1   like CC1CCCCCCCC1   bonds 1.00-1.00 BU, ring-free angles [140], check() []
   OC1C#CCCCCC1     like OC1CCCCCCC1    bonds 1.00-1.00 BU, ring-free angles [135], check() []
 == 2. scope: products like= a core with Ar
-  core (330, 90)
-  C[C@H](O)c1ccccc1      (330, 90)
-  C[C@H](O)Cc1ccccc1     (330, 90)
-  C[C@H](O)CCc1ccccc1    (330, 90)
-  C[C@H](O)CC=C          (330, 90)
-  C[C@H](O)C1CCCCC1      (330, 90)
+  core (90, 330)
+  C[C@H](O)c1ccccc1      (90, 330)
+  C[C@H](O)Cc1ccccc1     (90, 330)
+  C[C@H](O)CCc1ccccc1    (90, 330)
+  C[C@H](O)CC=C          (90, 330)
+  C[C@H](O)C1CCCCC1      (90, 330)
   scope check() []
 == 3. a ring's bond on its bisector, a chain centre at 120 deg
   CCC(=O)C(CC(C)N(C)C)(c1ccccc1)c1ccccc1   check() issues 2
      bond angle at Atom(C:5) is 135 deg (use 120 or 180)
      the three bonds at Atom(C:6) are spread unevenly (105, 120, 135 deg): draw a three-bond centre with its bonds 
-  CC1=C(C(C(=C(N1)C)C(=O)OC)c1ccccc1[N+](= check() issues 2
-     the three bonds at Atom(C:8) are spread unevenly (105, 120, 135 deg): draw a three-bond centre with its bonds 
+  CC1=C(C(C(=C(N1)C)C(=O)OC)c1ccccc1[N+](= check() issues 1
      substituent Atom(NO2:18) on ring atom Atom(C:17) is 15 deg off the exterior bisector

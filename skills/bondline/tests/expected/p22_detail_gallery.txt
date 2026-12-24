@@ -2,13 +2,13 @@
 (362.0, 55.0)
 check: OK
 == bonds
-(459.6, 47.8)
+(450.0, 48.7)
 check: OK
 == labels
-(439.2, 47.9)
+(430.9, 47.9)
 check: OK
 == reaction arrows and text
-(425.9, 56.5)
+(430.7, 55.6)
 check: OK
 == curly arrows of every class
 (135.9, 58.3)

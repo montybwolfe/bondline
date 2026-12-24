@@ -9,9 +9,9 @@
    read back: ['COC(C)([O-])O', 'COC(C)=O', '[OH-]']
    same molecules as to_molfile(): True 
 == a scheme: wedges, a contracted ester and amide, conditions, an equilibrium, a two-step and a crossed arrow
-== scheme: 305.3 x 92.7 pt (as the PNG), ids unique True, dangling references 0, same text as save_cdxml() True, PNG unchanged True
+== scheme: 305.4 x 94.4 pt (as the PNG), ids unique True, dangling references 0, same text as save_cdxml() True, PNG unchanged True
    objects: CDXML 1, arrow 5, b 31, colortable 1, fonttable 1, fragment 9, n 40, page 1, t 11
-   nodes: Element, ExternalConnectionPoint, Fragment | bonds: 1/Solid, 1/WedgeBegin, 1/WedgedHashBegin, 2/Solid
+   nodes: Element, ExternalConnectionPoint, Fragment | bonds: 1/Solid, 1/WedgedHashBegin, 2/Solid
    symbols: none
    reaction arrows: ArrowheadHead=Full, ArrowheadHead=Full, ArrowheadHead=Full, ArrowheadHead=Full NoGo=Cross, ArrowheadHead=HalfLeft ArrowheadTail=HalfLeft ArrowShaftSpacing=301
    text: Ac2O | Et3N, CH2Cl2

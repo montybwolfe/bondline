@@ -61,3 +61,5 @@ for k in ("<=>>", "<<=>"):
         drawn = sorted((round(min(T(q)[ax] for q in pr[1]), 2), round(max(T(q)[ax] for q in pr[1]), 2)) for pr in prims if pr[0] == "poly")
         out = sorted(tuple(sorted(round(float(e.get(h).split()[ax]), 2) for h in ("Tail3D", "Head3D"))) for e in ET.fromstring(x.encode()).iter("arrow"))
         print(f"   {k} {'vertical' if v else 'level'}: same {drawn == out}", out)
+try: S.save("m.cdxml", layout="m.json")
+except ValueError as e: print("a layout map of a .cdxml:", e)

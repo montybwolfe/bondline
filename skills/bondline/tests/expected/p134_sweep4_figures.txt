@@ -3,9 +3,9 @@
 check: OK
 == check(): a profile drawn over a structure
 check:
-  text 'B' runs into bond Atom(C:4)-Atom(C:5)
-  text 'B' runs into bond Atom(C:5)-Atom(C:6)
-  text 'B' runs into bond Atom(C:5)-Atom(C:0)
+  text 'B' runs into bond Atom(C:1)-Atom(C:2)
+  text 'B' runs into bond Atom(C:2)-Atom(C:3)
+  text 'B' runs into bond Atom(C:6)-Atom(C:2)
   the text 'A' comes within 1.8 pt of Atom(C:0)...'s structure (keep 5 pt): move it, or give it another side
   the text 'B' comes within 0.0 pt of Atom(C:0)...'s structure (keep 5 pt): move it, or give it another side
   the energy profile runs into a structure (Atom(C:0)...): place it clear of the profile (row(y=) or place(); the profile stands with its first point at x = 0, its lowest level at y = 0)
@@ -25,8 +25,7 @@ check: OK
 == scope: a ring position as an R value
   ValueError: scope(): '4-OMe' is a group at a ring position: make the whole aryl the R group (a core with [*:1] where the ring attach
 == check(): a bare vertex in a straight line of single bonds
-check:
-  Atom(C:0) is a bare vertex between two bonds in a straight line, so it reads as one bond (as in a transition state's C): label it or draw its other groups
+check: OK
 check: OK
 check: OK
 == like=: a centre that loses a group from a cross is spread to 120 deg (an alcohol dehydrated)

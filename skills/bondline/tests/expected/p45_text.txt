@@ -1,5 +1,5 @@
 == check(): captions stacked by the engine are measured by their ink, as the layout spaces them
-(173.0, 58.7)
+(173.0, 58.6)
 stacked captions reported as overlapping: False
 two texts placed touching still reported: True
 == text: suspended hyphens, descriptor and locant lists, prefixes in names, hapticity

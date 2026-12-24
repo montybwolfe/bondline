@@ -4,41 +4,41 @@ caption under the brackets: True | count is a subscript at the lower right: True
 (313.7, 53.9)
 check: OK
 white between neighbouring captions (BU): [1.0, 1.0]
-(181.4, 151.8)
+(178.1, 153.9)
 check: OK
 stacked in order: True | first captions on one line: True | joint below the own caption: True
-(227.1, 116.9)
+(237.2, 101.0)
 check: OK
 reagent caption sits above the shaft (pt): 6.8 | structure above its caption: True
-(152.7, 250.5)
+(228.9, 209.1)
 check: OK
 stack within the arrow: True | sides (structure, text): right right
-(148.8, 225.6)
+(190.9, 184.2)
 check: OK
 stack within the arrow: True | sides (structure, text): left right
-(171.4, 51.9)
+(168.5, 51.9)
 check: OK
 callout tip to its label (pt): 1.6 | spiro tip to its vertex (BU): 0.29
-(142.3, 66.1)
+(146.9, 66.8)
 check: OK
 notes apart (BU): 1.0
-(193.5, 56.6)
+(179.9, 76.2)
 check: OK
 note reaches over the arrow: True | structure gap after the arrow (BU): 0.6
 check: OK
 shaft meets head straight (deg): 0.0
 a note declared after the row, over the arrow: ["a line runs through the text 'late note'", "the note 'late note' stands over a reaction arrow, where it reads as a condition: declare the pointer before the row() that places its structure, or give it another side"]
-(271.4, 165.6)
+(268.1, 165.6)
 check: OK
 product drawn outside the cycle: True | texts: ['Pd(OAc)2', 'oxidative addition', 'reduction']
 placed arrow: ["a reaction arrow runs through the label 'O'", "a reaction arrow runs through the label 'H3'", "a reaction arrow runs through the text 'HCl'"]
 crossed arrow text: []
-(262.3, 66.1)
+(262.5, 66.1)
 check: OK
 branch labels below the arrow: True | apart (BU): 2.04 | CO2 drawn above arrow 1: True
 (208.5, 166.4)
 check: OK
 headings above, on one line: True True | fills: 2 | frames: 2
-(236.7, 36.9)
+(236.9, 36.9)
 check: OK
-halves (BU), forward then reverse: 2.49 1.18 | 1.18 2.48
+halves (BU), forward then reverse: 2.49 1.19 | 1.18 2.48

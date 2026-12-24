@@ -75,7 +75,7 @@ print("callout tip to its label (pt):", round(min(float(np.hypot(*(h - tips[0]).
       "| spiro tip to its vertex (BU):", round(float(norm(tips[1] - S.P(sp[3]))) / 14.4, 2))
 S = Scene(Style())
 d = from_smiles("CC(C)C[C@]([H])(O)CC(C)=O", explicit_h=True, align=(0, 8, 0))
-S.row([d]); S.pointer(d[6], "hydroxy up", side="below"); S.pointer(d[5], "hydrogen down", side="below")
+S.row([d]); S.pointer(d[6], "hydroxy up", side="above"); S.pointer(d[5], "hydrogen down", side="above")
 print(S.save("pointer_notes.png", dpi=300)); S.check()
 nb_ = [t["box"] for p in S.pointers for t in S._ptr_geo(p)["texts"]]
 print("notes apart (BU):", round(float(max(nb_[1][0] - nb_[0][2], nb_[0][0] - nb_[1][2])) / 14.4, 2))

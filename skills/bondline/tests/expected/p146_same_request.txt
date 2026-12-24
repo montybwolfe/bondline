@@ -1,0 +1,43 @@
+== scheme: ibuprofen
+(365.1, 177.2)
+check: OK
+other SMILES, the same picture: True
+== scheme: suzuki
+(311.8, 62.5)
+check: OK
+other SMILES, the same picture: True
+== scheme: hydrolysis
+(301.9, 73.4)
+check: OK
+other SMILES, the same picture: True
+a Mol given leads: C-O at 0
+  ValueError: scheme: give species, conditions, species in turn: S.scheme("CC=O", "NaBH4", "CCO")
+  ValueError: scheme: RDKit cannot read the SMILES 'ethanol' (words: S.text('ethanol'))
+  ValueError: scheme: 3: a species is SMILES, (SMILES, caption), a Mol or S.text()
+== profile with no energies
+one_step (187.6, 161.1) ['Δ<i>G</i>^‡', 'Δ<i>G</i>°'] [0.0, 100.0, -45.0]
+check: OK
+sn1 (279.8, 174.2) ['Δ<i>G</i>^‡', 'Δ<i>G</i>°'] [0.0, 100.0, 45.0, 75.0, -45.0]
+check: OK
+catalysed (284.8, 161.1) ['Δ<i>G</i>^‡', 'Δ<i>G</i>°'] [0.0, 100.0, -45.0]
+check: OK
+kinetic (366.6, 173.1) ['Δ<i>G</i>^‡'] [0.0, 100.0, -45.0]
+check: OK
+uphill (187.6, 161.1) ['Δ<i>G</i>^‡', 'Δ<i>G</i>°'] [0.0, 60.0, 20.0]
+check: OK
+levels (227.7, 161.1) ['Δ<i>G</i>^‡', 'Δ<i>G</i>°'] [0.0, 100.0, 45.0, 75.0, -45.0]
+check: OK
+  ValueError: profile(): an even number of points with no energies: say which are transition states, (label, "ts"), and which minima, (label, "min")
+  ValueError: profile(): point 0 is 'A': give (label, G) or (label, G, kind)
+  ValueError: profile(): scale: a numbered axis needs energies to number
+== cycle with no angles
+[90.0, -30.0, -150.0]
+[90.0, 0.0, -90.0, -180.0]
+check: OK
+== Newman by dihedral
+(263.1, 66.5)
+check: OK
+  ValueError: newman: unknown dihedral 'skew'; one of anti, staggered, ant
+== one 3D model
+CC(=O)Oc1ccccc1C(=O)O from three spellings: 1 model
+C[C@H](N)C(=O)O from three spellings: 1 model

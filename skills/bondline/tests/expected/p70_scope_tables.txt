@@ -26,5 +26,5 @@ refused: scope(): number the core's R sites ([*:1], [*:2] ...) when it has more 
 refused: scope(): cannot read the aryl group '4-MeC6H3' (its positions and H count disagree)
 refused: scope(): no entries
 refused: scope(): 'no,R1' is neither a CSV file nor CSV text
-OH heights: [0.24, 0.24, 0.24] | coloured atoms: [6, 7, 7]
+OH heights: [1.63, 1.63, 1.63] | coloured atoms: [6, 7, 7]
 Excel CSV: [['<b>2a</b>', '95%, 97% ee'], ['<b>2b</b>', '80%']] []

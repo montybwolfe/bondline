@@ -41,7 +41,7 @@ for style in ("curve", "levels"):
         S.save(f"sn1_{style}.png", dpi=200); return f"{facts(S, pf)}; check {S.check(quiet=True)}"
     run(style, f)
 
-print("== one step, text labels, the lecture-handout layout")
+print("== one step, text labels, the textbook layout")
 def one():
     S = Scene(Style()); pf = S.profile([("A", 0), ("TS", 90), ("B", -35)], deltas=[(0, 1), (0, 2)])
     S.save("one_step.png", dpi=200); return f"{facts(S, pf)}; labels {[S._pf_box(d['text']) is not None and d['text'].s for d in pf['deltas']]}; check {S.check(quiet=True)}"

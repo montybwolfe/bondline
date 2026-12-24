@@ -5,5 +5,5 @@ pyrene skeleton by ring_fuse: 16 atoms, 19 bonds, nearest unbonded 1.73 BU, chec
 Meerwein's salt: parts 2.0 BU apart, check() 0
 ArN2+ BF4-: parts 2.0 BU apart, check() 0
 PCC: parts 2.0 BU apart, check() 0
-(407.1, 82.3)
+(405.4, 82.3)
 check: OK

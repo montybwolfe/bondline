@@ -4,8 +4,8 @@
    finding: issue ['Atom(H:h)'] [0]
 == SN2: 0 issue(s), 0 note(s)
 == SN2, no leaving-group arrow: 1 issue(s), 0 note(s)
-   mol0: after the arrows Atom(C:c) would have 10 electrons round it (5 bonds), more than an octet: an arrow into it needs another that takes a pair away in the same step (the bond to a leaving group, or a pi bond onto its other atom)
-   finding: issue ['Atom(C:c)'] [0]
+   mol0: after the arrows Atom(CH3:c) would have 10 electrons round it (5 bonds), more than an octet: an arrow into it needs another that takes a pair away in the same step (the bond to a leaving group, or a pi bond onto its other atom)
+   finding: issue ['Atom(CH3:c)'] [0]
 == SN2 attack alone (the C-Br arrow implied): 0 issue(s), 0 note(s)
 == SN2, bromide drawn neutral: 2 issue(s), 0 note(s)
    valence: Atom(Br:br) uses 0, expected 1 (charge +0)

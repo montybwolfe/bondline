@@ -29,9 +29,9 @@ check: OK
 Atom(N) charge at 0 deg, 3.4 pt (allowed 4.4 )
 Atom(C) charge at 45 deg, 9.6 pt (allowed 4.5 )
 == a ring carbanion's pair goes outside the ring; its charge beside the pair, not by a charged neighbour
-(116.1, 46.0)
+(115.7, 46.0)
 check: OK
-Atom(C:0) pair 282 charge 0 in ring: False
+Atom(C:0) pair 306 charge 225 in ring: False
 Atom(C:1) pair 180 charge 300 in ring: False
 == locants: in a ring's corner where the outside is full; clear of their own atom's label
 (69.1, 76.5)

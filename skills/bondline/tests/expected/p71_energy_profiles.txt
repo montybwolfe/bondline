@@ -1,7 +1,7 @@
 == SN1 of tert-butyl bromide in ethanol, drawn structures (curve and levels)
 curve: minv ts^ minv ts^ minv; arrows 3 (1 with heads inside), tips on the levels True; check []
 levels: minv ts^ minv ts^ minv; arrows 3 (1 with heads inside), tips on the levels True; check []
-== one step, text labels, the lecture-handout layout
+== one step, text labels, the textbook layout
 A -> B: minv ts^ minv; arrows 2 (1 with heads inside), tips on the levels True; labels ['Δ<i>G</i>^‡ = 90 kJ mol^{−1}', 'Δ<i>G</i>° = −35 kJ mol^{−1}']; check []
 == a computed profile: decimals kept, kcal, a TS at the end, a delta written by hand
 levels: minv ts^ minv ts^ minv ts^; arrows 3 (2 with heads inside), tips on the levels True; values ['0.00', '21.40', '−3.25', '14.00', '8.60', '12.00']; deltas ['Δ<i>G</i>^‡ = 21.40', 'Δ<i>G</i>^‡ =\n17.25', 'Δ<i>G</i>^‡_{rds}']; check []

@@ -4,7 +4,7 @@ colons: THF: | then DMF: | in MeOH: | EtOAc: | PhMe: | CDCl_{3}: | DBU: | Et_{3}
 descriptors: (<i>RS</i>)-ibuprofen | (<i>RS</i>)- and (<i>SR</i>)- | (<i>E</i>/<i>Z</i>)-mixture | (<i>aR</i>)-BINOL | (<i>Rp</i>)- | (<i>P</i>)-helicene | (<i>M</i>)- | (4a<i>R</i>,8a<i>S</i>)- | (<i>R</i>*,<i>S</i>*)- | (2<i>RS</i>,3<i>SR</i>)- | (<i>Ra</i>,<i>S</i>)-
 bare prefixes: <i>E</i>-alkene | <i>Z</i>-enolate | <i>R</i>-enantiomer | R-group | <i>E</i>- and <i>Z</i>-isomers | <i>R</i>- and <i>S</i>-configured | <i>E/Z</i>-isomers
 suspended: <i>C</i>- vs <i>O</i>- attack | <i>N</i>-, <i>O</i>- and <i>S</i>- attack | <i>cis</i>- or <i>trans</i>- isomer | F^{−} or Cl^{−} ions | EtO^{−} vs <i>t</i>-BuO^{−}
-(229.0, 57.6)
+(246.7, 57.6)
 check: OK
 == labels: S and P oxo groups and NC typed leftwards are read, stored anchor-first and exported as their atoms
 PhSO2CH2 CH2SO2Ph CS(=O)(=O)c1ccccc1 | (EtO)2PO P(O)(OEt)2 CCO[PH](=O)OCC | (EtO)2P(O)CH2 CH2P(O)(OEt)2 CCOP(C)(=O)OCC | (EtO)2P(O) P(O)(OEt)2 CCO[PH](=O)OCC | PhS(O)CH2 CH2S(O)Ph CS(=O)c1ccccc1 | Ph2PO P(O)Ph2 O=[PH](c1ccccc1)c1ccccc1 | NCCH2 CH2CN CC#N | MeSO3 MeSO3 * | Me2SO Me2SO * | NCO NCO N=C=O
@@ -14,8 +14,8 @@ label: tBu OtBu SiiPr3 CO2nBu | units: ['C', 'O2', 'Me'] ['tBu'] | mol: COC=O CC
 (87.1, 22.9)
 no stub
 == charges: a sideways NH label's charge sits by its N, not in the notch between the bonds behind it
-(222.2, 96.4)
+(265.7, 49.4)
 check: OK
-iminium NH reads right: charge at 75 deg | ring NMe reads right: charge at 75 deg | NH2 reads right: charge at 270 deg | NH3 reads left: charge at 300 deg
+iminium NH reads left: charge at 75 deg | ring NMe reads right: charge at 75 deg | NH2 reads right: charge at 270 deg | NH3 reads right: charge at 105 deg
 == labels: an S, P or Se oxo typed leftwards reads as an oxo both ways, never as an ester (Ph2PO: P(O)Ph2 / Ph2P(O))
 Me2PO P(O)Me2 Me2P(O) | Ph2PO P(O)Ph2 Ph2P(O) | (EtO)2PO P(O)(OEt)2 (EtO)2P(O) | (EtO)2P(O) P(O)(OEt)2 (EtO)2P(O) | PhSO S(O)Ph PhS(O) | MeSeO Se(O)Me MeSe(O) | (CF3CH2O)2P(O) P(O)(OCH2CF3)2 (CF3CH2O)2P(O) | Ph2P(O) P(O)Ph2 Ph2P(O) | MeSO2 SO2Me MeO2S | PhS(O)2 S(O)2Ph PhS(O)2

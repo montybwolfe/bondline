@@ -6,7 +6,7 @@ no radicals: []
 stereo kept: [['S'], ['S']]
 closest atoms (BU): [1.0, 1.0]
 check: OK
-(159.6, 35.5)
+(123.8, 39.0)
 a path works too: 2
 not a document: EXC ValueError from_cdxml: no structures found in the document
 garbage: EXC ValueError from_cdxml: not a ChemDraw document RDKit can read (File parsing error: Failed parsing XML with error code 4)

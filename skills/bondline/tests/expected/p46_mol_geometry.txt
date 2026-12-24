@@ -14,7 +14,7 @@ acetone moving onto naphthyl: a cross at its carbon as when it stays, gaps [90, 
 transfer() of H to a ring ketone carbon, rot 0: O and H off the bisector [-30, 30]
 transfer() of H to a ring ketone carbon, rot 90: O and H off the bisector [-30, 30]
 transfer() of H to acetone's carbon: a cross, gaps [90, 90, 90, 90]
-(475.8, 65.8)
+(477.5, 65.8)
 check: OK
 == losing one of a chain gem pair puts the other back on the bisector (120 deg apart)
 tBu cation after release(): [120, 120, 120]
@@ -24,7 +24,7 @@ ring gem pair after tidy(carbon=True): Me off the bisector 0
 from_smiles() ring gem pair (3-, 6-, 8-ring) after release(): Me off the bisector [0, 0, 0]
 the same with an atom in the way on the bisector: Me stays off it 42
 a floating R on an aryl that attach() swings into a gem pair, or unbond() onto the bisector, stays on its ring: [1.77, 1.77]
-(127.3, 80.7)
+(158.7, 84.1)
 check: OK
 ring N-H folded by tidy(): NH Me off the bisector 0
 Et3N-H drawn as a cross by join(), folded by tidy(): NH [120, 120, 120]
@@ -40,7 +40,7 @@ join(order=3): angles at sp centres [180, 180]
 O=S=O stays bent: 120
 join() onto N#O+ and ArN#N+ (the step makes them N=O, N=N) stays bent at that N: 120 120
 still straight: isocyanide C- joined, I+-C#C, Cu+-N#C, Ritter N: 180 180 180 180 | benzene joined to H-C#O+ bends at the C: 120
-(505.9, 63.5)
+(492.7, 66.2)
 check: OK
 == ring_fuse() on a ring bond whose atoms both carry a substituent goes outside that ring
 3-ring: new atoms outside the old ring: True

@@ -1,15 +1,15 @@
-(179.1, 145.9)
+(179.1, 145.8)
 check: OK
 scene-build-2: arcs clear (pt) of 'ester 2': 4.5 | of 'tetrahedral intermediate': 4.5
 (169.9, 138.4)
 check: OK
 scene-build-2: arcs clear (pt) of the brackets: 4.4 | of the pointer's note: 4.6
-(156.5, 131.0)
+(156.7, 131.0)
 check: OK
 scene-build-2: arcs clear (pt) of the charges: 4.4
 check: OK
-scene-build-2: arcs clear (pt) of the lone pairs: 3.6 | of the station's own curly arrow: 16.6
-(166.9, 142.6)
+scene-build-2: arcs clear (pt) of the lone pairs: 3.6 | of the station's own curly arrow: 8.4
+(166.9, 142.0)
 check: OK
 scene-build-2: the branch clear (pt) of its structure's caption: 3.6
 (234.9, 53.4)
@@ -23,13 +23,13 @@ check: OK
 scene-build-8/15: H2SO4/Δ arrows with branches, length and junctions off the ink (pt): -> 76 pt, 0.0 off | ->> 93 pt, 0.0 off | ->> 93 pt, 0.0 off | <<=> 125 pt, 0.0 off | <<=> 237 pt, 0.0 off
 scene-build-15: six long by-products that cannot fit on '->': junctions off the ink (pt): 0.0 | check() reports problems: True
 scene-build-15: six long reagents that cannot fit on '->': junctions off the ink (pt): 0.0 | check() reports problems: True
-(401.6, 68.3)
+(420.8, 68.3)
 check: OK
 scene-build-9: white (pt) between neighbouring labels of one kind: two out 14.4 | two in 14.4 | three out 14.4
-(152.7, 71.9)
+(152.6, 71.9)
 check: OK
 scene-build-15: junctions' offsets from the centre line (pt): [-1.7, -1.7, 1.7] | the reagent below clear (pt) of the reverse half: 1.9
-(245.7, 223.8)
+(240.1, 216.7)
 check: OK
 (310.5, 177.9)
 check: OK
@@ -39,10 +39,10 @@ check: OK
 (390.6, 154.8)
 check: OK
 scene-build-14: white (pt) between a feed's note and the station label: 5.5 | a long note over a level feed and the labels at its ends: 5.5 6.3
-(163.0, 113.3)
+(163.2, 113.3)
 check: OK
 scene-build-13: circles on the vertical arrow: 1 | the ring clear (pt) of the shaft 5.9 and of 'KMnO4' 3.0
-(308.5, 42.1)
+(308.7, 42.1)
 check: OK
 scene-build-16: room (pt) across between the number and its ring: '1' 2.2 | '10' 2.0 | '2a' 2.0 | a short arrow's shaft longer than its ring by 2.7
 (261.5, 175.1)

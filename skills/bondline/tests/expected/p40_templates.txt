@@ -7,7 +7,7 @@ artemisinin stereo True [(1, 'R'), (4, 'S'), (5, 'R'), (9, 'S'), (10, 'R'), (11,
 check: OK
 notes (deliberate near reacting centres? confirm):
   wedge Atom(C:14)-Atom(C:13) joins two stereocentres (IUPAC prefers wedges on exocyclic bonds)
-(247.1, 84.2)
+(247.2, 84.1)
 check: OK
-morphine stereo True marks [(4, 3, 'wedge'), (5, 19, 'hash'), (6, 21, 'hash'), (16, 22, 'wedge'), (17, 20, 'hash')] broken [(18, 19)]
+morphine stereo True marks [(4, 3, 'wedge'), (5, 19, 'hash'), (6, 22, 'hash'), (16, 21, 'wedge'), (17, 20, 'hash')] broken [(18, 19)]
 dextromethorphan stereo True marks [(4, 3, 'hash'), (9, 8, 'wedge'), (10, 20, 'wedge')] broken [(2, 3)]

@@ -2,7 +2,7 @@ oxycodone stereo = CIP: True | C14-O mark, nearest other atom, C14->N deg: ('wed
 (125.0, 85.5)
 check: OK
 naloxone stereo = CIP: True | C14-O mark, nearest other atom, C14->N deg: ('wedge', 1.29, 36)
-(143.0, 88.8)
+(143.1, 88.8)
 check: OK
 nalbuphine stereo = CIP: True | C14-O mark, nearest other atom, C14->N deg: ('wedge', 1.29, 36)
 (151.4, 85.5)

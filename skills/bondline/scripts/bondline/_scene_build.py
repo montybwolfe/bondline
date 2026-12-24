@@ -247,7 +247,7 @@ class _SceneBuild:
                                                                       # reading as one word with another; a way
                                                                       # from_smiles chose, not the user's, may change)
             v = unit(self.P(nb[0]) - self.P(a)); cur = self._ldir(a); old = a.ldir
-            into = {"right": v[0] > 0.3, "left": v[0] < -0.3, "up": v[1] > 0.5, "down": v[1] < -0.5}
+            into = {"right": v[0] > 0.3, "left": v[0] < -0.3, "up": v[1] > 0.51, "down": v[1] < -0.51}
             for d in ("left", "right") + ((("down", "up") if v[1] > 0 else ("up", "down")) if stack else ()):   # (stacked:
                 if d == cur or into[d]: continue                                                             # the H away
                 a.ldir = d; a._g = self._label(a); a._hE = a._hEc = a._hEw = None
@@ -258,7 +258,7 @@ class _SceneBuild:
             a.ldir = None; a.ldir = None if d == self._ldir(a) else d; a._g = self._label(a); a._hE = a._hEc = a._hEw = None
         def ways(a):                                       # its present way first, never back along its own bond
             v = unit(self.P(m.nbrs(a)[0]) - self.P(a)); cur = self._ldir(a)
-            into = {"right": v[0] > 0.3, "left": v[0] < -0.3, "up": v[1] > 0.5, "down": v[1] < -0.5}
+            into = {"right": v[0] > 0.3, "left": v[0] < -0.3, "up": v[1] > 0.51, "down": v[1] < -0.51}
             return [cur] + [d for d in ("left", "right") + (("down", "up") if v[1] > 0 else ("up", "down")) if d != cur and not into[d]]
         free = lambda a: len(m.nbrs(a)) == 1 and (not a.ldir or getattr(a, "_lauto", False)) and \
             len(re.sub(r"[^A-Za-z]", "", a.label or "")) >= 2   # (a way from_smiles chose, not the user's, may change)
@@ -284,11 +284,11 @@ class _SceneBuild:
             return "left" if hf and (a.charge or 0) >= 0 and free else typed   # OH-, SH- stay as written, as does one
                                                                            # with its own Mol's atoms on its left (C.O)
         sx = sum(v[0] for v in vs); sy = sum(v[1] for v in vs)
-        if sx > 0.3: return "left"
-        if sx < -0.3: return "right"
-        if len(vs) > 1 and sy > 0.5: return "down"
-        if len(vs) > 1 and sy < -0.5: return "up"
-        return typed
+        d = "left" if sx > 0.3 else "right" if sx < -0.3 else "down" if len(vs) > 1 and sy > 0.5 else "up" if len(vs) > 1 and sy < -0.5 else typed
+        if len(vs) > 2:                                    # R3NH+: never across one of its bonds while a side is free
+            clear = lambda k: min(abs(adiff(ang(v), {"right": 0, "left": 180, "down": 270, "up": 90}[k])) for v in vs)
+            if clear(d) < 35: d = max((d, "right", "left", "down", "up"), key=lambda k: min(round(clear(k)), 50))
+        return d
     def _label(self, a):
         size = self.st.size; lbl = a.label
         if "\n" in lbl: raise ValueError(f"atom label {lbl!r} contains a line break: use a caption or S.text for notes")
@@ -940,9 +940,12 @@ class _SceneBuild:
                     gm = max(g for g, _ in gaps)            # outside a ring, on the outer side of a chain bend; of equal
                     mids = [round((b0 + g / 2) % 360, 1) for g, b0 in gaps if g >= gm - 1]   # gaps, above, then below
                     home = min(mids, key=lambda h: (abs(adiff(h, 90)) > 1, abs(adiff(h, 270)) > 1, abs(adiff(h, 90))))
+                pl = [l._pull for l in auto if l._pull is not None] if lp_home is None else []
+                off = lambda t: min(abs(adiff(x, y)) for x in t for y in pl)   # an arrow's pair that can face its arrow is
+                aims = bool(pl) and off(self._lp_set(a, taken, auto, geo)[0]) <= 45   # not driven round to the far side
                 def roomy(p, ang_min, clr):
                     return mindist(p, taken) >= ang_min - 0.5 and mindist(p, ptaken) >= 40 and room(pos(p)) >= clr and \
-                        (not auto or lp_home is not None or self._lp_set(a, taken + [p], auto, geo)[1] >= 60)
+                        (not auto or lp_home is not None or (q := self._lp_set(a, taken + [p], auto, geo))[1] >= 60 and not (aims and off(q[0]) > 90))
                 # the mark an arrow starts from (a radical's dot, a bare carbanion's charge) goes nearest the arrow's way,
                 # avoiding places with a bond of its atom in between (the arrow would start over the vertex and cross that
                 # bond): if keeping clear of the bond it forms leaves it only such places, it faces that bond instead, and
@@ -972,7 +975,7 @@ class _SceneBuild:
                     if kind == "num" and not any(good(p)[0] for p in cands):   # a locant with no room outside its rings
                         cands = list(range(0, 360, 15))                        # sits in a ring's corner beside its atom
                     sw = kind == "chg" and nbd               # (a sideways label's charge: out of the notch, distances rounded)
-                    at = max(cands, key=lambda p: (*good(p), not (sw and notch(p)), min(round(md(p)) if sw else md(p), 90) // 15,
+                    at = max(cands, key=lambda p: (*good(p), not (aims and off(self._lp_set(a, taken + [p], auto, geo)[0]) > 90), not (sw and notch(p)), min(round(md(p)) if sw else md(p), 90) // 15,
                                                    min(room(pos(p)), 2.0) // 0.5,
                                                    not auto or lp_home is not None or self._lp_set(a, taken + [p], auto, geo)[1] >= 60, -abs(adiff(p, home))))
             taken = taken + [at]
@@ -1561,7 +1564,20 @@ class _SceneBuild:
                 if vis < need - 0.02:
                     X.xy = Y.xy + u * (D + need - vis) / st.bond; X._g = self._label(X); X._hE = X._hEc = X._hEw = None; b.free = True
                 break
+    def _full_pairs(self, m):
+        """Style(lone_pairs="full"): a neutral O, S or Se whose lone pair starts a curly arrow shows both its pairs (a
+        sulfoxide's S its one), so water always has two. Pairs drawn by hand beyond the arrow's, or at a set angle, are left as they are."""
+        for a in m.atoms:
+            if any(getattr(l, "fill", False) for l in a.lps): a.lps = [l for l in a.lps if not getattr(l, "fill", False)]
+        if self.st.lone_pairs != "full": return
+        orb = {id(e[1]) for e in self.extras if e[0] == "orbital"}; tails = {id(c.src) for c in self.curlies if isinstance(c.src, LP)}
+        for a in m.atoms:
+            if not a.lps or a.charge or a.radical or id(a) in orb or not all(id(l) in tails and l.auto for l in a.lps): continue
+            n = 2 if Mol._elem(a) in ("O", "S", "Se") else 0
+            if n: n -= max(0, int(sum(b.order for b in m.bonds if a in (b.a, b.b))) - 2) // 2    # (a sulfoxide's S: one)
+            for _ in range(n - len(a.lps)): a.lp().fill = True
     def _prep_mol(self, m):
+        self._full_pairs(m)
         for a in m.atoms:                                  # a carbon left with no bonds (split() after unbond()) that has a
             if a.label == "C" and not (a.show or a.hidden) and (a.charge or a.radical or a.lps) and not m.nbrs(a):
                 a.label = _lone_c(a)                       # charge, radical or pair is drawn as its formula, CH3+ (a bare

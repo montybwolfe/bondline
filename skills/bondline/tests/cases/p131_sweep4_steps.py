@@ -58,7 +58,7 @@ print("== 4. ring-closing SN2 drawn product first: the reactant drawn inverts")
 for prod, nu_at, c_at, X in (("C[C@H]1O[C@@H]1C", 2, 3, "Br"), ("C[C@H]1CCCO1", 5, 1, "Br"), ("CC[S+]1[C@@H](C)[C@@H]1C", 2, 5, "Cl")):
     S = Scene(Style()); P = from_smiles(prod); N, C = P[nu_at], P[c_at]
     R = P.copy(); R.unbond(R[N], R[C])
-    if len(P.atoms) == 6: R.swing(R[N], R.nbrs(R[N])[0], 120)        # (open the chain out, as SKILL.md says)
+    if len(P.atoms) == 6: R.swing(R[N], R.nbrs(R[N])[0], -120)        # (open the chain out, as SKILL.md says)
     R.attach(R[C], None, X, name="x"); R[N].charge = -1 if N.label == "O" else 0
     S.curly(R[N].lp(), R[C]); S.curly((R[C], R["x"]), R["x"]); S.row([R, S.arrow(), P])
     print(f"  {prod:26} reactant {stereo_report(R, quiet=True)['atoms'].get(R[C], '-')} -> product",

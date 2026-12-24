@@ -17,9 +17,9 @@ pa, ac = ald(3), ald(2)
 for m in (pa, ac):
     S.dot(m["a"], RED, "Nu"); S.dot(m["c"], BLUE, "E")
 S.pointer([pa["a"], ac["a"]], "<i>2 possible sites for\nenolate formation</i>", side="below", color=GREEN, dashed=True)
-x1 = from_smiles("CC(O)C(C)C=O", align=(3, 5, 30))
+x1 = from_smiles("CC(O)C(C)C=O", align=(3, 5, -30))
 x1.find(x1[1], x1[3]).color = RED
-S.pointer((x1[1], x1[3]), "C–C bond formed", side=40, bend=-60, color=RED, length=1.4)
+S.pointer((x1[1], x1[3]), "C–C bond formed", side=60, bend=-60, color=RED, length=1.4)
 S.row([pa, "+", ac, S.arrow(above="NaOH"), x1])
 for m in (pa, ac):
     for a in (m["a"], m["c"]): print(a.site[1], "label at", round(a._site[2]) % 360, "deg")
@@ -43,7 +43,7 @@ print(S.save("one_site.png", dpi=300)); S.check()
 print("== four products after one arrow: a second row under the first, one caption under each pair")
 S = Scene(Style())
 pa, ac = ald(3), ald(2)
-c1 = from_smiles("CC(O)C(C)C=O", align=(3, 5, 30)); c2 = from_smiles("CCC(O)CC=O", like=c1)
+c1 = from_smiles("CC(O)C(C)C=O", align=(3, 5, -30)); c2 = from_smiles("CCC(O)CC=O", like=c1)
 s1 = from_smiles("CCC(O)C(C)C=O", like=c1); s2 = from_smiles("CC(O)CC=O", like=c1)
 for m, (i, j) in ((c1, (1, 3)), (c2, (2, 4)), (s1, (2, 4)), (s2, (1, 3))): m.find(m[i], m[j]).color = RED
 S.row([pa, "+", ac, S.arrow(above="NaOH"), c1, "+", c2])

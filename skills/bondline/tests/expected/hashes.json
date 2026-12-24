@@ -39,7 +39,7 @@
   "geoms.png": "86404a3ef5d09c7b0bafa7d520e1753d659f0a711505679f67c03dc04315a9ff"
  },
  "base_ord_smiles": {
-  "smiles.png": "ddd8acc6fa9f3ffd3e8009fb3c6b83a8b7ee8c509db5c087676532f95b9d5ded"
+  "smiles.png": "d7bc804bdcf1f0162b30313e265aac4acc46740700a7b63e439d163013eb1593"
  },
  "base_ord_stereo": {
   "butanol.png": "f41570054624a96800a33be8fda46655ab3af583a534f94619ae83ff81936178",
@@ -53,7 +53,7 @@
   "spiro.png": "f1645ec74648ee2c333a125902f1d8fa353db576c66a1b3b22e3c9bfe9f5e661"
  },
  "base_ord_styles": {
-  "acs.png": "769e50b79a45a71245138ad25b795273ffa535f4e1947c7fee4afd8808a999f5",
+  "acs.png": "14d8a5b355f86c58e9c7c30cc1e0cfc77aab590c08bcae01e191cf51c3b9b40e",
   "bondstyles.png": "33b0f1ca63bbeb2a9b0ecf30459fa98279559155cd510f3bb77aeb21ff9ff8a0"
  },
  "base_repro_1_aldol": {
@@ -67,9 +67,9 @@
   "da.png": "826dd11f348b8e257b0aa6fbb684ac5a1bc3262f3e865748941ccb57019f8329",
   "e2.png": "5ebca4f2872feb4522240e3e112d3cf39aed948f6873fa45769e423d59f78db6",
   "eas.png": "135fa0b24b7fed11ca55bb9b63af6c9d5abc4e37abdda6a859f22fce9b49d6a0",
-  "ester.png": "d73379946161516f3159dda46f73340ec56ab80b1b4900df9b01b55a4912015d",
+  "ester.png": "6b6bfbea034c0a7058a13cd3e8617820638ec9bc44ea328f69249f88cc2659c9",
   "radical.png": "1716e15cc318df68046b8aa7f612591345fe4f2df60b1b0a30bb5dcc75ef087e",
-  "smiles.png": "4b144083a2d9e368a4dc6bf4d610a00efda012ca913f68bb9d7bcaab29f6dbc8",
+  "smiles.png": "209ead74cc44a58e622ed66500fdac906526bc9faf53f1fd7725daca07e0621d",
   "sn2.png": "dcaf743906e1b30352a4c479f80dd18715aa803e7ea2c0150fe17ef183b4189a"
  },
  "base_repro_3_metrics": {
@@ -82,8 +82,8 @@
  },
  "base_skill_examples": {
   "cycle.png": "5163ed63fb5462685b34f29ad7d8a76d25105070bd9c421b49afb434faa23957",
-  "proline.png": "8feb6eba549f31165b9b5aa6b8eb7c12b8aafb88da6914f0caf5a5450cd7dac6",
-  "step.png": "4b418dccbad602ef8331318f52ffcf9d116c16b5a4b1a22559a5288fb06014c5"
+  "proline.png": "f8967159f442535a5c7762d1b5b4451b9a776d48926de9fde4b8bc872460dc2a",
+  "step.png": "84666cc0c015b77351a81bfd64cd591585230685b2f30a862412a631e0091bd2"
  },
  "p01_p02_attack_join_split": {
   "attack.png": "2c10d1cd79c81b667e666085deb315429145e7ee5ba86a652ba97349af414daa",
@@ -106,84 +106,84 @@
  "p100_tpl_fallback": {
   "butorphanol.png": "5515d27707fa1190e9b2df1a46d03c3a209e264b6a18b56965141e1d7d328bcd",
   "like_tropanes.png": "2c5ba88b12c622964b28e7ccc0c80faaf0bcc7a2a883ad7ee3342c4f08246917",
-  "nortropanes.png": "7b8c87e4f96aee6a5ab54c0331f10028a09790e1a6e720858de29e7d671dbced",
+  "nortropanes.png": "f970c7cb2c5faf2bc2eaf076a21a8f5356e8174bd0f9a6555c974388588368ca",
   "scopolamine_like.png": "018b9fddc9b650eff7a0d77a5628fb673ccfcfeef43324df567acf8cffbed281"
  },
  "p101_soundness_more": {
-  "x.png": "9e074bdb966e9bdd251520a398caa8d2c8bc691166cd98dfd7c10dd201935c23"
+  "x.png": "d62381318faae2169bc3906a5e766837aaaacc436d44ac17d4248fbc057848c1"
  },
  "p102_open_labels": {
-  "chains.png": "fadd682bd6c4d4b3d03c3bf3e6421a264f5f3bcee2df37a685818dcd5cf77b8e",
+  "chains.png": "94f779b6e87cb771f122e636828f3984db27e90608b6d375ac74232130068a5c",
   "text.png": "381f4f0dbfc56a19137bdc0a8b7ab379b59d9866f57f1b1ef58a1abcede24650"
  },
  "p103_open_arrows": {
-  "arrow_column.png": "5a7afb919b965faab4604fcd6638b53e22a5cbc7ccbcf03c6bc7831e28222262",
+  "arrow_column.png": "34062e8ceff90313f8332189d8e2edcd4988dad53156676ebe4149eb99a276ea",
   "skip_ts_low.png": "057db62522aa63ce3191a2954ae8b725f1688c00962cb67a71f3146a1d4d4c2f",
   "sn1_sn2_curve.png": "9b5c602a3be4792b6d2aa6094f01979f76783728364a266176c9372e83bf0766",
   "sn1_sn2_levels.png": "6c43ba2c3e835d364ab68383d1fe6ed84add8a556c5dbbbdc6d5b3818821ab79"
  },
  "p104_tpl_ergolines_pinanes": {
-  "ergolines.png": "ac289a1fdf0afa2be97328ea15d4db114d7494e11fbb7845fc0c6d14f18a6337",
-  "ergotamine_pergolide.png": "f7f3baf0843613ee8a153ab107ada59d09ffe32dd0b6c901bcddcb8cae18f4e1",
-  "pinanes.png": "61adde9799368625e3cc66dafb814120faf2bbcf7a4cc173a50800d2259ee414",
-  "pinanes_2.png": "80a8e5f79c221c21d13d31219e3525a551df3c157c92e9da90fc7ed07a7d13eb"
+  "ergolines.png": "3d9df8399f2e9c039edc89a60ce5421df97aafeb687ace02586f19340e4a6ae3",
+  "ergotamine_pergolide.png": "71682654565aedb21b70013a7ad4062a3e23a4e9e185d73747d02db8220acba1",
+  "pinanes.png": "be69583672b4c4f7c05a9d0baaa7d1ac24bacc6fd214a340d0b19e091bcc9f8d",
+  "pinanes_2.png": "a37df6956a094d47bf99349fd695fcc1713334ce93cf39fb4c79fe6d7373b2fc"
  },
  "p105_tpl_orvinols": {
-  "buprenorphine.png": "49f4aa9d043ffa1b12a6eb1603fdcb8927d093592d5fa76efc26cdba2a60acba",
+  "buprenorphine.png": "d634685e4bdbbbe93e6d8ca5f3bf559deecd92391bc76ae373bbd41ee43a280e",
   "etorphine.png": "08684124988deb10ca7c8055058269b9975606828b7bc5ecb25334f5b09f8ffc",
-  "thevinone.png": "f38fd68fa5c51a65b5ce5d496f977ca4cd4722a9e290696e31e019a320d61ecd"
+  "thevinone.png": "fa32c7cce033c6324ce7ba432ac8cdc745f7b4d6cfb5478c7ffd5dbf2fbfa936"
  },
  "p106_audit_checker2": {
-  "chains.png": "4f7bb68f6f783e4400b46225c95b127e6e2c3ab3cecfda09942e932ebea698fc",
+  "chains.png": "07c3642d3ba933d91816a317780de834aa45033133d7506372dfe9706e13dece",
   "x.png": "1232e54f0f58267a004323dd0e5d70782c15414c7e10ab921757aea4be37c7bb"
  },
  "p107_audit_templates": {
   "lupanes.png": "ebdbdbb448bb72ef6c3af0905066d55763d8c728907c1dbb3b85feb60036d178",
-  "salts.png": "9c1f605c13c413ec78aad79090a38ba64f31f76e1ade5e7cb1945b056323315e"
+  "salts.png": "52e66a605790ebc2f03080a5cf3f8752484e93d2e067d70a3ff7893965b5535a"
  },
  "p108_pinane_bridge": {
   "camphor.png": "5f8c6469fac138ccb15bc753cdd894c8dfaedec7536afb4a786e3c7706705ce2",
-  "pinane_bridge.png": "1cd52b71edeeb3006b3cbc00416cc0a49845c0e3cce53d879740607c0b5ac6eb"
+  "pinane_bridge.png": "f6f5ba78e95a1185aa83cd2743a483dc3e26c92dc3112c755cf55696112b32ec"
  },
  "p109_bond_joins": {
-  "joins.png": "feede0a31de1b4d0d988ae69ff687d775410b2cccf8f1483fe454d0a2c65eb52",
-  "joins_px.png": "b95d4f3454123bdfb3d886d7cc92d83de5029f3083c12f83ccccd254a1a24ef8"
+  "joins.png": "7fbb354fd0b2fd2c2d4a376c2ea698887922d6a44de457be863c0f9184cd6b4d",
+  "joins_px.png": "4daf579dfe3b3a8b29ed52f7d9ef638a0094534cc66f56ffc3b2cb9b7fb1f513"
  },
  "p110_quaternary_wedge": {
-  "quaternary_wedge.png": "bd85011300511fac002f78cbbfbc239504c2de7faa37c141fd6104d7a1e9cf52",
-  "quaternary_wedge_small.png": "4cbe25673031adb07e88aab6289953e2b023c0092ac15e9969a4cd060d387fd4"
+  "quaternary_wedge.png": "bdb5b416ff3cab71a1e654884d9d565f43c67e67fde471c3b4c7a183ecd33b54",
+  "quaternary_wedge_small.png": "befbd949694f444b3b6fcdfdea780ea1a6ec0672641348b3b8769ed80138d7f5"
  },
  "p111_geomcheck": {},
  "p112_geom_engine": {},
  "p113_tpl_fixtures_a": {
-  "p113_morphinans.png": "77a3d4d245430789f7f8a35a014baad2d545d012e6d50b967e48795fdc8bb1a9"
+  "p113_morphinans.png": "1f182e1a586c7c992678abe269705e471fb3da01526c40896ac30762a66fe5f7"
  },
  "p114_tpl_fixtures_b": {
-  "baccatin_epoxide.png": "8d506cccffd6c422a0cdee8f213a00aa5d7fa45f7e79f1a42e37b6273ac4fae4",
-  "calystegines.png": "171b1ae5aef7466dddc3c74f8244bc59754aa4b6b28e6ce1a406cb554c53761f",
-  "unassigned.png": "ce6f5c4fd90deade6aea2214beb7ce48266fc9fafcca990b0e008c83131351e0"
+  "baccatin_epoxide.png": "6b6adeb13057e18e89054625123d51817ff835ecf1608adef29c42478ed01719",
+  "calystegines.png": "7aa78242f172b3c70a5c377203eb320da35f92cde31ec2ec511f23b3eb77a2bc",
+  "unassigned.png": "d28ba9b5a31bc62e2dcf2da150cf056333a8b2292ab5ff41b86e8a6e98b09218"
  },
  "p115_sweep_struct": {
-  "sweep_struct.png": "a4c53302815b5733a0fa0cff01122ff56f36421c8e773ae5bd7c8a797ff3380e"
+  "sweep_struct.png": "9f9b0b80ddbbe2baec2eb12187101a1c9e1ee8b2ebb62ab3673eb9d539fccb36"
  },
  "p116_sweep_mech": {
-  "allylic_h.png": "6a847b83138ba9c7848cd07d0aac03672f2578c26a93053ec8bf772772f0c8a4",
-  "friedel_crafts.png": "ee71a3fd920f8b3ab0f95314b4be4bb358921fc6814cd7f633d10c09fa45f28a"
+  "allylic_h.png": "ce86bd69ea331c7cbfbba793aec0a582eef4bd7fcd3a2786974b00a59388dbf4",
+  "friedel_crafts.png": "206e2d3cf97d89e1c025bbd6c5cc305a25b0acd8ffb976e7cf355ddd69190e3a"
  },
  "p117_sweep_scheme": {
   "cycle_steps.png": "e1376abd87e83dd0ec7d0002aa4d5b4f61388c2b4cfb4a3f9574538a68703bfd",
-  "iodanes.png": "a55130235dd956e391a5d22fc5ca96b1b08edb949364ef59f2c139e8396e0ef2",
+  "iodanes.png": "f5f22b2a7f3fada6bc7633a0cccdb7aa736647291ba441529988741fd7cac9f1",
   "lone_hydrides.png": "9b537b6ad76d0fa3df292ae902f5416f8b71550a1272df8f12ae6718c484a96d",
   "text_charges.png": "d6b51b5009650c6e46fa63094eff656f753812d17aefea9631f6502033f5ddbb",
   "text_level.png": "2f255629ef78a440c23761747ae60fc8aaa2ec83d75f28b2efec52a28a10f6e4"
  },
  "p118_sweep_io": {
-  "labels.png": "6d8f57c2e782147601068a5ecdd02fa7dbedaac5e8be0cf81f09b189cc629e4e",
-  "salt.png": "0e17d9d53f8f2d797e937e9cfa1caaf8de79a0b4331e0ba25a9b37ccfbbf7675"
+  "labels.png": "7e8c827849ef1ef061ed0feee35eeb2c220bc6f5ade21d99a9d6a3814c3d7b44",
+  "salt.png": "cfa5cae258394709ad6942b819e6772363ae031eee9319fba8a4553c4c0f4e5a"
  },
  "p119_sweep_drugs": {
-  "kainic.png": "c3608787aa015b70ba8770c32d582e87d0cdb9e448d3fbb4c7efd3f7f7c6bb2b",
-  "salts.png": "953fd6eba216fc0fa77270de34bb86fe3d6ed318357d2e0cfab13cdc665cc821"
+  "kainic.png": "6f0f78b28057c782a1b01f1fb4388ba0d62c0b7812f7f9e39852efcaac106f23",
+  "salts.png": "4c9e19ece60eca54cccf8c073e55df5ad577a5ab5bbf7d4248fa0893459c65f2"
  },
  "p11_p12_p17_arrow_shape": {
   "da.png": "4f6ff2694ca519f07a75fb7ef9549044270ad6ee1c39154100fb1845249062ca",
@@ -192,44 +192,44 @@
   "radical.png": "62b9e69c5d7a37521c1efbc531bd431a32ebbcc6b0d57d9434224a67b49dddb3"
  },
  "p120_sweep2_layout": {
-  "layout.png": "bf060feeecb8fdcbe683c1ac9cbcc577b3683f17465b2f9f080f2034033914f2"
+  "layout.png": "3eda0a02a34ed2b1eb730d6b92bc2308d42ed69fa522c196d2bbd8b19e5bcefc"
  },
- "p121_sweep2_lecture": {
+ "p121_sweep2": {
   "sweep2_fuse.png": "04b72bdceab6497c332430f342ebafbd5726cea49d04feb2352da24d61cf3823",
-  "sweep2_homolysis.png": "9361e001d06e5113fe291e26555f83c91f2d8dbaa46302cf3c0a0ef628493984"
+  "sweep2_homolysis.png": "691d3440fdf72404868f72c42d165e27ad17a66ec4449661be5ba098b6d3f311"
  },
  "p122_sweep2_api": {
   "profile_guides.png": "5aa46d30bd2d7fed78b9181074074bbdf6e5dd231fc9f1749b798eabad424764"
  },
  "p123_sweep2_mech": {
   "dipolar.png": "f3d8fd5097e8ace5352e76346e4ec279ff650eba9e0a352367f52078505aba85",
-  "mitsunobu.png": "af2307efc537c89e1ceba02e64f4dafef3fbc3c1ede49bca83485ef54cb2e798"
+  "mitsunobu.png": "6fb12f2830b66eb1572079ab4ee2d6a44a971a74c3f787ac381a99e760fa366c"
  },
  "p124_sweep2_labels": {
-  "labels.png": "98d4f7cc81cfd8e3948ecd0f54dbc7f354f6628019c329bffe78c2ddd459c598",
-  "salt.png": "cfe43ce55354c19f4975d06bd290f9730dbcb4b2b55237cec00fb9cd81355e3b"
+  "labels.png": "3abc57aa18cd4d5a3d85f5bbcec4c7b1d2da533359bfb259113a586d494531a6",
+  "salt.png": "8e46075102b1c8c1a0cb2efeebde50a3203e270953d967bbba9b98e2109a8adb"
  },
  "p125_sweep3_mech": {},
  "p126_sweep3_steps": {
-  "bromonium.png": "72aa2dbd1c99c11d1f23f99dd6164865a60c937c8a871cb1dcaa05d82386c239"
+  "bromonium.png": "9ea7324135d2c794fd1cc904689f67e1715a2c744792a5eb55018c9a5a20dbee"
  },
  "p127_sweep3_natural": {
-  "natural.png": "230dd0ac3cf664f544ffb058d1316d99297eed03ef357a93a4ffedf5ce0c4190"
+  "natural.png": "2bcd29137d99d4f81cf3a7bc21110717a6fd95cb004f0990c2b1a2420e4301c6"
  },
  "p128_sweep3_labels": {
-  "reagents.png": "d29ff4d2fbd87b6bfb26dd25f2f51b2ceaf11b6edcf50fac69c938d2d071cfef"
+  "reagents.png": "a0b2ac2fb6fbff7f7f7f265255c9942faf9e4727d2347e71e75d3ba4e10614b6"
  },
  "p129_sweep3_export": {
-  "p129_like.png": "67f0c8941f766ffae61baab1eece5ed68815af823fd6038f017f023385c29d67",
-  "p129_map.png": "e6642d9b89d927bfb401ac1e82e72621a5dae02b3991e9148b7f9f1ad38a21da",
+  "p129_like.png": "714d05249049c071d2b2ec67286baa968119cc8c6136b45ec65446d63701c79b",
+  "p129_map.png": "96f3955355fa40cb799976d8d1252da20f2d92cdedccfc6d7ad1dd57de854732",
   "p129_orca.png": "92dd7bf02a2c386cbe84a72a67ead52f0b5330397f31e828b7f62210dd2681f8",
   "p129_profile.png": "0d7e3f785a56833aef367ab28895cd96e275ef7930bd5558a82e40d7f173c838"
  },
  "p130_sweep4_radical": {
-  "beta_plain.png": "9d13f465c588a68c228f711986c1b833ae6e31f79a8e7c70f75a8ff7afb4506d"
+  "beta_plain.png": "49adb44dd6ffb338ced4db51db21eb19a58e9b7666d6b87b8b70b83f0cf92b30"
  },
  "p131_sweep4_steps": {
-  "ring_open_6.png": "bb1d1b9063737f517b8d0eca54a18f9ea1d696087ff7df5094a09184a49f436b"
+  "ring_open_6.png": "3f211ed8d354bef963349b49383322ca2e362c2b90cbd9ce1a67fd33f7ce1913"
  },
  "p132_sweep4_chair": {
   "aldolate.png": "094611301cdd9385e1f74af1f70c865e218d1d39ad680b5b3930681b941bd8c9",
@@ -237,18 +237,18 @@
   "axialH.png": "64f1b78d1b0eb150a235e4eecfb1fbb9ef0562274af48ba08fbf80ace5583584"
  },
  "p133_sweep4_layout": {
-  "p133_allene.png": "fafce3b64ad4d06a8199172022ff7e76352fce5389766a70a1e46495917dd641",
-  "p133_scope.png": "252b120edbdd66d6fe9931d2c9977129b055a6eedbfbd632f7e1d0c24c46fdb7",
-  "p133_square.png": "b665c54b2cced32c61573e23de4716f4ea792ea6733fcaec527dc35aafa12f28"
+  "p133_allene.png": "5613bcbacaa0fb3c6aff17e2ad202f70195fd4e0ca1796bdc0359c8d83872e53",
+  "p133_scope.png": "42ae2f049fd75a122cb70e54b99dcb396e1891c3a3fc9f74faede93188733ca1",
+  "p133_square.png": "7ad687fcd30e305895ea65e9663de475da2a1c6e5f91a8181017a291ebafd7c7"
  },
  "p134_sweep4_figures": {
-  "p134_aq.png": "4941caf14876d76221a6c1d3bd6a3dec76a268398394c5e4b636aa4156cbad18",
-  "p134_clear.png": "b896144420f4a73a8f62c864c4e7d44da21a3160e20dfc0c0fe4da25eba3a9dc",
+  "p134_aq.png": "068dcc548bda573faaba07b919ea18539158808c29491c070b8e49eb2f3ec880",
+  "p134_clear.png": "448d6cce29f86137ba8131385e9c931e282d04a7498a3a8069e4a1392524e8ab",
   "p134_guides.png": "9773ba5b45f7f734e8a00f6260f197e464790bc14b9698f0f94f037bd6c822b0",
-  "p134_like.png": "9c03f27ff8ddbf797ab74db96c69e862f719c5c459eafb89bb00aeef26088442",
-  "p134_over.png": "de23b1124956271d2bda9200ecd737520c42156d0c0e486e468d0a12f58de3b9",
-  "p134_sp.png": "697a7edcfc89cac93896593f9027d9b7fdb1065c6ea4bffdd3255964613d073f",
-  "p134_ts.png": "4867cb3dd0d61b459b107d7f3f512579f023696f77f6ff828a9dc6187c2c0127"
+  "p134_like.png": "cb5db621f53718133d6c159469ac1f86c396b33c7ec0a4b99ac33087b8379d96",
+  "p134_over.png": "79a58b9af8570eee4004c3442397c4be021170079741c233bc576809d21fe201",
+  "p134_sp.png": "0b5565276ccfd03d66a24ad2dda0866b36abe2a4dc823349cfe3b67a83cc8b0d",
+  "p134_ts.png": "275336ff38715125adb6570e5d75ce438d909ddb140249b0330764ead753fd6c"
  },
  "p135_pinned_stereo": {},
  "p136_profile_arrows": {
@@ -258,24 +258,95 @@
   "p136_two.png": "249891aea6d65cd385a687d852b2e44790891a89a41a157e45d96b7744c09529"
  },
  "p137_layout_items": {
-  "p137_xphos.png": "d1bf87d98d78f6dfad193f113bae224f8540107156272aaf4e197caf78ac932e"
+  "p137_xphos.png": "f7817cf31b566f02c4e51dcd9be659d5abfbb2c1cfafa280f400c8cc3c3c698a"
  },
  "p138_label_branches": {
-  "p138_labels_1.png": "1e48548aff09b34eb3dd00c1b212bf52e50d293e5bb1a17a1c52259285763139",
-  "p138_labels_2.png": "05b7886baf3f1f80a81c5fc444b4f57b8f01812ad5b5f0592da96c89982bddb1"
+  "p138_labels_1.png": "a0e138a728476b691e69797124509befe41359677cd48ddd5bebb7e49428b40f",
+  "p138_labels_2.png": "233848f562583b537eb008b0d552e4196483db81d2400a4ee17e28c7dea01095"
  },
  "p139_final_check": {},
  "p13_p15_reagents_and_tidy": {
-  "acid.png": "fdbf7aec1c7e6f72e4a6ae4d058847dded49a74ded9d62293ef6cea6952f0739"
+  "acid.png": "c78f0ef96238c4441a8e59127578bed51d97a542ca3ef106c625f22298a6c231"
  },
  "p140_update_check": {},
  "p141_cdxml_import": {
-  "imported.png": "574e911378bc0efa7e5421a8729e602983270d8d69a2782975ae0aa21201e469"
+  "imported.png": "05cfeda144d14207997c48a6a7eb578e103567a70d8a66e35ea80408c84acc88"
  },
  "p142_arrow_clearance": {
   "mechanism.png": "1baf9a677da37df008c7e364dec3595edce50336a79c45595f248e4ff3d16778"
  },
  "p143_upright_byproduct": {},
+ "p144_house_orientation": {
+  "house.png": "1f8318ddef050e618a205101888b323bce01c813d42fc57c4e52e5ce64b5b795",
+  "sugars.png": "485211a7cbe51809c13d00b18106a8bd5e5d3c94e11b5d953929a22c4fc91474"
+ },
+ "p145_mechanism_builder": {
+  "bromination.png": "b043174682735c116a62527a8e999db8ca7c80f655fc4121b1e2eccda26605af",
+  "carbonic_acid.png": "099498a565a5df93324100dfba865c353b569cb54c88d3c765507d9c42f15496",
+  "chlorination.png": "7dc92e94a3da6ae0c9f5f6caba7d6f7e04585485a02a2f479e15ab0db63c17b3",
+  "claisen.png": "cfc258eb0f8247d7c7fc691f837d22dfe3888645aa0c0f439ecd91ff1852fc50",
+  "dieckmann.png": "4ef7fef54782f797b6767659bd4a44583242d84050274a58e6571bf3308a383b",
+  "diels_alder.png": "f32fb7018604bde4533af52fa721a1e09eae3681b5c53118ea2c49bafc8c60e0",
+  "enolate.png": "f60f42f653f1ac3e027d248e0d9c6aa857b1c2f294e5238e94fcd4ecb5a53d91",
+  "nitration.png": "c18d5a5d95c3cb532a7a0b2f82ad43cafcbb0c15b410f2c602ca0094c5607bbb",
+  "phenoxide.png": "8d0616458607c20b6361a409331eedc0d5f51a0cd3165430c8affd67666df79d",
+  "saponification.png": "62f371f277890a2919748e21b5fe748252ba54466c9273dd452c04155a7febb7",
+  "sn1.png": "197beb4fb88977844197713e6420bffe24f9abaf64f1f563cc4032116d380300"
+ },
+ "p146_same_request": {
+  "_again.png": "edebfde3f6afcf1b94617140c0cbace8f54224ba1abda12f9854b97dbeba009c",
+  "cycle.png": "13f61abc30fabdcae30dcf6f71f9825f5cb86086ce7877387b7d99dbc313dffd",
+  "hydrolysis.png": "edebfde3f6afcf1b94617140c0cbace8f54224ba1abda12f9854b97dbeba009c",
+  "ibuprofen.png": "ba51c3f308b8fbbe3f20d39152df5d39bdb1f1d905cebb599ff3bfdf91d32456",
+  "newman.png": "bc58b97c7e56e9e1f674f655dd1e5d22a65680aa6b978b317410418c0ea8693a",
+  "profile_catalysed.png": "1835430538d1a62d32b9b9bb2ce0c9d96d5c263b0b4b41c8e1b5aef2e13390a5",
+  "profile_kinetic.png": "baef032affcba5c86ea33947918ce9710f3b1d0779e579af48b83b6d84a8f05e",
+  "profile_levels.png": "ed03730c70d6b7c76466d579b03808d742a7d1c9c87c017e2389a6a6950cc3e4",
+  "profile_one_step.png": "69319868e6a7e779bd5d0d6a77e3cd024ce0077aa6fe9d48068566d019f1fb3e",
+  "profile_sn1.png": "c0f62570fe99dca3542e556152aa9e8f72cb7d81afea42dc39d738474307d34a",
+  "profile_uphill.png": "8bc8f23ca464f5b728eb8de2a24f03676b3d514b9603bdb5527b8f3632ab4d19",
+  "suzuki.png": "160f22bc27d3a4551fba160dc16917ac046ec64794f7e88456848e2fa5e64c77"
+ },
+ "p147_mechanism_audit": {
+  "_again.png": "5de31895f40cf36161ccb90b630f94d01795bca2785870256ecfe0d54b51d59a",
+  "acylium.png": "62880c2baedbac4a1169b39f330181b45302479222e16ccaeb2916956be711d9",
+  "ammonium.png": "68e1563ba7fb02207aac1f1cfa210064fea01ae9a95af7ae71b9f21c1dfb1064",
+  "appel.png": "c56b80a392da8717649f18e6fc93af9727d247e3e24213a31e7666660de38516",
+  "aromatic_claisen.png": "5de31895f40cf36161ccb90b630f94d01795bca2785870256ecfe0d54b51d59a",
+  "boc.png": "72bc9665ec665270eeb3e389239d36f257fafea64c625fc0e4257c3a3e051336",
+  "cope_elimination.png": "488c0867aedfeaa039459066026900bd252a89872363f279548a4beddc327d2b",
+  "decarboxylation.png": "0ad443a570a906b4bc20563c4fbf9c8a4bcc8c9701c0a863cc2fcd4ceccd455e",
+  "ene.png": "feb78412805e7b206368cd090e6299e4e656fabf4a52a9e3a5676e393697769c",
+  "grignard.png": "3ecab58818d9ba1969fe82d1ff77d1e4e79f74b884205fadbfe93bfcc2b46701",
+  "lactam.png": "6040524433e954ba4cea4b2b365893afd0798affb02da8eb2931cfd0dba761aa",
+  "mcpba.png": "985cdfffd469294d4beffa05bb1e91cbbefc6c307ccbcd3c46e4d8abbe458917",
+  "methylation.png": "b8a9760fe74a5e70289e189e510137af5a29006039a934451ad158e044614b7e",
+  "mpv.png": "71b978210b9c15fe191d7d86aec49b8d28d95be46341a1b078f923de12f45344",
+  "ring_ether.png": "5c349cef474eb231e8d6643eafaf79c0f7494f521e1f02a42fbfad82aa6e049e",
+  "wittig.png": "108c4f2b15ec0a9d24df971a485a50b1f66eee610a04901544efaf890da2ce11",
+  "wittig_scheme.png": "df1fb62ce4873db6207464437b9c003c1ad2e2cdd8a1ff070db6794f6fd91be2",
+  "wittig_ylene.png": "8dc72739fb1cfea0a7727ffd545cd9aaa55db9a445b18fada3093ed1949a4268"
+ },
+ "p148_poses_audit": {
+  "contracted.png": "cf0192e25892217b95e13bd40f7212a4bed9391b35701cdfcd73ba923d2f5b5f",
+  "poses.png": "c36666b96b7befce67534f25f329138d02c8e4a1aa3b4a30c83e7be96c4c1981"
+ },
+ "p149_checker_audit": {
+  "E1cB.png": "9ff96eec86bdbd8aed2fda575608fc8c313cc6e9a3fd325fd32ed8fc68be8b82",
+  "SN2_at_a_tertiary_carbon.png": "f6ffd3ac4449b0657f89019a76526f2ef49f6f464dbd056be9ce8830ef500e19",
+  "SN2_at_a_vinyl_carbon.png": "c05abb573899a5265d9eb018b9419f94db7f3337d5a75d20d8f4b38e597a2ec1",
+  "SN2_at_an_aryl_carbon.png": "3497a7fe83e23d24b027ebe5a359063f8e9c11a2de034255a80ced4db8444ab1",
+  "a_hydride_lost.png": "0bed0c1dc91a0cad8a9e5897ccc466bffc692549f842cd29291137cb4874a836",
+  "a_tertiary_amine_closing.png": "64500d6c49bb3b1e27c620d7cb4bab5088e9bab8db07782427491da98bd4fcda",
+  "a_tertiary_bromide_ionising.png": "8a6210d9e856ff252ab1fbd30932164466ecd3e09fc8afbe36b6220376b8d386",
+  "a_tosylate_like_group_leaving.png": "a932f3985f53cb3e32be802da796dd7223960b1df637dcd2be1e5b0e0f3e1a4a",
+  "an_epoxide_opening.png": "0144493b1daef9b471d9531726fb88159756b9d3abe40cdeecaec2b6de204ee7",
+  "closing_at_CMe2Br.png": "0e35af600009e3868b0112adaad6cfa6974f5171c9363071b08891162cf1615c",
+  "hydroxide_leaving.png": "e4f4b7c8941eb8aa9fdf929da1cb34be968daeec96f06be853e5b94a86cfad86",
+  "methoxide_leaving_nothing_to_drive_it.png": "fd04715c24cd6c8ce4a2f33d936421c60bfbe752ab4696b44c0939964ec5566a",
+  "polyene_closing.png": "18b1a283a3c53f47e34165a4c5a29ea17140918777797e4ed5dcde6fa057d2f3",
+  "water_leaving.png": "5ae69c587dc394f70e6fe39b4069e9ab49ae8a4e2ba6cc722dd0cc8214c9b16b"
+ },
  "p14_row_centring": {
   "captions.png": "9ca81c3deeb7b31c3d2fb0cd08d18c0a16cba427f5327b7df9f618d69dfa553d",
   "docked.png": "d0facd26cd8af7dd19b765893cd3933cfae5ad4f781a1fa413a83535231803e2"
@@ -296,8 +367,8 @@
   "sandwich.png": "b2602fa834c9c93318e2a4343a31fb0efd44cbc37d1bc76e3a9f547f71a41d25"
  },
  "p18_balance_flow": {
-  "indent.png": "1bdf4dda8d8dc10a976cf7869e030aedee433f2281ca4dcab63a4e94c5efddb6",
-  "squeeze.png": "8930b2b9867383ee1b883eb29cb031a69046898a0de79a141482cddb36e275e1"
+  "indent.png": "290202628b4f40dc8a9932c7edc82c61798e834edb9aafa1c909365828c8fae0",
+  "squeeze.png": "c46d5ee699519dde353215d737780065c88cb2eeafa951086c4c47696fff412f"
  },
  "p19_molfile": {
   "sup.png": "fbf0536e651cc0c8336030520ec570f03b18113cfd7c1398a3382a3e60d01cc0"
@@ -313,29 +384,29 @@
   "intramolecular_aldol_mechanism.png": "265468f65dc61154342feb3b6320b84505627565438c483389f51eb11b98da7b"
  },
  "p21_examples": {
-  "conformations.png": "93beabe0def7994f6b8b015df7d1b064eefcc207c27a0f45b826c91b801aab1a",
+  "conformations.png": "9466bac5096beb050635b45b245498984800f3a0e425d0569b91ac58f482471a",
   "diels_alder.png": "a3bc52ad4a77d1184810756ccf2c6a2a786f683c46a1e59cfa3b03c5ea3c8a8f",
-  "enolate_resonance.png": "6ac8fdf57f3b85ba3151358ffdc6766e8523b699ea6effd40690092da47dd6f3",
-  "molfile.png": "ddbfb173002ba94d85c652fca7b4dd9ecf7bb824ffc60451a90f27a65edd1873",
+  "enolate_resonance.png": "5859fd2e7ebabb9f0a9388cfe9c14ff700e1f0373ce6d7b3e11c16a86f8658b6",
+  "molfile.png": "29af462b6b64601c656b7a2a58295ef3a66279a1a3d0dec05fdeafbc22d1426c",
   "organometallics.png": "a66108735e4499064a01e623e4243c0abcdde2a32a59a0156f9600d164aae16f",
   "radical_chain.png": "cbaa5971a2af8fc404d93ed937a3e0f69ddc0cb6a63bc10dea1efc5ba98f0166",
-  "saponification.png": "bb46889900b852d30fd470f4ef46a549144853a056759d7e37449bb0d5e43ce0",
-  "scheme.png": "4fddb592f77278a94ad2361ad72057496cfcfaf070dabe3ab01d18d02581074b",
-  "stereo.png": "6ab7833c44c5f74556da52b08c7bbfe1ed8f4e353035cc86113fc0e38f535fe5",
-  "suzuki_cycle.png": "d35b36b099c503e71360f4aa85f178c9d2e8ad738bdb33f296ca76e611731399"
+  "saponification.png": "7d0cd30b8a0622df1681d5a619e141508d13abace86cba4c513d0ec8b40309f4",
+  "scheme.png": "955e3c88e7a0fef604963211500e214c60039c02dfb02497cebe21fd67340c7d",
+  "stereo.png": "a0139489bf663f81739611be831e123343fc935c5ce578a821a5e7c5bf49af80",
+  "suzuki_cycle.png": "2ad5f3bc170d71df0f34c1a9a4832991826fce36a06e1f50c97272fcdd57ecb8"
  },
  "p22_detail_gallery": {
-  "arrows.png": "158d419cba6cef6bb730b445409d7f8814c66a7f63f4df708f794c2a2737135f",
-  "bonds.png": "9668a22df3bcdbe4b7547dcac66b0e17b90615130f324339625563b6d39ee8b0",
+  "arrows.png": "42b0d34bba48ee530f6c022847e0f2aeac1357eec645ea154ded30191100ca86",
+  "bonds.png": "d712d3c0915d3505c721f0566c0d1a0a178a7a1e4ab95120208a68b4e4e637e1",
   "curly.png": "83f820a282572a4e20dea3fedc4a8346b6009f16eedd7743e1be0c0b7b3a67f6",
-  "labels.png": "3f30433e6c171b6a3ca48f831743cd73d6d1082a6dde87ab53b00a03b230a504",
+  "labels.png": "c7b85860f7b12ed1568fb7051482735e05a38f581dfadc533bcb2860a1779bbe",
   "marks.png": "891e3b2e691b5c3c54df08c81b4758ae96edd177dd23c1b2ee0f065e93962305",
   "ts.png": "8e776c6c4c25379153cf492ae9ca90ffd8856a3e72c1c10371b18fea21af3265"
  },
  "p23_arrow_reagents_text": {
-  "kinds.png": "8861b56b915f5f46cefc754ce470d4d88272802e05abfb10f8ab7091b3607820",
-  "reagents.png": "05e79bf3767333f9633dae1582de9382f49050501e03c1c199dfa7de51d28fed",
-  "typography.png": "7970c40b3d6549428bfa325e2cf5f5ebbdc9223b9724affcc518feac76d73f9f",
+  "kinds.png": "119783a181ad15edf1d141cdf18798d1ad9a463f4f06439cef423514c348e7e2",
+  "reagents.png": "56ea038eca641a5e611fc3002971f019d310004c4481b2244fd3d8a46269f2fb",
+  "typography.png": "6f822be503235908b63f91cce099ee64dd2848795674ac86049aed6f3b5e00ef",
   "vertical_kinds.png": "5cfc3b2aa6ea09d3d032afe7fc0e0aa9af8c9816c750089e084b5a4dcfe49fb4"
  },
  "p24_bases_lone_ions_gem": {
@@ -347,12 +418,12 @@
  },
  "p25_smiles_groups_like": {
   "gingerol.png": "a170ab622db35aab7e1ecc7feb64a7721ddb710f4eef2344fd612457f58ba271",
-  "groups.png": "56eda0850eb13fb33c7a42a6464d3ed9a2d6a477a7ba101925bf098ee2f0fa58"
+  "groups.png": "feb8ff624da073811230cab732f75d49f398047380ced8f1b0ce8d110d0cc552"
  },
  "p26_teaching_marks": {
-  "crossed.png": "11f2bbf32242f58ca007d444d44e3db7b8034319a2bc81825ded1e0faea6e9ae",
-  "one_site.png": "fc891e8ef88aa0e6ea34a6456f8d123e06d2fe5deb84c842ab67eb0a9640883d",
-  "two_rows.png": "7a6142cd018a414b62237ebcdcab490b0780703c90a32da76d15cfb2802fb540"
+  "crossed.png": "54fa8496287cca91ad5ff1fc9cc7079de0bc7c9866e3dd21f9c5fef98c6ea77e",
+  "one_site.png": "cefc1c111017d8afc5733b620931b2a441dcbc24aa274888b38269ee13a4594f",
+  "two_rows.png": "696bd8d7726b3e3c4f8168fae85fff90f6a3826c75f6d858250b31f4d6c3d7b9"
  },
  "p27_numbered_steps": {
   "compare.png": "4404fa46fba3a6e6688db58b8455ee26a7eb6384ef747daebf0ca628b3581b09",
@@ -362,13 +433,13 @@
   "steps.png": "d97965a55aa1276862008ea057240cef1a97c638ed292f113d4732bc8e7910c8"
  },
  "p28_sketch_chloromethylation": {
-  "chloromethylation.png": "837ac3bfb73b82177e8b85f5af5638587d63f403750b192813064dfde4e64679"
+  "chloromethylation.png": "b608f41454cbf59b8d547d1e8976020cdd37e440c87cc65cff1c49e8b032144d"
  },
  "p29_scheme_conventions": {
-  "gem_like.png": "63875c6d0a035bad075756a434cd4577c5f95c343edde7f3b089541aba20f930",
+  "gem_like.png": "59b485afa2220f78e099ae643406e572c3d61ab89cc3c91ea9d92f766a709cc3",
   "multiples.png": "78fd1c6b2e65c14e1b54f58f239ceb0e510003af6451705009fa9f40a1a669b3",
-  "not_formed.png": "4178e77922efe9f81e60895506dd4f02fe630d279bf931034f0b29ef94609eac",
-  "steroids.png": "0e449335f1ad77d22324e71ec0a9ba5a934537bcfc03e2f07b0e199acd911445"
+  "not_formed.png": "b95dde557df2622ebcdf6728d87850c9ab475d57a7de43174820e62f68870abb",
+  "steroids.png": "808a7a85566339df7538b596db35f0255ac0193654a4b0f177e75d7640ab6f28"
  },
  "p30_molfile_natural_products": {},
  "p31_review_fixes": {
@@ -378,99 +449,99 @@
   "cages.png": "f33967fdd212237397f047ace598607b339ddc40c4f77d9122760583921f4924"
  },
  "p33_labels_pins": {
-  "camphor_pins.png": "64e97d9e2aac660d453fa9832b0af794025d6a48cf8e0dee2194b6b014033df7",
-  "labels.png": "0885dfb932509eace93bf6d4af490fb32b40f7a957ef17bd5f9d201a2c5da5fb"
+  "camphor_pins.png": "ed92dffc3ed86733da152edb7619bb0c2818de9e5361c59249442f8950a367d4",
+  "labels.png": "f69e3f2c4724d5586d67738181af05e5d92758df1a85ea36b3950312f229f168"
  },
  "p34_teaching_figures": {
   "cycle_text.png": "b6aeab6d30619dc92da71be48df709e49f8aaf418c7d7d7a15d4da32166d0dc0",
   "dashed_hbr.png": "37d0417d6bddd116560051b0118e46f2fd5c2d3f75e8fc60b93e8a7b35477db6",
   "eq_text.png": "56734c452768878a6d58149ba9850ea4fe5c17c7b6442c4dce5d7ed65070341d",
-  "multistep.png": "d6bb919db63820ba71b9d66ad0dbaf64a3dbdc1d7f494a5dd690221c058085cd",
+  "multistep.png": "309a2ec6f79f4b509acec47a865d6f6148501ab209334fe2f32c68d24fd12c5b",
   "orbitals.png": "b685ab1c27ca861ef5daa1da3e26bfb356a265ecaa3921be065c4c9a01497925",
   "text.png": "614f4faf3179f2ce2996c7505d13be5904a19f69eba2a39cfd7bfe189f07c0ff",
-  "valence_labels.png": "5979c60f48a7a1b158b71803c246739fc3b4ed3aba073f7b93f7c8bfba5ee187"
+  "valence_labels.png": "bfcb84221f38cce2c57a98f3c402df3bf34cb8a1c7663edd0276586636367ec6"
  },
  "p35_labels_text": {
   "check_neg.png": "e0354a577e72d5cd4f6e7bab4ac5560d202b85d7ea8cd3f55ca1f95899df58bc",
-  "check_rules.png": "c61e31f583813f7ff1ec889c6d799be573c6c3d03097b667561f6561ffd268ee",
-  "colour_text.png": "0e5567038fe8388e961acdc4f34d850720d1015ec16f68858661bb54388ab843",
+  "check_rules.png": "816499fd31b9e4aec6f3889994355edabe8b11ed719db5e0851d6a65debbae6e",
+  "colour_text.png": "b69b1194897a3187e8be0afb89aac9dfd0361f24675dcc5032246d2a95c993da",
   "label_bonds.png": "5bb94491fa71a1de168cd9581cbfa02f6b8153410ff9fc24d63c28d85352e3a0",
-  "labels.png": "79b97bc165c51d2304322c39d62b9d8c6850051b8fb23cf690b39578c3ee34fb"
+  "labels.png": "9e9ceeab867568d76ff543341f2fd1a7cb00dbd7c48d1a9848a0f8c34e9d1521"
  },
  "p36_arrows_mechanism": {
   "arrays.png": "06fbaf03c219c961e3f0f4b911a063211fc4983b419175a73c69495501a49575",
   "from_h.png": "51b0fa47ddc908fcd9b89f96fe9ea197b9ba6156a3b83f100751b900dcc906c2",
   "hooks.png": "2dc3822de34cf9ac256522c58562d9a69ab06a306d49b90cc335d9efdd6f1ad8",
-  "sn2_shifts.png": "3eee84e0e1bf0cc637a5f8a0ee26f10030f12c06f09a984e1b092fdf1fb9bd90"
+  "sn2_shifts.png": "818f27670fa70172d0d1024eaab7eb42db8451838084866c9668b122c8f4fbb2"
  },
  "p37_scheme_layout": {
-  "arrow_branches.png": "06f8ce75b8d01847c8e4f2a3344dc6d79563f222606e5c8f15f37ed42e17951b",
-  "bracket_count.png": "ee95dfd03c777d485da4c22ab2e99253741b09d0520218c091119761f3b3980e",
-  "caption_gap.png": "9503ef1e0e34a5b88792617791ec19ac31762cd1d49d3cc756d7d4995f1d975e",
-  "caption_stack.png": "02d39c49931044016580728b42b74889c0fc733f2dc2cf364dabaafb97d47d1c",
-  "crossed_text.png": "15626de189a1324935e01cebd14990df8cb70ced1e54498f2a17776e316f693b",
-  "cycle_features.png": "c76395f9e3a680a2aa4b934462a0b76753855da6f160fbf44df7acf979278e27",
+  "arrow_branches.png": "755f3f79ac9167a71a141be8331bf503e2c8c435d149ee144b47d854181e7599",
+  "bracket_count.png": "6dd36bd092d47d86871c795d0eac2cfffb596c19fb7624cd4337050fe5d24722",
+  "caption_gap.png": "1803e6da8d68730a991eb80fce538540cab1ebb703f7014839935b36f15ed5c9",
+  "caption_stack.png": "8849146337857e1dfec9cf2eb2d04b2e68907c6cd04311625089bdd8618c0723",
+  "crossed_text.png": "a2b263ac009355f11fd60dea387d795515662abb80a16466607060605e2be1d5",
+  "cycle_features.png": "a1f74f43b47e043f39d322d33a629fec845fb057251da07f5228b4886895f2d9",
   "frames_headings.png": "9e83de58dfa9c250a2ca65b1792b1d38d5734a01768b33645ec9b3154c1f9c79",
   "placed_arrow.png": "10489e609fcf608beaa324e4b18956659a1b71a0be06e978d0f037388093c6a6",
   "pointer_late.png": "9242b318139d227827b6c22cb69e011728d1d135f29307378a0e79accb0532e8",
-  "pointer_notes.png": "c34516b0ff5f0be9cde6343e33b4d38526e2376001cf1fc4a53c2a79fdc1bc1f",
-  "pointer_overhang.png": "7dc88ff857fcaf18054db13d480eae856530466fbe751150c84c6fbe91f1bea2",
+  "pointer_notes.png": "2e0f18e92f53932be94b449cb7794cbe2274992e32c7f8fa97e6ed1e186f736f",
+  "pointer_overhang.png": "fd3d82fc42f008a1e71dee78f48a1e41b6310a02d763fd16b6096229e0bcd04f",
   "pointer_short_callout.png": "dd4cf025895d17580c4a51d96d64664a2a75be3ab775c34788547206866aea84",
-  "pointer_tips.png": "d3d2f9a5b598ccb5bbbb0e5208c10ad00b3c2f2d8af14c04705822481368cd75",
-  "reagent_caption.png": "7ffd17990f3bb97193f6820e655c6193475fd2a3a4b46357618d02022c5994d3",
-  "unequal_eq.png": "da9ab19965df8b8fd10b2875b14e9d050f54fa9001dae0c1f038a03a9adc4e5f",
-  "via_reagent_right.png": "f23168a3d02326e044c77361c19269af0289b97157d4ef98de3d937358544c11",
-  "via_reagent_split.png": "fa65453e0983f995678bf08631f49c9f945fd4347f26ed3aa928bac3bc3839c9"
+  "pointer_tips.png": "da96b4e56d043b3f4549ee33eb0abb052e9f7c85a45b93411ce70850145825d8",
+  "reagent_caption.png": "9693611166fc863173d2d21f7f0940db4479a2639eda1d65b35bc81e2e373b83",
+  "unequal_eq.png": "85b2c0b09ccf558ac1d6bddc9001aecf7a9be80cff25373a93bfd35276be9fc4",
+  "via_reagent_right.png": "364639986907eb516307cf449517cc20aae1de4f527508956430a1d95f311dde",
+  "via_reagent_split.png": "b1ca3f7209461b6ca2638196c8c876a5f446830abece63b2dd0788f79155850b"
  },
  "p38_marks_orbitals": {
   "carbene_pm.png": "03812915afc2d53b97146ab32cbe0da2863a3f3b5e03910c0ae81cb0d8e6e63f",
-  "carbenes_ts.png": "4581247194327d2f766ea9beca5819fb04b3927f06a14ce9c842e57ac53d7bcd",
+  "carbenes_ts.png": "e6b579d83bd4aef7f0ef594e2bcf6beee50008859d047323e216283219ea6aa5",
   "charges.png": "29f69672e27a0dc6ac4dbcbfbae2168c6a07af9b8b44f1d45688edc3e7ec8176",
   "floating_wiggle.png": "669f0e292de094ec39dd3aa14d965e71722a701be7ace4392ea512ddcc327e10",
   "halo_dipole.png": "53294e1b57530a9c44bd09067d8716ef891967a53bf340f1717e6b0b43ad7db8",
-  "locants.png": "1bd9598152e8aacc1deee7f359c96e3d88bbe03ebaf94c5f88d17c0929bf1719",
+  "locants.png": "f7c49b20ee3e659efe0397d568be24b674915831bab343e5c16f52a424103eb3",
   "lone_pairs.png": "edd77f23c2bcbb2348241783023d100c8a95d8a6020dd90fd9abfa7ece8862f1",
   "lp_label_lobe.png": "f10ce61b4ffe8e9769d071b338dc50af7ccb0b95b1fc0107242d1a7e48ff891e",
   "orbital_shapes.png": "2d8086ee949ea2ba4cf9ff359c7da84e0333c79a326b8c161b7166c8d6fb4c3c",
-  "partials.png": "bedd87b8dfd7853333bbe463dfa83db68a6582fe597d9a410133ad81c782cedc",
-  "ring_anions.png": "6a98447e3e609c59f5eb00a0b9946abcc30f2d5cd1d5a2c7c2e3225f3b2f50cb",
+  "partials.png": "a511c57380863f1aead5c1cceaaa3c46d66fa6dfe8a8f91664893aa2367eb55e",
+  "ring_anions.png": "a8fbf287b9948eefea835732c3250885487451ca666d071f9394a9c79e07a8d0",
   "site_labels.png": "417bf26543ff0ae18ddd93f48d4d71736d4d2f7c1c88cb58f662cf0eee1d3c2b"
  },
  "p39_depiction": {
-  "abbrev.png": "5dbbbfbc4579de82d59779f91d29dbcd66fd10444cb3731e033f4edcbb5dcc54",
-  "angles.png": "afcdeba207dbb27d22611628061aa221d953b57b98efe452cb17fd359801f822",
+  "abbrev.png": "f7161b7d45182f9b02bedf4b2f2388d50ce6de1a0021de2f6aba11950b8673e9",
+  "angles.png": "4503e527daa1df837728c93441e4d098d71f58b508151b8c062c12e966ec5519",
   "checks.png": "76f8d42c77ce888b9217dbb668259eaac16b6b4ca4f3a2470244ac09a1386496",
   "crossings.png": "acf708f4c109ededd63f5f50317186f1184acf7f8ab678d3062e6ffaa34f206b",
-  "cumulenes.png": "a7f37b38128411e9b1e11fc7172b91b0c903e4d37b7864473702f06b04f04a28",
-  "fusion_h.png": "71ac5489e61504446bd862ab6b3762b1494f8606c6ae693f43e66ed345793339",
+  "cumulenes.png": "f85cc1544fd9946a94dc664b3156b4ca1d0752ab6b5d85cd5a445e53d6e245fa",
+  "fusion_h.png": "8e1cce6ddff24f7abaa02b76cafb831f072137d537815469aa798a83d1d54d5b",
   "pins_free.png": "d2eb20ed47ac9f5b39bf81682501d48a8b9fc38d1f5d10b255adc821eadf6ead",
-  "salts.png": "36441df8ff1dba7c0f1e015221087ea6577fa74d720c93c40036091a548841de",
-  "stereo_labels.png": "5c1ba615ed16cf7531909c1b1cb493c16e89fecdfaf9ad55d56b7ce66af6b554"
+  "salts.png": "73e5c82326716bb2f8093c60fba5807e4fe60a57d0b0d25b470461b67bbfe671",
+  "stereo_labels.png": "9564194aebfdad35119e07300a35ecf85ae194b9b9d86da70abca4a272ed665c"
  },
  "p40_templates": {
-  "morphinans.png": "ed70c883954d3ebd4b09e042d5721cf1f63e37979b8818d0e05cc11f9d6f2637",
+  "morphinans.png": "89390fe60bff07df282579cc40c698fe32bce2d1bd701b1da942000cdb7d6bf7",
   "penam.png": "64e6affa3d3bebd3b024910937e7a0b7ee10b1e130e8c614931d708f7b1347ee",
-  "strychnos_cage.png": "01dbfbdf22e486b91644ed7ba50086a9bf9c060653993e915112d0710efbaea0"
+  "strychnos_cage.png": "b9220a49d11581402e22bec7b268afcf0dda2ca6e9f1f7014d0bcda4058a031d"
  },
  "p41_visual": {
   "hbonds.png": "a90f85805f26ea187135f984d5cbfa8858c95ec997c6788e0588ba5fb0d620ef",
   "hbonds_cl.png": "a4d829e7e899bcea3d1a7f32954230ecda0677b66ea9f0b430e36026d07d112c",
-  "note.png": "76632a72655fc132241214489c80014707e6e179f569e5696db3b322f58f9b49",
+  "note.png": "cf1805b99cb0e6dd7b4786105711e710174b1071f0af16679902f12038b56dd1",
   "pairs.png": "a5cf0abdc01c16574fce42d92c8373c401e471b5b1d09c6e7a47a5732d5c123b",
   "pi_cation.png": "54cecef1338981a870f95593dbd30d902e73410579f3952a4c3db8a85c4861c0",
   "ring.png": "e2d4db11cd7946e4950608fcb70f68b6cdd19f81b99743d7e5bee0295b1ec09e",
-  "slim.png": "423de7dc4c7a84f1225212dffb88b322da27c5d1127d696b5716d14d981cfb47"
+  "slim.png": "05de73aedca861cd7254fb9459c2452d76453fce5ff64f799afbd37f67d9515c"
  },
  "p42_review_fixes": {
-  "callout_curly.png": "d675ee1340ba4f540d371bf33f1f63a7fed051ec8e64480127bddfca6713173d",
-  "centred_co.png": "bcf861ff56bd66ae98c2d0d10b98c691f3a6bf9a2876ef9a9b4f8812259fdcea",
+  "callout_curly.png": "d991965b1370a05e3bdecb1756dca639203e1ca056d807720b5417c322553ed6",
+  "centred_co.png": "b648c3abbfc94a7b0eb455bfbed5bde22827473a2d5c25e68139e332be229fa9",
   "cycle_ends.png": "650ddb865743862a6a6c010f0408cbca90746f4f27e430b6eb1cd7be0d48ad64",
   "lobe_letter.png": "99af3573aa426917eb6e9ba83ec8f8926335ace13e94af277b5515533bc41f9c",
   "oh_untangled.png": "9f3add1662d53914bde4c99c84e7196945deb6a8eefd745a25a8e4fdd345df4e",
   "wedge_row.png": "6360e5a687fb1c59f66b36e6590fdfc0d2b4c2b1ef6b4b9fccef9e4b0016a939"
  },
  "p43_consistency": {
-  "centred.png": "1fff23e3bb4635c8353aeb84a0008576f7df838b484bce0d0ad60d5c05a72c15",
+  "centred.png": "0c08c2e01a3eb43669a8765837c13a5f39d60a226b248da2935a2e25e45d240f",
   "free.png": "ee5654fc31d5af8b084268a50dec7fb0de5f6c200501df5e7c8deb600cfcbfd0",
   "ls.png": "c971e1bc1b7c4cdcf88f00293361775a6c48bf43cf6d39a4f12ecd7450882a7c",
   "signs.png": "206be8a6de1cf0a295942e53d0c94472285fedf77619a6f17e77cb8e3c7b2f59",
@@ -480,7 +551,7 @@
   "abbreviations.png": "09f8e66f56d335fe9ca987b74a67ba112a9894c5b108c6831faa2fa134be9bef",
   "halide_metal.png": "6d5e894d5075f71d01966d8c29decae5af96e7e73f50f0d155d95a0fe1646d8b",
   "hyphen_prefix.png": "b54702e2391008b30e1da5f34645e1b076d89565a3ad139dbeaccefeca2d4e2b",
-  "iminium_arrows.png": "3a6e375a5f15ddbb05df5cccc570a612855ef938d64a4973ada6940c3e406e95",
+  "iminium_arrows.png": "2f1a7a0191cff3292b4180f84297b49cb04a23d4001338803fd7b89e916ee246",
   "ion_text.png": "cf52f674370a0d85178e1627df6fa6f85aa5c19056006cf87acb2c194f1b82f9",
   "isotopes.png": "6fac0a3034f313eb9fa27151a017297201ae46e89f72138db2c5e4ca9128674a",
   "label_signs.png": "20b3a945688d964f4bca339f11aa4e884644980197b3066153683b8237a7f9c6",
@@ -490,24 +561,24 @@
   "pivot_ends.png": "34f2ac4808deabd2aead80c0090b265cce2981f688c2a26064d7209987cb1fcc",
   "primes.png": "b2ea253c34c2a13364fea2cdb9b60499fda8cba3c0b711b0e9aa5d1fa94fd46b",
   "pseudohalides.png": "37178185942264072bd2e9fcfb5e1d851bb9628f3f01b79d30a7db154f362504",
-  "smiles_methyl.png": "5120a9b3713fe9ad574d9ce7583ee6b14b8cc093ee6c0d0b405a2f6a73bb1564",
+  "smiles_methyl.png": "e1d35ea8f787ca026ca8c705d94ba4d8e8c622ce298660fddf4f44b240d89211",
   "stack_up.png": "8908a92a6693339013fe0f4841709d9d156c16134566711bce0a621879aadcd8",
   "unicode.png": "6f94b7bdfed9787afeed8d39d46785fa1c64e951156edd75a694099a5071e26e"
  },
  "p45_text": {
-  "captions.png": "8a304892e783347f216cacbf355d1a570b470a960386f8cbae988338321f753c",
-  "formulas.png": "c86ab3d2842cb7802c791eb52ce0ba3f2811e56c39950851321e0aa4464bffa9",
+  "captions.png": "3b147fed4c7bf665dee809ee3b86b45bc85f151ebacd6739e5f3be857c09a271",
+  "formulas.png": "405ce6b4a6b3b77b8c5f4deb0e3606b1e43508a51e3e439c2788c2b8ae0de693",
   "pd0.png": "e55e1ef8bc3139ce323f9f65cc42f13c0049a20eb2ac3787b2a3f340ae435e86",
-  "prefixes.png": "8ae65a931141fe05a2221b70dc882fe614051fc6d8a4857921281727f22cac60"
+  "prefixes.png": "8c1776d28d782138f5ef9940b17357abf4fe2e8079381ac444ac269112398d81"
  },
  "p46_mol_geometry": {
-  "float.png": "021646f8812b43c13ba4ab029304ffc86bc53aedb3e87a746e8f6a64a8db1aed",
+  "float.png": "7a1d44fef3f8f9cabe436163c59f6e5646d0269c41e078c61b37b286d0e26739",
   "fuse_side.png": "b86c3b388acb28bbc9bd229b49ef4aecc336bdcda16a6593e79acea9bf35d5d2",
-  "fusion_gem.png": "8b8a628024c82be0efdc6c252248d5b6ca6baff0d5f8cc1f99dd4e7f76644ff8",
+  "fusion_gem.png": "7a7e6d2021fe8fdbb3165a7555e099cbf6f63e5139f89e92a5e483986f4317e0",
   "kekule.png": "cceda0d3c038df4aa4dcf98bf47e2b1c8ca0dfdc4854c44f05c251d3882aefad",
   "kekule2.png": "de2955e4054db019caefbe48713bb809ad694b2d3a733c83e660940d7f8f5e2e",
   "numbered.png": "dc22fab8e7271cff08651a7551e07353e21e090c5e388123b97a2d91a1e023c9",
-  "sp.png": "7927ddee268ddcbd1692db79cc99dff1ea1a2dc143fca3bcb492ab258881a35c"
+  "sp.png": "62c06e8656ea180e6027976528a89dc0b6b0d1c6e7122d29977ea9ba927c713d"
  },
  "p47_mol_state": {
   "bridge.png": "db2210bffc2ad2cae81473e3173ddc66a8bd75b238a408986a2ff61bcff51012",
@@ -517,79 +588,79 @@
   "hybrids.png": "4aa6d1fa66ff85ae8964b60bc8be3770ad4cb3b02f33c44031762df8fe3e891b",
   "partial.png": "39c9db03e94830f9adf707f750861e202c00d3c7fc0f159a476dd478b8fbbde3",
   "rotate.png": "11da700dac180a2416dd444c692e799ee4be69dd600e9b921999546b65a4548b",
-  "salt.png": "881b5d36bc7d18ffa3bc5c1eb7cc51fa8c33364b7469b12d25b20889eee4902a"
+  "salt.png": "a14f34e49ccf52fd972df9a5423e323c8dc3d11a5033c6ee02f8a07a3d593ff1"
  },
  "p48_smiles_io": {
   "hydrogen.png": "bfa593ade180207ddd33894297338790b9f43b5cef0b128f77dc16ae8cfce550",
-  "iso_bonds.png": "bf09bf362104e66f8e356d9bc9af98441a358cc119fbd1fd0102f5c3353e5668",
-  "iso_bonds2.png": "7636a387afdc765fae04782040c54d77f8d6e1cc8286155c1e4e89c0f7a85c6e",
+  "iso_bonds.png": "5be0f1f3ff78848c78f17676f0df237866f3d93bd21879d840f088f5b0e8932c",
+  "iso_bonds2.png": "db572260ec2746f9cafeab9991421fedbe7c5e1a830fef0795e3fc19b1a2ef22",
   "iso_molfile.png": "d99c5a250fb8dd9bc1995a9a15c3e21911f17702ea8b22d988d205193490b8be",
-  "iso_smiles.png": "1b825504f6c54a36ea13a303810d91712201afdc941e373ff15bfe10d47eef3f",
-  "molfile_3d_0d.png": "deba1a97a26de8709f2bd652f6a4bde5b2216ef2aaf1d1a5b2c9832a52db9210",
+  "iso_smiles.png": "47449b83a52cb708efb2db2b8e6912366bbdedf788727198db690b9bdb7c1696",
+  "molfile_3d_0d.png": "d6bde85c92dbeced877d4f1ecea0d9d6080bec4860663c69407bafe7c0d1149a",
   "zero_hash.png": "327f8e001c512a9e7464b419c1ef3e9037651e620d5f69a3c33460e4e5a371d3",
   "zero_wedge.png": "1cf3056dae59145f8a25e4fa94af770f0a022471ad299761ef6225c700a522c0"
  },
  "p49_depiction": {
-  "aspartame.png": "a6325de2ffcfe5464ab3d5bbbb16a8c4be9ec51dd23f86918eaf28d4e7f1fe25",
+  "aspartame.png": "e8c25fa93126f9f4e5174387ca90c711814185ba63f8c9c7cd7c121754d5eb31",
   "bornanes.png": "c589c3d9f663fba768dac88184b8e4ab5e87954c1e02a60e0274b7553b194e68",
-  "bornanes_off.png": "a87d4cd386b454b74b3b1d3e918ee4e23d9e401e211b70de92b46b0570a8a049",
-  "like_cages.png": "c2869dbed388814267c004699da3da05808b588d5673015c4a65d9d65a5cc60a",
-  "like_swaps.png": "65b98803cc97053e323b567141137567d7f4407d9949faf50fdb815b2528d13b",
-  "ring_ez.png": "d63822bb1d0e52bbdc9450c3d77efaffcc9175a3dbfa0a8fb11ace9260620920",
-  "steroids.png": "656d2087b643b6bd64547036bb7184026bf4862cf3ae71219f27d7670d797647",
-  "steroids_crowded.png": "e13317d405382e9c22db78f8edc0b1ad2e5948bd4b64b5ff43ed24dcb1c4cb55",
-  "thg_like.png": "513440dadb328e4a311ed2ae7bd04eb28907e6ae050c8ccc9a375359a548269e",
-  "yohimbine.png": "26a91ec2f76c1566c722fd48c85801be4a5f4f4baa92ca11b1f5c63f438fc560"
+  "bornanes_off.png": "461304def415911c02ab0f3ce8456940b053a026d02c6c632ece57703a878151",
+  "like_cages.png": "814cd3c5e2d7609995fb65176aea94555b2dd237a1ae4fdaf22ea3764344705e",
+  "like_swaps.png": "12a3d89790536792dbe26bd89b4c337e5be843333fae468c0725634e6d3805a6",
+  "ring_ez.png": "6d6278a880267d31a1d12e8a47a1e697058d6f4494938d1b226060781b8593d1",
+  "steroids.png": "b3f214b4dca704810b28da13d5c6eaf8dc7703c9f8503be39b7a8a431f0a4864",
+  "steroids_crowded.png": "cff47f265f5a2b48b455f7a0a362fbb5ff89e05c336e7cd4ede3006777b1d549",
+  "thg_like.png": "9a9e504a8b9ff603e8431bbe235acea333b707ddd0e62718f15e3745a95c515b",
+  "yohimbine.png": "5e749c5c95bcc7a339901c6589b9fcdbb2add44f9390e8e9c62df2b78328e81b"
  },
  "p50_layout_rows": {
-  "brackets_multi.png": "011dc142eed24cd2fa657bc7168b13c137a022be689fb937dab6b7539c648370",
-  "frame_joint.png": "6d3877969aa771bb588653d5de7c0c1eec843f915ad5097788d92eca321394cf",
-  "frame_relaid.png": "7f822ffd3e0af80c8031ba898b3d17870aa2255e68746a8d2a0a2d498f5cfa75",
-  "frames_stacked.png": "41377d99068ba53d69083f05a8c180248bee7b493117d412e8ec5a06e73475ba",
-  "joint_heading.png": "2be68f63e48bea588475b67aef8f51e60cb086c4ec17665cdb6359579a4d3fff",
-  "joint_mid_curly.png": "0302ecb740c68bf6621eb7a8d57e3d5656451113bc409420121f4b727dc884c0",
-  "joint_span.png": "9874ac79e741e990be4f81b679930a704d8c38011a0f70c1404711f81fd1f42e",
-  "late_caption.png": "e9f9bcd8236b01dc273c53636509ca5fb031c8beb35f154e03f3f02519382752",
+  "brackets_multi.png": "6755703421b35182163ee15c71ac12c2736e43885009678294476026635e4426",
+  "frame_joint.png": "b9f9a16ee1fcce7edca420911da1a373ff17c9738d12ab74000fdd689f5ff9b9",
+  "frame_relaid.png": "479e30415e4f4054a60891681022ecf5051d96134f2d88ccc584d726f48702f3",
+  "frames_stacked.png": "91da75ae33aa2675325538a2eac5a995464ac09fe8d249afce367cd62d9bfc2e",
+  "joint_heading.png": "3fa6883cecdf97f36d68dc66c132455aa745b939d531fd046020076180f80863",
+  "joint_mid_curly.png": "f5a32a247d899eaf5986a3ebf3b24a2ae8f727c995acd9f9701d65ffa1f348da",
+  "joint_span.png": "8589680c06aad311094c75d79917e5ef2f0abd4d314a69cfee9c55eaf47204b3",
+  "late_caption.png": "1567c2ff2cc0b7153be8d28c125ec8686a3a85960d73198879ae1b8df28712a6",
   "merged_dot.png": "f8920f06b1c98899a93f73c9eb764152f4a376c69ce0fecb46031a275ac47cad",
-  "reagent_caption.png": "fb76c2a060b1b5e9c373c9f0f80213d3cf2cc1cbe0b55b5de4047e6c2957ef39",
-  "stack_under.png": "7b1b148c8e0f6e9a675cfaa8db80b8cae8858b418981f659abc7f96317163b7e",
-  "via_curly.png": "a75ae47eea6827dc38069530b6261243c94a74e3a109e094dcd4482819b249e2"
+  "reagent_caption.png": "13a2750738ab2e1b0b42f3ee9223bc6a0553fca7639c5cab8407972b9b5a2020",
+  "stack_under.png": "a3a298b75ffab63c4d32471738030540ace6d330667252e86ba3407bfe2e28da",
+  "via_curly.png": "4662a224211a867e2b50e063a8e9575511d7fa2ccb36b0621ddfc5da7739f07d"
  },
  "p51_layout_cycles": {
-  "branch_cross.png": "393445bcaad85685ee3776702ab76af23bca256c48194d9aeec5f4ec1797c1df",
-  "branch_equilibrium.png": "22ef3c698324c6f7911b1dca24f5c8161be4b26dad9eb201d1d59bce24639cb6",
-  "branch_same_kind.png": "39c8232a13ad1909778608850d0e2b663a78e20b0c505d976d3b28a29bf715bc",
-  "branch_text.png": "f3d48f0e27261707cf69fb5f5902de81bf42696a7056bf4ed8a80fdc1083c622",
-  "branch_two_line.png": "50fd545ecbcd7acd376ebb8e9bcbb12cae3d840310518cc4079d730073f7cd58",
-  "cycle_brackets.png": "e8c258e25bf058af76a826937895147f23ef84b2440ccfdd678bd6ff894a7415",
-  "cycle_captions.png": "28efb4604e7a60a2d39e08628d6f89407f7b96dae766be035e098b0be950db30",
-  "cycle_charges.png": "90813b96a0d128ce6549fcc93387a4e3010a1299f8c7a60b25d7a191aaeae005",
-  "cycle_curly.png": "94a73157688d6d896cbecc2d6deb0ee4b5deeb84d595926fb787a0254188c90e",
+  "branch_cross.png": "9f9fb10ab9ad9b7a063e504dfdb72e91b57c320dbbd7cedc03fa42886e5d89c2",
+  "branch_equilibrium.png": "4bcb4d9c8f30aef60d8051c2865fceca43f90864a17ce94005ce814b96048aa3",
+  "branch_same_kind.png": "95df5c30111c9991d046c8577feb45c597ef2481991e5c849222050b8ed859c3",
+  "branch_text.png": "77897d294bdd88487fc736501678009c66378c679adf3d3624a8d2a5f45c9abe",
+  "branch_two_line.png": "4edfdf5ba310b576a2437b6c2d7ca626708ff1b9b712f686dfc34db2087ddaa6",
+  "cycle_brackets.png": "445ece543a58c50f5b1843f3c3486654d30cee3a086c3518b6f4d7b417c0432a",
+  "cycle_captions.png": "16e91572e384142994ab660b807bc54b0105314f7940885d505b68e161f2a455",
+  "cycle_charges.png": "a1d648cdac75965c8dd068c1b59badb01ef9fa9d4f9ada7fc1dfbd60eb368b94",
+  "cycle_curly.png": "0e08aeb1ec283cdc908b8ea7ad4b3e0983c1225da273ec14665f2712bada2b28",
   "cycle_feed_long_note.png": "c85308a7ea7c459e166a718aed39372abe170bec253676ac4014d7ad9d6ef965",
   "cycle_feed_note.png": "8fa7a56e85195ed29e8f663a929e77aba361693d360c575e4f99a15e387d1334",
   "cycle_lone_pairs.png": "02c2dd14fec300909c6c1403fc599655e5c69f5f1a43eee0c23c0b48ccaa95b1",
-  "cycle_mol_label.png": "f2d2f21f45956622d39f320dbda5ac34df62f02c9ca7a1977ac9fdf33f2dec7f",
-  "cycle_step_name.png": "d24748369b6b668d6cd609f84b69758123c1c4738404d90710c890aa0c6c9891",
+  "cycle_mol_label.png": "8d4a964fd4a31ffee816cf34edfe7b7662e69aabfd07bad4336978586d139880",
+  "cycle_step_name.png": "05e2b219e2ca1d9517b70aae70f8077a8771ccbb4ce8c4a7094aecc2146def05",
   "cycle_step_names.png": "dbc55ceccfc3d266526773b910dce1c7ae0262029653b6af9f257a687e589e4c",
   "dashed_kinds.png": "c19499af2147d6949292fbc3790d337b456f6826902e464c7482467ad619f934",
-  "row_items_marked.png": "a625c8a3a8b120e13b0f62096c664a9f77bf43b357bcc1aa9d3379d6f38ac601",
-  "step_numbers.png": "9a0cf1ab97bcfa254415017159109eff34ca307c9c98e0ec8bb7d636da71f33d",
-  "step_short.png": "9b28aa8d625317fce205cc3ede3263b6c1dffe0c8b29eeb3905b3d4e58ce6303",
-  "step_vertical.png": "9bef59c7ae15f53ddb9348f5bc61199b7fee350655c3f6db57332ed05f36bade"
+  "row_items_marked.png": "39d04456fb5c225bcbd70709571a0deb510ed13ba7977baeb74639255229accc",
+  "step_numbers.png": "4cecfe5434a8fd4e02f34acd02545c19793fc502fc70ceda4074386516514aa2",
+  "step_short.png": "a9b115951e3ef5a5a189816226f2e5d2c30bf223defab50185c5ee2b6e03063e",
+  "step_vertical.png": "bede391a3303533de34384016dc3797ad355f625ddc0d8f94dfcb54995277c18"
  },
  "p52_arrows": {
   "bend_60.png": "88eebc776cc506a42b14d1347f081eca5f0e4cbe71c53ea4ac498f84c18d72f3",
   "from_atom_Br.png": "48f7c7311702827a37e67649f1e4515f85df4f00c40474b6e0f04c30d6edcfda",
-  "from_atom_iPr_anion.png": "feb9fbe5961d6f5014c34ffda9f80b799cca2804a7671eefea3335c2cf467b0e",
-  "from_atom_tBu_anion.png": "967e631ca3cc8bdef6457392bf0d9a30c8174875863a11410ed825add6ce0a35",
-  "from_atom_tBu_attack.png": "9e3a417a026c04712ac94d03a6addee5f0307fd04fd910979437782c13badc34",
-  "from_atom_tBu_dock.png": "e4d0a9b9dfebb932e25df42ad4fb003889aba0a034811da588428bc1fbc030d2",
+  "from_atom_iPr_anion.png": "bb8bed0c4a5b8dbd650979b4aa018b3fcb04adef273641d0e7fb0c5ee24b01e9",
+  "from_atom_tBu_anion.png": "333b308f62495b625a928ae55c36c35ccff9a44a8f3b835e5696ce63e444f1bf",
+  "from_atom_tBu_attack.png": "f59fc091c7923ef879d1d0f53d09b787026005e64a5db65646ef68e0adfb6856",
+  "from_atom_tBu_dock.png": "0d2c53c6cd092b2c651bc11a5daaf690b498a9ab6a47f377156478bf4a2719d7",
   "newman_e2_mid.png": "e57cbb68ece92493c3c59871ce89b1b317b7250aeabc231204fd53a3c12923e7",
   "nowhere_crowded.png": "4766ec11c2557d3551e99dfbb82206f1260497fd78de9481285910bcdfa814ec"
  },
  "p53_render_check": {
-  "acid.png": "36f9cf6fcdc7f8833ee19ab9804e38f937e0bba1efd5c4a6087071795a011135",
-  "ligate_heck.png": "9525b9084205f5a72c359af9fa6490c61902971f9f4cd959ae11a7d96174ec2f",
+  "acid.png": "e976b2d4bc46ceb98c00b89195ad7556437808805ac277952ef83c23ea5c3b41",
+  "ligate_heck.png": "348f1c38bef2d9b55657dd0f6f334d441826eb704d3a60ad9523811529670831",
   "newman_carbanion.png": "85f97f9e6d614053ce3ca89e48b04ae9aa19e6fe40bba9cae61300f401d95ebe",
   "newman_e2.png": "7309cb9dd6d051065310c39fc45036bef90cc211bfec79e96d51ea30a8da6a02",
   "newman_eclipsed.png": "7d4d0f328a87584473661b47678d5178769f2441d11526f75090523dc6f9a4b5",
@@ -598,11 +669,11 @@
   "s_labels.png": "0546bdda5e795224a6a9c116eac826a05cb720f8f47a022baee52d21b0be1a9f"
  },
  "p54_tooling": {
-  "bare.png": "603b6d60abc3ffab2a0c52a4e3de62c62d89dd70b32d0be55d12b1c354440db1",
-  "bare_full.png": "19cc7e9a55e89ff46d580c196a1c00bbc6edbbea719ee674977098427a1cce7f",
+  "bare.png": "f89ca8e488f6c23db3f2689e08e0ff0096819b3040fbd0774034b4511db497f0",
+  "bare_full.png": "e1914310c7428120cdc16d23580d6ddcf2838955ac24bda1331a24b6cdecf9ed",
   "chain.png": "cb94e8884097271d934328372bff776f51ca92727ce996eeb8723ff151508898",
-  "flip.png": "9d5d60dff4c60880890064e96977df0d0632d3ac34a88f35bbd623845e923aee",
-  "plus.png": "5d4aa7f5c8173c3d5282539ec28ffdda99af3ba203d90bbe3681f83ff4eb3e17",
+  "flip.png": "016ce9dce9a64dfa18b5ea112d96b32de8db938936b98aef21de0339a3b98c1e",
+  "plus.png": "8b3ff2ad922a5949f4fbd3f80d66e8fe68290c2da6039e60efbdfdac9f7bc563",
   "review.png": "c5a8ca6ab1afa413a1ed2aecb7588b902ccc93856459f9cd3693e7a77b5daa6c",
   "review_full.png": "19d0f9ff2efd83e58e7ba137f1fc8e963e3d3c70168ed02ff5cf61278666c803",
   "step.png": "26018a21594afd84eae6b9a49d9c47181d6b611d5a7ff767cd13f7764d15808b",
@@ -610,9 +681,9 @@
   "zoom_full.png": "19d0f9ff2efd83e58e7ba137f1fc8e963e3d3c70168ed02ff5cf61278666c803"
  },
  "p55_chem_core": {
-  "abbrev_cho_cooh_nboc.png": "b1ddaaf483d027071e63f16b463f254600a0159afa47b32dee7dae8fef5fdd9c",
-  "carbene_nitrene.png": "e7cccaef00a8ad084cbc2ef7a52b6270d4300a1c1f7f1cb75c31702c12c6d765",
-  "lone_carbon.png": "c3494ed056948a7d4595680c0837bbac8f454beef4431c17aeb345b1150b19ec",
+  "abbrev_cho_cooh_nboc.png": "8abd431d12e5be55183f35cc7a40978c9509ba5530df5804774afe4246d7972b",
+  "carbene_nitrene.png": "24974bae96bd27c51a4c26ea871c737f65f6cb8fbaa1962fde7193a853231dfe",
+  "lone_carbon.png": "aaec93f9e873295d3cfba763a1f4a8ac4512636ecc9b5a4e55bacda189f8540a",
   "methane.png": "2f98ea274f480e713c2eb1dde0f725f6e1901992cf07d9a143d298fccb72facb",
   "n3h.png": "c08b0d805086585cad5fa0a41b9b7bbe124e21e3360c23c28999dc91b3536abf",
   "phth_two_bonds.png": "3c9731f85c7782e191234713bb23f6f9f8d64aa6414ed21f5cb02289c94f775c",
@@ -621,9 +692,9 @@
   "plain_charge_1_None.png": "22269013cd00a37d89bdbc1fee4667a13df3df37c4c0b7b03a144772a4e49504"
  },
  "p56_text_labels_2": {
-  "charges.png": "52a896b8669d36d4e4325c0351286251e111b7c642504f939d78141a6d2640dd",
+  "charges.png": "2847ded1b6cb46bf4cbc7158e76ddfe91258e61aa026ad2fc181c635259a28e0",
   "isotope.png": "bf990d2bb6c8875866ebe9bf59deec87170ec96d7a5017e0575aad0c358eb7ef",
-  "text.png": "cbe241cd03057e86ac63f44e4b287eaab05de13eb1e3e458513f13afa8809a4b"
+  "text.png": "1836f1971c00e36254411d845d62cbc8a3e6387a4e5d79e5c9af693aaa5a9639"
  },
  "p57_geometry_2": {
   "newman_eclipsed_size.png": "232cc3d364506ba0d25467cd8cf9496741783c439de4b63d49c93e28b8fcfe53"
@@ -636,80 +707,80 @@
   "cycle_names_inside.png": "85c33bb0eba0f2a79795a8bf975bc77cd498e74f729be530aabb62bdc599e25d",
   "cycle_regrown.png": "9104fccc9f3d898b18fdd35a457d13470993a3c4e0b747f9d13954fe45fc12cb",
   "cycle_step_names.png": "84c73db1818495c2f3f012a2dba4b4c7d51a8301651c0fe10ac6c518f02e3917",
-  "dashed.png": "7c24161f284c0b1934b557b049f2597cea2590fe2945f24dac813104782b3a43",
-  "first.png": "0b707916cde5a1352ce4e8cc3b0ad01a9e12f14b487f387662c3f3133f3568f4",
-  "second.png": "4a8523ceee67748c8f2f35bd933fd6039de41b0fa347732d4c749e044f3a2b43",
-  "via_frames.png": "853f3b7dc8f2a46003654fa3c4cf7a5b75e7d2e279a7bb44e7a1dbb907901450"
+  "dashed.png": "38236dd261e249e0d75641ead7130c7be1b94e07dc8595e4b3788460fe9047bb",
+  "first.png": "b4c25c7f00f675904b47367fdbf21a24b558a1ec4d65204dd6969c3cae940494",
+  "second.png": "5f0c1be5d9a09f143b98003049dab277fc4c70777084a733d47ddb788d225435",
+  "via_frames.png": "2421f57ac64d08098c395b94d291fe4ec69805b3b461f10d27f628eb28449a91"
  },
  "p59_mech_2": {
   "aminal_lp.png": "023500d237f1d8a5f50b3821f183a399e5f2df5dc9f09c6362d6ed295406e8a1",
-  "args.png": "32b6905a4b9a6a03367a2be68e94dc76079f84829ea0f588c49b17230acc91cc",
-  "attack_ipr2nh.png": "416038beb8a1bd8c89f0beaccbea15c16d51b6bd14cf98b53388ee5d2cc8700a",
-  "enolate_lp.png": "dc699f07927c334c8a8c1f1ab9bff50a1481d6a5dc8887a9ff524dab3a96f9c1",
+  "args.png": "320a31cb3e67b8b045eca3a7f0e258df1bc519fdab64d761a5ee25515a364eb5",
+  "attack_ipr2nh.png": "3ea784a60d5589385416b56dae1c6f46445e9884027149e3693e7e04ae0c76d2",
+  "enolate_lp.png": "8b5943d3d379b8cbede9ed0356fe8c7cb970526bed83fc89e5ce2c6a4904a5ba",
   "newman_across.png": "07990130c0a1ff87fb1be058561e4b32e42adc23065396ffd128af8f8bbc5aab"
  },
  "p60_templates_2": {
   "amino_alcohol_like.png": "36614f9b4913f11622657c49026716846f47252cbb88ea9dace0b4799fe682df",
   "bornanes.png": "12f8800c6ff0a7660b797af5cc6d9297a980b3456882df4ed2373af170aef735",
-  "budesonide.png": "dd8a5df36cb980aad1c308309b591ad921fe05e0854ff074faf24d615d36f940",
-  "camphorsultam.png": "48666ba12e9598c113fe461c5c6bf13d96d4f8fc98130d2c2a07900a447cb100",
-  "cholesterol.png": "b558aa6167855b338e201a82c2e018a1c4e59ce12e0d8609f314019ffc949e0a",
-  "diels_alder.png": "c40ab90ea9e5fa92ccc2f305709d1565864b17c5ffa3ae2a85a3159186082bc7",
-  "eplerenone.png": "0de65ceaa0d927402e3e69bb023bf2f04215ef6c03ec1757a53ab69993fc7c04",
-  "glycyrrhetinic.png": "0f45f5791714a1545eee99c24e45990d0f5d81c86198ae43d6dfb52d4ea93dda",
+  "budesonide.png": "6d02a2c524602cc0566237731e3ca483dbe23b6673b7711fabab0c5308ec5e3c",
+  "camphorsultam.png": "ae7521fabdbe994d4a07e1e97bc19071ccbd9ba6c20af4c12c0904008407f371",
+  "cholesterol.png": "7436b87112ee460cdb754a6e47b4fb732eea2dd6585da62a19c572dd6acf14ab",
+  "diels_alder.png": "be69b3b326725e63e9340020897b264fc31d5fbed8d001fced40e662a8eacd54",
+  "eplerenone.png": "159646942933f7267b01423296c2bb1bc34501257a9379a75f56702a54391a51",
+  "glycyrrhetinic.png": "14865d4b7c139dc100384287108aeff52438b1675b88928be7da545c34672110",
   "like_pinned_cage.png": "06887ecf919730408c7f375d9b4b23b380e6a91fcb756fec298e53859764355e",
   "oleanolic.png": "dfb2f73cafb7a5b1a83ab8268466a4f8cd025b08e88b550247a615c17b79e256",
   "ouabain.png": "a356e7f43c55d532674c35a7ea58c5da9341aa66f1fe255feb6edf3eb3f52224",
-  "robinson_like.png": "f344ee0dbdfd3e327134c3f045e6443bbbd32f5da4a3d67a7c05394bd6ac258b"
+  "robinson_like.png": "f75d0978df7d8f8f9551748d79ae3816941a3bbccf323225ac15ea42cbb0a1e0"
  },
  "p61_crowding_2": {
-  "ac_phe_nhme.png": "cdda89b1f4e6b051c2e31a797b326341b41320d176e58fc2a62236f1d28fdf67",
-  "atp.png": "8a4f52d84fa22de3922ac1e30dda4204555717da7d3974affa0c0d61b6f505fc"
+  "ac_phe_nhme.png": "508f3adae1035f0f293c7def9760b9353acae55c3a7508d3f73b263e3e2ed173",
+  "atp.png": "7ca4fe10465f5ee11741e6a14284ddecb7f1327ef257ee4778f05bcb870c8d4b"
  },
  "p62_chem_io": {
   "either_gem.png": "2b8d3598d911421197d3bdeaa13937ab0840483845946f9989a4e06d44d39362",
-  "tfoh_3d.png": "ebe685f501ca0d4629782b314c5a1ed2fc58540e7c6fb8d804f01cdc63c38a83"
+  "tfoh_3d.png": "cf44d480b79918aaa0d7204af12063793c370ab2358de9eaf28b37e7e939c46a"
  },
  "p63_scene_mol": {
-  "enolate.png": "c9276953bedd988789746f9ac5ca0212e6ec12ac56a35facbaa69011c36e971d",
-  "enolate_inter.png": "3ec9b11733ec12ced896adb93ced077e4d642983e869f6d7373259f590a9dd75",
-  "enolate_res.png": "af7373fdde1b6092648ac452573a2605387e89f15c01104b54bb742231233edb",
-  "enolate_sweep.png": "ba8365472ce54c20322d18890cbc71cae98314490124c6096b32d8181e7c04a9",
-  "ez_steps.png": "7565f6d15dc176a4a51112f8dbc45f76e92fb64c98f8310086c017c2ef176b32",
-  "ez_wrong.png": "7e7402d81298ae7ffb42aa3dac8f25a1e1912e1c74e73bf1010b9b6f45f25ace",
+  "enolate.png": "202662f94e3c86879f05eb8b368b85f5c2b95d21b3f26b82ccb6e08a0f34dcc4",
+  "enolate_inter.png": "806a719a008d4f385482ab54c9249df8a7d1ca0b27cf6c1fa43e1cced1b75b94",
+  "enolate_res.png": "0e42e8d1ba95a11fab93bad514e429dda5544abd65aac99e296d3f54a574385c",
+  "enolate_sweep.png": "5873dd4a778f80730b97480c42a9e4770365e650539b1b81d257cadb175593c8",
+  "ez_steps.png": "9e555b748abe2c5d55d37ca392922423fd5f106685f0a9f1c9aeb51009c4e8aa",
+  "ez_wrong.png": "873018f9bff0231b1cbd6a72c9be8e1ce67a2367d1f049c91f57213d2dd763d2",
   "inside_cycle.png": "e36a3690210c062f547ad341984115fd65d45f1a2e5999eb5e262fdb4357708d"
  },
  "p64_arrow_ends": {
-  "addition.png": "189a531deadcdf67cde8ae087ec98c7f4558dbb40907cf25feb38be81a6c5b48",
-  "allyl.png": "9bbc163bd246ffd27952831d1d855d6e39ef5afeda21d36beb7413fa519c7110",
-  "cho.png": "3672670eb4492df55d41322eb1743c626c0a122318b243788e70864abed528ae",
-  "collapse.png": "250edb93ff4e848bf244727fb146965dd16c887e08deb06a0c93480a95426cb2",
-  "enolisation.png": "995ed94c8cde83fa5204f04871af48ae3205f03691b06aef27eea6ff6f28fa24",
-  "highlight.png": "4b9c30b9a80d9e1018a66ff4ce082aadd50498a0254f35a0e20059a0b036decb",
-  "homolysis.png": "982f5b05ec070b5af5008013c310dd6b25a7220d22039deab2b8b6c32dfe15cc",
-  "kekule.png": "28a18d52960373b0e4292418b65ef856ff046c7028cde696ac509d00922e07cb",
-  "resonance.png": "bddc892cfa639c398ddd65573e2f3ca9de4a22ee11bb71287f4b23981b531f07",
-  "sn2.png": "ee64c7d094e4bdc5ee5ae219c1149ef5db56d7f3605b8c2885e808347fc96520"
+  "addition.png": "95805966af458a3e0493aa9e1ab40306ec9ee6afe9f3f96f9878c9652111335b",
+  "allyl.png": "4600e3e6e92d8943d0b26cb2c085d7169c52ef165713f59522d2fbc39f944f26",
+  "cho.png": "6dada180d55895e70318a9a82546f8dda9e5a8d93c601b3d1143a0bdbd671fef",
+  "collapse.png": "895eea2323945dabf97692145c7405e2d0f5cfb00420133542e36a3bf5e48d75",
+  "enolisation.png": "32c307c73400e20a0e5cccc6cd33e38824273e1f49577c88765339139ad92240",
+  "highlight.png": "43e15c2910c34a5f0b220037d7141abb1eb1bd7ae23cf3c21084801cf74be388",
+  "homolysis.png": "93fbf20267a1582b175a8ab22b882bc9be2d712dce213c7e0810ec2e9131162c",
+  "kekule.png": "b37dff64854220b65cf948b907d187b531379a869b7a92dda65d4a047b2f8165",
+  "resonance.png": "59e040c738bc0ff9eddf542ffef3c01fe9729599f29eaf3228fa31172c4be348",
+  "sn2.png": "7a50f434df12e5d38d2915e5b7205b0d9eaa1b008a52f6bf8420317722fbd455"
  },
  "p65_science": {
-  "addition.png": "cc9cb82c795ceb8a88a5635cdb303584979cd67474b5e0e0baef670c00bf335e"
+  "addition.png": "f87cdc576788afee62b30f14ea87b79c8414ef0ee2997674ce3664357bb10c8b"
  },
  "p66_cdxml": {
   "mechanism.png": "a2a1c7da154088ccebd161eac7d65b12c9de3523f8249aa84c53ef062cdec1c7",
   "radicals.png": "0f292b3bbd17b93057826703a16030a52a613cdf9085ccb3c3115e7e9c94ab01",
-  "scheme.png": "ad3b1492413c16a90966b63ca12407ea84aabca88ac5e1e76901862f83c96e69"
+  "scheme.png": "9def75ea8b515d4a246d1379fa8349acfda032176c62af634b54ea916f7f46d8"
  },
  "p67_homolysis": {
   "br2.png": "87e58a638f95f6ee8e7f37d66d715b51f4e212ec50e213a84a03a6a8a22807a0",
-  "loop.png": "06ee189ee45acd07e1e00cc6ecd9980415559bd8c9eb9749e977920f77175de4",
+  "loop.png": "fb10fefbeae502f19dd675d6b92fbe67e445c427dfa9e8b25bc3b0b800773133",
   "opposite.png": "87e6053f2cb0d4a3991828ab9fb28ea25ed24444578538676dee3a7118ba6eb5",
-  "peroxide.png": "143678cf64e86224bbf95552b63ed673d3ff8faa30d46450f5f61404e97b99df"
+  "peroxide.png": "ecb5e39f47665c57b2d46b221ad98508366b7707ca00b4d80e10ff6abf2a4a5b"
  },
  "p70_scope_tables": {
-  "aldol_scope.png": "440b99ee474795c5c3ad6c4960ef5001939a08c5d627ac7dd585c2ea1652feb6",
-  "csv_scope.png": "28be93bd4c7b36510f14cb8be3941a48924ed574e468f4d12cbd4b09a30a6f3a",
-  "grouped_scope.png": "50f863be295bd6b953768233e32b5225aca810a2b2707539d360dd7f47f7c217",
-  "smiles_scope.png": "904e45a710e314fb0db078184545a5a62ee8632d82fb7785651e882bdf88f605"
+  "aldol_scope.png": "8938168ef025bbca8e38fa8d844b7f97a11c52b56736c04b15228c4d00124349",
+  "csv_scope.png": "dc9d2091abcea65e53daa4fd8b70ab9fb7fb58f437593720d8ca546c481d3e24",
+  "grouped_scope.png": "5f2aa8b36e039f4586d30603d24bc9e03819b9c1b1a7db151c3fb26ba5b86ee0",
+  "smiles_scope.png": "f75ade76b5475c7af31c641ffddf78d506d557eaa5f056216f9e7ef0508fd63d"
  },
  "p71_energy_profiles": {
   "catalysed.png": "f1d55807882df798dea9fc757a73bad204a2f70787d1118840208978cf08048c",
@@ -719,16 +790,16 @@
   "kinetic_thermodynamic.png": "85ad44cdbc93265e1070f966c0fcc845c8c0d1dc3711cd6374da4bcff62b4b8d",
   "levels_two_paths.png": "57cffe5021f2b62edffa2b68ccf56554503e1ff75c4133dd35875fa0b0e09ebb",
   "one_step.png": "8d465202529dfef0751421baac5b98dcc622713cc31abbdd7d36af48e6550847",
-  "sn1_curve.png": "2bc994b0d820ee974f833485de1c1c7a17135e3eedc3010314cbb34af2c40558",
-  "sn1_levels.png": "3e2a795b80c13aedcecf57dd844f9afc2ba19b4d6ca74a2c39bc63137270e0bc"
+  "sn1_curve.png": "48f69200891ba091ed21267a015065fef5784b5ad0d2fb39d945e72d82a849f4",
+  "sn1_levels.png": "f4afb5c6e66dc78b3098c63193b6c4ea2f3e573d2c2ddaf59cdee2f214c2fa1e"
  },
  "p72_valence": {
-  "siliconate.png": "bb062cce541196ae01439a52bb7d490ef442b990e89a57e1508b4a172900afb0"
+  "siliconate.png": "3f0b8fb1e9a2e0da67bc24b311fb88f16c76900af84e01e4709f02c07dd62ca8"
  },
  "p73_guards_text": {
   "isotopes.png": "ac7a75b23cb2e6fa12925dcc68fa360435339a23fca1eb950c51f3e1724428bf",
   "labels.png": "a7bfc1fb6d6f82df22955d15a4f4fd9e844d9bdf6e41e8f33d327bb5ad55dd00",
-  "protonate.png": "3eed400fa9a1ae65cf98990d835defaeefa9eb14831e0e34c27044201229790e"
+  "protonate.png": "a54a24f9f6770956ad34335fe5ff2949772a8eb6d3a02b1d13c6ac2f5536713a"
  },
  "p74_chem_io_2": {
   "left_oxo.png": "cb144b0806c2208f34aa910966c262a2ff4ff10e8efd92885739c1bbbbf93b60"
@@ -746,7 +817,7 @@
   "ring.png": "93547a04e3dcac67810650e03041aefe3cc5354bad1aee715f8794cf9331d0df"
  },
  "p78_conventions": {
-  "equilibrium.png": "947652190619a50f39214861dc44f5e8c5679eca40c1d000dc82d4fd39990873",
+  "equilibrium.png": "a3aa2291b4c4257c9104124f04e0b7b89d50c1ea02ccd5eda11188fc8ec3b9cb",
   "lone_ions.png": "c29076591feddde6893fd9ef5695ba7ebb33af0e89a5c08d77da4aaa00545ac4"
  },
  "p80_review_111": {
@@ -754,40 +825,40 @@
  },
  "p81_audit_text": {
   "diazonium.png": "ef1a9e8857afdc098331fcab766cb08b015a21b29d05aa310d6a10f6c3425799",
-  "dipoles.png": "3bd462fdf6b8faf3b55150a65c5d529a8490336863315c7e66322549b78955c7",
+  "dipoles.png": "deec35d84eafabdb70c5a0caeef2ac9b842cc122af70974209bc0bc7c820ab4d",
   "labels.png": "8dc89a1c30ab08c119af7ac4ef982dafe009312cb86875252d13660b6586cdc8"
  },
  "p82_audit_mol": {
-  "metals.png": "aac24a2b092cf01a920ebd4b7b633e7ca36866a693ae6975501e0b259eb7ddb5",
-  "sn2_chain.png": "f4f9301c40e9054bce608ebdb7bd28696106270e3109e54de94444d7c934519a",
-  "sn2_plain_lg.png": "6decd5061c78589885bbcc7e7ecd0a35fc231c90b81f6ab66a01c16f79a03f2f",
-  "sn2_ring.png": "a0e013a1758639a355f36dbe0712eac422c16a2b85c2c58ecda66d985ee65d4c"
+  "metals.png": "1ce1563b1819f48b06cee7bc9f47c4c47d8c0b1040d75c1210ff85c6a9838926",
+  "sn2_chain.png": "dea0b09ff49964754eac3afa44429da30b97906ab703b9786e389d92ddc5cd41",
+  "sn2_plain_lg.png": "7a50f434df12e5d38d2915e5b7205b0d9eaa1b008a52f6bf8420317722fbd455",
+  "sn2_ring.png": "6eaf1943eabdc786af8ebaf1bb13092b35a54d8dc2df59a55904c519b94b4290"
  },
  "p83_audit_io": {
   "orbitals.png": "ec45222893183d2d1595a455da18734f446ec653459c5c8f89c967835eb5bb31"
  },
  "p84_audit_layout": {
   "dft_two_arrows.png": "a32770504f2a13c52bdc2003288f862326a3d50d4c5bd14ad3e97539b3221fc6",
-  "scope_markers.png": "da21dc5b29e42834fb9e4295fe6e0f1e4f0473e6767a3c7201f5fbc318b298c5"
+  "scope_markers.png": "a4cfcd85087d752646760c5cd4a56ec8e7f09db8d90b519eae79b7a58b423a29"
  },
  "p85_audit_arrows": {
-  "arrow_into_product.png": "ee3eff8c14b91a6e8810c4be4870b6c5cd0640cf3b79df83b3dcd91abf0b78b1",
-  "benzyl_bromide.png": "b5c94f64cb35578422c5c8fdceed6c822ff5ba716ba94b1e5d36897da367153d",
-  "br2.png": "410a02380b81dccd4b7b8a01e4749f1aed83ac959dfa48cff024214812c15f5d",
-  "branch_after.png": "3188018fe0017acab178faff351483d0f2caa9b4144a2f95ff5d83bec5181123",
-  "branch_before.png": "3188018fe0017acab178faff351483d0f2caa9b4144a2f95ff5d83bec5181123",
-  "ethyl_ch3.png": "7675fde8f27e53f94b4dbab256199448d561d120ccd8f0e02b3faec239c416e0",
-  "order_12.png": "e7cb5072d6eb8b84cc2180bf2adc6c5ddf51499d7368d9df9f3bf378e0f4efb6",
-  "order_21.png": "9d3aef3204d96a225406a705fc11f06c9ac954e002c74aee543ef0d9af35d756",
-  "peroxide_upright.png": "757d4fe03ce2df314663f0564e8e082935a7a96b037f864446ccef29f063a5cd",
-  "side_on_0.png": "5d67ef9421d65662b625fa418efc06a78c4862f8b5f6ef37bfaf77032d27a0d9",
-  "side_on_1.png": "56c43ed4008e7b27013f75b9d4379b6ecb0b4a1354c1dc9e77f93b1fcec59976"
+  "arrow_into_product.png": "d8e09c133779d8e2f0e2e4b1b5874d7d5b6bc020bdaa69b47842b63f3ee9a377",
+  "benzyl_bromide.png": "2fce9fc43cf2ca3987587fbc0c3398c9c788ec732ca45a3612cf7f6978febe01",
+  "br2.png": "8cfab66c667ec7b41f266300f514d38b0d796990dbfb78a2f876cc084cde1908",
+  "branch_after.png": "d7e29603ec7803b26e7fa6758e3bfd282e1ebd9fe7a878b4c979bfd8b7ba6b16",
+  "branch_before.png": "d7e29603ec7803b26e7fa6758e3bfd282e1ebd9fe7a878b4c979bfd8b7ba6b16",
+  "ethyl_ch3.png": "1f4bf1955efed2a27b613e4a27c27264d7168c6fd2d92aeb423e736323ac71a4",
+  "order_12.png": "c02df77bd6296025f2fe504f5426b3786cceefc7100a93f9e50cc3209b8d0889",
+  "order_21.png": "5b01867937d59f8277509e259d23f943297387848dc0ffd5274ff4db2ce71ea1",
+  "peroxide_upright.png": "2a01dec9c9cb7367b8370431e8dd60a0e088b70d2a6ba5024f1940c85fcd1853",
+  "side_on_0.png": "81ba508977c63697b18f6ae98e31396f6bd31865b57bee0d7365c365186bfa2c",
+  "side_on_1.png": "eb039f7f3d652bcce598f980cceeae14c5eaaa08182042ccda1260b7782cc116"
  },
  "p86_audit_robust": {
-  "across.png": "5499008bb43c776fbd3f17baf64691968dda2e430e3f10addac6c767d34e88d7"
+  "across.png": "61a88b1f28321be68d577fe37899cb44fcf794c10403286a80a62f1c0f117a23"
  },
  "p87_audit_e2e": {
-  "scope.png": "9f1876fe7af3795777581cdf69b6415b39547962ce513bd15918e090c8438aa9"
+  "scope.png": "c4ca1305352d109450662a48fab5fb64ff91e2358069d321d37ce93b01b228d9"
  },
  "p88_conformers": {},
  "p89_profile_calc": {
@@ -795,45 +866,45 @@
   "sn2_levels.png": "0ecf4daebb286053476e6eaf40cdd23ff126c9223cd73ff163a8b7c091d260fc"
  },
  "p90_audit_ends": {
-  "acyl.png": "0d0ccf206ef3c7cfb92d61075ac2871fc1623948ef90d5dc8040d2d0ae3c25a0",
-  "carbanion_0.png": "af7373fdde1b6092648ac452573a2605387e89f15c01104b54bb742231233edb",
-  "enolisation.png": "995ed94c8cde83fa5204f04871af48ae3205f03691b06aef27eea6ff6f28fa24",
-  "sn2_18.png": "31c4a4172e985001232e64077e1b53f6cc71db194bffde65be7560731e0d217c",
-  "sn2_20.png": "c0d5c32c61c8f14640de73265ae25cbfba6e7679c99c57f96d78383b50e51225"
+  "acyl.png": "e39515331a20a2dbe3a8a3b865b60efb52dce546c270ed8c5f4e08c9d85787ca",
+  "carbanion_0.png": "0e42e8d1ba95a11fab93bad514e429dda5544abd65aac99e296d3f54a574385c",
+  "enolisation.png": "32c307c73400e20a0e5cccc6cd33e38824273e1f49577c88765339139ad92240",
+  "sn2_18.png": "fe5ee020bb422bd9630cf1e7a8f754e307de0adca2f87c7a417a5eae53ad6dd4",
+  "sn2_20.png": "b2f682ebdcdc2233bb01c3ab71c7597c1967e54a162f3d51d89e3a0290fa865f"
  },
  "p91_audit_cdxml": {
   "hidden.png": "68d51c2cff7ec9e6dc5f3432bc250fbd7427d037f9c8e4982d800462b2641bef",
   "labels.png": "1fb510172c3f6b470d31d3e80e6d291dfdb2e1106170e4b0d18d287c073443b8",
-  "plain.png": "759a6312078c81c3107403055c5401ce47c3cee35f0094f4751a4814a01b543b",
+  "plain.png": "bbe4e0f2bd8af72f9ba9c8eccf68dad50924abbe0f3a413a8d03e4e87854c162",
   "profile.png": "7403828db2549dc482579e29841249d44373ef558dbb7fc18daa8bbd95f55ef9"
  },
  "p92_audit_profile": {
   "room.png": "7a14811c3fabec5ced1beb4c1b1fa5a8d0091b257333c916bf3644eb39f1b1f6"
  },
  "p93_tpl_taxanes": {
-  "baccatin.png": "713b1b276abd8ec1e8d2d74a7cd0f9a22c8fbf12355b1e7ef98e868013d59fdb",
-  "paclitaxel.png": "f14d9733c8330b94e6dfed9a5d4d416f0f37d555b8e66cc76260d8cbab4c9ee3",
-  "taxadiene.png": "6501da2469aae70a3ab94b108b284585984a93204674560705b800a291085638"
+  "baccatin.png": "2cae4c450d4adc9dd086965c691781c9af2ccd04fb0a0d4eac8b6d7a16e1e7b3",
+  "paclitaxel.png": "63bf9ec3c0e7fc3c23b4d0361176b23a2aa0d31f8de7f724d90c54bed6701f5c",
+  "taxadiene.png": "3c4a2538f0ced1fada13aa158040908e6cdf31accf654ad819502e046c33b753"
  },
  "p94_mechanism_checks": {},
  "p95_audit_scope_3d": {
   "cycle.png": "f27d9bd6cefc689ce0e40fd9fcd0fd746e29a5f459c4ec6e1b1ae38880aba6c0",
-  "grignard.png": "b401d89db183e49dbd5095819dd477dcc4751eb23d1e0939201ce3023593e277",
-  "marks.png": "03ee8d6a2e066945c3216c3caeead38ac5afcd84e009e5cda4b5c5a830f6daf4",
+  "grignard.png": "42adc34a637eced6ff84df9d2a60dc742d5e8e035e0c228345860f36a5b94dd2",
+  "marks.png": "4d7835e3fd45ddb27d5c374df70548a8814a987e67f957238b420e8fbb93f038",
   "profile.png": "d7bdda50d484e38112133c29390587a5094a232bceb47145d860a59102793ea7"
  },
  "p96_audit_checker": {},
  "p97_tpl_tropanes": {
-  "tropanes.png": "c35976ad7f8f780942fe550d8128b736298694aa49f268d487ec272061ef182d",
+  "tropanes.png": "e93c0a8d8e4463af5c1499609df948a292ddbcf26ada0c6072c4c5a8220e1288",
   "tropinone_atropine.png": "35236889527fea614b9f45da566783d7df2000bc89197efc9f1e8c7be5ed0262"
  },
  "p98_tpl_hmorph": {
   "nalbuphine.png": "ad50ec239db1c9eabd6a647a927208bd63c859a0bb0d081d5cd6d1d991231c06",
-  "naloxone.png": "cf90848be28280a9199411f36bf640ceed74df37304ce29431767b05699c9d4c",
+  "naloxone.png": "09079493a6d791bd67dcb68f49496fd6288baccd5b38f4b9a627a030ffd80061",
   "oxycodone.png": "f1833b0fec96cca2a1f6d0bebb053f7954d78cb1bcc41dfa663925580fd37576"
  },
  "p99_tpl_cephems": {
-  "carbapenems.png": "e7a3cb5ce2656a91fa14d72aeb3654e722ab2739c74f9ee12fb48b2c8dec4506",
-  "cephems.png": "7ac5ac90f1e185202fb1bd19c79fda4cf02e39fd82b70d0e981aba9d0f81ef11"
+  "carbapenems.png": "45ab2dc4c397b1527615a0538ff41faf45bb0f3fd06bd02a7613d27a04a811a2",
+  "cephems.png": "a7f484e16d690ba533e9efbd89fa44ea8b9aee0506fa4fe54654e7f91e68a54e"
  }
 }

@@ -117,20 +117,23 @@ class Style:
     """One Style per document. Every size derives from `bond` (pt per bond length)."""
     def __init__(self, bond=14.4, font=("Liberation Sans", "Arial", "Helvetica", "DejaVu Sans"),
                  ink="#000000", arrow="#FF2600", hetero=False, charge="circle", preset="default", greek="serif",
-                 chemtext=True):
+                 chemtext=True, lone_pairs="full"):
         """hetero=True colours every heteroatom label by element (labels only, never bonds).
+        lone_pairs="full": a neutral O or S whose lone pair a curly arrow uses shows both its pairs (an anion or a
+        halogen shows the pair used); "used" draws only the pairs you add, to match a given picture.
 
         preset="default": ChemDraw's ACS 1996 geometry (14.4 pt bonds, 10 pt Arial, 120 deg) with 1.1 pt lines,
         the weight ChemDraw figures for slides and handouts usually use.
         preset="acs": the strict ACS 1996 sheet (0.6 pt lines) for journal-style output."""
-        for o, v, ok in (("charge", charge, ("circle", "plain")), ("preset", preset, ("default", "acs")), ("greek", greek, ("serif", "sans"))):
+        for o, v, ok in (("charge", charge, ("circle", "plain")), ("preset", preset, ("default", "acs")), ("greek", greek, ("serif", "sans")),
+                         ("lone_pairs", lone_pairs, ("full", "used"))):
             if v not in ok: raise ValueError(f"Style({o}={v!r}): {' or '.join(map(repr, ok))}")
         if isinstance(font, str): font = (font,)               # one family, not read letter by letter
         self.bond = float(bond); k = self.bond / 14.4          # ACS 1996 geometry = 14.4 pt bonds
         self.font, self.ink, self.arrow, self.hetero, self.charge = font, ink, arrow, hetero, charge
         self.greek = greek                # "serif": Greek letters from a Times-style face (ChemDraw's Symbol look); "sans"
         self.chemtext = chemtext          # chemical typography in text: H2O -> H₂O, SN2 -> S_N2, pKa (see _chemtext)
-        self.preset = preset
+        self.preset = preset; self.lone_pairs = lone_pairs
         self.lw = (0.6 if preset == "acs" else 1.1) * k     # bond line width (7.7 % of the bond by default)
         self.bold = 2.0 * k                                 # bold-bond bar
         self.size = 10.0 * k              # atom label size (Arial/Helvetica metrics)

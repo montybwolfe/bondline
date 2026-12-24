@@ -1,4 +1,4 @@
-(138.5, 86.6)
+(137.1, 86.6)
 check: OK
 buprenorphine stereo = CIP: True | bridge marks ['hash', 'hash'], bridge broken True, C20 group -45
 (128.5, 100.5)

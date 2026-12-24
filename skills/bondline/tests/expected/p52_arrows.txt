@@ -49,13 +49,13 @@ validate: OK
 == validate() on mechanisms drawn wrong on purpose: each is reported
 SN2 without the leaving group's arrow:
 validate:
-  bond Atom(C:C)-Atom(Br:Br): arrows give order 1, next step shows 0
-  charge on Atom(C:C): arrows give -1, next step shows +0
+  bond Atom(CH3:C)-Atom(Br:Br): arrows give order 1, next step shows 0
+  charge on Atom(CH3:C): arrows give -1, next step shows +0
   charge on Atom(Br:Br): arrows give +0, next step shows -1
 SN2 without the nucleophile's arrow:
 validate:
-  bond Atom(C:C)-Atom(OH:O): arrows give order 0, next step shows 1
-  charge on Atom(C:C): arrows give +1, next step shows +0
+  bond Atom(CH3:C)-Atom(OH:O): arrows give order 0, next step shows 1
+  charge on Atom(CH3:C): arrows give +1, next step shows +0
   charge on Atom(OH:O): arrows give -1, next step shows +0
 Br-Br homolysis, two fishhooks:
 validate: OK
@@ -90,9 +90,9 @@ validate:
 a fishhook from a lone pair:
 validate:
   fishhook from a lone pair on Atom(OH:1): use a full arrow
-  odd number of electrons moved into Atom(C:0)-Atom(OH:1) (a fishhook is missing its partner)
-  bond Atom(C:0)-Atom(OH:1): arrows give order 1.5, next step shows 1
-  charge on Atom(C:0): arrows give -0.5, next step shows +0
+  odd number of electrons moved into Atom(CH3:0)-Atom(OH:1) (a fishhook is missing its partner)
+  bond Atom(CH3:0)-Atom(OH:1): arrows give order 1.5, next step shows 1
+  charge on Atom(CH3:0): arrows give -0.5, next step shows +0
   charge on Atom(OH:1): arrows give +0.5, next step shows +0
   radical on Atom(OH:1): arrows give a radical, next step shows none
 an arrow from two atoms with no bond:

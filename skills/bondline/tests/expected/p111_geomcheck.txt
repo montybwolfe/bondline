@@ -35,7 +35,7 @@ cross turned 24 deg: OK
 wedge between two centres: 
   ambiguous wedge | 0.1 | 0.1 (C): the wedge to 0.3 joins two stereocentres and 0.3 has no stereobond of its own: it can be read as 0.3's
 O on a bond: 
-  close atoms | 0.0 | 0.0 (OH) and 0.3 (C) are 0.48 BU apart
+  close atoms | 0.0 | 0.0 (OH) and 0.2 (C) are 0.48 BU apart
   label on bond | 0.0 | 0.0 (OH): its label touches the bond 0.2-0.3
   label on bond | 0.0 | 0.0 (OH): its label touches the bond 0.3-0.4
 O on O: 

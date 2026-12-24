@@ -32,9 +32,13 @@ bond), angles in degrees counter-clockwise from east. Every script starts `from 
   `ring_at()` on a C=O carbon is a pyridone or pyranone (`labels={1: "NH"}`).
   A floating substituent (any ring position, generic schemes): `m.floating(a, b, "R1")`, its bond across the ring edge a-b.
 - `from_smiles(smi, align=(i, j, deg), rotate=0, flip=False, labels=None, explicit_h=False, abbrev="auto",
-  like=None)`. Atom names are RDKit indices (`m[3]`). `align` turns the line from atom i to atom j (a bond, or two
+  like=None)`. With no `align`, `rotate`, `flip`, `xy` or `like` the molecule stands in the house pose, the same for any
+  spelling of its SMILES: C=O and other end groups up, chains level in zigzag, a ring at the left of its chain, linear
+  species level (O=C=O), an amine or OH to the right, a ring N low (pyridine, a dihydropyridine), a sugar's ring O at the
+  top with its anomeric carbon on the right, a phosphate chain straight through each P; a curated skeleton as its template has it. A carbon alone beside one
+  heteroatom is written out (H₃C–OH, H₃C–Br, H₂C=O, HC≡N). Atom names are RDKit indices (`m[3]`). `align` turns the line from atom i to atom j (a bond, or two
   ends of a chain for a level zigzag) to deg; `align=(i, j, deg, k)` also puts atom k on its left (above it when it
-  points right), e.g. a ketone's O up. `flip` then mirrors left-right. Ring-fusion stereocentres get their H drawn
+  points right), e.g. a ketone's O up; without k, the better of the two mirror images. `flip` then mirrors left-right. Ring-fusion stereocentres get their H drawn
   straight up or down on a short wedge or hash (the steroid convention) when the drawing is level. `abbrev="auto"` writes NO2, silyl groups, OTf/OTs/OMs, Ts, CF3, Bpin, OLi, MgBr as labels, and PPh2/PCy2/PtBu2 where the phosphine drawn out lays out uneven (BINAP, XPhos, Xantphos; never two of PPh3's; a list may name them); `True` also esters,
   ethers (OMOM, OTHP, OPMB too), Boc and Cbz on N or O, NHBoc, NMe2, CN...; a list picks names, alkyl and acyl ones among them (tBu, iPr,
   Et, Bn, Ac, Bz, Piv, PMB, Cy, MOM, THP; an acyl name contracts only the acyl, so an ester reads O-Ac, two labels bonded: name `"OAc"`, `"OBz"`, `"NHAc"` for AcO, BzO, AcHN), `"NMe"` or `"NBoc"` for a ring N-methyl or N-Boc (the N keeps its ring bonds),
@@ -117,7 +121,7 @@ bond), angles in degrees counter-clockwise from east. Every script starts `from 
   a B or Al label taking a dative bond exports as the borate (R3N->BF3: R3N⁺–B⁻F3; the CDXML keeps the dative bond).
   A Newman projection's back carbon is an atom in every export (butane, not ethane + methane).
   Drawn, a lone ion's charge goes after the formula (MeO⊖, NMe4⊕, BF4⊖, MgBr⊕, Base⊖), but one typed with its C, N, O,
-  S or P first and a group after it sits by that atom, as the slides write it (⊖OMe, ⊖OR, ⊖CN).
+  S or P first and a group after it sits by that atom, as textbooks write it (⊖OMe, ⊖OR, ⊖CN).
 - `from_cdxml(path_or_text, **kw)` → a list of Mols, one per structure in a ChemDraw document, in its order (1.2.1):
   RDKit reads it, each passes through from_molfile (kw: labels=, align=, contract=...), so layout, wedges, charges and
   labels are kept; a ChemDraw abbreviation node (CO2Me, NHAc) is kept as one label. Molecules only: arrows, text,
@@ -155,8 +159,8 @@ bond), angles in degrees counter-clockwise from east. Every script starts `from 
   atoms; no match or an unreadable pattern is a ValueError;
   `bond.color = "#E8261A"` one bond (a bond formed, highlighted); `a.color` one atom. `Style(hetero=True)` colours
   heteroatom labels.
-- Shapes: `m.chair()` → (atoms, axial angles, equatorial angles), drawn with depth (a crossing axial bond breaks the bond behind); `m.chair_flip()`, `m.newman(front, back, front_rot=90, back_rot=30)` → (front C, back C, front
-  atoms, back atoms), three labels a side (None: a bare bond); eclipsed (back_rot = front_rot, mod 120), the back
+- Shapes: `m.chair()` → (atoms, axial angles, equatorial angles), drawn with depth (a crossing axial bond breaks the bond behind); `m.chair_flip()` (atom 0 at lower left, 3 at upper right; flipped: 0 upper left, 3 lower right, 1 and 2 in front), `m.newman(front, back, front_rot=90, back_rot=30, dihedral=None)` → (front C, back C, front
+  atoms, back atoms), three labels a side (None: a bare bond); `dihedral=` the angle from the first front to the first back group, degrees (clockwise) or "anti", "gauche", "eclipsed", "fully eclipsed", in place of back_rot; eclipsed (back_rot = front_rot, mod 120), the back
   bonds are turned 25-40 deg so both sets show, at the staggered size; a near-eclipsed back_rot (1-29 deg off) keeps
   its turn, so labelled front bonds lengthen (to 1.9 BU) where it crowds them: give exact eclipse for the compact one. Its C-C bond, end on, is not drawn but takes curly arrows:
   `S.curly((back, H), (front, back))` draws an E2. Metals `m.ligate(M, "sqpl" | "sqplx" | "oct" |
@@ -173,7 +177,27 @@ bond), angles in degrees counter-clockwise from east. Every script starts `from 
 
 ## Mechanisms
 
-- One Mol per step: `nxt = prev.copy()` then edit; atoms keep uid and position. `Scene.continuity(*steps)` lists any
+- `S.mechanism(species, *steps, labels=None, width_cm=16, row_gap=1.3)`: the whole mechanism from its curly arrows.
+  `species`: one SMILES, species separated by ".", the substrate first, a map number on every atom an arrow uses
+  (`"O=[C:1]=[O:2].[OH2:3].[OH2:4]"`: a second water for the proton transfers, unless one released is used). Each step a
+  string of arrows separated by ";", or `(arrows, "text below its reaction arrow")`, or `(arrows, dict(above=, below=,
+  kind=))`. An arrow is tail>head:
+  `3>1` atom 3's lone pair onto atom 1 (a new bond, or one order more on a bond 3-1) | `1=2>2` the electrons of bond 1-2 onto
+  atom 2 (`-`, `=`, `#` read alike) | `2>2-1` a lone pair into the bond 2-1 | `1=2>2-3` a π bond into 2-3 | `2=1>5` a π
+  bond attacking 5: the atom next to `>` makes the bond | `H4` an H on atom 4 (the same one all through a step): `5>H4;
+  H4-4>4`, `H1-1>1-2` (E2, rearomatisation) | `~>` a fishhook: `2~>2-H1; 1-H1~>2-H1; 1-H1~>1`. A metal-carbon or B-H bond gives
+  its electrons to the C or H whichever way it is written. A ring's Kekulé form is turned to suit the first arrow that uses it.
+  Steps joined by `kind="<->"` are resonance forms, bracketed. `labels={5: "R"}` renames a numbered atom.
+  The engine draws: H atoms from the step their atom first takes part (all of an O's or none: H–O–H, never H–OH), condensed
+  otherwise; the pair an arrow uses, both on a neutral O, S or Se; partners in line with their arrows; a step that closes a
+  ring round that ring, the new bond at the right, the diene left and the dienophile right; what leaves after "+", formulas
+  condensed. Returns the row's items (`its[0]` the first step, `its[-1]` the last product; `m.map(k)` finds an atom), to
+  caption, wedge or adjust before save(); `width_cm=None` lays nothing out: pass them to row() or flow() yourself.
+  ValueError: an octet passed, a pair or bond that isn't there, a species no arrow uses, a step without the substrate, a ring
+  closure it can't lay out (stereochemistry drawn anywhere in the step, an E alkene that the ring would show Z, a bridged
+  product: by hand, below). PPh3 is drawn as a label here and in `S.scheme`. Wittig, from the ylene (the drawn form):
+  `"C[C:1](C)=[O:2].[CH2:3]=[P:4](c1ccccc1)(c1ccccc1)c1ccccc1"`, `"4=3>1; 1=2>4"`, `"4-3>3-1; 2-1>2-4"`; from the ylide, `"3>1; 1=2>2"`, `"2>4"`, then the same.
+- By hand, one Mol per step: `nxt = prev.copy()` then edit; atoms keep uid and position. `Scene.continuity(*steps)` lists any
   that wander (moves by join(), swing(), transfer(), dock() and the placing helpers are deliberate) and steps that share
   no atoms. A Mol belongs to one Scene: give another Scene `m.copy(keep_lps=True)`, which keeps its lone pairs
   (the same Mol raises ValueError).
@@ -219,7 +243,7 @@ bond), angles in degrees counter-clockwise from east. Every script starts `from 
   drawn from one structure across a reaction arrow into the next step's: put the partners in one step (attack(), dock(), '+').
   `color=` for a coloured arrow; `dashed=True` for a step that does not happen
   (or a minor pathway).
-- Where curly arrows start and end (house convention, after Clayden and common lecture practice; the engine places
+- Where curly arrows start and end (house convention, after Clayden and common teaching practice; the engine places
   arrows by it). "Middle" is the middle of the bond's drawn line, as
   the reader sees it, not of the atom-to-atom distance (a label, or a centred C=O where the line stops at its near line, shortens it at that end):
   - Tail on a bond (a bond's electrons moving: onto an atom, into the next bond, to a new partner): from the middle of
@@ -268,7 +292,10 @@ bond), angles in degrees counter-clockwise from east. Every script starts `from 
   wedge/hash on both on one side of Ca-Cb (issue in a ring, note on a chain); otherwise on a chain (`_e2_alkene`) the
   C=C of the next step drawn with the wrong cis/trans for the anti-periplanar loss from the two centres as drawn
   (both wedged/hashed, or a Newman projection); a C=C whose two carbons gain bonds in one
-  step from one reagent fragment, drawn trans (wedge vs hash) on a ring of 4+ (not epoxides or cycloadducts). Notes
+  step from one reagent fragment (an arrow must come back to the C=C, so Br2 drawn as one attack is exempt; the reagent's H
+  may be undrawn), its new groups on opposite faces of the C=C as drawn (`_face`: rings, chains, epoxides, cycloadducts);
+  `_sn2`: Nu from another molecule and LG leaving in one step at a C=C/aromatic or tertiary C, or HO-/RO- leaving sp3 C with
+  only a Nu or nothing driving it (exempt: ring O, an O picking up H, acyl/sulfonyl O, E1cB, a base taking a beta H). Notes
   ("chemistry notes"): fragments gone/new with no arrow
   and not written on a reaction arrow (formulas_in), H+ shorthand (protons folded into labels with no arrow and no H+/H3O+
   text); a scheme arrow with reagents written (text, branch "in", text items left of it) whose product (the structure
@@ -316,6 +343,11 @@ bond), angles in degrees counter-clockwise from east. Every script starts `from 
   corner and snakes back: `r1 = S.row([...])`, then `S.row([product, S.arrow(kind="<-"), intermediate], under=r1,
   via=S.arrow(vertical=True))` (the vertical arrow runs down from r1's last item; via= needs under=). `S.flow([...], width_cm=16)` wraps
   at arrows, never ending a row with one. `S.place(item, at)`.
+- Schemes: `S.scheme(species, conditions, species, ..., width_cm=16, row_gap=1.3)`. Species: SMILES, `(SMILES, "caption")`,
+  a drawn Mol (it keeps its pose and the rest follow it), `S.text()`, or a list of these joined by "+". Conditions: a
+  string or list of lines (above the arrow), `(above, below)` with None for neither, or a dict of arrow() options
+  (`dict(above="H^+", kind="<=>")`). A list alone as conditions is lines above. The structure with the most rings (then atoms)
+  stands in the house pose and the others are drawn like= the one they share most with. Returns the row's items; laid out by flow().
 - Substrate-scope tables: `S.scope(entries, core=None, like=None, cols=None, width_cm=16, color=None, under=None,
   footnote=None, abbrev=True)` draws one product per entry in a grid, its bold number and results line under it
   ("85%, 94% ee"). entries: a CSV path, CSV text or a list of dicts (tab- or semicolon-separated text too, as Excel
@@ -337,13 +369,17 @@ bond), angles in degrees counter-clockwise from east. Every script starts `from 
   type, a number kept with its unit. Returns the
   rows. `scope_product(core, {"R1": "4-FC6H4"})` gives one product's SMILES (stereo kept), `scope_values(entry)` its
   results line.
-- Cycles: `cyc = S.cycle([(species, deg), ...], radius=4)`, `S.branch(cyc, i, "label", kind="in" | "out", at=)`; the
+- Cycles: `cyc = S.cycle([species, ...], radius=4)` (the first at the top, the rest clockwise, evenly) or `[(species, deg), ...]`, `S.branch(cyc, i, "label", kind="in" | "out", at=)`; the
   label may be a structure (a Mol drawn at the branch's end). `kind="step"` names arc i's step beside it ("oxidative
   addition"); `kind="feed"` is a straight arrow from outside into station i (`note="activation"` beside it). The
   radius grows past `radius=` as the stations, branches and step names need.
 - Energy profiles: `S.profile([(label, G), ...], style="curve", deltas=[(0, 1), (0, -1)], height=6.0, unit="kJ mol^{−1}",
-  ylabel=None, xlabel="reaction coordinate", path2=None, deltas2=(), scale=None, quantity="G")`, points in reaction order, G in
-  `unit`. label: text, a Mol (a transition state's gets brackets with ‡) or None. A point higher than both neighbours
+  ylabel=None, xlabel="reaction coordinate", path2=None, deltas2=(), scale=None, quantity="G", numbers=True)`, points in reaction order, G in
+  `unit`. No energies known: leave G out of every point, `S.profile(["reactants", "TS1", "intermediate", "TS2", "products"])`
+  (minimum and TS alternate; `(label, "ts")`, `(label, "min")` to say otherwise): the textbook sketch, downhill, the first
+  barrier the highest, ΔG‡ and ΔG° marked without values; `path2` the same way (`[None, "TS_{cat}", None]` lower; with a
+  product of its own, a higher barrier to a lower product: thermodynamic against kinetic). A different shape (uphill, a later
+  step rate-determining): give heights and `numbers=False`. `deltas=[]` leaves the arrows out. label: text, a Mol (a transition state's gets brackets with ‡) or None. A point higher than both neighbours
   is a TS; `(label, G, "ts")` or `"min"` overrides (needed for a TS at either end). `style="curve"`: the textbook curve,
   one stroke with a short flat at each level (y axis *G*); `"levels"`: bold bars joined by dashed links, each G printed
   by its bar (y axis ΔG with the unit). TS labels go above their level, minima below. `deltas`: (i, j) draws a
@@ -467,7 +503,7 @@ bond), angles in degrees counter-clockwise from east. Every script starts `from 
   leading and the empty corners of the ink box do not count.
 - `side_by_side(original, "fig.png", "compare.png", crop=(x0, y0, x1, y1))`: a sketch, photo or slide beside the
   redraw at one height (crop in fractions of the original) for the element-by-element comparison.
-- `Style(preset="acs")` strict ACS 0.6 pt lines; `Style(charge="plain")`; `Style(chemtext=False)` turns text
+- `Style(preset="acs")` strict ACS 0.6 pt lines; `Style(charge="plain")`; `Style(lone_pairs="used")` only the pairs arrows start from (default "full": a neutral O, S or Se with one of its pairs in use shows both); `Style(chemtext=False)` turns text
   typography off; `Style(font="Arial")` one font family (a tuple lists fallbacks); an unknown `charge=`, `preset=` or
   `greek=` raises ValueError.
 

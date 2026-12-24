@@ -932,6 +932,7 @@ class _SceneFinish:
         if ext not in self.SAVE_EXT:                       # would fail deep in it or be saved under another name)
             raise ValueError(f"save({str(path)!r}): name the file .png (the figure to deliver), .svg, .pdf or .cdxml (ChemDraw)")
         if layout is not None and not isinstance(layout, (str, os.PathLike)): raise TypeError(f"save(): layout= is a file path ('fig.layout.json'), not {layout!r}")
+        if layout is not None and ext == ".cdxml": raise ValueError("save(): a layout map gives places in a picture, so save the .png with layout= and the .cdxml without it")
         for f in (path, layout):                           # (a results/ folder that doesn't exist yet: Claude Science)
             if f is not None and os.path.dirname(str(f)): os.makedirs(os.path.dirname(str(f)), exist_ok=True)
         if str(path).lower().endswith(".cdxml"):
@@ -1664,7 +1665,7 @@ class _SceneFinish:
                     if all(b_.style in ("plain", "bold") for b_ in bs_) and (bo_ == [2, 2] or bo_[-1] == 3) and th < 172 and not dip:
                         issues.append(f"{a} has {'a triple bond' if bo_[-1] == 3 else 'two double bonds'}: an sp centre is "
                                       f"straight (180 deg), drawn at {th:.0f} deg; turn one side through to 180 (swing())")
-                    elif not (110 <= th <= 130 or th >= 172 or any(m.ring_of(b_, len(m.atoms)) for b_ in bs_)):   # (or a macrocycle's)
+                    elif not (110 <= th <= 130 or th >= 172 or getattr(a, "_opened", False) or any(m.ring_of(b_, len(m.atoms)) for b_ in bs_)):   # (or a macrocycle's)
                         (notes if (100 <= th <= 140 and near_react(a)) else issues).append(f"bond angle at {a} is {th:.0f} deg (use 120 or 180)")
                     elif (th >= 172 and not a.drawn and bo_ == [1, 1] and not (a.charge or a.radical) and
                           bs_[0].style == bs_[1].style and bs_[0].style not in ("wedge", "hash", "wavy")):
@@ -2096,12 +2097,35 @@ class _SceneFinish:
                          f"{sb[0]} {'cis' if want else 'trans'} on the new C=C, but the product has them "
                          f"{'trans' if want else 'cis'}: the alkene is the wrong isomer for this starting material",
                 [sa1, sb1, A1, B1], arrows_)
+    def _sn2(self, arrows, where, add):
+        """A nucleophile from another molecule displacing a group in one step (SN2) where the carbon can't take it: on a C=C or
+        an aromatic ring, or with three carbons on it. And hydroxide or an alkoxide leaving an sp3 carbon with only a
+        nucleophile, or nothing, to drive it out (a strained ring's O, or one that picks up an H as it goes, may)."""
+        for d in arrows:
+            LG = d.dst
+            if not (isinstance(d.src, (tuple, list)) and isinstance(LG, Atom) and LG in d.src): continue
+            C = next(z for z in d.src if z is not LG); m = C.mol; b = m.find(C, LG)
+            if Mol._elem(C) != "C" or b is None or b.order != 1 or m.ring_of(b): continue
+            at = [c for c in arrows if c is not d and any(C in self._xatoms(x) for x in (c.src, c.dst))]
+            nu = [self._xatoms(c.src)[0] for c in at if c.dst is C and isinstance(c.src, (LP, Atom))]
+            if len(at) > 1 or len(nu) != len(at) or nu and nu[0].mol is m and nu[0].uid in {z.uid for z in m.frag(C)}: continue
+            nb = [z for z in m.nbrs(C) if z is not LG]; pi = [z for z in nb if m.find(C, z).order != 1]
+            say = lambda t: add("issue", f"{where}: {LG} leaves {C}{f' as {nu[0]} attacks it' if nu else ''}, but {t}", [C, LG], [d] + at)
+            if nu and len(nb) < 3 and len(pi) == 1 and m.find(C, pi[0]).order == 2 and Mol._elem(pi[0]) == "C":
+                say("SN2 doesn't happen at a C=C or aromatic carbon (an activated ring goes by addition, then elimination: two steps)")
+            elif nu and len(nb) == 3 and not pi and all(Mol._elem(z) == "C" for z in nb):
+                say("a carbon with three carbons on it is too crowded for SN2: let the leaving group go first (SN1), or show E2")
+            elif not pi and Mol._elem(LG) == "O" and not LG.charge and not any(LG in self._xatoms(x) for c in at + [k for k in arrows if k is not d]
+                    for x in (c.src, c.dst)) and all(Mol._elem(z) == "H" or Mol._elem(z) == "C" and len(m.nbrs(z)) and
+                    all(m.find(z, w).order == 1 for w in m.nbrs(z)) for z in m.nbrs(LG) if z is not C) and LG.label in ("O", "OH", "HO", "OMe", "OEt", "MeO", "EtO"):
+                say("hydroxide and alkoxides are too basic to leave like this: protonate the O first, or make it a tosylate")
     def _geometry(self, arrows, A, where, add):
         """Stereochemical geometry of a step's arrows: an E2 (a base takes an H, the C-H bond becomes the pi bond, the
         leaving group goes) needs the H and the leaving group anti-periplanar, read from a Newman projection, a chair
         (both axial) or wedges and hashes on both (cis on a ring cannot be); a concerted addition of one reagent across a
         C=C (both new bonds in one step) puts both groups on one face, so on a ring the product has them cis."""
         conn = lambda m, x, y: y.uid in {z.uid for z in m.frag(x)}
+        self._sn2(arrows, where, add)
         for c3 in arrows:
             if not (isinstance(c3.src, (tuple, list)) and isinstance(c3.dst, Atom) and c3.dst in c3.src): continue
             LG = c3.dst; Cb = next(z for z in c3.src if z is not LG)
@@ -2165,20 +2189,34 @@ class _SceneFinish:
             if A1 is None or A2 is None or A1.mol is not A2.mol: continue
             n_ = A1.mol; nb_ = n_.find(A1, A2)
             if nb_ is None or nb_.order != 1: continue
-            new = lambda X, C0: [z for z in n_.nbrs(X) if z.uid not in {w.uid for w in C0.mol.nbrs(C0)} and z.uid not in (Ca.uid, Cb.uid)]
-            y1, y2 = new(A1, Ca), new(A2, Cb)
-            if len(y1) != 1 or len(y2) != 1 or y1[0].uid == y2[0].uid: continue
-            Y1 = next((z for mm_ in [Ca.mol] for z in mm_.atoms if z.uid == y1[0].uid), None)
-            Y2 = next((z for mm_ in [Ca.mol] for z in mm_.atoms if z.uid == y2[0].uid), None)
-            if Y1 is None or Y2 is None or conn(m, Y1, Ca) or not conn(m, Y1, Y2): continue   # (one reagent, not the alkene's)
-            if len(n_.ring_of(nb_) or ()) < 4: continue            # (a ring of the adding atoms with the C-C, or none: skip
-            if any(len(n_.ring_of(n_.find(A1, y1[0])) or ()) >= 3 for _ in [0]): continue   # an epoxide, a cycloadduct)
-            st = lambda X, Y: (lambda bb: (1 if bb.style == "wedge" else -1 if bb.style == "hash" else 0) if bb.a is X else 0)(n_.find(X, Y))
-            z1, z2 = st(A1, y1[0]), st(A2, y2[0])
-            if z1 and z2 and z1 != z2:
+            new = lambda X, C0: [z for z in n_.nbrs(X) if z.uid not in {w.uid for w in m.nbrs(C0)} and z.uid not in (Ca.uid, Cb.uid)]
+            y1, y2 = new(A1, Ca), new(A2, Cb)                  # (an H that added may be left undrawn: BH3's)
+            Y = [next((z for z in m.atoms if z.uid == y[0].uid), None) if len(y) == 1 else None for y in (y1, y2)]
+            Y1, Y2 = Y
+            if len(y1) > 1 or len(y2) > 1 or not (Y1 or Y2) or any(z is None for z, y in zip(Y, (y1, y2)) if y): continue
+            if any(conn(m, z, Ca) for z in Y if z) or Y1 and Y2 and not conn(m, Y1, Y2): continue   # (one reagent, not the alkene's)
+            into = lambda e: {z.uid for z in self._xatoms(e)}  # both bonds in this step: a pair comes back to the C=C's carbons
+            if Y1 is not Y2 and not any(k is not c and into(k.dst) & {Ca.uid, Cb.uid} and into(k.src) - {Ca.uid, Cb.uid} for k in arrows): continue
+            f1, f2 = self._face(Ca, Cb, A1, A2, y1), self._face(Cb, Ca, A2, A1, y2)
+            if not f1 or not f2 or f1 == f2: continue
+            if Y1 and Y2 and Y1 is not Y2 and len(n_.ring_of(nb_) or ()) >= 4 and len(n_.ring_of(n_.find(A1, y1[0])) or ()) < 3:
                 add("issue", f"{where}: {Y1} and {Y2} add across {Ca}={Cb} in one step, so they go onto the same face (syn), but "
                              "the product has them trans on the ring: draw them cis (both wedged or both hashed), or add "
                              "them in two steps if the addition is anti", [A1, A2, y1[0], y2[0]], [c])
+            else:
+                add("issue", f"{where}: both new bonds to {Ca}={Cb} form in one step, so they go onto the same face (syn) and groups "
+                             "cis on the C=C stay cis, but the product's wedges and hashes show the other diastereomer: swap the wedge "
+                             "and hash on one of the two carbons, or add in two steps if the addition is anti", [A1, A2], [c])
+    def _face(self, C0, D0, X, Z, y):
+        """Which face (+1 or -1, 0 unknown) of the C=C C0=D0, as drawn, the new group y ([] for an undrawn H) sits on at C0's
+        product atom X (Z: D0's), read from its wedges and hashes."""
+        g = [z for z in C0.mol.nbrs(C0) if z is not D0]
+        if not 1 <= len(g) <= 2 or len(g) + len(y) < 2: return 0
+        p, q = np.asarray(D0.xy, float) - C0.xy, np.asarray(g[0].xy, float) - C0.xy
+        t = float(p[0] * q[1] - p[1] * q[0]) / (norm(p) * norm(q) + 1e-12)
+        if abs(t) < 0.3: return 0
+        h = self._handed(X, [Z.uid] + [z.uid for z in g] + [z.uid for z in y])
+        return int(np.sign(t)) * h * (1 if y else -1)   # (_handed counts an undrawn H the other way round)
     MECH_VE = {"C": 4, "N": 5, "O": 6, "F": 7, "B": 3, "H": 1, "S": 6, "P": 5, "Cl": 7, "Br": 7, "I": 7, "Se": 6, "Si": 4}
     def _electrons(self, a):
         """Electron count of atom a as drawn: (nonbonding electrons, bonds counted for its octet), or None where it
@@ -2689,7 +2727,7 @@ class _SceneFinish:
                     # bond attacking an electrophile), or if that does not tell, the nearer one (distances mean nothing
                     # across items, and can mislead inside one: the Breslow C2=Ca onto PhCHO).
                     others = set().union(*[hit[id(x)] for x in arrows if x is not c])
-                    e = self._shift_end(s, d); w = self._migrant(s, d, others) or (e[0] if e else None)
+                    e = self._shift_end(s, d); w = getattr(c, "near", None) or self._migrant(s, d, others) or (e[0] if e else None)
                     if w is None:
                         X = [z for z in s if z.uid in aatoms and d.uid in aatoms and aatoms[z.uid].mol is aatoms[d.uid].mol
                              and aatoms[z.uid].mol.find(aatoms[z.uid], aatoms[d.uid]) is not None]

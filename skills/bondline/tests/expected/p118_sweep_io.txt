@@ -42,5 +42,5 @@ check:
   charge written into the label 'NMe3^{+}' of Atom(NMe3^{+}): set Atom(NMe3^{+}).charge instead (it is placed clear of bonds and arrows and counted by validate())
   charge written into the label 'CO2^{−}' of Atom(CO2^{−}): set Atom(CO2^{−}).charge instead (it is placed clear of bonds and arrows and counted by validate())
   ephedrine.HCl labels ['HCl', 'NH', 'OH']
-(124.3, 55.5)
+(124.9, 55.4)
 check: OK

@@ -9,7 +9,7 @@ C+ charge at 45 deg, 0.89 BU out; beside its lobe: True ; nearer its lobe than R
 == a lobe with a bond of its atom within 50 deg of its axis is slimmer, so the two never run side by side
 (35.0, 46.1)
 check: OK
-S lobes (size 1.6 ) form (0.42, 16.0, 12.0) ; white to the methyl bonds 0.42 pt
+S lobes (size 1.6 ) form (0.42, 15.99, 11.99) ; white to the methyl bonds 0.42 pt
 == electrons: two dots apart in the full part of a hybrid lobe, on a labelled atom and on a bare carbanion
 (109.6, 40.2)
 check: OK
@@ -29,8 +29,8 @@ check: OK
 Atom(H) ... Atom(Cl) 3 dots 2.52 pt apart; white from the dots to the letters: [1.91, 1.9]
 Atom(H) ... Atom(Cl) 3 dots 2.09 pt apart; white from the dots to the letters: [1.67, 1.64]
 == free text keeps a third of a bond from structures it is not part of: a callout's note clear of all ink; check()
-(85.5, 68.4)
+(124.4, 58.2)
 check: OK
-the note's white to the ink: 5.1 pt (at least 5.0 )
+the note's white to the ink: 17.6 pt (at least 5.0 )
 check:
   the text 'a free note' comes within 4.4 pt of Atom(C:0)...'s structure (keep 5 pt): move it, or give it another side

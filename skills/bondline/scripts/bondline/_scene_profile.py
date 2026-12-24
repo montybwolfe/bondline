@@ -7,7 +7,7 @@ from ._core import *  # noqa: F401,F403
 
 
 class _SceneProfile:
-    # House convention (lecture handouts and Clayden agree): free energy up, reaction coordinate across, both axes
+    # House convention (after Clayden): free energy up, reaction coordinate across, both axes
     # with arrowheads; a short level bar at every stationary point; transition states labelled above their bar (a drawn
     # TS in brackets with ‡), minima below theirs; ΔG‡ and ΔG° as double-headed vertical arrows whose heads touch dashed
     # guides run out from the two levels, the symbol (and value) beside the arrow.
@@ -19,8 +19,8 @@ class _SceneProfile:
     PF_GREY = "#8C8C8C"                      # the second pathway
     PF_DASH = (2.5, 2.0)                     # pt (x bond/14.4): links and guides, fitted to start and end on a whole dash
 
-    def profile(self, points, style="curve", deltas=(), height=6.0, unit="kJ mol^{−1}", ylabel=None,
-                xlabel="reaction coordinate", path2=None, deltas2=(), scale=None, quantity="G"):
+    def profile(self, points, style="curve", deltas=None, height=6.0, unit="kJ mol^{−1}", ylabel=None,
+                xlabel="reaction coordinate", path2=None, deltas2=(), scale=None, quantity="G", numbers=True):
         """Reaction energy profile. points: [(label, G), ...] in order along the reaction, or (label, G, kind) with
         kind "ts" or "min"; a point higher than both neighbours is a transition state unless kind says otherwise.
         label: text, a structure (Mol; a transition state's is bracketed with ‡) or None. style="curve": the textbook
@@ -34,11 +34,17 @@ class _SceneProfile:
         same way. scale: a
         numbered energy axis, True (a round step) or the step in `unit`. quantity: "G", "H" or "E", the symbol on the axis
         and the arrows (ΔH‡, ΔE...). The unit goes on the axis when it has one (the
-        levels style, or scale), else after each ΔG value. Returns the profile."""
+        levels style, or scale), else after each ΔG value. No energies known: leave G out of every point ("R", (label,
+        "ts") or (label, "min"); with no kinds given they alternate, minimum first) for the textbook sketch, its first
+        barrier the highest and downhill overall. numbers=False: the G values set the heights and are not printed. Both
+        draw ΔG‡ (up to the highest transition state) and ΔG° without values unless deltas= says otherwise ([]: none).
+        Returns the profile."""
         if quantity not in ("G", "H", "E"): raise ValueError(f"profile(): quantity {quantity!r}: use 'G', 'H' or 'E'")
         if style not in self.PF_DX: raise ValueError(f"profile(): style {style!r}: use 'curve' or 'levels'")
         if not isinstance(points, (list, tuple)) or len(points) < 2:
             raise ValueError("profile(): give at least two points, [(label, G), ...]")
+        num = lambda p: isinstance(p, (list, tuple)) and len(p) > 1 and isinstance(p[1], (int, float, np.number))
+        if not any(num(p) for p in list(points) + list(path2 or [])): points, path2 = self._pf_sketch(points, path2); numbers = False
         pts = [self._pf_point(p, f"point {k}") for k, p in enumerate(points)]; n = len(pts)
         if path2 is not None:
             sk = lambda p: isinstance(p, str) and p == "skip"
@@ -64,7 +70,12 @@ class _SceneProfile:
                 if p and p[2] is None:
                     p[2] = "ts" if 0 < i_ < len(on) - 1 and eff[k] > eff[on[i_ - 1]] and eff[k] > eff[on[i_ + 1]] else "min"
         dec = max(self._pf_dec(p) for p in list(points) + [q for q, k in zip(path2 or [], skip2) if q is not None and not k])
-        on_axis = style == "levels" or scale is not None
+        if not numbers and scale is not None: raise ValueError("profile(): scale: a numbered axis needs energies to number")
+        on_axis = numbers and (style == "levels" or scale is not None)
+        if deltas is None:                               # (no values to print: the two arrows that say what the heights mean)
+            top = max((k for k in range(n) if pts[k][2] == "ts"), key=lambda k: pts[k][1], default=0)
+            deltas = () if numbers else ([(min(range(top), key=lambda k: pts[k][1]), top)] if top else []) + ([] if pts2[-1] else [(0, n - 1)])
+            deltas = [d for d in deltas if pts[d[0]][1] != pts[d[1]][1]]
         def labels(path):
             out = []
             for p in path:
@@ -76,7 +87,7 @@ class _SceneProfile:
                 else: out.append(self._pf_text(lab) if lab else None)
             return out
         labs, labs2 = labels(pts), labels(pts2)
-        val = lambda path: [self._pf_text(self._pf_num(p[1], dec)) if p and style == "levels" else None for p in path]
+        val = lambda path: [self._pf_text(self._pf_num(p[1], dec)) if p and style == "levels" and numbers else None for p in path]
         vals2 = val(pts2)
         for t in labs2 + vals2:                          # (the second pathway's text in its grey)
             if isinstance(t, Text): t.color = self.PF_GREY
@@ -96,7 +107,7 @@ class _SceneProfile:
                     sym = f"{'ΔΔ' if two else 'Δ'}<i>{quantity}</i>" + ("^‡" if "ts" in (pi[2], pj[2]) else "" if quantity == "E" else "°")
                     dv = pi[1] - pj[1] if pi[2] == "ts" and not two else pj[1] - pi[1]   # (a barrier is G(TS) − G(min),
                     v = self._pf_num(dv, dec) + ("" if on_axis else f" {unit}")          # whichever end is given first)
-                    alts = [f"{sym} = {v}", f"{sym} =\n{v}"]
+                    alts = [f"{sym} = {v}", f"{sym} =\n{v}"] if numbers else [sym]
                 dl.append({"i": lv[0][0], "j": lv[1][0], "lv": lv, "path": path, "text": self._pf_text(alts[0]), "alts": alts})
                 if path: dl[-1]["text"].color = self.PF_GREY
         pf = {"pts": pts, "pts2": pts2, "skip2": skip2, "style": style, "labs": labs, "labs2": labs2, "vals": val(pts), "vals2": vals2,
@@ -106,6 +117,27 @@ class _SceneProfile:
               "xlabel": self._pf_text(xlabel) if xlabel else None}
         self._pf_fit(pf); self.extras.append(("profile", pf)); return pf
 
+    @staticmethod
+    def _pf_sketch(points, path2):
+        """Heights for a profile given without energies: reactants 0, the first transition state 100, later ones 75,
+        intermediates 45, products -45. The second pathway runs lower (a catalyst), or, with a product of its own,
+        over a higher barrier to a lower product (thermodynamic against kinetic)."""
+        def ent(p, k, n):
+            lab, kind = p if isinstance(p, (list, tuple)) and len(p) == 2 else (p, None)
+            if kind is None:
+                if n % 2 == 0: raise ValueError('profile(): an even number of points with no energies: say which are transition '
+                                                'states, (label, "ts"), and which minima, (label, "min")')
+                kind = "ts" if k % 2 else "min"
+            return lab, kind
+        n = len(points); es = [ent(p, k, n) for k, p in enumerate(points)]; ts = [k for k, e in enumerate(es) if e[1] == "ts"]
+        G = lambda k, kind: (100 if k == ts[0] else 75) if kind == "ts" else 0 if k == 0 else -45 if k == n - 1 else 45
+        out = [(lab, G(k, kind), kind) for k, (lab, kind) in enumerate(es)]
+        if path2 is None or len(path2) != n: return out, path2
+        own = path2[-1] is not None; q = []
+        for k, p in enumerate(path2):
+            if p is None or (isinstance(p, str) and p == "skip"): q.append(p); continue
+            lab, kind = ent(p, k, n); q.append((lab, (130 if own else 60) if kind == "ts" else -95 if k == n - 1 else 30, kind))
+        return out, q
     def _pf_point(self, p, nm):
         if not isinstance(p, (list, tuple)) or len(p) not in (2, 3):
             raise ValueError(f"profile(): {nm} is {p!r}: give (label, G) or (label, G, kind)")
@@ -326,7 +358,7 @@ class _SceneProfile:
                 if not ox:                                # (the bar of the level it touches, and the curve along it)
                     for k, p in dt["lv"]:
                         if abs(xa - xs[k]) < bw: P = P[~((np.abs(P[:, 0] - xs[k]) < bw - 0.5) & (np.hypot(P[:, 0] - xa, P[:, 1] - Y(k, p)) < h))]
-                if len(P) and np.min(_segs_dist(P, np.array([[xa, a0, xa, a1]]))) < c + hw: cost += HARD   # in lectures)
+                if len(P) and np.min(_segs_dist(P, np.array([[xa, a0, xa, a1]]))) < c + hw: cost += HARD   # in textbooks)
                 if self._pf_gap((xa, a0, xa, a1), obst + [g["box"] for g in prev]) < c: cost += HARD
                 if any(abs(xa - g["x"]) < B + 2 * hw and g["a0"] <= a1 + 1e-6 and a0 <= g["a1"] + 1e-6 for g in prev): cost += HARD   # (heads on one level too)
                 guides, gruns = [], []                    # (a guide: its whole run, start to arrow, and the pieces drawn)

@@ -5,5 +5,5 @@
 == formulas_in: ['', 'H2', 'Pd', 'CeCl3', 'H2O', 'D2O']
 check: OK
 == runs: [('-', False), ('d', True), ('6', False)] [('7', 1.0)] [('(', False), ('O', False), ('i', True)] DMSO-<i>d</i>_{6}, toluene-<i>d</i>_{8} (DHQ)_{2}PHAL
-(197.1, 134.1)
+(241.2, 125.0)
 check: OK

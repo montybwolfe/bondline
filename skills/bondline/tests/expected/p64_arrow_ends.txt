@@ -3,7 +3,7 @@ addition: inter; hook tail 0.5 | check 0
 enolisation: inter; adj tail 0.5 head 0.5; hook tail 0.5 | check 0
 tetrahedral collapse: lpadj head 0.5; hook tail 0.5 | check 0
 allyl cation: adj tail 0.3 head 0.5 | check 0
-Br2 homolysis: hook tail 0.5; hook tail 0.65 | check 0
+Br2 homolysis: hook tail 0.35; hook tail 0.5 | check 0
 benzene Kekule: adj tail 0.35 head 0.5; adj tail 0.35 head 0.5; adj tail 0.35 head 0.5 | inside True | check 0
 phenoxide resonance: lpadj head 0.5; adj tail 0.3 head 0.5 | ring arrow inside True | check 0
 beta-hydride elimination: inter tail 0.35; adj tail 0.5 head 0.5 | turns [68, 159]
@@ -20,9 +20,9 @@ OC(=O)C=O: 1 H drawn, 1 atoms added
 drawn, check(): []
 explicit_h='yes': EXC ValueError from_smiles: explicit_h is True, False or 'CHO'
 == atom-map handles
-labels and map numbers: [('OH', 1), ('C', 2), ('Br', 3)]
+labels and map numbers: [('OH', 1), ('CH3', 2), ('Br', 3)]
 same layout as unmapped: True
-kept through copy() and attack(): ['OH', 'C', 'Br']
+kept through copy() and attack(): ['OH', 'CH3', 'Br']
 kept with xy= pins: [2, 3]
 no such number: EXC KeyError 'no atom with map number 1 here (write it in the SMILES: [OH-:1], [CH3:2]Br)'
 on two atoms: EXC KeyError 'map number 1 is on 2 atoms here (give each SMILES its own numbers)'

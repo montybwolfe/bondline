@@ -24,7 +24,7 @@ Heteroaryl ketones,2h,3-pyridyl,85,94^{c}
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/montybwolfe/bondline/main/docs/images/scope-dark.png">
-    <img src="https://raw.githubusercontent.com/montybwolfe/bondline/main/docs/images/scope.png" alt="Substrate-scope table for the asymmetric transfer hydrogenation of aryl and heteroaryl methyl ketones, eight products in two groups with yields and ee under each" width="88%">
+    <img src="https://raw.githubusercontent.com/montybwolfe/bondline/main/docs/images/scope.png" alt="Substrate-scope table for the asymmetric transfer hydrogenation of aryl and heteroaryl methyl ketones, eight products in two groups with yields and ee under each" width="79%">
   </picture>
 </p>
 
