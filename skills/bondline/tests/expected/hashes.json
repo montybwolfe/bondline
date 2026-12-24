@@ -282,16 +282,15 @@
  },
  "p145_mechanism_builder": {
   "bromination.png": "b043174682735c116a62527a8e999db8ca7c80f655fc4121b1e2eccda26605af",
-  "carbonic_acid.png": "099498a565a5df93324100dfba865c353b569cb54c88d3c765507d9c42f15496",
+  "carbonic_acid.png": "1d94ba341083ac54b858912638d93adc8b813625d5b0d2486f7ea145662169ff",
   "chlorination.png": "7dc92e94a3da6ae0c9f5f6caba7d6f7e04585485a02a2f479e15ab0db63c17b3",
   "claisen.png": "cfc258eb0f8247d7c7fc691f837d22dfe3888645aa0c0f439ecd91ff1852fc50",
-  "dieckmann.png": "4ef7fef54782f797b6767659bd4a44583242d84050274a58e6571bf3308a383b",
   "diels_alder.png": "f32fb7018604bde4533af52fa721a1e09eae3681b5c53118ea2c49bafc8c60e0",
   "enolate.png": "f60f42f653f1ac3e027d248e0d9c6aa857b1c2f294e5238e94fcd4ecb5a53d91",
   "nitration.png": "c18d5a5d95c3cb532a7a0b2f82ad43cafcbb0c15b410f2c602ca0094c5607bbb",
   "phenoxide.png": "8d0616458607c20b6361a409331eedc0d5f51a0cd3165430c8affd67666df79d",
-  "saponification.png": "62f371f277890a2919748e21b5fe748252ba54466c9273dd452c04155a7febb7",
-  "sn1.png": "197beb4fb88977844197713e6420bffe24f9abaf64f1f563cc4032116d380300"
+  "saponification.png": "f98020da851e2f63494447cba8111776c015135e9c266502f8f3dd5928906fd1",
+  "sn1.png": "8e3c4dec9696191361169cab3204e458128e541e377162a421aa902007ff459c"
  },
  "p146_same_request": {
   "_again.png": "edebfde3f6afcf1b94617140c0cbace8f54224ba1abda12f9854b97dbeba009c",
@@ -309,7 +308,7 @@
  },
  "p147_mechanism_audit": {
   "_again.png": "5de31895f40cf36161ccb90b630f94d01795bca2785870256ecfe0d54b51d59a",
-  "acylium.png": "62880c2baedbac4a1169b39f330181b45302479222e16ccaeb2916956be711d9",
+  "acylium.png": "46920ba621a28b4e91f0ad5415fa49b056250dbb2db001ba74ef1450789c0562",
   "ammonium.png": "68e1563ba7fb02207aac1f1cfa210064fea01ae9a95af7ae71b9f21c1dfb1064",
   "appel.png": "c56b80a392da8717649f18e6fc93af9727d247e3e24213a31e7666660de38516",
   "aromatic_claisen.png": "5de31895f40cf36161ccb90b630f94d01795bca2785870256ecfe0d54b51d59a",
@@ -318,11 +317,9 @@
   "decarboxylation.png": "0ad443a570a906b4bc20563c4fbf9c8a4bcc8c9701c0a863cc2fcd4ceccd455e",
   "ene.png": "feb78412805e7b206368cd090e6299e4e656fabf4a52a9e3a5676e393697769c",
   "grignard.png": "3ecab58818d9ba1969fe82d1ff77d1e4e79f74b884205fadbfe93bfcc2b46701",
-  "lactam.png": "6040524433e954ba4cea4b2b365893afd0798affb02da8eb2931cfd0dba761aa",
   "mcpba.png": "985cdfffd469294d4beffa05bb1e91cbbefc6c307ccbcd3c46e4d8abbe458917",
   "methylation.png": "b8a9760fe74a5e70289e189e510137af5a29006039a934451ad158e044614b7e",
   "mpv.png": "71b978210b9c15fe191d7d86aec49b8d28d95be46341a1b078f923de12f45344",
-  "ring_ether.png": "5c349cef474eb231e8d6643eafaf79c0f7494f521e1f02a42fbfad82aa6e049e",
   "wittig.png": "108c4f2b15ec0a9d24df971a485a50b1f66eee610a04901544efaf890da2ce11",
   "wittig_scheme.png": "df1fb62ce4873db6207464437b9c003c1ad2e2cdd8a1ff070db6794f6fd91be2",
   "wittig_ylene.png": "8dc72739fb1cfea0a7727ffd545cd9aaa55db9a445b18fada3093ed1949a4268"
@@ -337,19 +334,26 @@
   "SN2_at_a_vinyl_carbon.png": "c05abb573899a5265d9eb018b9419f94db7f3337d5a75d20d8f4b38e597a2ec1",
   "SN2_at_an_aryl_carbon.png": "3497a7fe83e23d24b027ebe5a359063f8e9c11a2de034255a80ced4db8444ab1",
   "a_hydride_lost.png": "0bed0c1dc91a0cad8a9e5897ccc466bffc692549f842cd29291137cb4874a836",
-  "a_tertiary_amine_closing.png": "64500d6c49bb3b1e27c620d7cb4bab5088e9bab8db07782427491da98bd4fcda",
   "a_tertiary_bromide_ionising.png": "8a6210d9e856ff252ab1fbd30932164466ecd3e09fc8afbe36b6220376b8d386",
   "a_tosylate_like_group_leaving.png": "a932f3985f53cb3e32be802da796dd7223960b1df637dcd2be1e5b0e0f3e1a4a",
   "an_epoxide_opening.png": "0144493b1daef9b471d9531726fb88159756b9d3abe40cdeecaec2b6de204ee7",
-  "closing_at_CMe2Br.png": "0e35af600009e3868b0112adaad6cfa6974f5171c9363071b08891162cf1615c",
   "hydroxide_leaving.png": "e4f4b7c8941eb8aa9fdf929da1cb34be968daeec96f06be853e5b94a86cfad86",
   "methoxide_leaving_nothing_to_drive_it.png": "fd04715c24cd6c8ce4a2f33d936421c60bfbe752ab4696b44c0939964ec5566a",
-  "polyene_closing.png": "18b1a283a3c53f47e34165a4c5a29ea17140918777797e4ed5dcde6fa057d2f3",
   "water_leaving.png": "5ae69c587dc394f70e6fe39b4069e9ab49ae8a4e2ba6cc722dd0cc8214c9b16b"
  },
  "p14_row_centring": {
   "captions.png": "9ca81c3deeb7b31c3d2fb0cd08d18c0a16cba427f5327b7df9f618d69dfa553d",
   "docked.png": "d0facd26cd8af7dd19b765893cd3933cfae5ad4f781a1fa413a83535231803e2"
+ },
+ "p150_partners_level": {
+  "aldol.png": "ef4022eab3ac361b85c1db40fda83eea14eb31817c209f78c7a0b4fabec698fc",
+  "claisen.png": "07d5c84beb417ae1da32c1aed235429cf5d6d921a2f7f4969495134340db55da",
+  "enolate_alkylation.png": "b1d58e4ae020c45b59709574698719a0599155fad203d45630e7b24967650bbc",
+  "enolate_mvk.png": "0e5e1a4b16bb6c75102d5d4c81abdcdbc7e566f674c9b68111ac557a4c84a536",
+  "ester_hydrolysis.png": "5b60b29193c9fc7889a7c29091cf2e7b6b8ebdd879e67ff00a528ef1633369ea",
+  "imine.png": "d9acdc31f4821d87891a94eae90594cebeb1f55f428d78b28bbf26847f8e8732",
+  "malonate.png": "b2319250c4f96e3f138c671f318397be8a823768b9ed40c95c11b79ca16cd7e0",
+  "michael.png": "0e4881933c5a1ad1b12783181023b1195fab6f5f1518cee77f68279c7e02de2b"
  },
  "p16_labels_colour_output": {
   "chairs.png": "b45f5e557532d4fbef9c647b9b9562c1bd499dcb5894545e047a88fbd21ed706",
@@ -385,12 +389,13 @@
  },
  "p21_examples": {
   "conformations.png": "9466bac5096beb050635b45b245498984800f3a0e425d0569b91ac58f482471a",
-  "diels_alder.png": "a3bc52ad4a77d1184810756ccf2c6a2a786f683c46a1e59cfa3b03c5ea3c8a8f",
+  "diels_alder.png": "fc150a1911ed6ab54d2bd7bb4e8d1f185babad76c329c0645d90317f852da1a6",
   "enolate_resonance.png": "5859fd2e7ebabb9f0a9388cfe9c14ff700e1f0373ce6d7b3e11c16a86f8658b6",
   "molfile.png": "29af462b6b64601c656b7a2a58295ef3a66279a1a3d0dec05fdeafbc22d1426c",
   "organometallics.png": "a66108735e4499064a01e623e4243c0abcdde2a32a59a0156f9600d164aae16f",
   "radical_chain.png": "cbaa5971a2af8fc404d93ed937a3e0f69ddc0cb6a63bc10dea1efc5ba98f0166",
-  "saponification.png": "7d0cd30b8a0622df1681d5a619e141508d13abace86cba4c513d0ec8b40309f4",
+  "ring_forming.png": "3d78f2727fd971b719cde881ea0345a70a6fcebb47974e2ac3a6258ec9a1d2bf",
+  "saponification.png": "6fe45cf84da18122f08564e585be501248e73b3cba0c2e6d4ec0f585d560c07b",
   "scheme.png": "955e3c88e7a0fef604963211500e214c60039c02dfb02497cebe21fd67340c7d",
   "stereo.png": "a0139489bf663f81739611be831e123343fc935c5ce578a821a5e7c5bf49af80",
   "suzuki_cycle.png": "2ad5f3bc170d71df0f34c1a9a4832991826fce36a06e1f50c97272fcdd57ecb8"

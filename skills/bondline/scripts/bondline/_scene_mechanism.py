@@ -215,7 +215,7 @@ class _SceneMechanism:
             plan.append(dict(ar=ar, dN=dN, dE=dE, hs=hs0, q=dict(tr.q)))
         atoms_of = lambda e: () if e is None else (e,) if not isinstance(e, tuple) else tuple(x for x in e if x != "new")
         for p in plan: p["use"] = {x for _, s, d in p["ar"] for x in atoms_of(s) + atoms_of(d)}
-        show = _shown_h(plan, tr.el); later = [{x for p in plan[k:] for x in p["use"]} for k in range(len(plan) + 1)]
+        show = _shown_h(plan, tr.el)
         main = None; items = []; frames = []; by = []
         for k, p in enumerate(plan):
             has = lambda m: _takes_part(m, p)
@@ -257,7 +257,7 @@ class _SceneMechanism:
                     o = p.get("conc") and next(x for x in d[1:] if x != s)     # (round a ring: the pair faces its partner)
                     if o:
                         t = ang(at(o).xy - at(s).xy); t -= math.copysign(30.0, adiff(t, ang(np.mean([q for q in p["pose"].values()], 0) - at(s).xy)))
-                    if not o and getattr(at(s), "_opened", False) and at(s).label != "C":     # (an open ring: across the gap, inside)
+                    if not o and getattr(at(s), "_opened", False):     # (an open ring: across the gap, inside)
                         o = d[2] if d[1] == s else d[1]; t = ang(at(o).xy - at(s).xy)
                         t -= math.copysign(30.0, adiff(t, ang(np.mean([z.xy for z in fr.atoms if getattr(z, "_opened", False)], 0) - at(s).xy)))
                     src = next((l for l in at(s).lps if l.own), None) or at(s).lp(t if o else None)
@@ -278,7 +278,7 @@ class _SceneMechanism:
             nxt = fr.copy(); was = {a.uid: a.xy.copy() for a in nxt.frag(next(a for a in nxt.atoms if a.uid in stay)) if a.label != "H"}
             at = lambda x: next((a for a in nxt.atoms if _mk(a) == x), None)
             if not _react(nxt, p, at, k): _face_as_before(nxt, was)
-            keep = [a for a in nxt.atoms if k + 1 < len(plan) and (_mk(a) in show[k + 1] or a.label == "H" and _mk(a) in later[k + 1])]
+            keep = [a for a in nxt.atoms if k + 1 < len(plan) and _mk(a) in show[k + 1]]
             nxt.tidy(keep=keep, carbon=True)
             frs = []; left = list(nxt.atoms)
             while left:
@@ -317,10 +317,14 @@ class _SceneMechanism:
                 D, A = at(d), at(a); m = next((m for m in todo if (D.mol is m) != (A.mol is m) and fr in (D.mol, A.mol)), None)
                 if m is None: continue
                 fr._fresh = set()                          # (one partner at a time: those already placed stay)
-                if A.label == "H": fr.protonate(A, D) if A.mol is m else fr.deprotonate(D, A)
+                if A.label == "H":
+                    y = A if A.mol is m else D
+                    fr.protonate(A, D) if y is A else fr.deprotonate(D, A)
+                    _tail(fr, y)
                 else:
+                    was = {a.uid: a.xy.copy() for a in m.atoms}; x, y = (D, A) if A.mol is m else (A, D)
                     if A.mol is m: fr._adopt(A)
-                    fr.attack(D, A)
+                    fr.attack(D, A); _beside(fr, x, y, A, was)
                 todo = [x for x in todo if x is not m]; break
             else: raise ValueError("mechanism: a species in this step is not joined to the others by any arrow")
     def _onto_pi(self, fr, todo, want, at):
@@ -337,6 +341,80 @@ class _SceneMechanism:
                 fr._adopt(Y); nb = fr.nbrs(Y)
                 fr._settle(Y, mid + u * 1.9, ang(-u), [ang(Y.xy - nb[0].xy)] if len(nb) == 1 else None); return True
 
+def _cross_towards(m, a, b, o):
+    """Join a and b where one of them is a C=O carbon or the like whose partner stands beside it, not where join() would
+    put it: the carbon becomes a cross with its new bond on that side, C-O still up, so that both keep their places.
+    False where join() does as well."""
+    for E, N in ((a, b), (b, a)):
+        plan = m._cross_plan(E); O = next((n for n in m.nbrs(E) if m.find(E, n).order == 2 and n.drawn), None)
+        f = 90.0 * round(ang(N.xy - E.xy) / 90.0) % 360
+        if plan is None or O is None or f == plan[1]: continue
+        nb = m.nbrs(E); turn = lambda q: [abs(adiff(t, ang(n.xy - E.xy))) for n, t in zip(nb, q)]
+        best = min(itertools.permutations([(f + k) % 360 for k in (90.0, 180.0, 270.0)]), key=lambda q: (round(max(turn(q)), 1), round(sum(turn(q)), 1), q))
+        pos = m._relay(E, dict(zip(nb, best)), ignore=m.frag(N)) if max(turn(best)) < 61 else None
+        if pos is None: continue
+        m._apply_pos(E, pos); u = ang(O.xy - E.xy); away = u - math.copysign(120.0, adiff(f, u)); E._cross = True
+        E._flat = {n.uid: 0.0 if n is O else adiff(away, ang(n.xy - E.xy)) for n in nb}   # (flat again once a group leaves)
+        big = len(m.frag(E)) >= len(m.frag(N)); m.join(*((E, N) if big else (N, E)), order=o, angle=f if big else f + 180.0); return True
+    return False
+def _tail(m, y):
+    """A small chain reagent (ethoxide) whose end was left standing upright: laid over, as a zigzag runs."""
+    n = next((n for n in m.nbrs(y) if n.label != "H"), None); T = [t for t in m.nbrs(n) if t is not y] if n is not None else []
+    if len(T) != 1 or any(m.nbrs(T[0])[1:]) or abs(math.sin(math.radians(ang(T[0].xy - n.xy)))) < 0.97: return
+    u = unit(n.xy - y.xy); v = T[0].xy - n.xy; q = n.xy + 2 * (v @ u) * u - v
+    if min(norm(q - z.xy) for z in m.atoms if z is not n and z is not T[0]) > 1.4: T[0].xy = q
+def _join_level(m, a, b, o):
+    """Join a and b where the smaller partner need only be moved, not turned: both keep the pose they had and the chain runs
+    on as a level zigzag. False where their free directions don't meet, or something would be in the way."""
+    if len(m.frag(b)) > len(m.frag(a)): a, b = b, a
+    fb = m.frag(b); ids = {id(x) for x in fb}
+    if len(fb) < 3 or any(getattr(x, k, None) is not None for x in (a, b) for k in ("_sn2", "_sn2_lg")): return False
+    def free(x):
+        t = [ang(n.xy - x.xy) for n in m.nbrs(x)]
+        if x.label != "C" or not 1 <= len(t) <= 2: return []
+        if len(t) == 1: return [t[0] + 120.0, t[0] - 120.0]
+        return [ang(-(dirv(t[0]) + dirv(t[1])))] if abs(abs(adiff(*t)) - 120.0) < 15 else []
+    d = ang(b.xy - a.xy); ts = [t for t in free(a) if any(abs(adiff(t + 180.0, u)) < 3 for u in free(b)) and abs(adiff(t, d)) < 60]
+    for t in sorted(ts, key=lambda t: abs(adiff(t, d))):
+        v = a.xy + dirv(t) - b.xy; pos = {x.uid: x.xy + v for x in fb}
+        if min([norm(pos[x.uid] - y.xy) for x in fb for y in m.atoms if id(y) not in ids and not (x is b and y is a)]) < 1.4: continue
+        m.join(a, b, order=o, angle=t)
+        for x in fb: x.xy = pos[x.uid]
+        return True
+    return False
+def _spread(m, a, b):
+    """A ring carbon that now carries two labelled groups on a level (HO- and -NH2 over a cyclohexane): 96 deg apart, so that
+    their labels don't meet."""
+    for c in (a, b):
+        ex = [n for n in m.nbrs(c) if not m.ring_of(m.find(c, n))]
+        if len(m.nbrs(c)) != 4 or len(ex) != 2 or not all(n.drawn and n.label != "H" for n in ex) or abs(ex[0].xy[1] - ex[1].xy[1]) > 0.5: continue
+        mid = ang(ex[0].xy + ex[1].xy - 2 * c.xy)
+        for n in ex: t = ang(n.xy - c.xy); m.swing(n, c, math.copysign(48.0, adiff(t, mid)) + adiff(mid, t))
+def _beside(m, x, y, E, was):
+    """Two reagents with skeletons of their own are set down as on paper: the partner (holding y) stands beside x's
+    molecule and level with it, as it is drawn by itself (`was`) or mirrored left to right, its reacting end nearest. Where
+    there is no such place it stays where attack() put it. E: the electrophilic one of x and y."""
+    P = _unit(m, y); lg = _lgn(m, E)
+    if sum(a.label != "H" for a in P) < (2 if lg is not None else 3) or any(a.uid not in was for a in P): return
+    if y.drawn and len(label_units(y.label)) > 1: return       # (CH3-I, Ph3P-Br: the label would run into the gap)
+    S = [a.xy for a in m.frag(x)]; lo, hi = np.min(S, 0), np.max(S, 0); d0 = m._dock_dist(x, y); best = None
+    wedged = any(b.style in ("wedge", "hash") for b in m.bonds if any(b.a is a for a in P))
+    signs = [a for a in m.atoms if a.charge and not any(a is z for z in P) and a is not x]
+    for over in (False, True)[:1 if wedged else 2]:
+        for t in (0, 15, -15, 30, -30, 45, -45, 180, 165, 195, 150, 210, 135, 225):
+            for g in (0.0, 0.3, 0.6, 1.0):
+                at = x.xy + dirv(t) * (d0 + g); pos = {id(a): at + (was[a.uid] - was[y.uid]) * ((-1, 1) if over else (1, 1)) for a in P}
+                Q = np.array(list(pos.values())); a, b = Q.min(0), Q.max(0); right = abs(t) < 90
+                if (hi[0] - a[0] if right else b[0] - lo[0]) > 0.6 or abs(at[0] - (a[0] if right else b[0])) > 0.9: continue
+                if m._gap(y, x, pos) < 1.1 or m._sight(y, x, pos) < 0.5 or _line_clash(m, y, x, pos): continue
+                if any(norm(q - z.xy) < 1.5 for q in Q for z in signs): continue      # (room for its charge)
+                if lg is not None:                         # (an SN2 still comes from the back)
+                    c, l = (x.xy, lg.xy) if E is x else (at, pos[id(lg)])
+                    if abs(adiff(ang((at if E is x else x.xy) - c), ang(l - c))) < 145: continue
+                key = (round(abs(float(a[1] + b[1] - lo[1] - hi[1])) / 2 + g, 2), over, abs(adiff(t, 0 if right else 180)), not right)
+                if best is None or key < best[0]: best = key, pos
+    if best is None: return
+    for a in P: a.xy = best[1][id(a)]; a._face = None
 def _ph3(rm, atoms=False):
     """How many triphenylphosphorus groups rm has (atoms=True: their atoms, the P first), the P bonded to nothing metallic."""
     from rdkit import Chem
@@ -450,21 +528,14 @@ def _face_as_before(m, was):
 def _takes_part(m, p):
     return any(_mk(a) in p["use"] or p["use"] & set(p["hs"].get(_mk(a), ())) for a in m.atoms)
 def _shown_h(plan, el):
-    """The H atoms drawn out in each step: one an arrow uses, on O from the step its atom first takes part (or the H
-    arrives), so it is there before it moves. An O, or an N with one or two H atoms, has them all drawn if it has one drawn
+    """The H atoms drawn out in each step: only those an arrow of that step uses, so that a species reads the same (HO-, OH,
+    H2O) wherever its H atoms stay put. An O, or an N with one or two H atoms, has them all drawn if it has one drawn
     (H-O-H, never H-OH)."""
-    show = [set() for _ in plan]
-    where = lambda k, h: next(n for n, v in plan[k]["hs"].items() if h in v)
-    busy = lambda k, n: n in plan[k]["use"] or bool(plan[k]["use"] & set(plan[k]["hs"][n]))
-    for j, p in enumerate(plan):
-        for h in sorted(x for x in p["use"] if isinstance(x, str)):
-            n = where(j, h); i = j
-            if el[n] == "O":
-                while i and h in plan[i - 1]["hs"][n]: i -= 1
-                while i < j and not (busy(i, n) or i and any(busy(z, n) for z in range(i))): i += 1
-            for k in range(i, j + 1):
-                show[k].add(h)
-                if el[n] == "O" or el[n] != "C" and len(plan[k]["hs"][n]) < 3: show[k] |= set(plan[k]["hs"][n])
+    show = []
+    for p in plan:
+        used = {x for x in p["use"] if isinstance(x, str)}; show.append(set(used))
+        for n, hs in p["hs"].items():
+            if used & set(hs) and (el[n] == "O" or el[n] != "C" and len(hs) < 3): show[-1] |= set(hs)
     return show
 def _draw_h(m, hs, show, el):
     """Draw out the H atoms of m that this step shows, as atoms of their own."""
@@ -521,7 +592,7 @@ def _react(m, p, at, k):
         if any(z is b for z in m.frag(a)):
             raise ValueError(_BY_HAND.format(k + 1))
         cum = [c for c in (a, b) if len(m.nbrs(c)) == 2 and not c.drawn and all(m.find(c, n).order == 2 for n in m.nbrs(c))]
-        m.join(a, b, order=o)
+        if not _cross_towards(m, a, b, o) and not _join_level(m, a, b, o): m.join(a, b, order=o); _spread(m, a, b)
         if cum: bent.append(cum[0])
         for c in (a, b):                                   # (a carbon of an opened epoxide or bromonium ion: 120 deg again)
             t = sorted(ang(n.xy - c.xy) % 360 for n in m.nbrs(c))
@@ -547,8 +618,9 @@ def _react(m, p, at, k):
         for a in m.atoms:
             if a.uid in pose: a.xy = pose[a.uid].copy()
     return bool(bent or pose)
-_BY_HAND = ("mechanism: step {} closes a ring that is not laid out here (drawn stereochemistry, an E alkene the ring would "
-            "show Z, or a bridged product): build it by hand (REFERENCE.md, Mechanisms: the ring product first, copied and opened for the reactant)")
+_BY_HAND = ("mechanism: step {} closes a ring that is not laid out here (one end of a chain attacking the other, drawn stereochemistry, an E "
+            "alkene the ring would show Z, or a bridged product): place this mechanism by hand (REFERENCE.md, Mechanisms: the ring product first, "
+            "copied and opened for the reactant; examples/11_ring_forming.py)")
 def _ring_ready(fr, live, p, k):
     """If this step closes a ring of four or more, draw what reacts round that ring: every atom where the product has it,
     the new bond at the right (or the partner that brings the fewer ring atoms, moved out a little). fr takes in the
@@ -608,6 +680,8 @@ def _ring_ready(fr, live, p, k):
     xy = {uid[keep[i]]: L[n].xy.copy() for n, i in enumerate(map(int, re.findall(r"\d+", rd.GetProp("_smilesAtomOutputOrder")))) if keep[i] in uid}
     p["conc"] = bool(hin) or len(p["ar"]) > 1 and all(at(x) is not None and at(x).uid in g for x in p["use"])
     count = Counter(frag[u] for u in g); few = min(count, key=lambda i: (count[i], -i)) if len(count) > 1 else None
+    pair = few is None and (not p["conc"] or any(not isinstance(t, tuple) and at(t) in shut for _, t, d in p["ar"] if isinstance(d, tuple) and d[0] == "new"))
+    if pair and not hin and len(path) > 4: raise ValueError(_BY_HAND.format(k + 1))   # (a longer chain meeting itself reads best placed by eye)
     c = np.mean([xy[u] for u in g], 0); right = [xy[u] for u in g if frag[u] == few] if few is not None else [xy[a.uid] for a in shut]
     t = -math.radians(ang(np.mean(right, 0) - c)); t = math.pi - math.radians(ang(np.mean([xy[u] for u in far if u in xy], 0) - c)) if far else t; R = np.array([[math.cos(t), -math.sin(t)], [math.sin(t), math.cos(t)]])
     xy = {u: np.round(R @ (q - c), 6) for u, q in xy.items()}; el = {a.uid: a for a in fr.atoms}
@@ -645,56 +719,22 @@ def _ring_ready(fr, live, p, k):
             tg = sorted((t + 120.0, t - 120.0), key=lambda v: abs(adiff(v, ang(d))))
             ex.sort(key=lambda n: abs(adiff(ang(n.xy - y.xy), tg[0])))
             for n, v in zip(ex, tg): fr.swing(n, y, adiff(v, ang(n.xy - y.xy)))
-    path = [el[u] for u in path]; n = len(path); opened = False   # one end attacking the other: the ring's atoms on the regular
-    pair = any(not isinstance(s, tuple) and at(s) in (path[0], path[-1]) for _, s, d in p["ar"] if isinstance(d, tuple) and d[0] == "new")
-    if few is None and (pair or not p["conc"]):            # polygon with a side more, its gap where the bond will form
-        side_ = [_off_ring(fr, a, g) for a in path]; old = [a.xy.copy() for a in path]; c = np.mean(old, 0)
-        wide = any(len(ex) == 2 and not fr.find(*ex) and min(len(fr.branch(z, x)) for z in ex if fr.find(x, z).order == 1) > 1
-                   for x in (path[0], path[-1]) for ex in [[z for z in fr.nbrs(x) if z.uid not in g]] if any(fr.find(x, z).order == 1 for z in ex))
-        wide = wide or all(len([z for z in fr.nbrs(x) if z.uid not in g and z.label != "H"]) == 2 for x in (path[0], path[-1]))
-        n += wide; R = 0.5 / math.sin(math.pi / (n + 1))   # (an ester's OMe, or a methyl of each end, stands in the gap: a side more)
-        away = [norm(q - c) for q in old]                  # (not with a benzo ring in it, or a macrocycle's zigzag)
-        opened = len({a.uid for v in side_ for a in v}) == sum(map(len, side_)) and max(away) < 1.05 * min(away)
+    if pair:                                               # one end attacking the other (a betaine, an amine oxide's H): the ring's
+        path = [el[u] for u in path]; n = len(path); old = [a.xy.copy() for a in path]; c = np.mean(old, 0); R = 0.5 / math.sin(math.pi / (n + 1))
+        side_ = [_off_ring(fr, a, g) for a in path]        # atoms on the regular polygon with a side more, its gap where the bond forms
         sg = 1 if adiff(ang(old[1] - c), ang(old[0] - c)) > 0 else -1; mid = ang((old[0] + old[-1]) / 2 - c)
-        for i, v in enumerate(side_ if opened else ()):
+        for i, v in enumerate(side_):
             t = mid + sg * 360.0 / (n + 1) * (i + 1); q = c + dirv(t) * R; turn = adiff(t, ang(old[i] - c))
             for z in v: z.xy = q + rotv(z.xy - old[i], turn)
             path[i]._opened = True                         # (check(): a wide angle there is the layout's)
-    for x in {e.uid: e for q in ends for e in q}.values():   # an end of the open ring: its groups as they stand before
+    for x in {e.uid: e for q in ends for e in q}.values():   # an end of the ring: its groups as they stand before
         rn = [n for n in fr.nbrs(x) if n.uid in g]; ex = [n for n in fr.nbrs(x) if n.uid not in g]
-        if len(rn) == 1 and len(ex) == 2 and opened and fr.find(*ex) is not None:   # (an epoxide or iodonium ion: square to the chain, its
-            w = next(a for a in (path[0], path[-1]) if a is not x); br = fr.branch(ex[0], x); u = unit(x.xy - rn[0].xy)   # heteroatom far from the gap)
-            d = adiff(ang(u), ang((ex[0].xy + ex[1].xy) / 2 - x.xy)); h = max(ex, key=lambda n: n.label != "C")
-            for z in br:
-                if z is not x: z.xy = x.xy + rotv(z.xy - x.xy, d)
-            if cross(u, h.xy - x.xy) * cross(u, w.xy - x.xy) > 0:
-                for z in br:
-                    if z is not x: v = z.xy - x.xy; z.xy = x.xy + 2 * (v @ u) * u - v
-            continue
         if len(rn) != 1 or not ex or any(fr.ring_of(fr.find(x, n)) for n in ex): continue
         t = ang(rn[0].xy - x.xy); three = sum(fr.find(x, n).order for n in rn + ex) == 4 and len(ex) == 1 and not x.charge
         if len(ex) == 2: ex.sort(key=lambda n: -((ang(n.xy - x.xy) - t) % 360)); tg = {ex[0]: t - 120.0, ex[1]: t + 120.0}
-        if len(ex) == 2 and opened:                        # (facing the gap: the smaller, not the O of a C=O)
-            w = next(a for a in (path[0], path[-1]) if a is not x); s_ = 1 if adiff(ang(w.xy - x.xy), t) > 0 else -1
-            big = max(len(fr.branch(n, x)) for n in ex) > 2; ex.sort(key=lambda n: (len(fr.branch(n, x)) if big else 0, fr.find(x, n).order)); tg = {ex[0]: t + s_ * 120.0, ex[1]: t - s_ * 120.0}
-        elif len(ex) == 1 and opened and sum(fr.find(x, n).order for n in rn + ex) < 4:
-            w = next(a for a in (path[0], path[-1]) if a is not x); tg = {ex[0]: t - math.copysign(120.0, adiff(ang(w.xy - x.xy), t))}
         elif three and max(fr.find(x, n).order for n in rn + ex) > 2: tg = {ex[0]: t + 180.0}
         elif len(ex) != 2: continue
         for n, v in tg.items(): fr.swing(n, x, adiff(v, ang(n.xy - x.xy)))
-        if opened and len(ex) == 2 and len(fr.branch(ex[0], x)) > 1:    # (an OMe in the gap: its methyl turned away from the other end)
-            br = [z for z in fr.branch(ex[0], x) if z is not ex[0]]; u = unit(ex[0].xy - x.xy); m_ = [x.xy + 2 * ((z.xy - x.xy) @ u) * u - (z.xy - x.xy) for z in br]
-            if min(norm(q - w.xy) for q in m_) > min(norm(z.xy - w.xy) for z in br) + 0.1:
-                for z, q in zip(br, m_): z.xy = q
-    if few is None and not p["conc"] and not opened:       # one end attacking the other: the ring opened wide enough for both
-        x, y = sorted(shut, key=lambda a: (fr.ring_of(fr.find(a, next(n for n in fr.nbrs(a) if n.uid in g))) is not None or any(fr.ring_of(b_) for b_ in fr.bonds
-                      if next(n for n in fr.nbrs(a) if n.uid in g) in (b_.a, b_.b)), -sum(n.uid not in g for n in fr.nbrs(a)), len(fr.branch(a, next(n for n in fr.nbrs(a) if n.uid in g)))))
-        ch = path if x is path[0] else path[::-1]; v = ch[1]; br = fr.branch(x, v); rest = [a for a in fr.atoms if a is not v and not any(a is z for z in br)]
-        sg = 15.0 if adiff(ang(x.xy - v.xy), ang(y.xy - v.xy)) > 0 else -15.0
-        turn = [(a, b) for i, (a, b) in enumerate(zip(ch, ch[1:-1])) if not any(fr.ring_of(fr.find(*q)) for q in zip(ch[:i + 1], ch[1:i + 2]))][:3]
-        for i in range(8):                                 # (shared out over the chain's last bonds)
-            if norm(x.xy - y.xy) >= 1.7 and min(norm(a.xy - z.xy) for a in br for z in rest) > 0.95: break
-            fr.swing(*turn[i % len(turn)], sg); turn[i % len(turn)][1]._opened = True
     for b in fr.bonds:                                     # an E or Z the SMILES gives that the ring cannot show
         e = getattr(b, "_ez", None); u = b.b.xy - b.a.xy; side = lambda a: u[0] * (a.xy - b.a.xy)[1] - u[1] * (a.xy - b.a.xy)[0]
         if e and (side(e[0]) * side(e[1]) > 0) == (e[2] == "E"): raise ValueError(_BY_HAND.format(k + 1))

@@ -12,7 +12,6 @@ T = {"carbonic_acid": ("O=[C:1]=[O:2].[OH2:3].[OH2:4]", "3>1; 1=2>2", "4>H3; H3-
      "nitration": ("[cH:1]1[cH:2]cccc1.O=[N+:3]=[O:4].[OH2:5]", "2=1>3; 3=4>4", "5>H1; H1-1>1-2"),
      "diels_alder": ("[CH2:1]=[CH:2][CH:3]=[CH2:4].[CH2:5]=[CH:6]C(=O)OC", "1=2>2-3; 3=4>5; 5=6>1"),
      "claisen": ("[CH2:1]=[CH:2][O:3][CH2:4][CH:5]=[CH2:6]", ("3-4>4-5; 5=6>1; 1=2>2-3", dict(above="Δ"))),
-     "dieckmann": ("COC(=O)[CH2:1]CCC[C:2](=[O:3])[O:4]C.[O-:5]C", "5>H1; H1-1>1", "1>2; 2=3>3", "3>3-2; 2-4>4"),
      "chlorination": ("[CH4:1].[Cl:2]", "2~>2-H1; 1-H1~>2-H1; 1-H1~>1"),
      "enolate": ("[CH2-:1][C:2](=[O:3])C", ("1>2; 2=3>3", HY)),
      "phenoxide": ("[O-:1][c:2]1[cH:3][cH:4][cH:5][cH:6][cH:7]1", ("1>2; 2=3>3", HY), ("3>4; 4=5>5", HY))}
@@ -46,6 +45,7 @@ S = Scene(Style()); it = S.mechanism(*T["carbonic_acid"]); S.check(quiet=True); 
 print("== what it says when the arrows are wrong")
 for sp, *st in (("C[C:1](=[O:2])C.[OH-:3]", "3>1"), ("C[C:1](=[O:2])C.[OH-:3]", "3>1; 1=2>9"), ("C[C:1](=[O:2])C.[OH-:3]", "3->1"),
                 ("C[C:1](=[O:2])C.[OH-:3].[NH3:4]", "3>1; 1=2>2"), ("C[C:1](=[O:2])C.[OH-:3]", "1>3"),
+                ("COC(=O)[CH-:1]CCC[C:2](=[O:3])[O:4]C", "1>2; 2=3>3"),
                 ("[CH:1]1=[CH:2][CH:3]=[CH:4]C1.[CH2:5]=[CH2:6]", "1=2>2-3; 3=4>5; 5=6>1"),
                 (r"[CH2:1]=[CH:2][CH:3]=[CH2:4].C/[CH:5]=[CH:6]/C", "1=2>2-3; 3=4>5; 5=6>1")):
     try: Scene(Style()).mechanism(sp, *st); print("  drawn:", st)

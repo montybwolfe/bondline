@@ -1757,15 +1757,13 @@ class _SceneFinish:
                 if near: issues.append(f"H on {x} points into the structure (near {near[0]})")
         if self.curlies:                                   # P1-5: explicit X-H that nothing uses (standard depiction is OH, NH2)
             here = {id(y) for c in self.curlies for x in (c.src, c.dst) for y in self._xatoms(x)}
-            anywhere = {y.uid for c in self.curlies for x in (c.src, c.dst) for y in self._xatoms(x)}
             for m in self.mols:
-                stepm = any(id(a) in here for a in m.atoms); tid = None
+                tid = None
                 for X in m.atoms:
                     if not X.drawn or X.hidden or re.search(r"[_^<]", X.label): continue
                     if label_units(X.label)[0] not in ("O", "N", "S", "P", "Se"): continue   # (N3 is no single atom)
                     hs = [h for h in m.nbrs(X) if h.label == "H" and len(m.nbrs(h)) == 1]
                     if not hs or any(id(h) in here for h in hs) or getattr(X, "deliberate", False) or any(getattr(h, "deliberate", False) for h in hs): continue
-                    if stepm and any(h.uid in anywhere for h in hs): continue        # the H is used in another step
                     if tid is None: c = m.copy(keep_lps=True).tidy(); tid = {a.uid: len(c.nbrs(a)) for a in c.atoms}
                     if tid.get(X.uid) == len(m.nbrs(X)): continue          # only where tidy() folds it (not HO-H+ ...)
                     notes.append(f"explicit H on {X!r} with no arrow on it: fold it into the label (Mol.tidy()) unless it is shown on purpose")

@@ -18,5 +18,6 @@ notes (deliberate near reacting centres? confirm):
   substituent Atom(O:o2) on ring atom Atom(C:k2) is 30 deg off the exterior bisector
   gem substituents on Atom(C:q) not symmetric about the exterior bisector
   explicit H on Atom(O:Ob) with no arrow on it: fold it into the label (Mol.tidy()) unless it is shown on purpose
+  explicit H on Atom(O:o2) with no arrow on it: fold it into the label (Mol.tidy()) unless it is shown on purpose
   explicit H on Atom(O:Ox) with no arrow on it: fold it into the label (Mol.tidy()) unless it is shown on purpose
 Michael arrow past the ring methyl: white gap 2.5 pt; at least 2.4: True

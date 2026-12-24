@@ -34,15 +34,16 @@ S.curly(s2["o3"].lp(), (s2["o3"], s2["c"])); S.curly((s2["a"], s2["c"]), s2["Hw"
 s1 = s2.copy(); s1.remove_frag(s1["Ow"]); s1.unbond(s1["q"], s1["b"])
 order(s1, ("k1", "o1", 1), ("k1", "q", 2), ("b", "a", 2), ("a", "c", 1), ("c", "o3", 2))
 s1["o1"].charge = -1; s1["o3"].charge = 0; s1["me"].xy = s1["q"].xy + dirv(30)   # sp2 enolate carbon: Me on the bisector
-s1.dock(s1["b"], s1["q"], 330, 2.0)
+for k, xy in {"b": (2.2, 0.5), "a": (3.066, 0), "c": (3.932, 0.5), "o3": (3.932, 1.5), "m": (4.798, 0)}.items():
+    s1[k].xy = np.array(xy)       # the enone level with the enolate, its CH2= end towards it
 S.curly(s1["o1"].lp(), (s1["o1"], s1["k1"])); S.curly((s1["k1"], s1["q"]), s1["b"])
 S.curly((s1["b"], s1["a"]), (s1["a"], s1["c"])); S.curly((s1["c"], s1["o3"]), s1["o3"])
 
 # s3: triketone + hydroxide at the methyl ketone
-s3 = s2.copy(); s3.transfer(s3["Hw"], s3["a"], 40); s3.remove_frag(s3["Ow"])
+s3 = s2.copy(); s3.transfer(s3["Hw"], s3["a"], 40); s3.remove_frag(s3["Ow"]); s3.tidy(carbon=True)
 order(s3, ("a", "c", 1), ("c", "o3", 2)); s3["o3"].charge = 0
 hm1 = s3.attach(s3["m"], 300, "H", name="hm1")
-ob = s3.atom("O", hm1.xy + dirv(300) * 2.0, name="Ob"); ob.charge = -1; s3.attach(ob, None, "H")
+ob = s3.atom("OH", hm1.xy + dirv(300) * 2.0, name="Ob"); ob.charge = -1
 S.curly(ob.lp(), hm1); S.curly((s3["m"], hm1), (s3["m"], s3["c"])); S.curly((s3["c"], s3["o3"]), s3["o3"])
 
 # s4: enolate attacks the ring ketone (intramolecular aldol)
@@ -56,18 +57,18 @@ water(s5, s5["o2"].xy + dirv(210) * 2.0, 210, "x")
 S.curly(s5["o2"].lp(), s5["Hx"]); S.curly((s5["Hx"], s5["Ox"]), s5["Ox"])
 
 # s6: aldol + hydroxide at the CH2 between C=O and C-OH
-s6 = s5.copy(); s6.transfer(s6["Hx"], s6["o2"], 210); s6["o2"].charge = 0; s6["Ox"].charge = -1
+s6 = s5.copy(); s6.transfer(s6["Hx"], s6["o2"], 210); s6["o2"].charge = 0; s6["Ox"].charge = -1; s6.tidy()
 hm2 = s6.attach(s6["m"], None, "H", name="hm2"); s6.dock(s6["Ox"], hm2, 300)
 S.curly(s6["Ox"].lp(), hm2); S.curly((s6["m"], hm2), (s6["m"], s6["c"])); S.curly((s6["c"], s6["o3"]), s6["o3"])
 
 # s7: enolate expels hydroxide (E1cB)
 s7 = s6.copy(); s7.transfer(s7["hm2"], s7["Ox"]); s7.remove_frag(s7["Ox"])
-order(s7, ("c", "m", 2), ("c", "o3", 1)); s7["o3"].charge = -1
+order(s7, ("c", "m", 2), ("c", "o3", 1)); s7["o3"].charge = -1; s7["o2"].ldir = "left"   # HO, as in the step before
 S.curly(s7["o3"].lp(), (s7["o3"], s7["c"])); S.curly((s7["c"], s7["m"]), (s7["m"], s7["k2"])); S.curly((s7["k2"], s7["o2"]), s7["o2"])
 
 # s8: Wieland-Miescher ketone + hydroxide
 s8 = s7.copy(); order(s8, ("c", "o3", 2), ("c", "m", 1), ("m", "k2", 2)); s8["o3"].charge = 0
-s8.unbond(s8["k2"], s8["o2"]); s8["o2"].charge = -1; ho = s8.split(s8["o2"]); s8.tidy(); ho.tidy()
+s8.unbond(s8["k2"], s8["o2"]); s8["o2"].charge = -1; ho = s8.split(s8["o2"]); s8.tidy(); ho.tidy(); ho["o2"].ldir = "right"
 
 steps = [s1, s2, s3, s4, s5, s6, s7, [s8, ho]]
 for x, y in zip(steps, steps[1:]): S.validate(x, y)

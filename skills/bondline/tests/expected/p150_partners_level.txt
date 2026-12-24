@@ -1,0 +1,55 @@
+== michael
+validate: OK
+validate: OK
+validate: OK
+(360.6, 132.3)
+check: OK
+   the partners' middles differ by 0.0 BU in height
+== aldol
+validate: OK
+validate: OK
+validate: OK
+(404.5, 151.1)
+check: OK
+   the partners' middles differ by 0.0 BU in height
+== claisen
+validate: OK
+validate: OK
+validate: OK
+(455.5, 106.9)
+check: OK
+   the partners' middles differ by 0.1 BU in height
+== enolate_alkylation
+validate: OK
+(296.7, 65.6)
+check: OK
+   the partners' middles differ by 0.1 BU in height
+== enolate_mvk
+validate: OK
+validate: OK
+(396.1, 93.8)
+check: OK
+   the partners' middles differ by 0.1 BU in height
+== imine
+validate: OK
+validate: OK
+validate: OK
+validate: OK
+validate: OK
+validate: OK
+(451.3, 253.9)
+check: OK
+== malonate
+validate: OK
+(320.6, 84.2)
+check: OK
+== ester_hydrolysis
+validate: OK
+validate: OK
+validate: OK
+(461.3, 78.7)
+check: OK
+== an O-H drawn out where no arrow uses it, used in the next step
+check: OK
+notes (deliberate near reacting centres? confirm):
+  explicit H on Atom(O) with no arrow on it: fold it into the label (Mol.tidy()) unless it is shown on purpose

@@ -56,15 +56,8 @@ validate: OK
 validate: OK
 == a hydride lost:
    none
-validate: OK
-validate: OK
-== polyene closing:
-   none
-validate: OK
-== a tertiary amine closing:
-   none
-validate: OK
-== closing at CMe2Br:
-   none
+== polyene closing: refused: mechanism: step 1 closes a ring that is not laid out here (one end of a chain attacking the other, drawn stereochemistry, an E alkene the ring would show Z, or a bridged product): place this mechanism by hand (REFERENCE.md, Mechanisms: the ring product first, copied and opened for the reactant; examples/11_ring_forming.py)
+== a tertiary amine closing: refused: mechanism: step 1 closes a ring that is not laid out here (one end of a chain attacking the other, drawn stereochemistry, an E alkene the ring would show Z, or a bridged product): place this mechanism by hand (REFERENCE.md, Mechanisms: the ring product first, copied and opened for the reactant; examples/11_ring_forming.py)
+== closing at CMe2Br: refused: mechanism: step 1 closes a ring that is not laid out here (one end of a chain attacking the other, drawn stereochemistry, an E alkene the ring would show Z, or a bridged product): place this mechanism by hand (REFERENCE.md, Mechanisms: the ring product first, copied and opened for the reactant; examples/11_ring_forming.py)
 refused: mechanism: a step is its arrows as text, or (arrows, text or dict for its reaction arrow), not ('3>1', 'x', 2)
 refused: mechanism: a step is its arrows as text, or (arrows, text or dict for its reaction arrow), not 7

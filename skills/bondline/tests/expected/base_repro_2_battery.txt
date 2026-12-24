@@ -44,6 +44,7 @@ validate: OK
 check:
   bond angle at Atom(O:Om) is 90 deg (use 120 or 180)
 notes (deliberate near reacting centres? confirm):
+  explicit H on Atom(O:O) with no arrow on it: fold it into the label (Mol.tidy()) unless it is shown on purpose
   explicit H on Atom(O:Om) with no arrow on it: fold it into the label (Mol.tidy()) unless it is shown on purpose
 ===== cyc
 (198.1, 175.5)

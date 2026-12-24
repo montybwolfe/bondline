@@ -5,11 +5,11 @@ check: OK
 validate: OK
 validate: OK
 validate: OK
-(422.3, 82.8)
+(422.3, 78.8)
 check: OK
 == 03_pericyclic.py
 validate: OK
-(145.5, 71.7)
+(201.2, 42.7)
 check: OK
 == 04_radical_chain.py
 validate: OK
@@ -37,3 +37,24 @@ check: OK
 (181.5, 84.9)
 check: OK
 stereo: Atom(C:4)=R
+== 11_ring_forming.py
+validate: OK
+validate: OK
+validate: OK
+validate: OK
+validate: OK
+validate: OK
+validate: OK
+continuity:
+  step 1->2: Atom(C:b) moved 1.42 BU
+  step 1->2: Atom(C:me) moved 1.00 BU
+  step 4->5: Atom(C:c) moved 0.47 BU
+  step 4->5: Atom(C:m) moved 0.80 BU
+  step 4->5: Atom(O:o3) moved 0.76 BU
+  step 4->5: Atom(O:o2) moved 0.52 BU
+(452.9, 310.4)
+check: OK
+notes (deliberate near reacting centres? confirm):
+  bond angle at Atom(C:a) is 130 deg (use 120 or 180)
+  substituent Atom(O:o2) on ring atom Atom(C:k2) is 30 deg off the exterior bisector
+  gem substituents on Atom(C:q) not symmetric about the exterior bisector

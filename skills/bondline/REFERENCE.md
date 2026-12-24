@@ -2,7 +2,7 @@
 
 Read the part you need while building; SKILL.md says how to work. Units: positions in bond units (BU, 1 BU = 14.4 pt
 bond), angles in degrees counter-clockwise from east. Every script starts `from bondline import *` and draws into one
-`S = Scene(Style())`. The ten scripts in `examples/` are complete starting points.
+`S = Scene(Style())`. The eleven scripts in `examples/` are complete starting points.
 
 ## Structures
 
@@ -188,14 +188,15 @@ bond), angles in degrees counter-clockwise from east. Every script starts `from 
   H4-4>4`, `H1-1>1-2` (E2, rearomatisation) | `~>` a fishhook: `2~>2-H1; 1-H1~>2-H1; 1-H1~>1`. A metal-carbon or B-H bond gives
   its electrons to the C or H whichever way it is written. A ring's Kekulé form is turned to suit the first arrow that uses it.
   Steps joined by `kind="<->"` are resonance forms, bracketed. `labels={5: "R"}` renames a numbered atom.
-  The engine draws: H atoms from the step their atom first takes part (all of an O's or none: H–O–H, never H–OH), condensed
-  otherwise; the pair an arrow uses, both on a neutral O, S or Se; partners in line with their arrows; a step that closes a
-  ring round that ring, the new bond at the right, the diene left and the dienophile right; what leaves after "+", formulas
+  The engine draws: H atoms only in the step where an arrow uses them (all of an O's then: H–O–H, never H–OH), in the label
+  otherwise; the pair an arrow uses, both on a neutral O, S or Se; a small reagent in line with its arrow; a larger partner
+  beside the substrate and level with it, in its own pose or the mirror image, reacting end nearest (left where the arrow
+  puts it, above or below, when nothing beside is clear); a concerted ring round that ring, the diene left; what leaves after "+", formulas
   condensed. Returns the row's items (`its[0]` the first step, `its[-1]` the last product; `m.map(k)` finds an atom), to
   caption, wedge or adjust before save(); `width_cm=None` lays nothing out: pass them to row() or flow() yourself.
   ValueError: an octet passed, a pair or bond that isn't there, a species no arrow uses, a step without the substrate, a ring
-  closure it can't lay out (stereochemistry drawn anywhere in the step, an E alkene that the ring would show Z, a bridged
-  product: by hand, below). PPh3 is drawn as a label here and in `S.scheme`. Wittig, from the ylene (the drawn form):
+  closure left to you (one end of a chain attacking the other, stereochemistry drawn anywhere in the step, an E alkene that
+  the ring would show Z, a bridged product: by hand, below, and example 11). PPh3 is drawn as a label here and in `S.scheme`. Wittig, from the ylene (the drawn form):
   `"C[C:1](C)=[O:2].[CH2:3]=[P:4](c1ccccc1)(c1ccccc1)c1ccccc1"`, `"4=3>1; 1=2>4"`, `"4-3>3-1; 2-1>2-4"`; from the ylide, `"3>1; 1=2>2"`, `"2>4"`, then the same.
 - By hand, one Mol per step: `nxt = prev.copy()` then edit; atoms keep uid and position. `Scene.continuity(*steps)` lists any
   that wander (moves by join(), swing(), transfer(), dock() and the placing helpers are deliberate) and steps that share

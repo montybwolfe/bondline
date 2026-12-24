@@ -1,11 +1,15 @@
 # bondline changes
 
-## 1.2.11 (2026-12-25)
+## 1.2.12 (2026-12-25)
 
-Ask for the same figure in two different chats and you should now get the same drawing. In 1.2.10 the mechanism for
-carbonic acid could come out with CO2 upright or level, water as H2O, OH2 or drawn out, the partners in different
-places and only one lone pair showing. bondline now makes those choices itself, in the way a textbook would, and
-Claude has a short house guide for the few that are left.
+Ask for the same simple figure in two different chats and you should now get the same drawing. In 1.2.10 the mechanism
+for carbonic acid could come out with CO2 upright or level, water as H2O, OH2 or drawn out, and the reactants in
+different places. Molecules now stand the way a textbook draws them, and the reactants in a mechanism face each other,
+side by side.
+
+This release replaces 1.2.11, which came out earlier the same day and has been withdrawn. It was consistent, but it laid
+out longer mechanisms too rigidly, and hydroxide could be written as OH in one step and O–H in the next. Everything
+below is a change from 1.2.10.
 
 ### Scripts that may need a change
 
@@ -17,18 +21,29 @@ Claude has a short house guide for the few that are left.
 - A neutral O, S or Se whose lone pair is used by an arrow shows both pairs. `Style(lone_pairs="used")` gives the old
   single pair. Anions, N and the halogens still show only the pair in use.
 
-### New
+### Mechanisms
 
-- `S.mechanism(species, step, step, ...)` draws a mechanism from its starting materials and its curly arrows, written
-  as text: `S.mechanism("C[C:1](=[O:2])[O:3]C.[OH-:4]", "4>1; 1=2>2", "2>2-1; 1-3>3")`. It works out each
-  intermediate with its charges, lone pairs and by-products, places the partners, checks every step and lays out the
-  row. An arrow whose electrons don't add up raises ValueError and is named. Ring-closing steps (Diels–Alder, Cope,
-  Claisen, an intramolecular attack) are drawn round the ring they make, and so are steps that pass an H round a ring
-  (mCPBA epoxidation, the ene reaction, decarboxylation). `kind="<->"` gives resonance forms in one pair of brackets.
-  A ring that closes with wedges or hashes drawn, and bridged products, still have to be built by hand.
+- Two reactants stand beside each other and level, with the ends that react facing. A Michael acceptor used to end up
+  below its enolate. One partner still goes above or below where the reacting atom points that way: a base under a C–H
+  bond that points down, or hydroxide coming in at the open face of a C=O.
+- Each molecule keeps its place from one step to the next, and the chain made by an aldol or Michael addition runs on as
+  a level zigzag.
+- A species is written the same way in every step. An O–H or N–H bond is drawn out only in the step where an arrow uses
+  that hydrogen.
+- Claude arranges larger mechanisms by eye, such as one that closes a ring. The arrows and charges are checked as before.
+
+### New in scripts
+
+- `S.mechanism(species, step, step, ...)` draws a short mechanism from its starting materials and its curly arrows,
+  written as text: `S.mechanism("C[C:1](=[O:2])[O:3]C.[OH-:4]", "4>1; 1=2>2", "2>2-1; 1-3>3")`. Intermediates, charges,
+  lone pairs and by-products follow from the arrows. An arrow whose electrons don't add up raises ValueError and is
+  named. Concerted rings (Diels–Alder, Cope, Claisen rearrangement, mCPBA epoxidation, the ene reaction,
+  decarboxylation) are drawn round the ring they make. `kind="<->"` gives resonance forms in one pair of brackets.
+  A chain that closes on itself, a ring closed with wedges or hashes drawn, and bridged products are built by hand;
+  `examples/11_ring_forming.py` shows how.
 - `S.scheme("O=Cc1ccccc1", "NaBH4", "OCc1ccccc1")` draws a reaction scheme from SMILES and conditions, with every
   structure turned to match the others.
-- `S.profile(["reactants", "TS", "products"])` draws a textbook energy profile when you have no energies. The heights
+- `S.profile(["reactants", "TS", "products"])` draws a typical energy profile when you have no numbers. The heights
   are only a sketch, so the ΔG arrows carry no values. `numbers=False` does the same with heights you choose.
 - `S.cycle([catalyst, next, ...])` spaces its stations evenly, clockwise from the top. Angles are optional.
 - `check()` reads the faces of a C=C in a one-step addition. If hydroboration, OsO4, an epoxidation or a cycloaddition is
@@ -37,7 +52,7 @@ Claude has a short house guide for the few that are left.
   being protonated first. As before, you still get the drawing you asked for.
 - `newman(..., dihedral="anti")` sets the conformation by name (anti, gauche, eclipsed, fully eclipsed) or in degrees.
 
-### How Claude chooses
+### In a chat
 
 - With no conditions given, Claude draws the usual textbook route. If a request can be read two ways it draws the
   likelier one and says in a sentence what it assumed. It asks first only when the readings would give different
@@ -49,6 +64,8 @@ Claude has a short house guide for the few that are left.
 
 ### Fixes
 
+- A hydroxyl or amine hydrogen drawn out in a step that doesn't use it is always noted by `check()`. It used to be let
+  through if another step used that hydrogen.
 - `sdf()` writes the same 3D model for a compound however its SMILES is written.
 - A carbonyl that is attacked and then re-formed goes back to its original angles.
 - Diphosphates and triphosphates (ATP, NAD⁺) run straight through each P, with no labels on top of one another.
@@ -66,7 +83,8 @@ Claude has a short house guide for the few that are left.
 - The standard orientation follows ordinary textbook practice: C=O up, chains level, the ring at the left of its chain,
   OH and NH2 to the right, CO2 and other linear molecules level (in mechanisms too), a ring N at the bottom, and a
   sugar's ring O at the top with the anomeric carbon on the right.
-- These are defaults. Claude departs from one when the chemistry or the clarity of a figure needs it.
+- These are defaults, and how the figure looks comes first. Claude departs from one when the drawing is better for it.
+- Diels–Alder partners are drawn side by side, the diene on the left.
 - Captions and colour are added only when you ask for them, or where structures are being compared.
 
 ## 1.2.10 (2026-12-15)

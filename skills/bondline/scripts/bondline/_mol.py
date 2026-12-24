@@ -297,7 +297,7 @@ class Mol:
             if len(prev) != 1: return 0.0
             g = [x for x in self.nbrs(prev[0]) if x is not a]
             return -min([abs(adiff(t, ang(prev[0].xy - x.xy))) for x in g] or [0.0])
-        return max(cands, key=lambda t: (round(min(clear(t), 1.6), 2), zig(t), round(dirv(t)[1], 3), round(dirv(t)[0], 3)))
+        return max(cands, key=lambda t: (round(min(clear(t), 1.6), 2), round(zig(t), 1), round(dirv(t)[1], 3), round(dirv(t)[0], 3)))
     def attach(self, a, angle=None, label="C", order=1, style="plain", length=1.0, name=None, toward=None, **kw):
         """New atom bonded to `a` along `angle` (deg). angle=None picks the standard direction (120 deg
         zigzag / exterior bisector) that points outward; toward=atom reserves the direction of a partner

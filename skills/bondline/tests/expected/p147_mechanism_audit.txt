@@ -31,12 +31,6 @@ validate: OK
 check: OK
 validate: OK
 written another way, the same picture: True
-== lactam
-validate: OK
-validate: OK
-validate: OK
-(350.8, 135.5)
-check: OK
 == boc
 validate: OK
 validate: OK
@@ -70,17 +64,11 @@ written another way, the same picture: True
 validate: OK
 validate: OK
 validate: OK
-(376.9, 66.0)
+(385.3, 66.0)
 check: OK
 == methylation
 validate: OK
 (147.5, 72.3)
-check: OK
-validate: OK
-written another way, the same picture: True
-== ring_ether
-validate: OK
-(191.1, 70.2)
 check: OK
 validate: OK
 written another way, the same picture: True
@@ -93,6 +81,8 @@ written another way, the same picture: True
 == refusals
 ValueError: mechanism: step 1 hands an H to an atom next door in the same molecule, a ring of 4 with no room for its arrows. Write it as two steps through the wat
 ValueError: mechanism: step '2-H2>H1' puts 4 electrons round an H of atom 1. Its old bond has to break in the same step ('5>H4; H4-4>4': 5 takes the H from 4, the
+ValueError: mechanism: step 1 closes a ring that is not laid out here (one end of a chain attacking the other, drawn stereochemistry, an E alkene the ring would s
+ValueError: mechanism: step 1 closes a ring that is not laid out here (one end of a chain attacking the other, drawn stereochemistry, an E alkene the ring would s
 == PPh3 in a scheme
 (250.2, 27.6)
 check: OK

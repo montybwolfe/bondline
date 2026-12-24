@@ -19,7 +19,7 @@
   </picture>
 </p>
 
-Each step is drawn from the one before it by moving the electrons exactly as its arrows say. Atoms that aren't reacting stay where they were, and that makes it easy to see what's changed. Reagents come in from where they really would: a nucleophile at the Bürgi–Dunitz angle to a carbonyl, a base in line with the C–H it's removing, an SN2 nucleophile straight in from the back.
+Each step is drawn from the one before it by moving the electrons exactly as its arrows say. Atoms that aren't reacting stay where they were, and that makes it easy to see what's changed. Two larger partners are drawn side by side and level, with the ends that react facing each other. Reagents come in from where they really would: a nucleophile at the Bürgi–Dunitz angle to a carbonyl, a base in line with the C–H it's removing, an SN2 nucleophile straight in from the back.
 
 Things you can ask for:
 
@@ -53,7 +53,7 @@ Script: [sn2.py](../showcase/guide/sn2.py)
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/montybwolfe/bondline/main/docs/images/guide/diels-alder-dark.png">
-    <img src="https://raw.githubusercontent.com/montybwolfe/bondline/main/docs/images/guide/diels-alder.png" alt="Butadiene and methyl acrylate with three curly arrows going round in a ring, giving methyl cyclohex-3-enecarboxylate" width="27%">
+    <img src="https://raw.githubusercontent.com/montybwolfe/bondline/main/docs/images/guide/diels-alder.png" alt="Butadiene and methyl acrylate with three curly arrows going round in a ring, giving methyl cyclohex-3-enecarboxylate" width="38%">
   </picture>
 </p>
 

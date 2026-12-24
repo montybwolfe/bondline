@@ -319,15 +319,16 @@ It works the other way too, for molecules: give Claude a ChemDraw file and it re
 
 I haven't been able to test these files in ChemDraw itself yet, since my licence expired. They're checked with RDKit and Indigo instead. If you use ChemDraw, I'd like to hear how they open: please [open an issue](https://github.com/montybwolfe/bondline/issues). More in [Importing and exporting](docs/guide/import-export.md).
 
-## ✨ New in 1.2.11
+## ✨ New in 1.2.12
 
-- Ask for the same figure in two different chats and you should get the same drawing. bondline now picks the orientation, layout and lone pairs itself, the way a textbook would.
-- Mechanisms are built from the starting materials and the curly arrows. bondline works out the intermediates, charges and by-products, and checks each step ([Mechanisms](docs/guide/mechanisms.md)).
-- If you don't give conditions, Claude draws the usual textbook route and tells you if it had to assume something ([Asking for figures](docs/guide/asking.md)).
+- Ask for the same simple figure in two different chats and you should get the same drawing. Molecules stand the way a textbook draws them.
+- The two reactants in a mechanism sit side by side, with the ends that react facing each other ([Mechanisms](docs/guide/mechanisms.md)).
+- Water, hydroxide and OH groups are written the same way all through a mechanism.
+- If you don't give conditions, you get the usual textbook route, and Claude tells you if it had to assume something ([Asking for figures](docs/guide/asking.md)).
 - When you change part of a figure, everything else stays where it was.
-- Textbook energy profiles don't need any energies ([Energy profiles](docs/guide/energy-profiles.md)).
-- Two more chemistry checks: additions drawn with the wrong stereochemistry, and SN2 at a carbon where it doesn't happen ([Chemistry checks](docs/guide/checks.md)).
-- ATP, peptides and steroid glycosides are laid out properly.
+- You can ask for a typical energy profile without giving any numbers ([Energy profiles](docs/guide/energy-profiles.md)).
+- Claude points out two more kinds of mistake: an addition to an alkene drawn with the wrong stereochemistry, and SN2 at a carbon where it doesn't happen ([Chemistry checks](docs/guide/checks.md)).
+- ATP, peptides and steroid glycosides are easier to read.
 
 <details>
 <summary>1.2.10</summary>
